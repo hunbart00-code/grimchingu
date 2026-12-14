@@ -29,3 +29,25 @@ furnAdd('1d4db59d-c52a-4ce0-ae43-4a83256d9ff6.png',{
  minipig:{x:145,y:0,w:136,h:30,pet:1,sp:18,n:'미니 돼지',price:350},
 });
 themeAdd('7234adf8-6f94-4a79-9907-c9fb80544f52.png',[['station','우주 정거장',450]]);
+
+/* 2026-12-15 06시 추가 (정기) */
+packAv('4e14bad6-6a39-4347-97af-9ff7c26a50ef.png',['hair_backwave','hair_swirl','hair_spikeperm','hair_lowtail','hair_asperm','hair_braidup','hair_hippielong','hat_police','hat_cowboy','top_idol','top_stripeknit','bot_stripepants','one_wizard','one_pirate','shoe_wheel','back_fairy']);
+avAdd([
+ ['hair_backwave','뒤로 넘긴 웨이브',180,{g:'m'}],['hair_swirl','소용돌이 앞머리',160,{g:'m'}],['hair_spikeperm','스파이크 펌',180,{g:'m'}],['hair_lowtail','장발 묶음',200,{g:'m'}],['hair_asperm','애즈펌',200,{g:'m'}],
+ ['hair_braidup','땋아 올린 양갈래',200,{g:'f'}],['hair_hippielong','히피펌 긴머리',200,{g:'f'}],
+ ['hat_police','경찰 모자',200,{clip:1}],['hat_cowboy','밀짚 카우보이 모자',220,{clip:1}],
+ ['top_idol','반짝 아이돌 재킷',250],['top_stripeknit','줄무늬 니트',180],['bot_stripepants','줄무늬 바지',150],
+ ['one_wizard','마법사 로브',380],['one_pirate','해적 선장 옷',400],['shoe_wheel','바퀴 운동화',180],['back_fairy','요정 날개',350],
+]);
+furnAdd('ff687cd4-d991-4c17-a4fe-879949993010.png',{
+ goal:{x:0,y:0,w:104,h:98,ax:72,ay:96,a:70,b:30,n:'축구 골대',price:300},
+ hammock:{x:105,y:0,w:114,h:102,ax:82,ay:99,a:80,b:30,n:'무지개 해먹',price:350},
+ icecream:{x:220,y:0,w:62,h:93,ax:34,ay:91,a:32,b:26,n:'아이스크림 기계',price:280},
+ blockcastle:{x:283,y:0,w:94,h:99,ax:47,ay:97,a:44,b:44,n:'블록 성',price:320},
+ fishbowl:{x:378,y:0,w:52,h:67,ax:26,ay:61,a:24,b:24,n:'금붕어 어항',price:180},
+});
+furnAdd('ca3f0593-1b5a-476a-9af7-48a20faccab9.png',{
+ babydino:{x:0,y:0,w:136,h:34,pet:1,sp:20,n:'아기 공룡',price:450},
+ parrot:{x:137,y:0,w:116,h:26,pet:1,sp:24,n:'앵무새',price:380},
+});
+themeAdd('6b2e2b8e-e761-4fdd-ac09-6b868dc1a332.png',[['jungle','정글',450]]);
