@@ -26,6 +26,7 @@ curl -s -o ~/dw/av/base.png https://raw.githubusercontent.com/hunbart00-code/gri
   - {x}: 머리면 `hats, clothes`, 나머지는 `hair`.
 - 결과를 `~/dw/av/raw<N>/<id>.png` 로 받고(`curl` 로 result_url), `cp ~/dw/av/base.png ~/dw/av/raw<N>/base.png`, 처리:
   `python3 ~/dw/tools/layer.py ~/dw/av/raw<N> ~/dw/av/out<N> id1 id2 ...` → `python3 ~/dw/tools/pack.py /tmp/pack.png ~/dw/av/out<N> id1 id2 ...`
+- 검정·아주 어두운 색 옷은 만들지 않는다(처리 과정에서 테두리로 보고 지워짐). 어두운 옷은 `charcoal grey`, `navy` 로.
 - 확인: 각 층 그림에 보이는 점이 8칸 모두 있어야 하고(빈 칸이면 그 아이템은 뺌), 층 하나의 보이는 점이 몸 전체를 덮을 만큼 많으면(머리·모자가 2,500점 넘음 등) 뺀다.
 
 ## 2) 가구 (등각 상자 밑그림)
