@@ -335,6 +335,8 @@ canvas.px{image-rendering:pixelated}
 .av-btns .btn{white-space:nowrap}
 .av-right{min-width:0;display:flex;flex-direction:column;gap:10px}
 .av-cats{flex:0 0 auto;justify-content:center}
+.av-sub{flex:0 0 auto;justify-content:center}
+.av-sub .chip{font-size:12px;padding:4px 10px}
 .av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .avc{border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;cursor:pointer}
 .avc canvas{width:64px;height:64px}
@@ -398,8 +400,8 @@ canvas.px{image-rendering:pixelated}
 .lg-logo{font-family:'Galmuri11','DungGeunMo',sans-serif;font-size:30px;color:var(--org);text-align:center;line-height:1.1}
 .lg-logo small{display:block;font-size:13px;color:#7a8a99;margin-top:4px}
 .lg-title{font-size:16px;font-weight:700;color:#334;min-height:22px;white-space:nowrap}
-.lg-nos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
-.lg-nos button{height:48px;border-radius:12px;border:2px solid #e3edf4;background:#f7fbfe;font-size:17px;font-weight:700;color:#345}
+.lg-nos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.lg-nos button{width:calc((100% - 32px)/5);height:48px;border-radius:12px;border:2px solid #e3edf4;background:#f7fbfe;font-size:17px;font-weight:700;color:#345}
 .lg-nos button:hover{border-color:var(--org);color:var(--org)}
 .lg-dots{display:flex;gap:12px;justify-content:center}
 .lg-dots i{width:16px;height:16px;border-radius:50%;border:2px solid #c8d6e2}
@@ -544,6 +546,7 @@ canvas.px{image-rendering:pixelated}
       </div>
       <div class="av-right">
        <div class="chips av-cats" id="avCats"></div>
+       <div class="chips av-sub hide" id="avSub"></div>
        <div class="av-grid" id="avGrid"></div>
       </div>
      </div>
@@ -580,7 +583,7 @@ const MOODS={sun:'☀ 맑음',notes:'🎵 신남',fire:'🔥 열공',moon:'🌙 
 const THEMES={basic:{n:'기본 하늘방',price:0},sakura:{n:'벚꽃 카페',price:300},wood:{n:'원목 서재',price:300},space:{n:'우주 관측실',price:500}};
 const ITEMS={
  bed:{n:'포근 침대',price:0},desk:{n:'공부 책상',price:0},plant:{n:'몬스테라 화분',price:0},lamp:{n:'스탠드 조명',price:0},
- dessert:{n:'디저트 진열장',price:250},computer:{n:'레트로 컴퓨터',price:300},sofa:{n:'핑크 소파',price:250},corgi:{n:'웰시코기 펫',price:400},greenhouse:{n:'황금 유리 온실',price:600,lock:true}
+ dessert:{n:'디저트 진열장',price:250},computer:{n:'레트로 컴퓨터',price:300},sofa:{n:'핑크 소파',price:250},corgi:{n:'웰시코기 펫',price:400,pet:1},greenhouse:{n:'황금 유리 온실',price:600,lock:true}
 };
 const TRACKS=[{id:'t1',n:'도트월드 테마',price:0},{id:'t2',n:'도토리 산책',price:0},{id:'t3',n:'벚꽃 왈츠',price:150},{id:'t4',n:'우주 정거장',price:150},{id:'t5',n:'농장 아침',price:150}];
 const FRIENDS={
@@ -630,7 +633,7 @@ function load(){
   s.v=3;
   S=Object.assign(d,s);
   S.me=Object.assign(defState().me,s.me||{});if(!['me_boy','me_girl'].includes(S.me.ch))S.me.ch='me_boy';
-  if(!(s.me&&s.me.look)||!AV_ITEMS[S.me.look.hair])S.me.look=defLook(S.me.ch==='me_girl');
+  if(!(s.me&&s.me.look)||!S.me.look.hair)S.me.look=defLook(S.me.ch==='me_girl');
   S.me.look=Object.assign(defLook(false),S.me.look);
   S.owned=Object.assign(defState().owned,s.owned||{});['hair_short','hair_pig','shoe_white'].forEach(k=>{if(!S.owned.av.includes(k))S.owned.av.push(k);});
   S.game=Object.assign(defState().game,s.game||{});
@@ -972,6 +975,66 @@ function avItemIcon(c,id,L){
  const w=x1-x0+1,h=y1-y0+1,sc=Math.max(1,Math.floor(Math.min((W-6)/w,(H-6)/h)));
  g.drawImage(t,x0,y0,w,h,Math.round((W-w*sc)/2),Math.round((H-h*sc)/2),w*sc,h*sc);
 }
+/* ══════════ 추가 그림 묶음 (온라인에서 받아 옴) ══════════ */
+/* 묶음 그림 한 장에 아이템 층(384×64)이 세로로 쌓여 있음. 받은 그림은 기기에 저장해 다음에는 바로 씀 */
+const PACK_CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3MUXWuWpoPPYaAbRruXyoLZttgQ/';
+const AV_PACKS=[];      /* {f:파일, ids:[...]} — 아래 묶음 정의 파일들이 채움 */
+const FURN_PACKS=[];    /* {f:파일, items:{id:{x,y,w,h}}} */
+const PACK_OK={};       /* 다 받은 묶음 */
+function packAv(f,ids){AV_PACKS.push({f,ids});}
+const THEME_PACKS=[];
+/* 가구·펫: furnAdd(파일,{id:{x,y,w,h, a,b,ax,ay(가구) 또는 pet:1, n:이름, price}}) */
+function furnAdd(f,items){const P={f,items:{}};
+ for(const id in items){const r=items[id];P.items[id]={x:r.x,y:r.y,w:r.w,h:r.h};
+  if(!r.pet)FURN[id]={a:r.a,b:r.b,ax:r.ax,ay:r.ay};
+  ITEMS[id]=Object.assign({n:r.n,price:r.price,pk:1},r.pet?{pet:1,sp:r.sp||24}:{},r.floor?{floor:1}:{});}
+ FURN_PACKS.push(P);}
+/* 벽지: themeAdd(파일,[[id,이름,가격],...]) — 512×344 그림이 세로로 쌓임 */
+function themeAdd(f,list){THEME_PACKS.push({f,ids:list.map(x=>x[0])});list.forEach(([id,n,price])=>{THEMES[id]={n,price,pk:1};});}
+function packDB(){return mdb();}
+async function packBlob(f){
+ const key='pack:'+f;
+ try{const db=await packDB();const b=await new Promise(r=>{const q=db.transaction('m').objectStore('m').get(key);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null);});if(b)return b;}catch(e){}
+ const res=await fetch(PACK_CDN+f,{mode:'cors'});if(!res.ok)throw new Error('pack '+res.status);
+ const b=await res.blob();
+ try{const db=await packDB();db.transaction('m','readwrite').objectStore('m').put(b,key);}catch(e){}
+ return b;
+}
+async function packImg(f){
+ const b=await packBlob(f);
+ return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(b);});
+}
+function packRefresh(){
+ for(const k in avCacheSheet)delete avCacheSheet[k];
+ for(const k in dyeCache)delete dyeCache[k];
+ for(const k in avCache)delete avCache[k];
+ for(const k in snapCache)delete snapCache[k];
+ try{if(TAB==='avshop')renderAvShop();if(TAB==='shop')renderShop();if(TAB==='home')renderAllHome();renderProfile();}catch(e){console.warn(e);}
+}
+async function loadPacks(){
+ const jobs=[];
+ for(const P of AV_PACKS){if(PACK_OK[P.f])continue;
+  jobs.push(packImg(P.f).then(im=>{
+   P.ids.forEach((id,i)=>{const c=cv(AV_FW*8,AV_FH);c.getContext('2d').drawImage(im,0,-AV_FH*i);IMG['av_'+id]=c;});
+   PACK_OK[P.f]=1;}).catch(e=>console.warn('묶음 못 받음',P.f,e)));}
+ for(const P of FURN_PACKS){if(PACK_OK[P.f])continue;
+  jobs.push(packImg(P.f).then(im=>{
+   for(const id in P.items){const r=P.items[id],c=cv(r.w,r.h);c.getContext('2d').drawImage(im,r.x,r.y,r.w,r.h,0,0,r.w,r.h);IMG['it_'+id]=c;if(typeof maskCache!=='undefined')delete maskCache[id];}
+   PACK_OK[P.f]=1;}).catch(e=>console.warn('묶음 못 받음',P.f,e)));}
+ for(const P of THEME_PACKS){if(PACK_OK[P.f])continue;
+  jobs.push(packImg(P.f).then(im=>{P.ids.forEach((id,i)=>{const c=cv(RW,RH);c.getContext('2d').drawImage(im,0,-RH*i);IMG['room_'+id]=c;});PACK_OK[P.f]=1;}).catch(e=>console.warn('묶음 못 받음',P.f,e)));}
+ await Promise.all(jobs);packRefresh();
+}
+/* 아직 그림을 못 받은 아이템은 가게에 안 보이게 */
+function avReady(id){return !!IMG['av_'+id];}
+function itReady(id){return !!IMG['it_'+id];}
+function thReady(id){return !!IMG['room_'+id];}
+/* 추가 아이템 정의(packs.js)는 저장소에 따로 두고, 시작할 때 먼저 읽음 */
+function loadPackDefs(){
+ if(!/^https?:/.test(location.protocol)||/[?&]local/.test(location.search))return Promise.resolve();
+ return new Promise(res=>{const s=document.createElement('script');s.src='packs.js?v='+Math.floor(Date.now()/6e5);
+  const t=setTimeout(res,3500);s.onload=()=>{clearTimeout(t);res();};s.onerror=()=>{clearTimeout(t);res();};document.head.appendChild(s);});
+}
 /* ══════════ 2.5D 미니룸 (512×344) ══════════ */
 const RW=512,RH=344,FCX=256,FTY=138.4,FHW=200,FHH=100.8,FL=200;
 /* 바닥 좌표: u = 왼쪽 벽에서 떨어진 거리, v = 오른쪽 벽에서 떨어진 거리 (0~200)
@@ -983,6 +1046,8 @@ function scr(u,v){return {x:FCX+u-v,y:FTY+(u+v)*FHH/FHW};}
 function flr(x,y){const s=(y-FTY)*FHW/FHH,d=x-FCX;return {u:(s+d)/2,v:(s-d)/2};}
 function oldToNew(p){return Object.assign({},p,{x:256+(p.x-160)*200/120,y:138.4+(p.y-90)*100.8/60});}
 function isFurn(p){return !!FURN[p.id];}
+function isFloor(p){return !!(ITEMS[p.id]&&ITEMS[p.id].floor);}
+function blocks(q){return isFurn(q)&&!isFloor(q);}
 function dims(id,f){const F=FURN[id];if(!F)return {du:0,dv:0};return f?{du:F.b,dv:F.a}:{du:F.a,dv:F.b};}
 function rectOf(p){if(!isFurn(p))return {u0:p.u-PET_R,v0:p.v-PET_R,u1:p.u+PET_R,v1:p.v+PET_R};const d=dims(p.id,p.f);return {u0:p.u,v0:p.v,u1:p.u+d.du,v1:p.v+d.dv};}
 function hitR(a,b){return a.u0<b.u1-.01&&b.u0<a.u1-.01&&a.v0<b.v1-.01&&b.v0<a.v1-.01;}
@@ -990,7 +1055,9 @@ function hitR(a,b){return a.u0<b.u1-.01&&b.u0<a.u1-.01&&a.v0<b.v1-.01&&b.v0<a.v1
 function fitsAt(placed,id,f,u,v,self){
  const d=dims(id,f);if(u<0||v<0||u+d.du>FL||v+d.dv>FL)return false;
  const r={u0:u,v0:v,u1:u+d.du,v1:v+d.dv};
- return !placed.some(q=>q!==self&&isFurn(q)&&hitR(r,rectOf(q)));
+ const b=IMG['it_'+id]&&furnSprite({id,u,v,f});if(b&&(b.t<0||b.l<0||b.l+b.w>RW||b.t+b.h>RH))return false;/* 그림이 방 그림 밖으로 안 나가게 */
+ const fl=isFloor({id});
+ return !placed.some(q=>q!==self&&(fl?isFurn(q)&&isFloor(q):blocks(q))&&hitR(r,rectOf(q)));
 }
 function nearestFit(placed,id,f,tu,tv,self,maxR){
  const d=dims(id,f);tu=clamp(Math.round(tu),0,FL-d.du);tv=clamp(Math.round(tv),0,FL-d.dv);
@@ -1012,7 +1079,7 @@ function autoSpot(placed,id){
 }
 function pointFree(placed,u,v,r){
  if(u<r||v<r||u>FL-r||v>FL-r)return false;
- return !placed.some(q=>{if(!isFurn(q))return false;const R=rectOf(q);return u>R.u0-r&&u<R.u1+r&&v>R.v0-r&&v<R.v1+r;});
+ return !placed.some(q=>{if(!blocks(q))return false;const R=rectOf(q);return u>R.u0-r&&u<R.u1+r&&v>R.v0-r&&v<R.v1+r;});
 }
 function nearestFree(placed,u,v,r){
  if(pointFree(placed,u,v,r))return {u,v};
@@ -1022,11 +1089,12 @@ function nearestFree(placed,u,v,r){
 function pathFree(placed,a,b,r){const n=Math.ceil(Math.hypot(b.u-a.u,b.v-a.v)/3);for(let i=1;i<=n;i++){const t=i/n;if(!pointFree(placed,a.u+(b.u-a.u)*t,a.v+(b.v-a.v)*t,r))return false;}return true;}
 function freeSpot(placed){let best={u:130,v:130},bs=-1e9;
  for(let u=MINI_R;u<=FL-MINI_R;u+=6)for(let v=MINI_R;v<=FL-MINI_R;v+=6){if(!pointFree(placed,u,v,MINI_R))continue;
-  let cl=30;placed.forEach(q=>{if(!isFurn(q))return;const R=rectOf(q),du=Math.max(0,R.u0-u,u-R.u1),dv=Math.max(0,R.v0-v,v-R.v1);cl=Math.min(cl,Math.hypot(du,dv));});
+  let cl=30;placed.forEach(q=>{if(!blocks(q))return;const R=rectOf(q),du=Math.max(0,R.u0-u,u-R.u1),dv=Math.max(0,R.v0-v,v-R.v1);cl=Math.min(cl,Math.hypot(du,dv));});
   const s=cl-Math.abs(u-v)*.12-Math.abs(u+v-250)*.08;if(s>bs){bs=s;best={u,v};}}
  return best;}
 /* 저장된 방 정리: 옛 좌표 변환, 벽 밖·겹침 바로잡기 */
 function fixRoom(room){
+ const keep=(room.placed||[]).filter(p=>!ITEMS[p.id]&&p&&typeof p.id==='string');/* 아직 그림 정보가 없는 가구는 그대로 둠 */
  const src=(room.placed||[]).filter(p=>ITEMS[p.id]),out=[];
  src.forEach(p=>{if(p.u==null&&p.x!=null){const q=flr(p.x,p.y);if(isFurn(p)){const d=dims(p.id,p.f);p.u=q.u-d.du*.75;p.v=q.v-d.dv*.75;}else{p.u=q.u;p.v=q.v;}}delete p.x;delete p.y;p.f=p.f?1:0;});
  src.slice().sort((a,b)=>{const A=FURN[a.id],B=FURN[b.id];return (B?B.a*B.b:0)-(A?A.a*A.b:0);}).forEach(p=>{
@@ -1036,7 +1104,7 @@ function fixRoom(room){
    p.u=s.u;p.v=s.v;out.push(p);}
   else out.push(p);});
  out.forEach(p=>{if(!isFurn(p)){const q=nearestFree(out,clamp(p.u||100,PET_R,FL-PET_R),clamp(p.v||100,PET_R,FL-PET_R),PET_R);p.u=Math.round(q.u);p.v=Math.round(q.v);}});
- room.placed=src.filter(p=>out.includes(p));return room;
+ room.placed=src.filter(p=>out.includes(p)).concat(keep);return room;
 }
 function placeNew(id){
  const P=S.room.placed;if(P.some(p=>p.id===id))return true;
@@ -1065,9 +1133,10 @@ function depthSort(list){
  return out;
 }
 function sceneList(placed,o){
- const list=placed.map((p,i)=>{let q=p,fr=0;if(!isFurn(p)&&o.pet){q=Object.assign({},p,{u:o.pet.u,v:o.pet.v,f:o.pet.f});fr=o.pet.fr;}return {p:q,i,fr,r:rectOf(q)};});
+ const list=placed.map((p,i)=>{let q=p,fr=0;const P=!isFurn(p)&&o.pets&&o.pets[i];if(P){q=Object.assign({},p,{u:P.u,v:P.v,f:P.f});fr=P.fr;}return {p:q,i,fr,r:rectOf(q)};});
  if(o.mini){const m=o.mini;list.push({m,r:{u0:m.u-MINI_R,v0:m.v-MINI_R,u1:m.u+MINI_R,v1:m.v+MINI_R}});}
- return depthSort(list);
+ const fl=list.filter(it=>it.p&&isFloor(it.p));/* 깔개는 맨 먼저 그림 */
+ return fl.concat(depthSort(list.filter(it=>!(it.p&&isFloor(it.p)))));
 }
 function floorPoly(g,R){const a=scr(R.u0,R.v0),b=scr(R.u1,R.v0),c=scr(R.u1,R.v1),d=scr(R.u0,R.v1);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.lineTo(d.x,d.y);g.closePath();}
 function drawRoomScene(g,theme,placed,o={}){
@@ -1089,10 +1158,10 @@ const snapCache={};
 function snapSrc(s){if(!s)return null;if(s[0]==='@'){const f=FRIENDS[s.slice(1)];if(!f||!IMG.room_basic)return null;return snapCache[s]||(snapCache[s]=snapOf(f.room.theme,f.room.placed,f.ch));}return s;}
 
 /* ── 홈 미니룸 화면 ── */
-const RV={edit:false,sel:null,drag:null,mini:{u:130,v:130,tu:130,tv:130,wait:1,walk:0,flip:false},pet:null,petKey:''};
+const RV={edit:false,sel:null,drag:null,mini:{u:130,v:130,tu:130,tv:130,wait:1,walk:0,flip:false},pets:null,petKey:''};
 function curRoom(){return VIEW==='me'?S.room:FRIENDS[VIEW].room;}
 function curCh(){return VIEW==='me'?'me':FRIENDS[VIEW].ch;}
-function resetMini(){const R=curRoom(),q=freeSpot(R.placed),m=RV.mini;m.u=m.tu=q.u;m.v=m.tv=q.v;m.wait=1;RV.pet=null;}
+function resetMini(){const R=curRoom(),q=freeSpot(R.placed),m=RV.mini;m.u=m.tu=q.u;m.v=m.tv=q.v;m.wait=1;RV.pets=null;}
 function pickFree(placed,from,r){for(let i=0;i<60;i++){const q={u:r+Math.random()*(FL-2*r),v:r+Math.random()*(FL-2*r)};if(Math.hypot(q.u-from.u,q.v-from.v)<24)continue;if(pointFree(placed,q.u,q.v,r)&&pathFree(placed,from,q,r))return q;}return {u:from.u,v:from.v};}
 function wander(m,dt,speed,placed,r){
  if(!pointFree(placed,m.u,m.v,r)){const q=nearestFree(placed,m.u,m.v,r);m.u=m.tu=q.u;m.v=m.tv=q.v;m.wait=.6;}
@@ -1107,11 +1176,13 @@ function drawRoomView(t,dt){
  if(!RV.edit)moving=wander(m,dt,30,R.placed,MINI_R);
  else if(!pointFree(R.placed,m.u,m.v,MINI_R)){const q=nearestFree(R.placed,m.u,m.v,MINI_R);m.u=m.tu=q.u;m.v=m.tv=q.v;}
  const frame=moving?(Math.floor(m.walk*6)%2?'a':'b'):((t%3400)<150?'blink':'idle');
- const cg=R.placed.find(p=>p.id==='corgi'),key=VIEW+(cg?cg.u+','+cg.v:'');
- if(cg&&(RV.petKey!==key||!RV.pet)){RV.petKey=key;RV.pet={u:cg.u,v:cg.v,tu:cg.u,tv:cg.v,wait:2,walk:0,flip:false,fr:0,f:cg.f||0};}
- let pet=null;
- if(cg&&!RV.edit){const P=RV.pet,mv=wander(P,dt,24,R.placed,PET_R);if(mv)P.f=P.flip?0:1;P.fr=mv?(Math.floor(P.walk*7)%2?2:3):(Math.floor(t/420)%2);pet=P;}
- drawRoomScene(g,R.theme,R.placed,{mini:{ch:curCh(),u:m.u,v:m.v,frame,flip:m.flip},pet:pet&&{u:pet.u,v:pet.v,f:pet.f,fr:pet.fr},sel:RV.edit?RV.sel:null,t});
+ /* 펫은 여러 마리가 각자 돌아다님 */
+ const pi=[];R.placed.forEach((p,i)=>{if(ITEMS[p.id]&&ITEMS[p.id].pet)pi.push(i);});
+ const key=VIEW+'|'+pi.map(i=>R.placed[i].id+R.placed[i].u+','+R.placed[i].v).join('|');
+ if(RV.petKey!==key||!RV.pets){RV.petKey=key;RV.pets={};pi.forEach((i,k)=>{const p=R.placed[i];RV.pets[i]={u:p.u,v:p.v,tu:p.u,tv:p.v,wait:1.5+k*.7,walk:0,flip:false,fr:0,f:p.f||0,sp:ITEMS[p.id].sp||24};});}
+ let pets=null;
+ if(pi.length&&!RV.edit){pets={};pi.forEach(i=>{const P=RV.pets[i];if(!P)return;const mv=wander(P,dt,P.sp,R.placed,PET_R);if(mv)P.f=P.flip?0:1;P.fr=mv?(Math.floor(P.walk*7)%2?2:3):(Math.floor((t+i*300)/420)%2);pets[i]=P;});}
+ drawRoomScene(g,R.theme,R.placed,{mini:{ch:curCh(),u:m.u,v:m.v,frame,flip:m.flip},pets,sel:RV.edit?RV.sel:null,t});
 }
 function roomPt(e){const c=$('#roomCv'),r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*RW/r.width,y:(e.clientY-r.top)*RH/r.height};}
 const maskCache={};
@@ -1134,7 +1205,7 @@ function hitItem(pt){
 function snapPos(P,p,u,v){
  const d=dims(p.id,p.f),S2=6;u=clamp(u,0,FL-d.du);v=clamp(v,0,FL-d.dv);
  if(u<S2)u=0;if(v<S2)v=0;if(FL-d.du-u<S2)u=FL-d.du;if(FL-d.dv-v<S2)v=FL-d.dv;
- P.forEach(q=>{if(q===p||!isFurn(q))return;const R=rectOf(q);
+ P.forEach(q=>{if(q===p||!isFurn(q)||isFloor(q)!==isFloor(p))return;const R=rectOf(q);
   if(v<R.v1&&v+d.dv>R.v0){if(Math.abs(u+d.du-R.u0)<S2)u=R.u0-d.du;else if(Math.abs(u-R.u1)<S2)u=R.u1;}
   if(u<R.u1&&u+d.du>R.u0){if(Math.abs(v+d.dv-R.v0)<S2)v=R.v0-d.dv;else if(Math.abs(v-R.v1)<S2)v=R.v1;}});
  return {u:Math.round(u),v:Math.round(v)};
@@ -1188,6 +1259,82 @@ function placeToggle(id){
  else{if(!placeNew(id)){SFX.fail();toast('방에 빈자리가 없어요. 다른 가구를 먼저 빼 주세요');return;}RV.sel=S.room.placed.length-1;SFX.plant();}
  RV.pet=null;save();renderEditBar();renderInv();renderShop();
 }
+/* ══════════ 코디 아이템 추가분 (그림은 묶음으로 받음) ══════════ */
+/* 머리 성별 표시: m 남자, f 여자, 없으면 같이 */
+Object.assign(AV_ITEMS.hair_short,{g:'m'});Object.assign(AV_ITEMS.hair_bowl,{g:'m'});Object.assign(AV_ITEMS.hair_spiky,{g:'m'});
+['hair_pig','hair_bob','hair_long','hair_pony','hair_bun'].forEach(k=>AV_ITEMS[k].g='f');
+function avAdd(list){list.forEach(([id,n,p,x])=>{AV_ITEMS[id]=Object.assign({s:id.split('_')[0],n,p,pk:1},x||{});});}
+
+/* 묶음 B (32) */
+packAv('c91bf683-4a38-432e-83c1-eb3238603d2a.png',["hair_twinbun","hair_wave","hair_braid","hair_afro","hair_buzz","hair_half","hat_bunny","hat_flower","hat_beret","hat_santa","hat_party","top_xmas","top_puffer","top_soccer","top_sailor","top_vest","top_dino","bot_jogger","bot_plaid","bot_wide","one_santa","one_astro","one_tkd","shoe_skate","shoe_fur","shoe_sandal","face_mask","face_star","face_heart","back_butterfly","back_dragon","back_guitar"]);
+avAdd([
+ ['hair_twinbun','양쪽 똥머리',150,{g:'f'}],['hair_wave','긴 웨이브',150,{g:'f'}],['hair_braid','옆 땋은 머리',150,{g:'f'}],
+ ['hair_afro','아프로',180],['hair_buzz','까까머리',60,{g:'m'}],['hair_half','반묶음',150,{g:'f'}],
+ ['hat_bunny','토끼 귀 머리띠',200],['hat_flower','꽃 화관',220],['hat_beret','빨간 베레모',150,{clip:1}],
+ ['hat_santa','산타 모자',180,{clip:1}],['hat_party','파티 고깔',120],
+ ['top_xmas','크리스마스 스웨터',200],['top_puffer','남색 패딩',220],['top_soccer','축구 유니폼',180],
+ ['top_sailor','세일러 셔츠',180],['top_vest','니트 조끼',180],['top_dino','공룡 후드',250],
+ ['bot_jogger','회색 조거 팬츠',120],['bot_plaid','체크 치마',140],['bot_wide','와이드 청바지',140],
+ ['one_santa','산타 옷',350],['one_astro','우주복',450],['one_tkd','태권도복',300],
+ ['shoe_skate','롤러스케이트',250],['shoe_fur','털 부츠',160],['shoe_sandal','스포츠 샌들',100],
+ ['face_mask','마스크',60],['face_star','별 스티커',80],['face_heart','하트 안경',150],
+ ['back_butterfly','나비 날개',450],['back_dragon','용 날개',500],['back_guitar','기타',300],
+]);
+
+/* 묶음 C — 남자 머리 대량 + 옷·소품 */
+avAdd([
+ ['hair_twoblock','투블럭',150,{g:'m'}],['hair_dandy','댄디컷',150,{g:'m'}],['hair_part','2:8 가르마',150,{g:'m'}],
+ ['hair_comma','쉼표 머리',180,{g:'m'}],['hair_regent','리젠트',180,{g:'m'}],['hair_wolf','울프컷',180,{g:'m'}],
+ ['hair_mohawk','모히칸',200,{g:'m'}],['hair_slick','올백 머리',150,{g:'m'}],['hair_messy','까치집 머리',100,{g:'m'}],
+ ['hair_crop','크롭컷',150,{g:'m'}],['hair_upswept','올린 앞머리',150,{g:'m'}],['hair_downperm','다운펌',180,{g:'m'}],
+ ['hair_manbun','묶은 꽁지머리',150,{g:'m'}],['hair_center','가운데 가르마',150],['hair_ahoge','더듬이 머리',120],
+ ['hair_hero','만화 주인공 머리',220,{g:'m'}],['hair_undercut','언더컷',180,{g:'m'}],['hair_ivy','아이비리그컷',150,{g:'m'}],
+ ['hair_mullet','멀릿',180,{g:'m'}],['hair_samurai','사무라이 머리',200,{g:'m'}],['hair_shaggy','덮은 머리',150,{g:'m'}],
+ ['hair_hime','공주 일자머리',180,{g:'f'}],['hair_sidepony','옆 포니테일',150,{g:'f'}],['hair_pixie','픽시컷',150,{g:'f'}],
+ ['hair_highpony','높은 포니테일',150,{g:'f'}],['hair_twintail','트윈테일',180,{g:'f'}],['hair_ringlet','공주 웨이브',200,{g:'f'}],
+ ['hair_lowbun','낮은 똥머리',150,{g:'f'}],['hair_twobraid','두 갈래 땋은 머리',180,{g:'f'}],['hair_sidebob','옆가르마 단발',150,{g:'f'}],
+ ['hair_longstraight','허리까지 생머리',180,{g:'f'}],
+ ['hat_bucket','벙거지',150,{clip:1}],['hat_snapback','뒤로 쓴 캡',150,{clip:1}],['hat_wizard','마법사 모자',300],
+ ['hat_frog','개구리 모자',220,{clip:1}],['hat_headphone','핑크 헤드폰',200],['hat_tiara','티아라',300],
+ ['hat_chef','요리사 모자',180,{clip:1}],['hat_bear','곰돌이 털모자',200,{clip:1}],['hat_pirate','해적 모자',250,{clip:1}],
+ ['top_varsity','야구 점퍼',220],['top_denimjk','청재킷',200],['top_startee','별 티셔츠',100],['top_blouse','프릴 블라우스',180],
+ ['top_flannel','체크 셔츠',150],['top_fleece','뽀글이 점퍼',220],['top_raincoat','노랑 우비',180],['top_tux','턱시도',350],
+ ['top_polo','분홍 카라티',120],['top_rainbow','무지개 스웨터',200],['top_basket','농구 유니폼',180],['top_turtle','검정 폴라티',150],
+ ['bot_cargo','카고 바지',140],['bot_pleat','남색 교복 치마',140],['bot_black','검정 바지',120],['bot_tutu','발레 튀튀',180],
+ ['bot_dshorts','청반바지',100],['bot_slacks','베이지 바지',120],['bot_leggings','별 레깅스',120],['bot_soccer','축구 반바지',140],
+ ['shoe_hightop','캔버스 하이탑',150],['shoe_rain','반짝 장화',120],['shoe_loafer','갈색 로퍼',150],['shoe_maryjane','메리제인 구두',160],
+ ['shoe_runner','형광 러닝화',150],['shoe_ballet','발레 슈즈',140],
+ ['one_overall','청 멜빵바지',250],['one_police','경찰 제복',350],['one_doctor','의사 가운',350],['one_pajama','별 잠옷',220],
+ ['one_ninja','닌자 옷',380],['one_princess','공주 드레스',450],['one_tiger','호랑이 잠옷',320],['one_hanbokboy','남자 한복',350],
+ ['face_round','금테 안경',120],['face_mustache','콧수염',100],['face_blush','볼 터치',80],['face_goggles','스키 고글',150],
+ ['back_angel','깃털 날개',500],['back_devil','악마 날개',450],['back_rocket','로켓 배낭',550],['back_sword','나무 칼',250],['back_bunnybag','토끼 가방',200],
+]);
+
+/* 가구 묶음 F1 */
+furnAdd('ea5ba6dc-4101-45b1-9854-715965500ef3.png',{
+ bookshelf:{w:86,h:134,ax:62,ay:132,a:60,b:22,x:0,y:0,n:'원목 책장',price:220},
+ tv:{w:84,h:87,ax:58,ay:85,a:56,b:24,x:87,y:0,n:'TV 장식장',price:300},
+ piano:{w:99,h:106,ax:69,ay:104,a:64,b:28,x:172,y:0,n:'피아노',price:450},
+ aquarium:{w:78,h:87,ax:52,ay:83,a:50,b:24,x:272,y:0,n:'수족관',price:380},
+ beanbag:{w:76,h:63,ax:38,ay:61,a:36,b:36,x:351,y:0,n:'빈백 소파',price:180},
+ wardrobe:{w:90,h:147,ax:58,ay:145,a:56,b:30,x:428,y:0,n:'하얀 옷장',price:260},
+ rug:{w:154,h:80,ax:92,ay:78,a:90,b:60,x:519,y:0,n:'무지개 러그',price:150,floor:1},
+ xmastree:{w:88,h:188,ax:44,ay:184,a:40,b:40,x:674,y:0,n:'크리스마스트리',price:350},
+});
+/* 머리 묶음 C1 (24) */
+packAv('bfa4187d-cfc0-48bb-af94-29f9cbb3a2cf.png',["hair_twoblock","hair_dandy","hair_part","hair_comma","hair_regent","hair_wolf","hair_mohawk","hair_slick","hair_messy","hair_crop","hair_upswept","hair_downperm","hair_manbun","hair_center","hair_ahoge","hair_hero","hair_undercut","hair_ivy","hair_mullet","hair_samurai","hair_shaggy","hair_hime","hair_sidepony","hair_pixie"]);
+packAv('be6d98ac-ebdc-4d8c-8d20-06d434f11e4b.png',["hair_highpony","hair_twintail","hair_ringlet","hair_lowbun","hair_twobraid","hair_sidebob","hair_longstraight","hat_bucket"]);
+/* 펫 묶음 P1 — 4칸(앉기·웃기·걷기A·걷기B) */
+furnAdd('36a2b707-cee2-4134-8053-4240b5f341f0.png',{
+ cat:{w:148,h:34,x:0,y:0,pet:1,sp:26,n:'치즈냥이',price:400},
+ rabbit:{w:128,h:36,x:149,y:0,pet:1,sp:30,n:'하얀 토끼',price:400},
+ hamster:{w:124,h:26,x:278,y:0,pet:1,sp:30,n:'햄스터',price:300},
+ shiba:{w:156,h:38,x:403,y:0,pet:1,sp:26,n:'시바견',price:450},
+ penguin:{w:140,h:34,x:560,y:0,pet:1,sp:16,n:'아기 펭귄',price:450},
+ hedgehog:{w:112,h:26,x:701,y:0,pet:1,sp:18,n:'고슴도치',price:350},
+ duck:{w:104,h:26,x:814,y:0,pet:1,sp:22,n:'아기 오리',price:300},
+ panda:{w:160,h:38,x:919,y:0,pet:1,sp:16,n:'아기 판다',price:500},
+});
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
 let TAB='home';
 function setTab(t){
@@ -1563,7 +1710,7 @@ async function afterLogin(no){
  let sv=null;try{sv=(await dref('save/'+no).get()).val();}catch(e){}
  const base=defState();clearFakeWorld();
  if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
- else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;
+ else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;
   try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}
  S.me=Object.assign(defState().me,S.me);S.me.look=Object.assign(defLook(false),S.me.look||{});
  S.owned=Object.assign(defState().owned,S.owned);fixRoom(S.room);
@@ -2003,7 +2150,7 @@ function shopPreview(c,kind,id){
  const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
  if(kind==='theme'){const im=IMG['room_'+id];if(!im)return;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const sc=Math.min(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);return;}
  g.imageSmoothingEnabled=false;
- if(kind==='item'){const im=IMG['it_'+id];if(!im)return;const fw=id==='corgi'?im.width/4:im.width,fh=im.height;let sc=Math.min((W-8)/fw,(H-8)/fh);
+ if(kind==='item'){const im=IMG['it_'+id];if(!im)return;const fw=ITEMS[id]&&ITEMS[id].pet?im.width/4:im.width,fh=im.height;let sc=Math.min((W-8)/fw,(H-8)/fh);
   if(sc>=1)sc=Math.floor(sc);else{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';}
   const w=Math.round(fw*sc),h=Math.round(fh*sc),x=Math.round((W-w)/2),y=Math.round((H-h)/2);g.drawImage(im,0,0,fw,fh,x,y,w,h);return;}
  const i=TRACKS.findIndex(t=>t.id===id),im=IMG['bgm_i'+(i+1)];if(im){const sc=Math.max(1,Math.floor(Math.min((W-8)/im.width,(H-8)/im.height)));g.drawImage(im,Math.round((W-im.width*sc)/2),Math.round((H-im.height*sc)/2),im.width*sc,im.height*sc);}
@@ -2013,10 +2160,10 @@ function shopCard(kind,id,name,price,btn,owned){
 }
 function renderShop(){
  renderWallet();
- $('#shopThemes').innerHTML=Object.keys(THEMES).map(id=>{const T=THEMES[id],own=S.owned.themes.includes(id),cur=S.room.theme===id;
+ $('#shopThemes').innerHTML=Object.keys(THEMES).filter(id=>!THEMES[id].pk||thReady(id)).map(id=>{const T=THEMES[id],own=S.owned.themes.includes(id),cur=S.room.theme===id;
   const b=own?(cur?'<button class="btn" disabled>적용 중</button>':'<button class="btn primary" data-act="apply" data-id="'+id+'">적용</button>'):'<button class="btn gold" data-act="buyT" data-id="'+id+'">구매</button>';
   return shopCard('theme',id,T.n,T.price,b,own);}).join('');
- $('#shopItems').innerHTML=Object.keys(ITEMS).map(id=>{const I=ITEMS[id],own=S.owned.items.includes(id),pl=S.room.placed.some(p=>p.id===id);
+ $('#shopItems').innerHTML=Object.keys(ITEMS).filter(id=>!ITEMS[id].pk||itReady(id)).map(id=>{const I=ITEMS[id],own=S.owned.items.includes(id),pl=S.room.placed.some(p=>p.id===id);
   let b;if(own)b=pl?'<button class="btn" data-act="place" data-id="'+id+'">방에서 빼기</button>':'<button class="btn primary" data-act="place" data-id="'+id+'">배치</button>';
   else if(I.lock&&!hasCert())b='<button class="btn" disabled>🔒 #분수장인</button>';
   else b='<button class="btn gold" data-act="buyI" data-id="'+id+'">구매</button>';
@@ -2040,7 +2187,7 @@ function initShopEvents(){
  });
 }
 /* ══════════ 미니미 코디 샵 ══════════ */
-const AVS={cat:'hair',draft:null,pose:'stand'};
+const AVS={cat:'hair',draft:null,pose:'stand',g:'all'};
 const AV_POSES={stand:{n:'서기',f:[0,0,0,0,0,0,0,0,0,0,0,3],d:.25},walk:{n:'걷기',f:[1,2],d:.2},punch:{n:'펀치',f:[4,4,5,5,5,0,0],d:.12},jump:{n:'점프',f:[0,6,6,6,0,0],d:.15}};
 function avOwned(id){if(id.startsWith('skin:'))return true;if(id.startsWith('dye:'))return S.owned.dye.includes(id.slice(4));return S.owned.av.includes(id);}
 function avPrice(id){if(id.startsWith('skin:'))return 0;if(id.startsWith('dye:'))return AV_DYES[id.slice(4)].p;return AV_ITEMS[id].p;}
@@ -2048,7 +2195,8 @@ function avName(id){if(id.startsWith('skin:'))return AV_SKINS[+id.slice(5)];if(i
 function avCatIds(cat){
  if(cat==='dye')return Object.keys(AV_DYES).map(k=>'dye:'+k);
  if(cat==='skin')return AV_SKINS.map((_,i)=>'skin:'+i);
- return Object.keys(AV_ITEMS).filter(id=>AV_ITEMS[id].s===cat);
+ return Object.keys(AV_ITEMS).filter(id=>{const it=AV_ITEMS[id];if(it.s!==cat)return false;if(it.pk&&!avReady(id)&&!avOwned(id))return false;
+  if(cat==='hair'&&AVS.g!=='all'&&it.g&&it.g!==AVS.g)return false;return true;});
 }
 function avInDraft(id,L){L=L||AVS.draft;if(id.startsWith('skin:'))return L.skin===+id.slice(5);if(id.startsWith('dye:'))return L.dye===id.slice(4);return L[AV_ITEMS[id].s]===id;}
 function avCart(){const L=AVS.draft,out=[];['hair','hat','top','bot','one','shoe','face','back'].forEach(s=>{if(s==='top'||s==='bot'){if(L.one)return;}const v=L[s];if(v&&!avOwned(v))out.push(v);});if(!avOwned('dye:'+L.dye))out.push('dye:'+L.dye);return out;}
@@ -2066,6 +2214,8 @@ function renderAvShop(){
  renderWallet();
  $('#avCats').innerHTML=AV_SLOTS.map(s=>'<button class="chip'+(AVS.cat===s.k?' on':'')+'" data-cat="'+s.k+'">'+s.n+'</button>').join('');
  $('#avPose').innerHTML=Object.keys(AV_POSES).map(k=>'<button class="chip'+(AVS.pose===k?' on':'')+'" data-pose="'+k+'">'+AV_POSES[k].n+'</button>').join('');
+ const sub=$('#avSub');sub.classList.toggle('hide',AVS.cat!=='hair');
+ sub.innerHTML=[['all','전체'],['m','남자 머리'],['f','여자 머리']].map(([k,n])=>'<button class="chip'+(AVS.g===k?' on':'')+'" data-g="'+k+'">'+n+'</button>').join('');
  const saved=S.me.look;
  $('#avGrid').innerHTML=avCatIds(AVS.cat).map(id=>{const own=avOwned(id),p=avPrice(id),on=avInDraft(id),wear=avInDraft(id,saved);
   return '<button class="avc'+(on?' on':'')+'" data-id="'+id+'"><canvas class="px" width="64" height="64" data-icon="'+id+'"></canvas><span class="nm">'+avName(id)+'</span><span class="pr'+(own?' own':'')+'">'+(wear?'입는 중':own?'보유':'🌰 '+p.toLocaleString())+'</span></button>';}).join('');
@@ -2089,6 +2239,7 @@ function drawAvShop(t){
 function initAvShopEvents(){
  $('#avCats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;AVS.cat=b.dataset.cat;SFX.click();renderAvShop();};
  $('#avPose').onclick=e=>{const b=e.target.closest('[data-pose]');if(!b)return;AVS.pose=b.dataset.pose;SFX.click();renderAvShop();};
+ $('#avSub').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;AVS.g=b.dataset.g;SFX.click();renderAvShop();};
  $('#avGrid').onclick=e=>{const b=e.target.closest('.avc');if(!b)return;avPick(b.dataset.id);};
  $('#avReset').onclick=()=>{AVS.draft=Object.assign({},S.me.look);SFX.click();renderAvShop();};
  $('#avBuy').onclick=()=>{
@@ -2138,6 +2289,7 @@ function initYtEvents(){
 }
 /* ══════════ 시작 ══════════ */
 async function init(){
+ await loadPackDefs();
  load();await loadArt();
  if(ART.sky)document.body.style.backgroundImage='url('+ART.sky+')';
  initHomeEvents();initRoomEvents();initStoryEvents();initGameEvents();initShopEvents();initAvShopEvents();initLoginEvents();initYtEvents();
@@ -2147,6 +2299,7 @@ async function init(){
  renderAllHome();bgmUI();renderWallet();setTab('home');
  document.body.classList.add('ready');
  netBoot();
+ loadPacks();
  window.addEventListener('resize',fitPixels);fitPixels();
  let last=performance.now();
  const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
