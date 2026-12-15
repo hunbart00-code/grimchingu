@@ -934,7 +934,7 @@ body.gv-on{overflow:hidden}
    <button class="tab" data-tab="gal">사진관</button>
    <button class="tab" data-tab="game">놀이터</button>
    <button class="tab" data-tab="shop">상점</button>
-   <button class="tab" data-tab="avshop">코디샵</button>
+   <button class="tab" data-tab="avshop">코디</button>
    <button class="tab hide" data-tab="admin" id="adminTab">관리</button>
   </nav>
   <div class="pages">
@@ -1061,7 +1061,7 @@ body.gv-on{overflow:hidden}
     </section>
 
     <section class="view hide" id="v-avshop">
-     <div class="shop-top"><b style="color:var(--org)">코디 샵</b><span class="wallet" id="wallet2"></span></div>
+     <div class="shop-top"><b style="color:var(--org)">코디</b><span class="wallet" id="wallet2"></span></div>
      <div class="avshop">
       <div class="av-left">
        <div class="av-stage"><canvas class="px" id="avCv" width="76" height="88"></canvas></div>
@@ -4635,7 +4635,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797340210';let VERN=0;
+const BUILD_VER='1797340235';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
