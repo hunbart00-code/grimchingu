@@ -2354,6 +2354,7 @@ function initLoginEvents(){
  $('#logoutBtn').onclick=async()=>{if(!await askBox('로그아웃할까요?','로그아웃'))return;
   try{await netPushNow();}catch(e){}
   try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
+  try{if(NET.teacher)await gref('tch/'+NET.uid).remove();}catch(e){}
   try{localStorage.removeItem(SESS_KEY);}catch(e){}
   location.reload();};
 }
@@ -2361,6 +2362,9 @@ async function netBoot(){
  if(!ONLINE)return;
  showLogin('wait');
  if(!await netInit()){showLogin('off');return;}
+ if(TEACHER_MODE){/* 선생님도 이 기기에서는 새로고침해도 그대로(로그아웃 누르기 전까지) */
+  try{const [a,b]=await Promise.all([gref('tch/'+NET.uid).get(),gref('own/'+TEACHER_NO+'/'+NET.uid).get()]);if(a.exists()&&b.exists()){await afterLogin(TEACHER_NO,true);return;}}catch(e){}
+ }
  if(!TEACHER_MODE){
   let sess=null;try{sess=JSON.parse(localStorage.getItem(SESS_KEY)||'null');}catch(e){}
   if(sess&&sess.no){try{if((await gref('own/'+sess.no+'/'+NET.uid).get()).exists()){await afterLogin(sess.no);return;}}catch(e){}}
@@ -3928,7 +3932,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797323240';let VERN=0;
+const BUILD_VER='1797323961';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
