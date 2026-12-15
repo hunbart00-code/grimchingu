@@ -68,3 +68,12 @@ furnAdd('01694724-eaee-4915-9f20-00767a975408.png',{
  alpaca:{x:145,y:0,w:132,h:38,pet:1,sp:20,n:'아기 알파카',price:500},
  tiger:{x:278,y:0,w:144,h:34,pet:1,sp:26,n:'아기 호랑이',price:500},
  turtle:{x:423,y:0,w:140,h:26,pet:1,sp:12,n:'아기 거북이',price:350}});
+
+/* 2026-12-15 15시 20분 추가 (정기) */
+if(typeof avAddA==='function'){
+packAv('e4ea5cff-2381-401a-8fd4-72ec9eeb38a5.png',["hair_upswept", "hair_manbun", "hair_highpony", "hair_ringlet", "hat_bucket", "top_knight", "top_startee", "bot_plaid", "one_doctor", "shoe_sandal", "face_round", "back_guitar"]);
+avAddA([["hair_upswept", "hair", "올린 앞머리", 100, "m", 0], ["hair_manbun", "hair", "묶은 꽁지머리", 120, "m", 0], ["hair_highpony", "hair", "높은 포니테일", 120, "f", 0], ["hair_ringlet", "hair", "공주 웨이브", 150, "f", 0], ["hat_bucket", "hat", "벙거지", 120, "", 1], ["top_knight", "top", "기사 갑옷", 220, "", 0], ["top_startee", "top", "별 티셔츠", 100, "", 0], ["bot_plaid", "bot", "체크 치마", 130, "", 0], ["one_doctor", "one", "의사 가운", 250, "", 0], ["shoe_sandal", "shoe", "스포츠 샌들", 90, "", 0], ["face_round", "face", "금테 안경", 100, "", 0], ["back_guitar", "back", "기타", 250, "", 0]]);
+}
+furnAdd('0877ca49-0c1d-4241-90e3-625fc4f5f4a5.png',{
+ redpanda:{x:0,y:0,w:160,h:34,pet:1,sp:24,n:'아기 레서판다',price:500},
+ koala:{x:161,y:0,w:132,h:32,pet:1,sp:16,n:'아기 코알라',price:450}});
