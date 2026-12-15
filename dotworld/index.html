@@ -4053,6 +4053,8 @@ function initApp(){
 }
 /* ══════════ 시작 ══════════ */
 async function init(){
+ /* 자동 새로고침 때 붙는 ?v=숫자를 주소창에서 지움(주소는 늘 같게) */
+ try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
  await loadPackDefs();
  load();await loadArt();
  if(ART.sky)document.body.style.backgroundImage='url('+ART.sky+')';
@@ -4076,7 +4078,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797327552';let VERN=0;
+const BUILD_VER='1797328588';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
