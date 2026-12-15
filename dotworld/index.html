@@ -1126,10 +1126,11 @@ function packRefresh(){
 }
 async function loadPacks(){
  const jobs=[];
- for(const P of AV_PACKS){if(PACK_OK[P.f])continue;
+ const lastAv={};AV_PACKS.forEach((P,pi)=>P.ids.forEach(id=>{lastAv[id]=pi;}));
+ AV_PACKS.forEach((P,pi)=>{if(PACK_OK[P.f])return;
   jobs.push(packImg(P.f).then(im=>{
-   P.ids.forEach((id,i)=>{const c=cv(AV_FW*8,AV_FH);c.getContext('2d').drawImage(im,0,-AV_FH*i);IMG['av_'+id]=c;});
-   PACK_OK[P.f]=1;}).catch(e=>console.warn('묶음 못 받음',P.f,e)));}
+   P.ids.forEach((id,i)=>{if(lastAv[id]!==pi&&IMG['av_'+id])return;const c=cv(AV_FW*8,AV_FH);c.getContext('2d').drawImage(im,0,-AV_FH*i);IMG['av_'+id]=c;});
+   PACK_OK[P.f]=1;}).catch(e=>console.warn('묶음 못 받음',P.f,e)));});
  for(const P of FURN_PACKS){if(PACK_OK[P.f])continue;
   jobs.push(packImg(P.f).then(im=>{
    for(const id in P.items){const r=P.items[id],c=cv(r.w,r.h);c.getContext('2d').drawImage(im,r.x,r.y,r.w,r.h,0,0,r.w,r.h);IMG['it_'+id]=c;if(typeof maskCache!=='undefined')delete maskCache[id];}
@@ -1482,9 +1483,10 @@ function setTab(t){
  $('#rightPage').scrollTop=0;requestAnimationFrame(fitPixels);
  if(window.innerWidth<840)window.scrollTo(0,0);
 }
+function hpName(n){n=String(n||'');return n+(n.endsWith('님')?'':'님')+'의 미니홈피';}
 function renderHeader(){
- if(VIEW==='me'){$('#cToday').textContent=S.visits.today;$('#cTotal').textContent=S.visits.total;$('#hpTitle').textContent=S.me.nick+'님의 미니홈피';$('#hpDomain').textContent='dotworld.kr/5-2/me';}
- else{const f=FRIENDS[VIEW];$('#cToday').textContent=f.today;$('#cTotal').textContent=f.total;$('#hpTitle').textContent=f.nick+'님의 미니홈피';$('#hpDomain').textContent='dotworld.kr/5-2/'+VIEW;}
+ if(VIEW==='me'){$('#cToday').textContent=S.visits.today;$('#cTotal').textContent=S.visits.total;$('#hpTitle').textContent=hpName(S.me.nick);$('#hpDomain').textContent='dotworld.kr/5-2/me';}
+ else{const f=FRIENDS[VIEW];$('#cToday').textContent=f.today;$('#cTotal').textContent=f.total;$('#hpTitle').textContent=hpName(f.nick);$('#hpDomain').textContent='dotworld.kr/5-2/'+VIEW;}
 }
 function renderProfile(){
  const me=VIEW==='me',P=me?S.me:FRIENDS[VIEW];
@@ -1556,7 +1558,7 @@ function renderAdmin(){
  const log=[];for(const host in NET.gb){const o=NET.gb[host]||{};for(const id in o)if(isGift(o[id]))log.push({host,t:o[id].t,time:o[id].time||0});}
  log.sort((a,b)=>b.time-a.time);
  $('#admLog').innerHTML=log.length?log.slice(0,20).map(x=>{const m=String(x.t).match(GIFT_RE),n=parseInt(m[1],10),p=NET.profs[x.host];
-  return '<li><span class="who">'+esc(x.host+'번'+(p&&p.nick?' '+p.nick:''))+'</span><span class="tx">🌰 '+(n>0?'+':'')+n.toLocaleString()+(m[2]?' · '+esc(m[2]):'')+'</span><span class="tm">'+ago(x.time)+'</span></li>';}).join(''):'<li class="empty">아직 보낸 도토리가 없어요</li>';
+  return '<li><span class="who">'+esc(x.host+'번'+(p&&p.nick&&p.nick!==x.host+'번'?' '+p.nick:''))+'</span><span class="tx">🌰 '+(n>0?'+':'')+n.toLocaleString()+(m[2]?' · '+esc(m[2]):'')+'</span><span class="tm">'+ago(x.time)+'</span></li>';}).join(''):'<li class="empty">아직 보낸 도토리가 없어요</li>';
 }
 function initAdminEvents(){
  $('#admAmts').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;SFX.click();ADM.n=+b.dataset.n;$('#admN').value='';renderAdmin();};
@@ -1896,7 +1898,7 @@ async function afterLogin(no,isT){
  S.me=Object.assign(defState().me,S.me);S.me.look=Object.assign(defLook(false),S.me.look||{});
  S.owned=Object.assign(defState().owned,S.owned);fixRoom(S.room);
  if(S.visits.day!==dayKey()){S.visits.day=dayKey();S.visits.today=0;}S.visits.today++;S.visits.total++;
- hideLogin();netSubscribe();netPushNow();VIEW='me';renderAllHome();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
+ hideLogin();netSubscribe();netPushNow();VIEW='me';renderAllHome();renderWallet();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
 }
 /* 선생님 홈피: 선생님 비밀번호로 TEACHER_NO 번 홈피를 엶(도토리 무제한, 학생 관리) */
 async function teacherAccount(pin){

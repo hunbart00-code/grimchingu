@@ -51,3 +51,9 @@ furnAdd('ca3f0593-1b5a-476a-9af7-48a20faccab9.png',{
  parrot:{x:137,y:0,w:116,h:26,pet:1,sp:24,n:'앵무새',price:380},
 });
 themeAdd('6b2e2b8e-e761-4fdd-ac09-6b868dc1a332.png',[['jungle','정글',450]]);
+
+/* 2026-12-15 09시 고침: 그림이 깨진 아이템 5개를 다시 그림(같은 id, 나중 묶음이 앞 묶음을 덮음) */
+packAv('dbe51940-a06a-43e2-8a67-c195cf87db63.png',['hat_wizard','hat_snapback','back_devil','one_ninja','top_turtle']);
+avAdd([
+ ['hat_wizard','마법사 모자',300,{clip:1}],['hat_snapback','뒤로 쓴 캡',150,{clip:1}],['back_devil','악마 날개',450],['one_ninja','닌자 옷',380],['top_turtle','차콜 폴라티',150],
+]);
