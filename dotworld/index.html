@@ -1191,6 +1191,12 @@ function hatLifted(hatId,hairId){
   og.drawImage(im,x0,0,AV_FW,H,x0,-lift,AV_FW,H);}
  return hatLiftCache[key]=any?out:im;
 }
+/* 기본 캐릭터는 대머리가 아니라 짧은 머리: 어떤 머리를 골라도 귀 뒤·뒤통수에 짧은 머리(원래 그림)를 깔아 둠 */
+const BASE_HAIR='hair_short',UNDER_HAIR='hair_bowl',underCache={};
+function underHair(dye){const src=dyedHair(UNDER_HAIR,dye);if(!src)return null;const key=(dye||'')+'|'+(src.width||0);if(underCache[key])return underCache[key];
+ const G=headGeo(),c=cv(AV_FW*8,AV_FH),g=c.getContext('2d');
+ for(let f=0;f<8;f++){const x0=f*AV_FW,F=G&&G.fr&&G.fr[f],cut=F?Math.min(x0+AV_FW-1,F.eR+3):x0+26;g.drawImage(src,cut,0,x0+AV_FW-cut,AV_FH,cut,0,x0+AV_FW-cut,AV_FH);}
+ return underCache[key]=c;}
 function avatarSheet(L){
  headGeo();L=L||S.me.look;const key=lookKey(L);if(avCacheSheet[key])return avCacheSheet[key];
  const c=cv(AV_FW*8,AV_FH),g=c.getContext('2d');
@@ -1199,7 +1205,9 @@ function avatarSheet(L){
   let im=null;
   if(s==='base')im=baseImg(L.skin||0);
   else if(s==='top'||s==='bot'){if(L.one)continue;im=L[s]&&IMG['av_'+L[s]];}
-  else if(s==='hair'){im=dyedHair(L.hair,L.dye);if(im&&hatIt&&hatIt.clip&&IMG['av_'+L.hat])im=clipUnderHat(im instanceof HTMLCanvasElement?im:(()=>{const t=cv(im.width,im.height);t.getContext('2d').drawImage(im,0,0);return t;})(),IMG['av_'+L.hat]);}
+  else if(s==='hair'){const clipH=x=>{if(x&&hatIt&&hatIt.clip&&IMG['av_'+L.hat])return clipUnderHat(x instanceof HTMLCanvasElement?x:(()=>{const t=cv(x.width,x.height);t.getContext('2d').drawImage(x,0,0);return t;})(),IMG['av_'+L.hat]);return x;};
+   const uh=clipH(underHair(L.dye));if(uh)g.drawImage(uh,0,0);
+   im=clipH(dyedHair(L.hair||BASE_HAIR,L.dye));}
   else if(s==='hat'){im=L.hat&&IMG['av_'+L.hat];if(im&&hatIt&&!hatIt.clip)im=hatLifted(L.hat,L.hair);}
   else im=L[s]&&IMG['av_'+L[s]];
   if(im)g.drawImage(im,0,0);
@@ -1283,6 +1291,7 @@ async function packImg(f){
 }
 function packRefresh(){
  for(const k in avCacheSheet)delete avCacheSheet[k];
+ for(const k in underCache)delete underCache[k];
  for(const k in dyeCache)delete dyeCache[k];
  for(const k in hairFillCache)delete hairFillCache[k];
  for(const k in hatLiftCache)delete hatLiftCache[k];
