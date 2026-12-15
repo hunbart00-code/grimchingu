@@ -1580,6 +1580,8 @@ furnAdd('12433fb0-9426-4ac2-b7ea-f7dda707043c.png',{
 });
 packAv('46228402-3869-472e-83c7-8cabc6c9f22d.png',["top_varsity","top_denimjk","top_startee","top_blouse","top_flannel","top_fleece","top_raincoat","top_tux","top_polo","top_rainbow","top_basket","top_turtle","bot_cargo","bot_pleat","bot_black","bot_tutu","bot_dshorts","bot_slacks","bot_leggings","bot_soccer","shoe_hightop","shoe_rain","shoe_loafer","shoe_maryjane"]);
 packAv('54b178b1-d36e-4876-b997-535ec9742a3f.png',["shoe_runner","shoe_ballet","one_overall","one_police","one_doctor","one_pajama","one_ninja","one_princess","one_tiger","one_hanbokboy","face_round","face_mustache","face_blush","face_goggles","back_angel","back_devil","back_rocket","back_sword","back_bunnybag"]);
+/* 12/15 둥근 머리에 맞춰 다시 그린 머리·모자 83종 (앞의 것을 덮어씀) */
+packAv('8c6ec463-51ad-4faa-a7ba-defe40787914.png',["hair_afro","hair_ahoge","hair_asperm","hair_backwave","hair_bob","hair_bowl","hair_braid","hair_braidcrown","hair_braidup","hair_bun","hair_buzz","hair_center","hair_comma","hair_crop","hair_curlblock","hair_curly","hair_dandy","hair_downperm","hair_half","hair_hero","hair_highpony","hair_hime","hair_hippie","hair_hippielong","hair_ivy","hair_leaf","hair_long","hair_longpart","hair_longstraight","hair_lowbun","hair_lowtail","hair_manbun","hair_messy","hair_mohawk","hair_mullet","hair_part","hair_pig","hair_pixie","hair_pony","hair_regent","hair_ringlet","hair_samurai","hair_shaggy","hair_short","hair_shortwave","hair_sidebob","hair_sidepony","hair_slick","hair_spikeperm","hair_spiky","hair_swirl","hair_twinbun","hair_twintail","hair_twoblock","hair_twobraid","hair_undercut","hair_upswept","hair_wave","hair_wolf","hat_beanie","hat_bear","hat_beret","hat_bucket","hat_bunny","hat_cap","hat_cat","hat_chef","hat_cowboy","hat_crown","hat_dino","hat_earmuff","hat_flower","hat_frog","hat_headphone","hat_party","hat_pirate","hat_police","hat_ribbon","hat_santa","hat_snapback","hat_straw","hat_tiara","hat_wizard"]);
 delete AV_ITEMS.bot_black;/* 검은 바지는 그림이 깨져서 뺌 */
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
 let TAB='home';
@@ -2489,8 +2491,8 @@ function drawCells(c,cells,col,opt){const g=c.getContext('2d'),W=c.width,H=c.hei
 function drawGridFig(c,cols,rows,fill,opt){const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
  const sz=Math.floor(Math.min((W-10)/cols,(H-10)/rows)),ox=Math.round((W-cols*sz)/2),oy=Math.round((H-rows*sz)/2);
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){g.fillStyle=fill(x,y)||'#f4ead2';g.fillRect(ox+x*sz,oy+y*sz,sz,sz);}
- g.strokeStyle='#6b5034';g.lineWidth=1;for(let x=0;x<=cols;x++){g.beginPath();g.moveTo(ox+x*sz+.5,oy);g.lineTo(ox+x*sz+.5,oy+rows*sz);g.stroke();}
- for(let y=0;y<=rows;y++){g.beginPath();g.moveTo(ox,oy+y*sz+.5);g.lineTo(ox+cols*sz,oy+y*sz+.5);g.stroke();}
+ g.strokeStyle='#6b5034';g.lineWidth=cols*rows>40?1.6:2.2;for(let x=0;x<=cols;x++){g.beginPath();g.moveTo(ox+x*sz,oy);g.lineTo(ox+x*sz,oy+rows*sz);g.stroke();}
+ for(let y=0;y<=rows;y++){g.beginPath();g.moveTo(ox,oy+y*sz);g.lineTo(ox+cols*sz,oy+y*sz);g.stroke();}
  g.lineWidth=2;g.strokeStyle='#3b2a1a';g.strokeRect(ox+.5,oy+.5,cols*sz,rows*sz);}
 
 /* ── 조각(펜토미노)·전개도 도우미 ── */
