@@ -799,19 +799,19 @@ body.ig-on{overflow:hidden}
 #loading{display:grid!important;place-items:center}
 .spl{position:relative;width:240px;height:236px;flex:none;transform:translateY(42px)}/* M이 화면 정가운데(폰 앱 시작 화면의 아이콘 자리) */
 #loading.spl-wait .spl *,#loading.spl-wait .spl::before{animation-play-state:paused!important}
-.spl::before{content:"";position:absolute;left:50%;top:76px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,96,.42),rgba(255,190,120,.16) 42%,rgba(255,190,120,0) 68%);opacity:0;transform:scale(.6);animation:splGlow 1s 1.05s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}
-.spl-w0{position:absolute;left:50%;top:16px;width:120px;height:120px;margin-left:-60px;display:block;transform-origin:50% 50%;filter:drop-shadow(0 10px 18px rgba(214,96,0,.24));opacity:0;transform:scale(.12);animation:splIn .6s .18s cubic-bezier(.25,.8,.3,1) forwards}
+.spl::before{content:"";position:absolute;left:50%;top:76px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,96,.42),rgba(255,190,120,.16) 42%,rgba(255,190,120,0) 68%);opacity:0;transform:scale(.6);animation:splGlow 1s .85s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}
+.spl-w0{position:absolute;left:50%;top:16px;width:120px;height:120px;margin-left:-60px;display:block;transform-origin:50% 50%;filter:drop-shadow(0 10px 18px rgba(214,96,0,.24));opacity:0;transform:scale(.12);animation:splIn .7s .1s cubic-bezier(.25,.8,.3,1) forwards}
 .spl-ic{display:block;position:relative;width:120px;height:120px;background:url(m-logo.png?v=m1) center/contain no-repeat;-webkit-mask:url(m-logo.png?v=m1) center/contain no-repeat;mask:url(m-logo.png?v=m1) center/contain no-repeat}
-.spl-sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 62%) 170% 0/260% 100% no-repeat;animation:splShine .8s .9s ease-in-out both}
+.spl-sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 62%) 170% 0/260% 100% no-repeat;animation:splShine .75s .75s ease-in-out both}
 .spl-w{position:absolute;left:0;right:0;top:160px;height:56px;display:flex;justify-content:center;align-items:flex-end;font-family:var(--fh);font-weight:400;font-size:44px;letter-spacing:1px;color:var(--org);line-height:1;text-shadow:0 4px 12px rgba(214,96,0,.16)}
-.spl-w span{display:inline-block;opacity:0;transform:translateY(14px) scale(.92);animation:splLet .5s cubic-bezier(.2,1.35,.4,1) forwards}
-.spl-w span:nth-child(1){animation-delay:1.3s}.spl-w span:nth-child(2){animation-delay:1.44s}.spl-w span:nth-child(3){animation-delay:1.58s}.spl-w span:nth-child(4){animation-delay:1.72s}
+.spl-w span{display:inline-block;opacity:0;transform:translateY(14px) scale(.92);animation:splLet .55s cubic-bezier(.2,1.35,.4,1) forwards}
+.spl-w span:nth-child(1){animation-delay:1.25s}.spl-w span:nth-child(2){animation-delay:1.42s}.spl-w span:nth-child(3){animation-delay:1.59s}.spl-w span:nth-child(4){animation-delay:1.76s}
 @keyframes splIn{0%{opacity:0;transform:scale(.12)}35%{opacity:1}70%{transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
 @keyframes splFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes splShine{from{background-position:170% 0}to{background-position:-70% 0}}
 @keyframes splLet{to{opacity:1;transform:none}}
 @keyframes splGlow{to{opacity:1;transform:none}}
-body.ready #loading{animation:splOut .45s ease forwards;transition:none}
+body.ready #loading{animation:splOut .5s ease forwards;transition:none}
 @keyframes splOut{0%{opacity:1}100%{opacity:0;visibility:hidden}}
 /* 화면 넘김 */
 @keyframes vinR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
@@ -4926,7 +4926,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  document.addEventListener('pointerdown',()=>ac(),{once:true});
  renderAllHome();bgmUI();renderWallet();setTab('home');
  /* 시작 화면: 로고를 3초 이상 보여 주고, 서버 연결이 끝나면 걷음(연결 중 표시는 안 띄움) */
- const splDone=()=>{const go=()=>setTimeout(()=>document.body.classList.add('ready'),Math.max(0,Math.max(3000,(window.__splT||0)+2500)-performance.now()));if(window.__splT||!document.querySelector('#loading.spl-wait'))go();else{const iv=setInterval(()=>{if(window.__splT){clearInterval(iv);go();}},50);}};
+ const splDone=()=>{const go=()=>setTimeout(()=>document.body.classList.add('ready'),Math.max(0,Math.max(3000,(window.__splT||0)+2900)-performance.now()));if(window.__splT||!document.querySelector('#loading.spl-wait'))go();else{const iv=setInterval(()=>{if(window.__splT){clearInterval(iv);go();}},50);}};
  Promise.resolve(netBoot()).catch(e=>console.warn(e)).finally(splDone);
  loadPacks();
  window.addEventListener('resize',fitPixels);fitPixels();
@@ -4941,7 +4941,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797346172';let VERN=0;
+const BUILD_VER='1797346545';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
