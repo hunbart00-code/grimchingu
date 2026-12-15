@@ -1074,10 +1074,22 @@ const AV_SKINS=['밝은 피부','살구 피부','구릿빛 피부','갈색 피�
 const AV_ORDER=['back','base','shoe','bot','one','top','hair','face','hat'];
 /* 12/15 싸이월드 미니미풍 새 몸(A): 몸 8동작·피부 5가지·머리 16종을 새로 그림.
    새 몸 그림을 받으면 A 모드: 머리·염색·피부만 보이고, 옷·모자·얼굴·등 아이템은 새 몸용이 생길 때까지 숨김 */
-const HAIR_A={hair_short:['짧은 머리','m',0],hair_twoblock:['투블럭','m',100],hair_buzz:['스포츠 머리','m',60],hair_curly:['뽀글 파마','m',150],
- hair_dandy:['댄디 가르마','m',100],hair_spiky:['삐죽 머리','m',120],hair_bowl:['바가지 머리','m',80],hair_slick:['올백','m',120],
- hair_long:['긴 생머리','f',0],hair_bob:['단발','f',80],hair_twintail:['양갈래','f',120],hair_pony:['포니테일','f',120],
- hair_bun:['똥머리','f',120],hair_braid:['땋은 머리','f',150],hair_wave:['웨이브','f',150],hair_hime:['히메컷','f',150]};
+/* 12/15 오후 시안 몸(A2): 시안 남자아이를 바탕으로, 머리 그림에 얼굴까지 통째로 들어 있음(머리를 바꾸면 머리통 전체가 바뀜) */
+const HAIR_A={hair_short:['짧은 머리','m',0],hair_long:['긴 생머리','f',0],hair_twintail:['양갈래','f',120],hair_curly:['뽀글 파마','f',150]};
+const SKIN_A=[[236,162,138],[248,209,186],[248,216,196]];
+const SKIN_TO=[[[236,162,138],[248,209,186],[248,216,196]],[[236,152,121],[248,196,164],[248,203,172]],[[212,123,86],[223,159,115],[223,164,122]],[[179,94,63],[188,121,86],[188,125,90]],[[130,65,44],[136,84,60],[136,86,63]]];
+const headCache={};
+/* 머리(얼굴 포함) 한 장: 염색은 머리카락 갈색만, 피부색은 얼굴 살색만 바꿈 */
+function headA(id,dye,skin){
+ const im=IMG['av_'+id];if(!im)return null;const D=dye&&dye!=='brown'&&AV_DYES[dye];skin=skin||0;
+ if(!D&&!skin)return im;const key=id+'@'+dye+'@'+skin;if(headCache[key])return headCache[key];
+ const c=cv(im.width,im.height),g=c.getContext('2d');g.drawImage(im,0,0);let d;try{d=g.getImageData(0,0,c.width,c.height);}catch(e){return im;}
+ const px=d.data;
+ for(let i=0;i<px.length;i+=4){if(px[i+3]<128)continue;const r=px[i],gg=px[i+1],b=px[i+2];
+  if(skin){const k=SKIN_A.findIndex(s=>Math.abs(s[0]-r)+Math.abs(s[1]-gg)+Math.abs(s[2]-b)<=6);if(k>=0){const t=SKIN_TO[skin][k];px[i]=t[0];px[i+1]=t[1];px[i+2]=t[2];continue;}}
+  if(D&&r<175&&r>=gg&&gg>=b-4&&r-b>12&&r+gg+b>70){const [h,s,v]=rgb2hsv(r,gg,b);const [nr,ng,nb]=hsv2rgb(D.h,Math.min(1,D.s*(s/.55)),Math.min(1,v*D.v));px[i]=nr;px[i+1]=ng;px[i+2]=nb;}}
+ g.putImageData(d,0,0);return headCache[key]=c;
+}
 function avA(){return !!IMG.av_baseA0;}
 function hairA(id){if(HAIR_A[id])return id;const it=AV_ITEMS[id];const fem=(it&&it.g==='f')||/pig|pony|twin|bun|braid|long|bob|wave|hime|tail|ribbon|girl|sidepony|ringlet|half/.test(String(id||''));return fem?'hair_long':'hair_short';}
 function defLook(girl){return {skin:0,hair:girl?'hair_pig':'hair_short',dye:'brown',hat:null,top:null,bot:null,one:null,shoe:'shoe_white',face:null,back:null};}
@@ -1230,7 +1242,7 @@ function avatarSheet(L){
   if(s==='base')im=baseImg(L.skin||0);
   else if(s==='top'||s==='bot'){if(L.one)continue;im=L[s]&&IMG['av_'+L[s]];}
   else if(s==='hair'){const clipH=x=>{if(x&&hatIt&&hatIt.clip&&IMG['av_'+L.hat])return clipUnderHat(x instanceof HTMLCanvasElement?x:(()=>{const t=cv(x.width,x.height);t.getContext('2d').drawImage(x,0,0);return t;})(),IMG['av_'+L.hat]);return x;};
-   if(avA()){im=dyedHair(hairA(L.hair),L.dye);}
+   if(avA()){im=headA(hairA(L.hair),L.dye,L.skin||0);}
    else{if(scalpImg()){const sc=clipH(dyedHair('_scalp',L.dye));if(sc)g.drawImage(sc,0,0);}im=clipH(dyedHair(L.hair,L.dye));}}
   else if(s==='hat'){im=L.hat&&IMG['av_'+L.hat];if(im&&hatIt&&!hatIt.clip)im=hatLifted(L.hat,L.hair);}
   else im=L[s]&&IMG['av_'+L[s]];
@@ -1270,7 +1282,7 @@ function avItemIcon(c,id,L){
  const look=Object.assign({},L||S.me.look);
  let src;
  if(id.startsWith('skin:')){look.skin=+id.slice(5);src=avatarSheet(Object.assign(look,{hat:null,face:null,back:null}));}
- else if(id.startsWith('dye:')){look.dye=id.slice(4);src=dyedHair(look.hair,look.dye);}
+ else if(id.startsWith('dye:')){look.dye=id.slice(4);src=avA()?headA(hairA(look.hair),look.dye,look.skin||0):dyedHair(look.hair,look.dye);}
  else{const sl=AV_ITEMS[id].s;
   if(sl==='hair'||sl==='hat'||sl==='face'){if(!IMG['av_'+id])return;const L2=Object.assign(look,{[sl]:id,back:null});if(sl==='hair')L2.hat=null;src=avatarSheet(L2);id='head:'+id;}
   else src=IMG['av_'+id];}
@@ -1317,6 +1329,7 @@ function packRefresh(){
  for(const k in avCacheSheet)delete avCacheSheet[k];
  delete IMG.av__scalp;
  for(const k in dyeCache)delete dyeCache[k];
+ for(const k in headCache)delete headCache[k];
  for(const k in hairFillCache)delete hairFillCache[k];
  for(const k in hatLiftCache)delete hatLiftCache[k];
  if(typeof hairCleanCache!=='undefined')for(const k in hairCleanCache)delete hairCleanCache[k];
@@ -1673,7 +1686,7 @@ furnAdd('12433fb0-9426-4ac2-b7ea-f7dda707043c.png',{
 packAv('46228402-3869-472e-83c7-8cabc6c9f22d.png',["top_varsity","top_denimjk","top_startee","top_blouse","top_flannel","top_fleece","top_raincoat","top_tux","top_polo","top_rainbow","top_basket","top_turtle","bot_cargo","bot_pleat","bot_black","bot_tutu","bot_dshorts","bot_slacks","bot_leggings","bot_soccer","shoe_hightop","shoe_rain","shoe_loafer","shoe_maryjane"]);
 packAv('54b178b1-d36e-4876-b997-535ec9742a3f.png',["shoe_runner","shoe_ballet","one_overall","one_police","one_doctor","one_pajama","one_ninja","one_princess","one_tiger","one_hanbokboy","face_round","face_mustache","face_blush","face_goggles","back_angel","back_devil","back_rocket","back_sword","back_bunnybag"]);
 /* 12/15 싸이월드 미니미풍 새 캐릭터(시안 A): 몸 피부 5가지 + 머리 16종 (앞의 같은 이름 그림을 덮어씀) */
-packAv('b77b193a-ca3e-497f-a139-a1577c602a29.png',['baseA0','baseA1','baseA2','baseA3','baseA4','hair_short','hair_twoblock','hair_buzz','hair_curly','hair_dandy','hair_spiky','hair_bowl','hair_slick','hair_long','hair_bob','hair_twintail','hair_pony','hair_bun','hair_braid','hair_wave','hair_hime']);
+packAv('95a03e2c-e787-4373-8280-92db33950cd8.png',['baseA0','baseA1','baseA2','baseA3','baseA4','hair_short','hair_long','hair_twintail','hair_curly']);
 for(const id in HAIR_A)AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:'hair',n:HAIR_A[id][0],g:HAIR_A[id][1],p:HAIR_A[id][2]});
 delete AV_ITEMS.bot_black;/* 검은 바지는 그림이 깨져서 뺌 */
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
