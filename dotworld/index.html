@@ -835,7 +835,8 @@ body.arc-on .modal{z-index:950}body.arc-on #toast{z-index:960}
 
 /* 12/15 단원 미니게임·분수 농장 짝꿍 놀이 뺌(코드는 남겨 둠) → 미니게임 탭은 오락실만 */
 #g-lobby>.units,#g-lobby>.u-rh,#g-lobby>.lob-top,#g-lobby>.lob-table,#g-lobby>.lob-foot,#mgaBox,#certBox{display:none!important}
-#g-lobby>.arc-sec{margin-top:0}
+#g-lobby>.arc-sec{margin-top:18px}
+.fast-sec{text-align:center}.fast-sec .sec-h{text-align:left}.fast-sec #fastBtn{min-width:220px;font-size:16px;padding:12px 22px}
 </style>
 </head>
 <body data-tab="home">
@@ -911,11 +912,12 @@ body.arc-on .modal{z-index:950}body.arc-on #toast{z-index:960}
     <section class="view hide" id="v-game">
      <div id="g-lobby">
       <div class="units"><div class="sec-h"><b>단원 미니게임</b><span class="tag" style="--c:#3a8fd8">5학년 2학기 수학</span><span class="tag hide" id="uX2" style="--c:#e8913a"><i class="pc"></i>×2</span><button class="btn stk-btn" id="stkBtn">📒 스티커 <b id="stkN">0</b>/18</button></div><div id="uRaidBox"></div><div class="ucards" id="unitCards"></div><div id="uRooms"></div></div>
+      <div class="fast-sec"><div class="sec-h"><b>⚡ 솔방울 파밍</b></div><button class="btn gold big" id="fastBtn">⚡ 고속 수확</button></div>
       <div class="arc-sec"><div class="sec-h"><b>🕹 마을 오락실</b></div><div class="arc-list" id="arcList"></div></div>
       <div class="sec-h u-rh"><b>🌾 분수 농장 짝꿍 놀이</b><span class="tag" style="--c:#5aa64a">한 크롬북 2명</span></div>
       <div class="lob-top"><input id="lobQ" placeholder="방 제목 검색" autocomplete="off"><select id="lobF"><option value="all">전체</option><option value="wait">대기중</option></select><button class="btn" id="lobR">🔄 새로고침</button></div>
       <div class="lob-table"><div class="lob-head"><span>번호</span><span>방 제목</span><span>인원</span><span>상태</span><span>입장</span></div><div id="lobList"></div></div>
-      <div class="lob-foot"><button class="btn gold" id="fastBtn">⚡ 고속 수확 (솔방울 파밍)</button><button class="btn primary" id="mkBtn">+ 방 만들기</button></div>
+      <div class="lob-foot"><button class="btn primary" id="mkBtn">+ 방 만들기</button></div>
      </div>
      <div id="g-field" class="hide">
       <div class="g-top"><button class="btn" id="fBack">← 방 목록으로</button><div class="g-room" id="fRoom"></div><button class="btn" id="fChest">🔐 공식 보물상자</button></div>
@@ -950,7 +952,7 @@ body.arc-on .modal{z-index:950}body.arc-on #toast{z-index:960}
       </div>
      </div>
      <div id="g-fast" class="hide">
-      <div class="g-top"><button class="btn" id="qBack">← 방 목록으로</button><div class="g-room">⚡ 고속 수확</div></div>
+      <div class="g-top"><button class="btn" id="qBack">← 나가기</button><div class="g-room">⚡ 고속 수확</div></div>
       <div class="field-wrap"><canvas class="px" id="fastCv" width="512" height="287"></canvas><div class="banner hide" id="qBanner"></div></div>
       <form class="fq" id="fq" autocomplete="off">
        <span class="frac" id="qA"></span><span>×</span><span class="frac" id="qB"></span><span>=</span>
@@ -2790,7 +2792,7 @@ function renderLobby(){
  const L=S.rooms.filter(r=>(!q||r.title.includes(q))&&(f==='all'||r.st==='wait')).sort((a,b)=>b.no-a.no);
  $('#lobList').innerHTML=L.length?L.map(r=>{const mine=r.host==='me',can=mine||r.st==='wait';
   return '<div class="lob-row'+(mine?' mine':'')+'"><span>'+r.no+'</span><span class="tt">'+(mine?'⭐ ':'')+esc(r.title)+'</span><span>'+r.n+'/2</span><span class="stb '+(r.st==='wait'?'st-wait':'st-play')+'">'+(r.st==='wait'?'대기중':'게임중')+'</span><button class="btn'+(can?' primary':'')+'" data-no="'+r.no+'"'+(can?'':' disabled')+'>입장</button></div>';}).join(''):'<div class="empty">찾는 방이 없어요</div>';
- $('#fastBtn').textContent=(hasCert()?'⚡':'🔒')+' 고속 수확 (솔방울 파밍)';
+ $('#fastBtn').textContent='⚡ 고속 수확';
 }
 function joinRoom(no){
  const r=S.rooms.find(x=>x.no===no);if(!r){toast('없어진 방이에요');return;}
@@ -3105,7 +3107,7 @@ function initGameEvents(){
  $('#lobQ').oninput=renderLobby;$('#lobF').onchange=renderLobby;
  $('#lobR').onclick=()=>{SFX.click();lobbyRefresh();toast('방 목록을 새로 불러왔어요');};
  $('#mkBtn').onclick=()=>{SFX.click();openMakeRoom();};
- $('#fastBtn').onclick=()=>{if(!hasCert()){SFX.fail();toast('🔐 공식 보물상자를 열면 열려요');return;}SFX.click();G.view='fast';renderGame();if(!S.game.fast.broken)$('#qNum').focus();};
+ $('#fastBtn').onclick=()=>{SFX.click();G.view='fast';renderGame();if(!S.game.fast.broken)$('#qNum').focus();};
  $('#qBack').onclick=()=>{SFX.click();G.view='lobby';renderGame();};
  $('#qFixBtn').onclick=()=>{SFX.click();const b=S.game.fast.broken;G.partner=G.partner||pick(Object.keys(FRIENDS));G.view='field';newField('repair',b);renderGame();};
  $('#fq').onsubmit=e=>{e.preventDefault();fastSubmit();};
@@ -4305,7 +4307,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797338498';let VERN=0;
+const BUILD_VER='1797338682';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
