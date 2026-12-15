@@ -644,7 +644,7 @@ canvas.px{image-rendering:pixelated}
  .prof>*{grid-column:1/-1}
  #profCv{grid-row:1}.prof>.stats{grid-row:1}.nick-row{grid-row:2}.intro{grid-row:3}.mood{grid-row:4}.bgpick{grid-row:5}.prof>.gender,.prof>.surf{grid-row:6}.cert{grid-row:7}.inst{grid-row:8}.lg-out{grid-row:9}
  #profCv{grid-column:1/4;width:84px;height:84px;border-radius:24px;border:3px solid #fff;box-shadow:0 0 0 2px #ffb27a,0 4px 10px rgba(30,60,90,.12)}
- .prof>.stats{grid-column:4/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0;margin:0}
+ .prof>.stats{grid-column:4/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;margin:0}
  .stats li{display:flex;flex-direction:column-reverse;align-items:center;gap:0;padding:0;border:0;font-size:11px;color:#6a7787;text-align:center}
  .stats li b{font-size:16px;color:#1d2b3a}.stats li span{font-size:10.5px}
  .nick-row{justify-content:flex-start;font-size:15px}
@@ -835,7 +835,7 @@ body.arc-on .modal{z-index:950}body.arc-on #toast{z-index:960}
 @media (max-width:640px){.ndot{top:4px;right:calc(50% - 18px)}.mwin .news-in{min-height:140px}}
 
 /* 12/15 단원 미니게임·분수 농장 짝꿍 놀이 뺌(코드는 남겨 둠) → 미니게임 탭은 오락실만 */
-#g-lobby>.units,#g-lobby>.u-rh,#g-lobby>.lob-top,#g-lobby>.lob-table,#g-lobby>.lob-foot,#mgaBox,#certBox{display:none!important}
+#g-lobby>.u-rh,#g-lobby>.lob-top,#g-lobby>.lob-table,#g-lobby>.lob-foot,#g-lobby>.fast-sec,#certBox{display:none!important}
 #g-lobby>.arc-sec{margin-top:18px}
 .fast-sec{text-align:center}.fast-sec .sec-h{text-align:left}.fast-sec #fastBtn{min-width:220px;font-size:16px;padding:12px 22px}
 
@@ -923,9 +923,9 @@ body.gv-on{overflow:hidden}
    <button class="tab" data-tab="news">소식<i class="ndot hide" id="newsDot"></i></button>
    <button class="tab" data-tab="story">스토리</button>
    <button class="tab" data-tab="gal">사진관</button>
-   <button class="tab" data-tab="game">미니게임</button>
+   <button class="tab" data-tab="game">놀이터</button>
    <button class="tab" data-tab="shop">상점</button>
-   <button class="tab" data-tab="avshop">샵</button>
+   <button class="tab" data-tab="avshop">코디샵</button>
    <button class="tab hide" data-tab="admin" id="adminTab">관리</button>
   </nav>
   <div class="pages">
@@ -1076,7 +1076,7 @@ body.gv-on{overflow:hidden}
        <div class="adm-in"><input id="admN" type="number" inputmode="numeric" placeholder="직접" step="1"><input id="admMemo" maxlength="16" placeholder="이유 (예: 수학 미션 성공)" autocomplete="off"></div>
        <div class="adm-act"><button class="btn" id="admAll">전체 선택</button><button class="btn primary" id="admSend" disabled>학생을 골라요</button></div>
       </div></div>
-     <div class="sec" id="mgaBox"><div class="sec-h"><b>미니게임</b></div>
+     <div class="sec" id="mgaBox"><div class="sec-h"><b>놀이터 · 단원 미니게임</b></div>
       <div class="mga">
        <div class="mga-row"><span class="mga-l">단원 열기</span><div class="mga-units" id="mgaUnits"></div></div>
        <div class="mga-row"><span class="mga-l">보상 2배</span><div><button class="btn" id="mgaX2">꺼짐</button></div></div>
@@ -2175,7 +2175,7 @@ function renderProfile(){
  const certN=me?S.certs.length:P.cert;
  $('#genderRow').classList.toggle('hide',!me);
  const acTxt=(me&&NET.teacher&&NET.no!=null)||(!me&&P.no===TEACHER_NO)?'∞':(me?S.acorn:P.acorn).toLocaleString();
- $('#stats').innerHTML=[['<i class="pc"></i>솔방울',acTxt],['📝 스토리',myStories],['📮 우체통',gb]].map(([a,b])=>'<li><span>'+a+'</span><b>'+b+'</b></li>').join('');
+ $('#stats').innerHTML=[['<i class="pc"></i>솔방울',acTxt],['🏅 마을 훈장',certN+' / 12'],['📝 스토리',myStories],['📮 우체통',gb]].map(([a,b])=>'<li><span>'+a+'</span><b>'+b+'</b></li>').join('');
  const got=me?hasCert():!!P.cert;const cb=$('#certBox');cb.className='cert'+(got?' got':'');cb.textContent=got?'🏅 #분수장인':'🔒 #분수장인';
  const ss=$('#surfSel');ss.innerHTML='<option value="me">🏠 우리 집</option>'+Object.keys(FRIENDS).map(k=>'<option value="'+k+'"'+(VIEW===k?' selected':'')+'>🏡 '+FRIENDS[k].nick+'네 집</option>').join('');ss.value=VIEW;
  const np=$('#nickPen');if(np)np.onclick=()=>inlineEdit($('#nickRow'),S.me.nick,12,v=>{S.me.nick=v;save();renderHeader();renderProfile();renderNews();renderGuest();});
@@ -4618,7 +4618,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797339449';let VERN=0;
+const BUILD_VER='1797339547';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
