@@ -4332,7 +4332,7 @@ const RK_CFG={
  farm:{apiKey:'AIzaSyD3GCh0K37fISIE_Rg1hgI5MQCyHz3zKVM',authDomain:'joseon-galimgil.firebaseapp.com',databaseURL:'https://joseon-galimgil-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'joseon-galimgil'}};
 const RK_FORGE='https://script.google.com/macros/s/AKfycbwWGXLa0yZ6nY-bSfXEfKRCdcxNQp5nUEuGtRx-y_oJg4dKN7JygQlJFUm3kLCpLqWgOg/exec';
 const RK_ERA=['','고조선','삼국','통일신라','고려','조선 전기','조선 후기','근현대','현대','우주','외계'];
-const RK_KEY='mate.rk4',RK={busy:false,data:null,at:0};
+const RK_KEY='mate.rk5',RK={busy:false,data:null,at:0};
 const rkCls=()=>{const m=/^c(\d)(\d+)$/.exec(CLASS_ID);return m?{g:+m[1],c:+m[2]}:{g:5,c:2};};
 const rkStu=no=>STUDENT_NOS.includes(+no)&&!(NET.hide&&NET.hide[no]);
 const rkNick=no=>{const p=NET.profs&&NET.profs[no];if(String(no)===myNo())return S.me.nick;return p&&p.nick?String(p.nick):no+'번';};
@@ -4341,8 +4341,9 @@ const rkTime=s=>{s=Math.round(+s||0);return Math.floor(s/60)+':'+String(s%60).pa
 /* 한 게임: [{n:별명, v:정렬값, s:보여 줄 값}] 1~3등 */
 const RK_GAMES=[
  ['noraebang','노래방','매출',async()=>{const v=await rkRT('nb','nb/p',true),c=rkCls().c;return Object.entries(v).filter(([id])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])).map(([id,p])=>({no:+id.split('_')[1],v:+p.t||0,s:rkFmt(p.t)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
- /* 탈출왕: 1~10마을(1부+2부)을 모두 깬 학생만, 두 부 최고 기록을 더한 시간이 짧은 순(같으면 틀린 수 적은 순) */
- ['dream5','탈출왕','10마을 전체',async()=>{const v=await rkRT('d5','d5/p',true),c=rkCls().c;return Object.entries(v).filter(([id,p])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])&&p&&p.b&&p.b.t&&p.b2&&p.b2.t).map(([id,p])=>{const t=(+p.b.t)+(+p.b2.t),w=(+p.b.w||0)+(+p.b2.w||0);return {no:+id.split('_')[1],v:-(t*1000+w),s:rkTime(t)};}).sort((a,b)=>b.v-a.v);}],
+ /* 탈출왕: 1~10마을(1부+2부)을 모두 깬 학생만, 두 부 기록을 더한 시간이 짧은 순(같으면 틀린 수 적은 순).
+    탈출왕은 부마다 '가장 빠른 기록'만 남아서, 한 부라도 10분 안쪽이면 다시 한 판(답을 아는 재도전) 기록으로 보고 뺌 */
+ ['dream5','탈출왕','10마을 전체',async()=>{const v=await rkRT('d5','d5/p',true),c=rkCls().c;return Object.entries(v).filter(([id,p])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])&&p&&p.b&&p.b.t>=600&&p.b2&&p.b2.t>=600).map(([id,p])=>{const t=(+p.b.t)+(+p.b2.t),w=(+p.b.w||0)+(+p.b2.w||0);return {no:+id.split('_')[1],v:-(t*1000+w),s:rkTime(t)};}).sort((a,b)=>b.v-a.v);}],
  ['mungu','문방구','매출',async()=>{const v=await rkRT('mg','mg/r',true),c=rkCls().c;return Object.entries(v).filter(([id])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])).map(([id,p])=>({no:+id.split('_')[1],v:+p.t||0,s:rkFmt(p.t)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
  ['egg','에그 마스터','맞춘 문제',async()=>{const k=rkCls(),fs=(await rkApp('egg',true)).firestore();
    const s=await fs.collection('classes').doc(k.g+'-'+k.c).collection('students').orderBy('summary.solved','desc').limit(8).get();
@@ -4625,7 +4626,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797339950';let VERN=0;
+const BUILD_VER='1797340113';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
