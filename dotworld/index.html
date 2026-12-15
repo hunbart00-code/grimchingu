@@ -4619,8 +4619,8 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();});
  document.addEventListener('pointerdown',()=>ac(),{once:true});
  renderAllHome();bgmUI();renderWallet();setTab('home');
- /* 시작 화면: 로고를 1.3초 이상 보여 주고, 서버 연결이 끝나면 걷음(연결 중 표시는 안 띄움) */
- const splDone=()=>setTimeout(()=>document.body.classList.add('ready'),Math.max(0,1300-performance.now()));
+ /* 시작 화면: 로고를 3초 이상 보여 주고, 서버 연결이 끝나면 걷음(연결 중 표시는 안 띄움) */
+ const splDone=()=>setTimeout(()=>document.body.classList.add('ready'),Math.max(0,3000-performance.now()));
  Promise.resolve(netBoot()).catch(e=>console.warn(e)).finally(splDone);
  loadPacks();
  window.addEventListener('resize',fitPixels);fitPixels();
@@ -4635,7 +4635,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797340235';let VERN=0;
+const BUILD_VER='1797340286';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
