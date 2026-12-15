@@ -1215,8 +1215,8 @@ function hairClean(id,im){if(hairCleanCache[id])return hairCleanCache[id];const 
   for(let dy=-1;dy<=1&&!near;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||Math.floor(nx/AV_FW)!==f)continue;const j=ny*W+nx;if(op(j)&&lum(j)>lineL){near=true;break;}}
   if(!near)rm.push(i);}rm.forEach(i=>d[i*4+3]=0);}
  P.g.putImageData(P.d,0,0);return hairCleanCache[id]=P.c;}
-/* 기본 몸: 12/15 둥근 머리로 새로 그린 몸(baseR)을 씀. 받기 전에는 원래 몸. 코드로 모양을 바꾸지 않음 */
-function baseImg(k){return IMG['av_baseR'+k]||IMG['av_base'+k]||null;}
+/* 기본 몸: 처음 만든 몸 그대로 씀 (12/15 회장님 지시) */
+function baseImg(k){return IMG['av_base'+k]||null;}
 function squashHeads(c,K){const G=headGeo();if(!G)return c;const g=c.getContext('2d');let D;try{D=g.getImageData(0,0,c.width,c.height);}catch(e){return c;}
  const W=c.width,s=D.data,o=new Uint8ClampedArray(s);
  for(let f=0;f<8;f++){const F=G.fr[f],x1=f*AV_FW+AV_FW,piv=F.eR+3;
@@ -1639,8 +1639,6 @@ furnAdd('12433fb0-9426-4ac2-b7ea-f7dda707043c.png',{
 });
 packAv('46228402-3869-472e-83c7-8cabc6c9f22d.png',["top_varsity","top_denimjk","top_startee","top_blouse","top_flannel","top_fleece","top_raincoat","top_tux","top_polo","top_rainbow","top_basket","top_turtle","bot_cargo","bot_pleat","bot_black","bot_tutu","bot_dshorts","bot_slacks","bot_leggings","bot_soccer","shoe_hightop","shoe_rain","shoe_loafer","shoe_maryjane"]);
 packAv('54b178b1-d36e-4876-b997-535ec9742a3f.png',["shoe_runner","shoe_ballet","one_overall","one_police","one_doctor","one_pajama","one_ninja","one_princess","one_tiger","one_hanbokboy","face_round","face_mustache","face_blush","face_goggles","back_angel","back_devil","back_rocket","back_sword","back_bunnybag"]);
-/* 12/15 기본 몸을 둥근 머리로 새로 그림(피부 5가지). 머리·모자는 원래 그림 그대로 */
-packAv('b0c9e3d3-9cb4-4220-9797-95c55714177c.png',['baseR0','baseR1','baseR2','baseR3','baseR4']);
 delete AV_ITEMS.bot_black;/* 검은 바지는 그림이 깨져서 뺌 */
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
 let TAB='home';
