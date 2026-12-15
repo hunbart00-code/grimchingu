@@ -417,6 +417,18 @@ canvas.px{image-rendering:pixelated}
 .lg-form input::placeholder{color:#9aabba}
 .lg-go{height:48px;border-radius:12px;font-size:17px;margin-top:2px}
 .lg-out{align-self:center;background:none;border:0;color:var(--sub);font-size:12px;text-decoration:underline;cursor:pointer;padding:2px 6px}
+.adm-on{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;align-items:center}
+.on-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#e9f9ef;border:1px solid #bfe8cd;font-size:12px;color:#1e5b36;white-space:nowrap}
+.on-chip i,.adm-row .tm.live i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.2);display:inline-block;flex:none}
+.on-chip b{color:#7a8ea3;font-weight:600}
+.on-none{font-size:12px;color:var(--sub)}
+.adm-row .tm.live{color:#1e8a4a;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.nk-gate{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 4px 4px;text-align:center}
+.nk-t{font-family:var(--fh);font-size:22px;color:#14466a}
+.nk-gate input{width:100%;max-width:240px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font:600 18px var(--fb);text-align:center;outline:none}
+.nk-gate input:focus{border-color:#ff9a5a}
+.nk-err{min-height:18px;font-size:13px;color:#e0435a}
+.nk-ok{min-width:140px;padding:11px 0;font-size:16px;background:linear-gradient(135deg,#ff9a5a,#ff6f91);color:#fff;border:0;border-radius:12px}
 .adm-row .nk .lid{font-style:normal;color:var(--sub);font-size:11px;margin-left:5px}
 .lg-msg{min-height:18px;color:#e0473c;font-size:13px;white-space:nowrap}
 .lg-row{display:flex;gap:8px;justify-content:center}
@@ -1094,6 +1106,7 @@ body.gv-on{overflow:hidden}
 
     <section class="view hide" id="v-admin">
      <div class="shop-top"><b style="color:var(--org)">우리 반 관리</b><span class="wallet"><i class="pc"></i>∞</span></div>
+     <div class="sec"><div class="sec-h"><b>🟢 지금 접속</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
      <div class="sec"><div class="sec-h"><b>솔방울 보내기</b></div>
       <div class="adm-give">
        <div class="adm-amts" id="admAmts"><button class="btn" data-n="10"><i class="pc"></i>10</button><button class="btn" data-n="50"><i class="pc"></i>50</button><button class="btn on" data-n="100"><i class="pc"></i>100</button><button class="btn" data-n="300"><i class="pc"></i>300</button><button class="btn" data-n="500"><i class="pc"></i>500</button></div>
@@ -2170,7 +2183,18 @@ if(!(AV_ITEMS.bot_black&&AV_ITEMS.bot_black.A))delete AV_ITEMS.bot_black;/* 예�
 const BGS=[['sky','하늘','#a9dcf7'],['pink','벚꽃','#ffc6dc'],['mint','민트','#b5ead5'],['lav','라벤더','#d2c6fc'],['lemon','레몬','#ffea96'],['peach','복숭아','#ffcfb3'],['lime','연두','#cfeeae'],['lilac','구름','#d6dbea']];
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
 let TAB='home';
+/* 12/15 '19번'처럼 번호가 닉네임인 학생은 처음 들어올 때 닉네임 정하기(정할 때까지 안 닫힘) */
+function needNick(){return NET.on&&!NET.teacher&&NET.no!=null&&(!String(S.me.nick||'').trim()||/^\s*\d{1,2}\s*번?\s*$/.test(String(S.me.nick)));}
+function nickTaken(v){const P=NET.profs||{},k=v.replace(/\s/g,'').toLowerCase();for(const no in P){if(+no===NET.no||NET.hide[no])continue;const p=P[no];if(p&&String(p.nick||'').replace(/\s/g,'').toLowerCase()===k)return true;}return false;}
+function openNickGate(){if(!needNick()||$('#nkIn'))return;modalLock=true;
+ openModal('<div class="nk-gate"><b class="nk-t">닉네임을 설정하세요!</b><input id="nkIn" maxlength="8" autocomplete="off" spellcheck="false"><div class="nk-err" id="nkErr"></div><button class="btn nk-ok" id="nkOk">확인</button></div>');
+ const i=$('#nkIn'),go=()=>{const v=i.value.trim();let e='';
+  if(!v)e='닉네임을 써 주세요';else if(/^\d+\s*번?$/.test(v))e='번호 말고 닉네임으로 해 주세요';else if(/선생님|teacher/i.test(v))e='다른 닉네임으로 해 주세요';else if(nickTaken(v))e='친구가 쓰고 있는 닉네임이에요';
+  if(e){$('#nkErr').textContent=e;shake(i);return;}
+  SFX.click();S.me.nick=v;save();modalLock=false;closeModal();renderHeader();renderProfile();renderNews();renderGuest();netPushNow();toast(v+' 어서 와요!');};
+ $('#nkOk').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go();};setTimeout(()=>{try{i.focus();}catch(e){}},80);}
 function setTab(t){
+ if(typeof needNick==='function'&&needNick()&&!$('#nkIn'))setTimeout(openNickGate,0);
  const prevTab=TAB;TAB=t;document.body.dataset.tab=t;
  $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  ['home','news','gal','story','game','shop','avshop','admin'].forEach(k=>$('#v-'+k).classList.toggle('hide',k!==t));
@@ -2246,7 +2270,7 @@ function initHomeEvents(){
 /* ══════════ 선생님 관리 ══════════ */
 const ADM={sel:new Set(),n:100,sk:'no',sd:1};
 /* 관리 표: 번호·솔방울·접속 머리글을 누르면 정렬(한 번 더 누르면 반대로) */
-function admOrder(){const k=ADM.sk,d=ADM.sd,P=NET.profs||{};const val=n=>{const p=P[n];if(k==='ac')return p?(+p.acorn||0):-1;if(k==='tm')return p&&p.t?+p.t:0;return n;};
+function admOrder(){const k=ADM.sk,d=ADM.sd,P=NET.profs||{};const val=n=>{const p=P[n];if(k==='ac')return p?(+p.acorn||0):-1;if(k==='tm')return p?(p.on&&!NET.hide[n]?4e12+(+p.on||0):(p.t?+p.t:0)):0;return n;};
  return STUDENT_NOS.slice().sort((a,b)=>(val(a)-val(b))*d||a-b);}
 function admHead(){$$('.adm-head [data-sk]').forEach(s=>{const on=s.dataset.sk===ADM.sk;s.classList.toggle('on',on);s.dataset.ar=on?(ADM.sd>0?'▲':'▼'):'';});}
 function giftText(n,memo){return ('🌰'+(n>0?'+':'')+n+(memo?' '+memo:'')).slice(0,40);}
@@ -2255,7 +2279,7 @@ function renderAdmin(){
  if(!NET.teacher||NET.no==null)return;
  admHead();
  $('#admList').innerHTML=admOrder().map(n=>{const p=NET.profs[n]||null,hid=!!NET.hide[n],on=ADM.sel.has(n);
-  return '<div class="adm-row'+(hid?' hid':'')+(on?' on':'')+'" data-no="'+n+'"><span class="ck">'+(on?'☑':'☐')+'</span><b>'+n+'</b><span class="nk">'+(p?esc(String(p.nick||n+'번'))+(p.lid?'<i class="lid">'+esc(String(p.lid))+'</i>':''):'—')+'</span><span class="ac">'+(p?'<i class="pc"></i>'+(+p.acorn||0).toLocaleString():'')+'</span><span class="tm">'+(p&&p.t?ago(p.t):'')+'</span><span class="acts"><button class="btn" data-a="home"'+(p&&!hid?'':' disabled')+'>홈</button><button class="btn" data-a="hide">'+(hid?'보이기':'숨김')+'</button><button class="btn" data-a="pin">비번</button></span></div>';}).join('');
+  return '<div class="adm-row'+(hid?' hid':'')+(on?' on':'')+'" data-no="'+n+'"><span class="ck">'+(on?'☑':'☐')+'</span><b>'+n+'</b><span class="nk">'+(p?esc(String(p.nick||n+'번'))+(p.lid?'<i class="lid">'+esc(String(p.lid))+'</i>':''):'—')+'</span><span class="ac">'+(p?'<i class="pc"></i>'+(+p.acorn||0).toLocaleString():'')+'</span><span class="tm'+(p&&p.on&&!hid?' live':'')+'">'+(p&&p.on&&!hid?'<i></i>접속 중':(p&&p.t?ago(p.t):''))+'</span><span class="acts"><button class="btn" data-a="home"'+(p&&!hid?'':' disabled')+'>홈</button><button class="btn" data-a="hide">'+(hid?'보이기':'숨김')+'</button><button class="btn" data-a="pin">비번</button></span></div>';}).join('');
  const k=ADM.sel.size;$('#admCnt').textContent=k?k+'명 골랐어요':'';
  const sb=$('#admSend');sb.disabled=!k;sb.textContent=k?k+'명에게 보내기':'학생을 골라요';
  $('#admAll').textContent=k===STUDENT_NOS.length?'선택 풀기':'전체 선택';
@@ -2265,6 +2289,7 @@ function renderAdmin(){
  $('#admLog').innerHTML=log.length?log.slice(0,20).map(x=>{const m=String(x.t).match(GIFT_RE),n=parseInt(m[1],10),p=NET.profs[x.host];
   return '<li><span class="who">'+esc(x.host+'번'+(p&&p.nick&&p.nick!==x.host+'번'?' '+p.nick:''))+'</span><span class="tx"><i class="pc"></i>'+(n>0?'+':'')+n.toLocaleString()+(m[2]?' · '+esc(m[2]):'')+'</span><span class="tm">'+ago(x.time)+'</span></li>';}).join(''):'<li class="empty">아직 보낸 솔방울이 없어요</li>';
  renderMgAdmin();
+ if(typeof presRender==='function'){NET.presSig=presList().join(',');presRender();}
 }
 function initAdminEvents(){
  $$('.adm-head [data-sk]').forEach(h=>h.onclick=()=>{const k=h.dataset.sk;if(ADM.sk===k)ADM.sd=-ADM.sd;else{ADM.sk=k;ADM.sd=k==='no'?1:-1;}SFX.click();renderAdmin();});
@@ -2356,11 +2381,11 @@ function newsDot(){const d=$('#newsDot');if(!d)return;const on=!NET.teacher&&new
 function newsSeen(){const t=newsTop();if(!NET.teacher&&t>(+S.ns||0)){S.ns=t;save();netSchedule();}newsDot();}
 function newsWhen(t){const d=new Date(+t||0);return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function newsText(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>').replace(/\n/g,'<br>');}
-function newsReads(t){if(!NET.profs)return 0;let n=0;STUDENT_NOS.forEach(no=>{const p=NET.profs[no];if(p&&!NET.hide[no]&&(+p.ns||0)>=t)n++;});return n;}
+function newsReads(t){if(!NET.profs)return 0;let n=0;STUDENT_NOS.forEach(no=>{if(TEST_NOS.includes(no))return;const p=NET.profs[no];if(p&&!NET.hide[no]&&(+p.ns||0)>=t)n++;});return n;}
 function renderNews2(){const box=$('#newsList');if(!box)return;const T=NET.teacher&&NET.on;
  $('#newsForm').classList.toggle('hide',!T);
  const L=NEWS.list.slice().sort((a,b)=>(!!b.pin-!!a.pin)||((+b.t||0)-(+a.t||0)));
- const tot=STUDENT_NOS.filter(no=>NET.profs&&NET.profs[no]&&!NET.hide[no]).length;
+ const tot=STUDENT_NOS.filter(no=>!TEST_NOS.includes(no)&&NET.profs&&NET.profs[no]&&!NET.hide[no]).length;
  box.innerHTML=L.length?L.map(n=>'<article class="nw'+(n.pin?' pin':'')+'" data-id="'+esc(n.id)+'"><div class="nw-h">'+(n.pin?'<span class="nw-pin">📌 고정</span>':'')+'<time>'+newsWhen(n.t)+(n.e?' · 고침':'')+'</time>'+
   (T?'<span class="nw-rd">읽음 '+newsReads(+n.t||0)+'/'+tot+'</span>':'')+'</div><div class="nw-t">'+newsText(n.text)+'</div>'+
   (T?'<div class="nw-b"><button class="btn" data-na="pin">'+(n.pin?'📌 고정 풀기':'📌 고정')+'</button><button class="btn" data-na="edit">✏️ 고치기</button><button class="btn" data-na="del">🗑 지우기</button></div>':'')+'</article>').join('')
@@ -2558,7 +2583,8 @@ function setDraftSnap(on){
 /* 12/15 글·댓글 보상: 스토리 글은 하루 처음 한 번만 1000(여러 개 올려도 1000), 댓글은 하나에 50. 선생님은 없음 */
 function rwDay(){const d=dayKey();if(!S.rw||S.rw.day!==d)S.rw={day:d,post:0,cm:0};return S.rw;}
 function rewardPost(){if(NET.teacher)return;const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');}
-function rewardCm(){if(NET.teacher)return;const r=rwDay();r.cm=(r.cm||0)+1;addAcorn(50);toast('💬 댓글 솔방울 +50');}
+/* 댓글: 글 하나에 처음 단 댓글만 50(한 글에 10개 달아도 50) */
+function rewardCm(id){if(NET.teacher||!id)return;S.cmr=Array.isArray(S.cmr)?S.cmr:[];id=String(id);if(S.cmr.includes(id))return;S.cmr.push(id);if(S.cmr.length>300)S.cmr.splice(0,S.cmr.length-300);addAcorn(50);toast('💬 댓글 솔방울 +50');}
 function postStory(o){
  const s=Object.assign({id:'s'+now()+rnd(0,99),a:'me',time:now(),likes:0,liked:false,cm:[]},o);
  if(NET.on){netPostStory(o).then(rewardPost).catch(e=>{console.warn(e);toast('올리지 못했어요');});return s;}
@@ -2625,8 +2651,8 @@ function initStoryEvents(){
  feed.addEventListener('dblclick',e=>{const car=e.target.closest('.c-car');if(!car||e.target.closest('video'))return;const card=car.closest('.card'),s=S.stories.find(x=>x.id===card.dataset.id);if(!s)return;
   heartPop(car);if(!s.liked){toggleLike(s,true);const lb=card.querySelector('[data-act="like"]');if(lb){lb.classList.add('liked');lb.textContent='♥ 좋아요 '+(s.likes+1);}}});
  feed.onsubmit=e=>{e.preventDefault();const f=e.target,card=f.closest('.card'),s=S.stories.find(x=>x.id===card.dataset.id),i=f.querySelector('input'),v=i.value.trim();if(!v){shake(i);return;}
-  if(NET.on&&s.net){netComment(s.id,v).then(rewardCm).catch(()=>toast('댓글을 못 달았어요'));i.value='';SFX.plant();return;}
-  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();renderFeed();rewardCm();const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
+  if(NET.on&&s.net){netComment(s.id,v).then(()=>rewardCm(s.id)).catch(()=>toast('댓글을 못 달았어요'));i.value='';SFX.plant();return;}
+  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();renderFeed();rewardCm(s.id);const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
 }
 
 /* 펌 가능 / 불펌 (사진·영상을 붙였을 때만 보임, 기본 불펌) */
@@ -2769,7 +2795,8 @@ function fixDuration(v){v.addEventListener('loadedmetadata',()=>{if(v.duration!=
 /* ══════════ 서버 (그림친구 Firebase · dw 칸) ══════════ */
 const FB_CONFIG={apiKey:'AIzaSyCBSp0Ace88oigeyD9E0wTjD-j3KJLP9e8',authDomain:'grimchingu.firebaseapp.com',databaseURL:'https://grimchingu-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'grimchingu',appId:'1:847168626843:web:f3e7ca9eedf011f95ba63e'};
 const CLASS_ID='c52';
-const STUDENT_NOS=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const STUDENT_NOS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21];
+const TEST_NOS=[21];   /* 12/15 21번: 선생님이 학생 화면을 확인하는 계정(랭커·읽음 수에서 뺌) */
 const TEACHER_NO=99;   /* 선생님 홈피 번호(번호판에는 안 보임) */
 const NET={lid:null,on:false,ready:false,db:null,uid:null,no:null,teacher:false,profs:{},story:{},like:{},cm:{},gb:{},hide:{},pushT:0,lastSave:'',lastProf:'',fails:0,lockUntil:0};
 const ONLINE=/^https?:$/.test(location.protocol)&&!/[?&]local\b/.test(location.search);
@@ -2906,6 +2933,7 @@ function initLoginEvents(){
  $('#logoutBtn').onclick=async()=>{if(!await askBox('로그아웃할까요?','로그아웃'))return;
   try{await netPushNow();}catch(e){}
   S.gk=null;try{saveNow();}catch(e){}
+  try{if(NET.no!=null&&!NET.teacher){const r=dref('prof/'+NET.no+'/on');r.onDisconnect().cancel();await r.remove();}}catch(e){}
   try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
   try{if(NET.teacher)await gref('tch/'+NET.uid).remove();}catch(e){}
   try{localStorage.removeItem(SESS_KEY);localStorage.removeItem('mate.tmode');}catch(e){}
@@ -2929,8 +2957,8 @@ function clearFakeWorld(){for(const k in FRIENDS)delete FRIENDS[k];S.stories=[];
 async function afterLogin(no,isT){
  NET.no=no;NET.on=true;NET.teacher=!!isT;if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=null;try{sv=(await dref('save/'+no).get()).val();}catch(e){}
- const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;
- if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
+ const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;
+ if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
  else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;S.gift={};
   if(isT)S.me.nick='선생님';else{try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}}
  S.gift=S.gift&&typeof S.gift==='object'?S.gift:{};
@@ -2940,6 +2968,7 @@ async function afterLogin(no,isT){
  if(!isT&&!NET.lid){try{NET.lid=(await dref('prof/'+no+'/lid').get()).val()||null;}catch(e){}}
  $('#logoutBtn').classList.remove('hide');
  hideLogin();netSubscribe();netPushNow();VIEW='me';renderAllHome();renderWallet();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
+ if(!isT)setTimeout(openNickGate,400);
 }
 /* 선생님 홈피: 선생님 비밀번호로 TEACHER_NO 번 홈피를 엶(도토리 무제한, 학생 관리) */
 async function teacherAccount(pin){
@@ -2950,10 +2979,22 @@ async function teacherAccount(pin){
    catch(e3){console.warn('선생님 홈피',e3);await afterTeacher();toast('선생님 홈피를 열지 못했어요');return;}}}
  await afterLogin(no,true);
 }
+/* 12/15 실시간 접속: 학생 화면이 열려 있는 동안 prof/번호/on, 화면을 내리거나 끊기면 지움 → 선생님 관리 탭에 표시 */
+function presInit(){if(NET.teacher||NET.no==null||NET.presInit)return;NET.presInit=1;
+ const up=()=>{if(!NET.on||NET.teacher||NET.no==null)return;const r=dref('prof/'+NET.no+'/on'),vis=document.visibilityState==='visible';NET.presOn=vis;
+  try{if(vis){r.onDisconnect().remove();r.set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{});}else r.remove().catch(()=>{});}catch(e){}};
+ try{NET.db.ref('.info/connected').on('value',s=>{if(s.val())up();});}catch(e){}
+ document.addEventListener('visibilitychange',up);}
+function presList(){const P=NET.profs||{};return STUDENT_NOS.filter(n=>{const p=P[n];return p&&p.on&&!NET.hide[n];});}
+function presRender(){const b=$('#admOn');if(!b)return;const L=presList(),sig=L.join(',');
+ if(sig!==NET.presSig){NET.presSig=sig;if(typeof TAB!=='undefined'&&TAB==='admin')renderAdmin();}
+ const P=NET.profs||{};$('#admOnN').textContent=L.length+'명';
+ b.innerHTML=L.length?L.map(n=>'<span class="on-chip"><i></i><b>'+n+'</b>'+esc(String((P[n]&&P[n].nick)||n+'번'))+'</span>').join(''):'<span class="on-none">지금 접속한 친구가 없어요</span>';}
 async function afterTeacher(){NET.teacher=true;NET.on=true;clearFakeWorld();hideLogin();netSubscribe();renderAllHome();setTab('story');toast('선생님 화면');}
 function netSubscribe(){
  gref('hide').on('value',s=>{NET.hide=s.val()||{};syncFriends();});
- dref('prof').on('value',s=>{const v=s.val()||{},sig=profSig(v);NET.profs=v;{const m=NET.no!=null&&!NET.teacher&&v[NET.no];if(m&&m.lid&&ID_RE.test(String(m.lid)))NET.lid=String(m.lid);}if(sig!==NET.profSig){NET.profSig=sig;syncFriends();}else mpSync();});
+ dref('prof').on('value',s=>{const v=s.val()||{},sig=profSig(v);NET.profs=v;{const m=NET.no!=null&&!NET.teacher&&v[NET.no];if(m&&m.lid&&ID_RE.test(String(m.lid)))NET.lid=String(m.lid);}if(sig!==NET.profSig){NET.profSig=sig;syncFriends();}else mpSync();if(NET.teacher)presRender();});
+ presInit();
  try{NET.db.ref('.info/serverTimeOffset').on('value',s=>{NET.off=+s.val()||0;});}catch(e){}
  dref('story').orderByChild('t').limitToLast(80).on('value',s=>{NET.story=s.val()||{};syncStories();});
  if(typeof newsSub==='function')newsSub();
@@ -2962,7 +3003,7 @@ function netSubscribe(){
  dref('gb').on('value',s=>{NET.gb=s.val()||{};syncGuest();});
 }
 /* 친구 방·레이드 진행만 바뀐 경우에는 홈 화면을 다시 그리지 않음 */
-function profSig(v){const o={};for(const k in v){const p=v[k];if(p&&typeof p==='object'){const q=Object.assign({},p);['mp','t','rdd','mgg','mgs','mgday','mgc','lid'].forEach(f=>delete q[f]);o[k]=q;}else o[k]=p;}return JSON.stringify(o);}
+function profSig(v){const o={};for(const k in v){const p=v[k];if(p&&typeof p==='object'){const q=Object.assign({},p);['mp','t','rdd','mgg','mgs','mgday','mgc','lid','on','ns'].forEach(f=>delete q[f]);o[k]=q;}else o[k]=p;}return JSON.stringify(o);}
 function syncFriends(){
  const seen=new Set();
  for(const no in NET.profs){if(String(no)===myNo())continue;const p=NET.profs[no];if(!p||NET.hide[no])continue;const k=nid(no);seen.add(k);
@@ -3010,7 +3051,7 @@ async function claimGifts(){
  }finally{giftBusy=false;}
 }
 /* ── 올리기 ── */
-function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
+function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
 function netProf(){const o={nick:String(S.me.nick).slice(0,12),intro:String(S.me.intro||'').slice(0,40),mood:S.me.mood,bg:String(S.me.bg||'sky').slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed,say:S.room.say||null,sayT:+S.room.sayT||0,bub:S.room.bub||'b1'},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,bgmT:(TRACKS[S.bgm]||TRACKS[0]).id,acorn:S.acorn,cert:hasCert()?1:0,today:S.visits.today,total:S.visits.total,t:Date.now()};
  if(NET.lid&&!NET.teacher)o.lid=NET.lid;
@@ -3023,7 +3064,8 @@ function netSchedule(){if(!NET.on||NET.no==null)return;clearTimeout(NET.pushT);N
 async function netPushNow(){
  if(!NET.on||NET.no==null)return;
  try{const b=netSaveBody();if(b!==NET.lastSave){await dref('save/'+NET.no).set(b);NET.lastSave=b;}
-  const p=netProf(),ps=JSON.stringify(Object.assign({},p,{t:0,mp:0}));if(ps!==NET.lastProf){await dref('prof/'+NET.no).set(p);NET.lastProf=ps;}}
+  const p=netProf(),ps=JSON.stringify(Object.assign({},p,{t:0,mp:0}));if(ps!==NET.lastProf){await dref('prof/'+NET.no).set(p);NET.lastProf=ps;
+   if(NET.presOn&&!NET.teacher)dref('prof/'+NET.no+'/on').set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{});}}
  catch(e){console.warn('저장 안 됨',e);if(denied(e)){toast('다시 로그인해요');NET.on=false;showLogin();}}
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')netPushNow();});
@@ -4362,7 +4404,7 @@ const RK_FORGE='https://script.google.com/macros/s/AKfycbwWGXLa0yZ6nY-bSfXEfKRCd
 const RK_ERA=['','고조선','삼국','통일신라','고려','조선 전기','조선 후기','근현대','현대','우주','외계'];
 const RK_KEY='mate.rk5',RK={busy:false,data:null,at:0};
 const rkCls=()=>{const m=/^c(\d)(\d+)$/.exec(CLASS_ID);return m?{g:+m[1],c:+m[2]}:{g:5,c:2};};
-const rkStu=no=>STUDENT_NOS.includes(+no)&&!(NET.hide&&NET.hide[no]);
+const rkStu=no=>STUDENT_NOS.includes(+no)&&!TEST_NOS.includes(+no)&&!(NET.hide&&NET.hide[no]);
 const rkNick=no=>{const p=NET.profs&&NET.profs[no];if(String(no)===myNo())return S.me.nick;return p&&p.nick?String(p.nick):no+'번';};
 const rkFmt=n=>(+n||0).toLocaleString();
 const rkTime=s=>{s=Math.round(+s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
@@ -4692,7 +4734,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797340981';let VERN=0;
+const BUILD_VER='1797341786';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
