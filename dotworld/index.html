@@ -1113,6 +1113,13 @@ function headA(id,dye,skin){
  g.putImageData(d,0,0);return headCache[key]=c;
 }
 function avA(){return !!IMG.av_baseA0;}
+/* 모자를 쓰면 모자 위로 솟은 머리카락을 지움(모자가 있는 줄만) */
+const hatClipCache={};
+function clipHatA(hairIm,hatIm){const key=(hairIm.__k||(hairIm.__k=Math.random().toString(36).slice(2)))+'|'+(hatIm.__k||(hatIm.__k=Math.random().toString(36).slice(2)));if(hatClipCache[key])return hatClipCache[key];
+ const W=hairIm.width,H=hairIm.height,c=cv(W,H),g=c.getContext('2d');g.drawImage(hairIm,0,0);const t=cv(W,H),tg=t.getContext('2d');tg.drawImage(hatIm,0,0);
+ let d,hd;try{d=g.getImageData(0,0,W,H);hd=tg.getImageData(0,0,W,H).data;}catch(e){return hairIm;}const p=d.data;
+ for(let x=0;x<W;x++){let top=-1;for(let y=0;y<H;y++)if(hd[(y*W+x)*4+3]>128){top=y;break;}if(top<0)continue;for(let y=0;y<top;y++)p[(y*W+x)*4+3]=0;}
+ g.putImageData(d,0,0);return hatClipCache[key]=c;}
 function hairA(id){if(HAIR_A[id])return id;const it=AV_ITEMS[id];const fem=(it&&it.g==='f')||/pig|pony|twin|bun|braid|long|bob|wave|hime|tail|ribbon|girl|sidepony|ringlet|half/.test(String(id||''));return fem?'hair_long':'hair_short';}
 function defLook(girl){return {skin:0,hair:girl?'hair_pig':'hair_short',dye:'brown',hat:null,top:null,bot:null,one:null,shoe:'shoe_white',face:null,back:null};}
 function lookKey(L){return AV_SLOTS.map(s=>L[s.k]==null?'-':L[s.k]).join('|');}
@@ -1260,11 +1267,11 @@ function avatarSheet(L){
  const hatIt=L.hat&&AV_ITEMS[L.hat];
  for(const s of AV_ORDER){
   let im=null;
-  if(avA()&&s!=='base'&&s!=='hair')continue;
+  if(avA()&&s!=='base'&&s!=='hair'){const id=((s==='top'||s==='bot')&&L.one)?null:L[s],it=id&&AV_ITEMS[id];if(!it||!it.A)continue;im=headA(id,null,L.skin||0);if(im)g.drawImage(im,0,0);continue;}
   if(s==='base')im=baseImg(L.skin||0);
   else if(s==='top'||s==='bot'){if(L.one)continue;im=L[s]&&IMG['av_'+L[s]];}
   else if(s==='hair'){const clipH=x=>{if(x&&hatIt&&hatIt.clip&&IMG['av_'+L.hat])return clipUnderHat(x instanceof HTMLCanvasElement?x:(()=>{const t=cv(x.width,x.height);t.getContext('2d').drawImage(x,0,0);return t;})(),IMG['av_'+L.hat]);return x;};
-   if(avA()){im=headA(hairA(L.hair),L.dye,L.skin||0);}
+   if(avA()){im=headA(hairA(L.hair),L.dye,L.skin||0);const ht=L.hat&&AV_ITEMS[L.hat];if(im&&ht&&ht.A&&ht.clip&&IMG['av_'+L.hat])im=clipHatA(im,IMG['av_'+L.hat]);}
    else{if(scalpImg()){const sc=clipH(dyedHair('_scalp',L.dye));if(sc)g.drawImage(sc,0,0);}im=clipH(dyedHair(L.hair,L.dye));}}
   else if(s==='hat'){im=L.hat&&IMG['av_'+L.hat];if(im&&hatIt&&!hatIt.clip)im=hatLifted(L.hat,L.hair);}
   else im=L[s]&&IMG['av_'+L[s]];
@@ -1353,6 +1360,7 @@ function packRefresh(){
  delete IMG.av__scalp;
  for(const k in dyeCache)delete dyeCache[k];
  for(const k in headCache)delete headCache[k];
+ for(const k in hatClipCache)delete hatClipCache[k];
  for(const k in hairFillCache)delete hairFillCache[k];
  for(const k in hatLiftCache)delete hatLiftCache[k];
  if(typeof hairCleanCache!=='undefined')for(const k in hairCleanCache)delete hairCleanCache[k];
@@ -1710,7 +1718,12 @@ packAv('46228402-3869-472e-83c7-8cabc6c9f22d.png',["top_varsity","top_denimjk","
 packAv('54b178b1-d36e-4876-b997-535ec9742a3f.png',["shoe_runner","shoe_ballet","one_overall","one_police","one_doctor","one_pajama","one_ninja","one_princess","one_tiger","one_hanbokboy","face_round","face_mustache","face_blush","face_goggles","back_angel","back_devil","back_rocket","back_sword","back_bunnybag"]);
 /* 12/15 싸이월드 미니미풍 새 캐릭터(시안 A): 몸 피부 5가지 + 머리 16종 (앞의 같은 이름 그림을 덮어씀) */
 packAv('95a03e2c-e787-4373-8280-92db33950cd8.png',['baseA0','baseA1','baseA2','baseA3','baseA4','hair_short','hair_long','hair_twintail','hair_curly']);
-for(const id in HAIR_A)AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:'hair',n:HAIR_A[id][0],g:HAIR_A[id][1],p:HAIR_A[id][2]});
+/* 12/15 오후: 시안 몸용 머리 12·상의 10·하의 6·한벌옷 4·신발 4·모자 8·얼굴 4·등 4 (바탕 몸에서 그 부분만 고쳐 그린 뒤 떼어 냄) */
+packAv('0aa3a8cb-83ec-491f-a6e0-1ff15ae489bf.png',["hair_twoblock", "hair_buzz", "hair_dandy", "hair_spiky", "hair_bowl", "hair_slick", "hair_bob", "hair_pony", "hair_bun", "hair_braid", "hair_wave", "hair_hime", "top_hoodie", "top_stripe", "top_varsity", "top_denimjk", "top_puffer", "top_soccer", "top_polo", "top_xmas", "top_blouse", "top_vest", "bot_jeans", "bot_jogger", "bot_black", "bot_cargo", "bot_pleat", "bot_tutu", "one_overall", "one_tkd", "one_santa", "one_dress", "shoe_red", "shoe_rain", "shoe_loafer", "shoe_hightop", "hat_cap", "hat_beanie", "hat_crown", "hat_bunny", "hat_santa", "hat_party", "hat_headphone", "hat_flower", "face_glasses", "face_sun", "face_mask", "face_star", "back_bag", "back_wings", "back_cape", "back_butterfly"]);
+const AV_A_LIST=[['hair_twoblock','hair','투블럭',100,'m',0],['hair_buzz','hair','스포츠 머리',60,'m',0],['hair_dandy','hair','댄디 가르마',100,'m',0],['hair_spiky','hair','삐죽 머리',120,'m',0],['hair_bowl','hair','바가지 머리',80,'m',0],['hair_slick','hair','올백',120,'m',0],['hair_bob','hair','단발',80,'f',0],['hair_pony','hair','포니테일',120,'f',0],['hair_bun','hair','똥머리',120,'f',0],['hair_braid','hair','땋은 머리',150,'f',0],['hair_wave','hair','웨이브',150,'f',0],['hair_hime','hair','히메컷',150,'f',0],['top_hoodie','top','노랑 후드티',150,'',0],['top_stripe','top','줄무늬 티',100,'',0],['top_varsity','top','야구 점퍼',200,'',0],['top_denimjk','top','청재킷',180,'',0],['top_puffer','top','패딩 점퍼',220,'',0],['top_soccer','top','축구 유니폼',150,'',0],['top_polo','top','카라 티',100,'',0],['top_xmas','top','크리스마스 스웨터',200,'',0],['top_blouse','top','분홍 블라우스',150,'',0],['top_vest','top','조끼',120,'',0],['bot_jeans','bot','청바지',120,'',0],['bot_jogger','bot','조거 팬츠',100,'',0],['bot_black','bot','검정 바지',100,'',0],['bot_cargo','bot','카고 반바지',100,'',0],['bot_pleat','bot','체크 치마',150,'',0],['bot_tutu','bot','튀튀 치마',150,'',0],['one_overall','one','멜빵바지',200,'',0],['one_tkd','one','태권도 도복',200,'',0],['one_santa','one','산타 옷',250,'',0],['one_dress','one','노랑 원피스',220,'',0],['shoe_red','shoe','빨간 운동화',80,'',0],['shoe_rain','shoe','노랑 장화',100,'',0],['shoe_loafer','shoe','검정 구두',100,'',0],['shoe_hightop','shoe','하이탑',120,'',0],['hat_cap','hat','빨간 야구모자',120,'',1],['hat_beanie','hat','털모자',120,'',1],['hat_crown','hat','왕관',300,'',0],['hat_bunny','hat','토끼 머리띠',150,'',0],['hat_santa','hat','산타 모자',150,'',1],['hat_party','hat','파티 고깔',100,'',0],['hat_headphone','hat','헤드폰',180,'',0],['hat_flower','hat','꽃 핀',80,'',0],['face_glasses','face','동그란 안경',100,'',0],['face_sun','face','선글라스',150,'',0],['face_mask','face','마스크',60,'',0],['face_star','face','별 스티커',60,'',0],['back_bag','back','파랑 책가방',120,'',0],['back_wings','back','천사 날개',300,'',0],['back_cape','back','영웅 망토',250,'',0],['back_butterfly','back','나비 날개',250,'',0]];
+AV_A_LIST.forEach(([id,sl,n,p,g])=>{if(sl==='hair')HAIR_A[id]=[n,g,p];});
+for(const id in HAIR_A)AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:'hair',n:HAIR_A[id][0],g:HAIR_A[id][1],p:HAIR_A[id][2],A:1});
+AV_A_LIST.forEach(([id,sl,n,p,g,clip])=>{if(sl==='hair')return;AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:sl,n,p,A:1,clip:clip,pk:1});});
 delete AV_ITEMS.bot_black;/* 검은 바지는 그림이 깨져서 뺌 */
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
 let TAB='home';
@@ -3364,7 +3377,7 @@ function avPrice(id){if(id.startsWith('skin:'))return 0;if(id.startsWith('dye:')
 function avName(id){if(id.startsWith('skin:'))return AV_SKINS[+id.slice(5)];if(id.startsWith('dye:'))return AV_DYES[id.slice(4)].n+' 염색';return AV_ITEMS[id].n;}
 function avCatIds(cat){
  if(cat==='dye')return Object.keys(AV_DYES).map(k=>'dye:'+k);
- if(cat==='hair'&&avA())return Object.keys(HAIR_A).filter(id=>AV_ITEMS[id]&&(AVS.g==='all'||HAIR_A[id][1]===AVS.g));
+ if(avA()&&cat!=='skin')return Object.keys(AV_ITEMS).filter(id=>{const it=AV_ITEMS[id];return it.A&&it.s===cat&&IMG['av_'+id]&&(cat!=='hair'||AVS.g==='all'||it.g===AVS.g);});
  if(cat==='skin')return AV_SKINS.map((_,i)=>'skin:'+i);
  return Object.keys(AV_ITEMS).filter(id=>{const it=AV_ITEMS[id];if(it.s!==cat)return false;if(it.pk&&!avReady(id)&&!avOwned(id))return false;
   if(cat==='hair'&&AVS.g!=='all'&&it.g&&it.g!==AVS.g)return false;return true;});
@@ -3383,8 +3396,7 @@ function avPick(id){
 function renderAvShop(){
  if(!AVS.draft)AVS.draft=Object.assign({},S.me.look);
  renderWallet();
- if(avA()&&!['hair','dye','skin'].includes(AVS.cat))AVS.cat='hair';
- $('#avCats').innerHTML=AV_SLOTS.filter(x=>!avA()||['hair','dye','skin'].includes(x.k)).map(s=>'<button class="chip'+(AVS.cat===s.k?' on':'')+'" data-cat="'+s.k+'">'+s.n+'</button>').join('');
+ $('#avCats').innerHTML=AV_SLOTS.filter(x=>!avA()||x.k==='dye'||x.k==='skin'||Object.values(AV_ITEMS).some(it=>it.A&&it.s===x.k)).map(s=>'<button class="chip'+(AVS.cat===s.k?' on':'')+'" data-cat="'+s.k+'">'+s.n+'</button>').join('');
  $('#avPose').innerHTML=Object.keys(AV_POSES).map(k=>'<button class="chip'+(AVS.pose===k?' on':'')+'" data-pose="'+k+'">'+AV_POSES[k].n+'</button>').join('');
  const sub=$('#avSub');sub.classList.toggle('hide',AVS.cat!=='hair');
  sub.innerHTML=[['all','전체'],['m','남자 머리'],['f','여자 머리']].map(([k,n])=>'<button class="chip'+(AVS.g===k?' on':'')+'" data-g="'+k+'">'+n+'</button>').join('');
