@@ -962,7 +962,8 @@ const avCacheSheet={};
 let headGeoC=null;
 function pxData(im){const c=cv(AV_FW*8,AV_FH),g=c.getContext('2d');g.drawImage(im,0,0);try{return {c,g,d:g.getImageData(0,0,c.width,c.height)};}catch(e){return null;}}
 /* 기본 몸 뒤통수를 둥글게 줄임(머리카락보다 크게 튀어나와 맨머리가 보이던 것) → 그다음 머리 위치 계산 */
-const HEAD_TRIM=4;
+const HEAD_TRIM=0;/* 깎기 대신 아래 squashHeads 로 뒤통수를 줄임 */
+const HEAD_SQ=0.6;
 function baseScan(d,W,H){
  const A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>128;
  const head=new Uint8Array(W*H),edge=new Uint8Array(W*H),fr=[];
@@ -998,7 +999,7 @@ function trimBase(im,fr,head){
 function headGeo(){
  if(headGeoC)return headGeoC;const im=IMG.av_base0;if(!im)return null;let P=pxData(im);if(!P)return null;
  const W=AV_FW*8,H=AV_FH,S0=baseScan(P.d.data,W,H);
- for(let s=0;s<AV_SKINS.length;s++)if(IMG['av_base'+s])IMG['av_base'+s]=trimBase(IMG['av_base'+s],S0.fr,S0.head);
+ if(HEAD_TRIM>0)for(let s=0;s<AV_SKINS.length;s++)if(IMG['av_base'+s])IMG['av_base'+s]=trimBase(IMG['av_base'+s],S0.fr,S0.head);
  P=pxData(IMG.av_base0);const S1=baseScan(P.d.data,W,H),{head,edge}=S1,fr=S0.fr,mask=new Uint8Array(W*H);
  for(let f=0;f<8;f++){const F=fr[f];for(let y=0;y<H;y++)for(let x=f*AV_FW;x<(f+1)*AV_FW;x++)if(head[y*W+x]&&((y<=F.eT-9&&x>=F.eR-8)||(x>=F.eR+3&&y<=F.eT-6)))mask[y*W+x]=1;}
  for(const k in avCacheSheet)delete avCacheSheet[k];for(const k in avCache)delete avCache[k];
@@ -1084,8 +1085,19 @@ function avatarSheet(L){
   else im=L[s]&&IMG['av_'+L[s]];
   if(im)g.drawImage(im,0,0);
  }
+ squashHeads(c,HEAD_SQ);
  return avCacheSheet[key]=c;
 }
+/* 뒤통수 줄이기: 눈 뒤쪽부터 머리 윗부분을 가로로 눌러 둥글게(몸·머리카락·모자를 함께 눌러서 어긋나지 않음) */
+function squashHeads(c,K){const G=headGeo();if(!G)return c;const g=c.getContext('2d');let D;try{D=g.getImageData(0,0,c.width,c.height);}catch(e){return c;}
+ const W=c.width,s=D.data,o=new Uint8ClampedArray(s);
+ for(let f=0;f<8;f++){const F=G.fr[f],x1=f*AV_FW+AV_FW,piv=F.eR+3;
+  for(let y=F.top;y<F.neck;y++){const t=Math.max(0,Math.min(1,(F.eT+6-y)/8)),k=1-(1-K)*t;if(k>=0.999)continue;
+   for(let x=piv+1;x<x1;x++){const sx=Math.round(piv+(x-piv)/k),i=(y*W+x)*4;if(sx>=x1){o[i+3]=0;continue;}const j=(y*W+sx)*4;o[i]=s[j];o[i+1]=s[j+1];o[i+2]=s[j+2];o[i+3]=s[j+3];}
+   let last=-1;for(let x=x1-1;x>piv;x--)if(o[(y*W+x)*4+3]>128){last=x;break;}
+   let se=-1;for(let x=x1-1;x>piv;x--)if(s[(y*W+x)*4+3]>128){se=x;break;}
+   if(last>piv&&se>0){const j=(y*W+se)*4,i=(y*W+last)*4;o[i]=s[j];o[i+1]=s[j+1];o[i+2]=s[j+2];}}}
+ D.data.set(o);g.putImageData(D,0,0);return c;}
 function drawAvatar(g,L,fr,x,y,flip=false,sc=1){
  const sh=avatarSheet(L),i=typeof fr==='number'?fr:(CH_FR[fr]||0);
  const dx=Math.round(x-AV_AX*sc),dy=Math.round(y-AV_AY*sc);
