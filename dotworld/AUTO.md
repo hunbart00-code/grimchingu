@@ -1,74 +1,64 @@
-# 도트월드 정기 아이템 추가 (3시간마다)
+# 도트월드 정기 아이템 추가 (3시간마다) — 12/15 15시 개정판
 
-학급 미니홈피 도트월드(https://hunbart00-code.github.io/grimchingu/dotworld/)에 코디·가구·펫·벽지를 계속 늘린다.
+학급 미니홈피 도트월드(https://hunbart00-code.github.io/grimchingu/dotworld/)에 머리·옷·장식·펫을 계속 늘린다.
 앱 본체(index.html)는 건드리지 않는다. 새 아이템은 **`dotworld/packs.js` 끝에 덧붙이기만** 한다.
 그림 묶음은 힉스필드 저장소(d2ol7oe51mr4n9.cloudfront.net)에 올리고, 앱이 받아서 씀.
+캐릭터는 12/15부터 **'시안 몸'**이다. 머리·옷·장식은 반드시 아래 1) 방식으로만 만든다(예전 자홍 밑그림 방식은 쓰지 않음 — 시안 몸에 안 보임).
 
 ## 한 번 실행할 때
-- 그림은 **최대 24장**(옷 16 + 가구·펫 4~8). 힉스필드 잔액(`balance`)이 **150 크레딧 미만이면 아무것도 만들지 말고 끝낸다.**
-- 이미 있는 id는 다시 만들지 않는다: `grep -o "'[a-z]*_[a-z0-9]*'" dotworld/index.html dotworld/packs.js` 와 아래 목록으로 확인.
-- 남자 아이 것(머리·옷)이 여자 것보다 적지 않게 한다. 머리는 매번 4개 이상(남 2 이상).
-- 학생 실명·폭력·무서운 것 금지. 이름은 초5가 바로 알아듣는 한국어.
+- 힉스필드 `balance` 가 **40 크레딧 미만이면 아무것도 만들지 말고** AUTO_LOG.md 에 "크레딧 부족으로 건너뜀" 한 줄만 쓰고 끝낸다.
+- 한 번에 **머리·옷·장식 12개**(머리 남 2 이상·여 2 이상, 나머지는 상의·하의·한벌옷·신발·모자·얼굴·등을 고루) + **펫 2마리**. 약 10~14 크레딧.
+- 이미 있는 id는 다시 만들지 않는다: `grep -o "avAddA(.*" dotworld/packs.js` 와 index.html 의 `AV_A_LIST` 에 있는 id는 건너뜀. 펫은 packs.js 의 furnAdd 에 있는 id를 건너뜀.
+- **예전 몸 아이템 id(아래 '다시 그릴 예전 아이템')를 먼저 쓴다** — 같은 id로 만들면 이미 산 학생에게 새 그림이 보인다.
+- 만들지 말 것: 검정·아주 어두운 옷(테두리로 보고 지워짐, 어두운 색은 navy·charcoal grey), 베이지·살구색 옷·신발(맨살처럼 보여서 털 부츠를 뺐음), 머리 옆이 맨살로 보이는 머리(모히칸·삭발 — 대머리처럼 보여서 뺐음), 학생 실명·폭력·무서운 것. 이름은 초5가 바로 알아듣는 한국어.
 
-## 준비 (힉스필드 샌드박스)
-`sandbox_exec` 로 아래 파일이 다 있는지 본다(하나라도 없으면 아래 명령으로 받는다):
-`~/dw/tools/{layer.py,pack.py,proc_furn.py,proc_pet.py,mkguide.py}`, `~/dw/av/base.png`
+## 1) 머리·옷·장식 (시안 몸 그림을 고쳐 그리고 바뀐 칸만 떼어 냄)
+준비(힉스필드 `sandbox_exec`):
 ```
-mkdir -p ~/dw/tools ~/dw/av ~/dw/g2/out ~/dw/pet/raw && cd ~/dw/tools && for f in layer.py pack.py proc_furn.py proc_pet.py mkguide.py; do curl -sO https://raw.githubusercontent.com/hunbart00-code/grimchingu/main/dotworld/tools/$f; done
-curl -s -o ~/dw/av/base.png https://d2ol7oe51mr4n9.cloudfront.net/user_3MUXWuWpoPPYaAbRruXyoLZttgQ/edf5c7a0-6d5e-44b4-a418-ec6f887b2623.png
+mkdir -p ~/dw && cd ~/dw && [ -f kitA/mkreq.py ] || (curl -sf -o kitA.tar.gz https://d2ol7oe51mr4n9.cloudfront.net/user_3MUXWuWpoPPYaAbRruXyoLZttgQ/71082e66-0528-447d-9af5-283c454f2d26.gz && tar xzf kitA.tar.gz)
+rm -rf ~/dw/run && cp -r ~/dw/kitA ~/dw/run && mkdir -p ~/dw/run/it
 ```
+1. `~/dw/run/spec.json` 을 쓴다: `[[id, 칸, 이름, 기본가격, 'm'|'f'|'', clip(0/1), 영어 설명], ...]`
+   - 칸: hair, top, bot, one, shoe, hat, face, back. id 앞부분은 칸과 같게(hair_…, top_…).
+   - 영어 설명 예: hair `a neat side-parted dandy haircut with smooth bangs swept to one side` (색은 말하지 않음 — 앱이 염색함, 여자 머리는 `..., with bangs`), top `a yellow hoodie with a hood behind the neck and long sleeves`, bot `long blue jeans down to the shoes`, one `blue denim overalls with straps over a yellow shirt`, shoe `red sneakers with white soles`, hat `a red baseball cap on the head with the brim facing forward`, face `round glasses on the eyes`, back `small white angel wings behind the back, visible on both sides of the body`.
+   - 머리를 덮는 모자(야구모자·털모자·베레모처럼 머리 위를 감싸는 것)는 clip 1, 머리띠·왕관·핀은 0.
+2. `cd ~/dw/run && python3 mkreq.py spec.json` → `generate_image_batch` 에 `requests: {"ref":"sandbox:~/dw/run/req0.json#/requests"}` (12개 넘으면 req1.json 도) → `jobs_wait`.
+3. 결과를 index 그대로 `~/dw/run/it/r<index>.png` 로 받는다(`curl -sf -o it/r0.png '<result_url>'` …).
+4. `python3 layers.py > layers.log` (90초 넘을 수 있으니 `background:true` 로 돌리고 기다림) → `python3 pack2.py` → `python3 prev.py` → `p1.jpg`, `p2.jpg` 를 `image_paths` 로 **눈으로 확인**.
+   - 이상한 것(깨짐, 맨살처럼 보임, 몸 전체를 덮음, 거의 안 보임, 대머리처럼 보임)은 `python3 drop.py id1 id2` 로 빼고 `python3 pack2.py` 다시.
+5. 올리기: `media_upload`(filename `dw_avA_<월일시>.png`) → **같은 sandbox 명령에서** `curl -s -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: image/png" -H "If-None-Match: *" --data-binary @pack.png '<upload_url>'` → 200 이면 `media_confirm`(type image).
+6. packs.js 에 붙일 글: `python3 snippet.py <media_id> "2026-12-XX HH시 추가 (정기)"` 출력을 그대로 packs.js 끝에 붙인다.
 
-## 1) 옷·머리·모자 (층 그림)
-- 12/15부터 기본 몸 밑그림은 **뒤통수가 작은 둥근 머리**(media `edf5c7a0-…`)다. 예전 밑그림(e680ac02)은 쓰지 않는다. `~/dw/av/base.png` 도 새 밑그림이다.
-- 참고 그림 media id: `edf5c7a0-6d5e-44b4-a418-ec6f887b2623` (role `image_references`), model `auto`, aspect_ratio `3:2`, resolution `2k`, quality `high`, background `transparent`. 한 번에 8개씩 `generate_image_batch` (동시 8개 제한).
-- 프롬프트(그대로 쓰고 {d},{n},{x}만 바꿈):
-  `The reference image shows 8 placeholder bodies of a chibi pixel-art kid in 8 poses (solid magenta #FF00FF silhouettes with dark face lines) on a transparent background, in a 4x2 grid. Each head is small and perfectly round. Output an image of exactly the same layout and size, keeping every magenta body EXACTLY where it is with the same size and pose. On each of the 8 bodies draw ONLY {d}, perfectly fitted to that body's pose and hugging the small round head closely (no bulge at the back of the head), in cute MapleStory-style pixel art with a clean dark-brown 1-pixel outline, soft cel shading lit from the top-left and crisp square pixels. Everything the {n} does not cover must stay plain solid magenta. Do not draw skin, faces, {x} or any other clothes or shoes. Never cover the dark eye and mouth lines. Fully transparent background, no text, no grid lines.`
-  - {d} 끝맺음: 머리 `..., covering the top and back of the round head` (머리색은 반드시 **medium-brown** — 앱이 염색함), 모자 `..., worn on the top of the round head`, 상의 `..., covering the torso to the hips`, 하의 `... covering both legs from the hips down to the ankles`, 신발 `... on both feet`, 한벌옷 `..., covering the torso, both arms and both legs`, 얼굴 `... worn over the eyes`, 등 `... attached to the back, sticking out behind the shoulders`.
-  - {x}: 머리면 `hats, clothes`, 나머지는 `hair`.
-- 결과를 `~/dw/av/raw<N>/<id>.png` 로 받고(`curl` 로 result_url), `cp ~/dw/av/base.png ~/dw/av/raw<N>/base.png`, 처리:
-  `python3 ~/dw/tools/layer.py ~/dw/av/raw<N> ~/dw/av/out<N> id1 id2 ...` → `python3 ~/dw/tools/pack.py /tmp/pack.png ~/dw/av/out<N> id1 id2 ...`
-- 검정·아주 어두운 색 옷은 만들지 않는다(처리 과정에서 테두리로 보고 지워짐). 어두운 옷은 `charcoal grey`, `navy` 로.
-- 보라·자홍(magenta 비슷한 색)도 만들지 않는다(밑그림 색으로 보고 지워짐 — 마법사 모자가 이래서 깨졌음). 보라가 필요하면 `royal blue`, `teal` 로 바꾼다.
-- 머리는 앱이 뒤통수·정수리 빈 곳을 자동으로 채우고, 머리띠·왕관류(clip 없는 모자)는 머리숱만큼 자동으로 올린다. 모자는 머리를 덮는 것이면 `{clip:1}`.
-- 확인: 각 층 그림에 보이는 점이 8칸 모두 있어야 하고(빈 칸이면 그 아이템은 뺌), 층 하나의 보이는 점이 몸 전체를 덮을 만큼 많으면(머리·모자가 2,500점 넘음 등) 뺀다.
+## 2) 펫 (매번 2마리 · 4칸 줄 그림)
+- 도구 준비: `mkdir -p ~/dw/tools ~/dw/g2/out ~/dw/pet/raw && cd ~/dw/tools && for f in layer.py pack.py proc_furn.py proc_pet.py mkguide.py; do [ -f $f ] || curl -sO https://raw.githubusercontent.com/hunbart00-code/grimchingu/main/dotworld/tools/$f; done`
+- 결과 그림을 받은 뒤 `media_upload` → 같은 명령에서 `curl -X PUT ... -H "If-None-Match: *"` → `media_confirm` 은 1)과 같다.
+- 참고: 웰시코기 `993866e2-fdfe-4653-b950-2781d63fa171` (role `image_references`), model `auto`, aspect_ratio `16:9`, resolution `2k`, quality `high`, background `transparent`.
+- 프롬프트: `The reference image is a pixel-art sprite strip of a corgi pet in 4 frames, left to right: 1 sitting, 2 sitting with tongue out (happy), 3 walking step A, 4 walking step B, all facing the lower-left in 3/4 view. Make the same kind of 4-frame sprite strip with the same layout, frame spacing, size, chunky pixel-art style, dark-brown 1-pixel outline and soft cel shading, but of {동물} instead of the corgi. Same 4 poses in the same order, all facing the lower-left, evenly spaced in one row with clear empty space between the frames. Fully transparent background, no shadow, no ground, no text.`
+- `~/dw/pet/raw/<id>.png` → `cd ~/dw/pet && python3 ~/dw/tools/proc_pet.py /tmp/pet.png '{"id":30}'` (숫자=키 px, 작은 동물 24, 보통 32~36)
 
-## 2) 가구 (등각 상자 밑그림)
+## 3) 가구 (가끔, 크레딧이 80 넘을 때만 1~2개 · 등각 상자 밑그림)
 - `cd ~/dw/g2 && python3 ~/dw/tools/mkguide.py '{"id":{"a":60,"b":30,"h":40,"top":40}}'` → `g_<id>.png` 를 `media_upload` → 샌드박스에서 `curl -X PUT` → `media_confirm`.
 - 프롬프트: `Use the reference image as an exact shape guide: it shows a grey isometric box drawn at a 2:1 pixel-art isometric angle on white. Draw {설명}. Cute retro pixel art that fills EXACTLY that box: same position, same size, same isometric angle. Its bottom edges sit exactly on the box's bottom edges, all edges stay parallel to the box edges (true 2:1 isometric, no perspective, no rotation, no tilt). Clean dark-brown outline, soft cel shading lit from the top-left, cozy Korean Cyworld mini-room furniture style. Completely remove the grey guide box and its outline. Fully transparent background, no floor, no shadow, no text.` (aspect_ratio `1:1`, role `image`)
 - 밑그림과 결과는 `~/dw/g2` 에서 다룬다(meta.json 이 거기 있음). 결과를 `~/dw/g2/out/<id>.png` 로 받고 `cd ~/dw/g2 && python3 ~/dw/tools/proc_furn.py /tmp/furn.png id1 id2` → 출력 JSON 의 x,y,w,h,ax,ay,a,b 를 그대로 furnAdd 에 씀. 방은 바닥 200×200, 높이(top)는 150 이하.
-
-## 3) 펫 (4칸 줄 그림)
-- 참고: 웰시코기 `993866e2-fdfe-4653-b950-2781d63fa171`, aspect_ratio `16:9`, background `transparent`.
-- 프롬프트: `The reference image is a pixel-art sprite strip of a corgi pet in 4 frames, left to right: 1 sitting, 2 sitting with tongue out (happy), 3 walking step A, 4 walking step B, all facing the lower-left in 3/4 view. Make the same kind of 4-frame sprite strip with the same layout, frame spacing, size, chunky pixel-art style, dark-brown 1-pixel outline and soft cel shading, but of {동물} instead of the corgi. Same 4 poses in the same order, all facing the lower-left, evenly spaced in one row with clear empty space between the frames. Fully transparent background, no shadow, no ground, no text.`
-- `~/dw/pet/raw/<id>.png` → `cd ~/dw/pet && python3 ~/dw/tools/proc_pet.py /tmp/pet.png '{"id":30}'` (숫자=키 px, 작은 동물 24, 보통 32~36)
 
 ## 4) 벽지 (가끔, 한 번에 1~2개)
 - 참고: 빈 방 밑그림 `cc900a83-a2ca-4ab6-b822-53150a01d600`, aspect_ratio `3:2`, resolution `2k`.
 - 처리: `cd ~/dw/theme && python3 proctheme.py /tmp/theme.png id1 id2` (raw/<id>.png 를 읽음, `~/dw/theme/proctheme.py` 나 `~/dw/room_guide.png` 가 없으면 벽지는 건너뜀).
 
 ## 올리기와 등록
-- 묶음 png 마다 `media_upload` → 샌드박스 `curl -X PUT` → `media_confirm`. 파일 이름은 `<media_id>.png`.
-- `dotworld/packs.js` 끝에 덧붙임(형식은 파일 맨 위 설명). 예:
-```
-/* 2026-12-15 03시 추가 */
-packAv('<media_id>.png',['hair_xxx','top_yyy']);
-avAdd([['hair_xxx','이름',150,{g:'m'}],['top_yyy','이름',180]]);
-furnAdd('<media_id>.png',{lamp2:{x:0,y:0,w:40,h:90,ax:20,ay:88,a:16,b:16,n:'이름',price:150}});
-furnAdd('<media_id>.png',{fox:{x:0,y:0,w:144,h:34,pet:1,sp:24,n:'아기 여우',price:400}});
-```
-- 가격: 머리 100~220, 모자 120~300, 상의·하의 100~250, 한벌옷 220~450, 신발 100~200, 얼굴 60~150, 등 200~550, 가구 80~450, 펫 300~500, 벽지 400~500.
-- `node --check dotworld/packs.js` 통과 후 커밋·푸시(main). 커밋 메시지: `도트월드 정기 추가: 옷 n, 가구 n`.
-- `dotworld/AUTO_LOG.md` 에 한 줄 기록(시간, 추가한 id, 쓴 크레딧).
+- `node --check dotworld/packs.js` 통과 후 커밋·푸시(main). 커밋 메시지: `도트월드 정기 추가: 옷 n, 펫 n`.
+- index.html 은 바꾸지 않는다. 학생은 다음에 들어올 때 새 아이템을 본다.
+- 가격은 **기본가**로 적는다(앱이 10~20배로 올려서 팜): 머리 80~150, 모자 100~250, 상의 100~220, 하의 100~150, 한벌옷 200~300, 신발 80~150, 얼굴 60~150, 등 150~300, 펫 300~500, 가구 80~450, 벽지 400~500.
+- `dotworld/AUTO_LOG.md` 에 한 줄 기록(시간, 추가한 id, 뺀 id, 쓴 크레딧).
 
-## 아이디어 목록 (위에서부터 안 만든 것)
-- 남자 머리: 스포츠 반삭, 리프컷, 히피펌, 장발 묶음, 곱슬 투블럭, 스파이크 펌, 가르마 장발, 소용돌이 앞머리, 닌자 두건머리, 뒤로 넘긴 웨이브
-- 여자 머리: 양쪽 땋아 올린 머리, 히피펌 긴머리, 똑단발 앞머리, 반묶음 리본, 옆으로 땋은 왕관 머리, 숏컷 웨이브, 사이드 포니
-- 모자: 경찰 모자, 소방관 헬멧, 공룡 모자, 털 귀마개, 왕관 리본, 밀짚 카우보이 모자, 꽃 머리핀, 수영 모자
-- 상의: 한국 축구 유니폼(번호 7), 하와이 반팔, 양털 조끼, 후드 집업, 체크 조끼+셔츠, 줄무늬 니트, 산타 후드, 반짝 아이돌 재킷
-- 하의: 체육복 반바지, 줄무늬 바지, 멜빵 치마, 청 멜빵 반바지, 털 바지, 무지개 치마
-- 한벌옷: 소방관 옷, 요리사 옷, 우주 비행사 2, 마법사 로브, 판다 잠옷, 해적 옷, 아이돌 무대 옷, 태권도 도복 검은띠
-- 신발: 축구화, 아쿠아 슈즈, 바퀴 운동화, 털 슬리퍼, 카우보이 부츠
-- 얼굴·등: 별 선글라스, 하트 볼 스티커, 나비 리본 안경, 천사 고리(모자), 박쥐 날개, 요정 날개, 망토 2, 거북이 등껍질, 화살통
-- 가구: 2층 침대, 빈티지 라디오, 어항 테이블, 화이트보드, 축구 골대, 레고 성, 게임기 TV, 벽난로, 흔들의자, 해먹, 금붕어 어항, 책상 의자, 공부 스탠드, 냉동 아이스크림 기계, 미니 냉장고, 크리스마스 선물 더미
-- 펫: 아기 여우, 미니 돼지, 앵무새, 거북이, 아기 공룡, 아기 호랑이, 다람쥐, 알파카
-- 벽지: 우주 정거장 2, 정글, 놀이공원, 겨울 숲, 도서관, 교실
+## 다시 그릴 예전 아이템 (위에서부터 — 같은 id·같은 이름으로)
+- 남자 머리: hair_upswept 올린 앞머리, hair_manbun 묶은 꽁지머리, hair_hero 만화 주인공 머리, hair_ivy 아이비리그컷, hair_mullet 멀릿, hair_samurai 사무라이 머리, hair_shaggy 덮은 머리, hair_leaf 리프컷, hair_hippie 남자 히피펌, hair_curlblock 곱슬 투블럭, hair_backwave 뒤로 넘긴 웨이브, hair_swirl 소용돌이 앞머리, hair_spikeperm 스파이크 펌, hair_asperm 애즈펌, hair_center 가운데 가르마, hair_ahoge 더듬이 머리
+- 여자 머리: hair_highpony 높은 포니테일, hair_ringlet 공주 웨이브, hair_lowbun 낮은 똥머리, hair_twobraid 두 갈래 땋은 머리, hair_sidebob 옆가르마 단발, hair_shortwave 숏컷 웨이브, hair_braidcrown 왕관 땋은 머리, hair_braidup 땋아 올린 양갈래, hair_hippielong 히피펌 긴머리, hair_longpart 가르마 장발, hair_lowtail 장발 묶음
+- 모자: hat_bucket 벙거지(clip), hat_snapback 뒤로 쓴 캡(clip), hat_wizard 마법사 모자(파랑), hat_chef 요리사 모자, hat_bear 곰돌이 털모자(clip), hat_pirate 해적 모자, hat_dino 공룡 모자(clip), hat_earmuff 털 귀마개, hat_police 경찰 모자(clip), hat_cowboy 밀짚 카우보이 모자
+- 상의: top_knight 기사 갑옷, top_startee 별 티셔츠, top_flannel 체크 셔츠, top_fleece 뽀글이 점퍼, top_raincoat 노랑 우비, top_tux 턱시도, top_zipup 회색 후드 집업, top_santahood 산타 후드티, top_idol 반짝 아이돌 재킷, top_stripeknit 줄무늬 니트
+- 하의: bot_plaid 체크 치마, bot_slacks 베이지 바지(회색으로), bot_leggings 별 레깅스, bot_soccer 축구 반바지, bot_gymshorts 체육복 반바지, bot_stripepants 줄무늬 바지
+- 한벌옷: one_doctor 의사 가운, one_pajama 별 잠옷, one_ninja 닌자 옷(남색), one_tiger 호랑이 잠옷, one_hanbokboy 남자 한복, one_fire 소방관 옷, one_chef 요리사 옷, one_wizard 마법사 로브, one_pirate 해적 선장 옷
+- 신발: shoe_sandal 스포츠 샌들, shoe_maryjane 메리제인 구두, shoe_runner 형광 러닝화, shoe_ballet 발레 슈즈, shoe_cleats 주황 축구화, shoe_wheel 바퀴 운동화
+- 얼굴·등: face_round 금테 안경, face_goggles 스키 고글, face_starsun 별 선글라스, back_guitar 기타, back_angel 깃털 날개, back_devil 악마 날개, back_sword 나무 칼, back_turtle 거북이 등껍질, back_fairy 요정 날개
+- 다 쓰면 새 아이디어: 경찰·소방관·의사 같은 직업 옷, 계절 옷(장갑·목도리는 back 이 아니라 top 에 그림), 동물 머리띠, 스포츠 유니폼(야구·배구·수영), 한국 전통(갓, 댕기 머리, 색동 저고리)
+- 펫 아이디어: 아기 펭귄 2(황제), 미어캣, 아기 코알라, 레서판다, 아기 사슴, 문어, 아기 고래, 아기 병아리, 비글, 말티즈, 아기 용, 아기 유니콘
