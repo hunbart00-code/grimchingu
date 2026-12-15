@@ -1640,6 +1640,10 @@ function placeToggle(id){
 Object.assign(AV_ITEMS.hair_short,{g:'m'});Object.assign(AV_ITEMS.hair_bowl,{g:'m'});Object.assign(AV_ITEMS.hair_spiky,{g:'m'});
 ['hair_pig','hair_bob','hair_long','hair_pony','hair_bun'].forEach(k=>AV_ITEMS[k].g='f');
 function avAdd(list){list.forEach(([id,n,p,x])=>{AV_ITEMS[id]=Object.assign({s:id.split('_')[0],n,p,pk:1},x||{});});}
+/* 시안 몸용 아이템(packs.js에서 씀): avAddA([[id,칸,이름,가격,'m'|'f'|'',clip],...]) — 같은 id가 있으면 새 그림·이름·가격으로 바뀜 */
+function avAddA(list){list.forEach(([id,sl,n,p,g,clip])=>{
+ if(sl==='hair'){HAIR_A[id]=[n,g||'',p];AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:'hair',n,g:g||'',p,A:1});}
+ else AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:sl,n,p,A:1,clip:clip?1:0,pk:1});});}
 
 /* 묶음 B (32) */
 packAv('c91bf683-4a38-432e-83c1-eb3238603d2a.png',["hair_twinbun","hair_wave","hair_braid","hair_afro","hair_buzz","hair_half","hat_bunny","hat_flower","hat_beret","hat_santa","hat_party","top_xmas","top_puffer","top_soccer","top_sailor","top_vest","top_dino","bot_jogger","bot_plaid","bot_wide","one_santa","one_astro","one_tkd","shoe_skate","shoe_fur","shoe_sandal","face_mask","face_star","face_heart","back_butterfly","back_dragon","back_guitar"]);
@@ -3581,7 +3585,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797312918';let VERN=0;
+const BUILD_VER='1797313974';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
