@@ -1006,7 +1006,8 @@ function headGeo(){
  return headGeoC={W,H,head,edge,mask,fr};
 }
 function hairImg(id){
- const im=IMG['av_'+id];if(!im)return null;if(HAIR_NOFILL[id])return im;if(hairFillCache[id])return hairFillCache[id];
+ const im=IMG['av_'+id];if(!im)return null;return im;/* 머리카락은 그대로 씀 */
+ if(HAIR_NOFILL[id])return im;if(hairFillCache[id])return hairFillCache[id];
  const G=headGeo(),P=pxData(im);if(!G||!P)return im;
  const {W,H,mask,edge}=G,d=P.d.data,op=i=>d[i*4+3]>128,lum=i=>(d[i*4]+d[i*4+1]+d[i*4+2])/3;
  let dark=[];for(let i=0;i<W*H;i++)if(op(i))dark.push(lum(i));if(!dark.length)return hairFillCache[id]=im;
@@ -1078,17 +1079,19 @@ function avatarSheet(L){
  const hatIt=L.hat&&AV_ITEMS[L.hat];
  for(const s of AV_ORDER){
   let im=null;
-  if(s==='base')im=IMG['av_base'+(L.skin||0)];
+  if(s==='base')im=baseImg(L.skin||0);
   else if(s==='top'||s==='bot'){if(L.one)continue;im=L[s]&&IMG['av_'+L[s]];}
   else if(s==='hair'){im=dyedHair(L.hair,L.dye);if(im&&hatIt&&hatIt.clip&&IMG['av_'+L.hat])im=clipUnderHat(im instanceof HTMLCanvasElement?im:(()=>{const t=cv(im.width,im.height);t.getContext('2d').drawImage(im,0,0);return t;})(),IMG['av_'+L.hat]);}
   else if(s==='hat'){im=L.hat&&IMG['av_'+L.hat];if(im&&hatIt&&!hatIt.clip)im=hatLifted(L.hat,L.hair);}
   else im=L[s]&&IMG['av_'+L[s]];
   if(im)g.drawImage(im,0,0);
  }
- squashHeads(c,HEAD_SQ);
  return avCacheSheet[key]=c;
 }
 /* 뒤통수 줄이기: 눈 뒤쪽부터 머리 윗부분을 가로로 눌러 둥글게(몸·머리카락·모자를 함께 눌러서 어긋나지 않음) */
+/* 기본 몸만 뒤통수를 줄임(머리카락·모자는 건드리지 않음) */
+const baseSqCache={};
+function baseImg(k){const im=IMG['av_base'+k];if(!im)return null;if(baseSqCache[k])return baseSqCache[k];const c=cv(AV_FW*8,AV_FH);c.getContext('2d').drawImage(im,0,0);return baseSqCache[k]=squashHeads(c,HEAD_SQ);}
 function squashHeads(c,K){const G=headGeo();if(!G)return c;const g=c.getContext('2d');let D;try{D=g.getImageData(0,0,c.width,c.height);}catch(e){return c;}
  const W=c.width,s=D.data,o=new Uint8ClampedArray(s);
  for(let f=0;f<8;f++){const F=G.fr[f],x1=f*AV_FW+AV_FW,piv=F.eR+3;
