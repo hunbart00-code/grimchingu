@@ -1274,6 +1274,7 @@ function squashHeads(c,K){const G=headGeo();if(!G)return c;const g=c.getContext(
    if(last>piv&&se>0){const j=(y*W+se)*4,i=(y*W+last)*4;o[i]=s[j];o[i+1]=s[j+1];o[i+2]=s[j+2];}}}
  D.data.set(o);g.putImageData(D,0,0);return c;}
 function drawAvatar(g,L,fr,x,y,flip=false,sc=1){
+ if(avA())flip=!flip;/* 시안 몸은 왼쪽을 보고 서 있음(예전 몸은 오른쪽) */
  const sh=avatarSheet(L),i=typeof fr==='number'?fr:(CH_FR[fr]||0);
  const dx=Math.round(x-AV_AX*sc),dy=Math.round(y-AV_AY*sc);
  if(flip){g.save();g.translate(Math.round(x+AV_AX*sc),dy);g.scale(-1,1);g.drawImage(sh,i*AV_FW,0,AV_FW,AV_FH,0,0,AV_FW*sc,AV_FH*sc);g.restore();}
