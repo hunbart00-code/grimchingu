@@ -1087,7 +1087,7 @@ function headA(id,dye,skin){
  const px=d.data;
  for(let i=0;i<px.length;i+=4){if(px[i+3]<128)continue;const r=px[i],gg=px[i+1],b=px[i+2];
   if(skin){const k=SKIN_A.findIndex(s=>Math.abs(s[0]-r)+Math.abs(s[1]-gg)+Math.abs(s[2]-b)<=6);if(k>=0){const t=SKIN_TO[skin][k];px[i]=t[0];px[i+1]=t[1];px[i+2]=t[2];continue;}}
-  if(D&&r<175&&r>=gg&&gg>=b-4&&r-b>12&&r+gg+b>70){const [h,s,v]=rgb2hsv(r,gg,b);const [nr,ng,nb]=hsv2rgb(D.h,Math.min(1,D.s*(s/.55)),Math.min(1,v*D.v));px[i]=nr;px[i+1]=ng;px[i+2]=nb;}}
+  if(D&&r<175&&r>=gg&&gg>=b-4&&r-b>12&&r+gg+b>70){const [h,s,v]=rgb2hsv(r,gg,b);const nv=D.v>1?v*D.v+(D.v-1)*.55:v*D.v;const [nr,ng,nb]=hsv2rgb(D.h,Math.min(1,D.s*(s/.55)),Math.min(1,nv));px[i]=nr;px[i+1]=ng;px[i+2]=nb;}}
  g.putImageData(d,0,0);return headCache[key]=c;
 }
 function avA(){return !!IMG.av_baseA0;}
