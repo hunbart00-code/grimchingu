@@ -913,6 +913,9 @@ body.gv-on{overflow:hidden}
 .rk-m.m0{background:linear-gradient(#ffd84d,#f0a800);box-shadow:0 0 0 2px #fff3c4}.rk-m.m1{background:linear-gradient(#e3e9ef,#9fadbb)}.rk-m.m2{background:linear-gradient(#f2c29b,#c77b44)}
 .rk-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-s{font-size:12.5px;color:#3c4b5c;white-space:nowrap}
 @media (max-width:640px){.rk-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rk-c{padding:8px 10px}.rk-h b{font-size:12.5px}.rk-h span{display:none}.rk-r{font-size:12px;gap:6px}.rk-s{font-size:11.5px}}
+
+.adm-head .sk{cursor:pointer;user-select:none;border-radius:6px;padding:2px 0}.adm-head .sk:hover{background:#e3eef6}
+.adm-head .sk.on{color:var(--org);font-weight:700}.adm-head .sk::after{content:attr(data-ar);font-size:9px;margin-left:2px}
 </style>
 </head>
 <body data-tab="home">
@@ -1091,7 +1094,7 @@ body.gv-on{overflow:hidden}
       <div class="mga-tbl" id="mgaTbl"></div>
      </div>
      <div class="sec"><div class="sec-h"><b>학생</b><span class="adm-cnt" id="admCnt"></span></div>
-      <div class="adm-table"><div class="adm-head"><span>✓</span><span>번호</span><span>별명</span><span>솔방울</span><span>접속</span><span>관리</span></div><div id="admList"></div></div></div>
+      <div class="adm-table"><div class="adm-head"><span>✓</span><span class="sk" data-sk="no">번호</span><span>별명</span><span class="sk" data-sk="ac">솔방울</span><span class="sk" data-sk="tm">접속</span><span>관리</span></div><div id="admList"></div></div></div>
      <div class="sec"><div class="sec-h"><b>보낸 기록</b></div><ul class="gb" id="admLog"></ul></div>
     </section>
 
@@ -2226,12 +2229,17 @@ function initHomeEvents(){
  $('#bgmPlay').onclick=()=>{bgmStart();};$('#bgmStop').onclick=()=>{bgmStop();};$('#bgmNext').onclick=()=>{bgmNext();};
 }
 /* ══════════ 선생님 관리 ══════════ */
-const ADM={sel:new Set(),n:100};
+const ADM={sel:new Set(),n:100,sk:'no',sd:1};
+/* 관리 표: 번호·솔방울·접속 머리글을 누르면 정렬(한 번 더 누르면 반대로) */
+function admOrder(){const k=ADM.sk,d=ADM.sd,P=NET.profs||{};const val=n=>{const p=P[n];if(k==='ac')return p?(+p.acorn||0):-1;if(k==='tm')return p&&p.t?+p.t:0;return n;};
+ return STUDENT_NOS.slice().sort((a,b)=>(val(a)-val(b))*d||a-b);}
+function admHead(){$$('.adm-head [data-sk]').forEach(s=>{const on=s.dataset.sk===ADM.sk;s.classList.toggle('on',on);s.dataset.ar=on?(ADM.sd>0?'▲':'▼'):'';});}
 function giftText(n,memo){return ('🌰'+(n>0?'+':'')+n+(memo?' '+memo:'')).slice(0,40);}
 function askBox(msg,yes){return new Promise(res=>{openModal('<h3>'+esc(msg)+'</h3><div class="m-btns"><button class="btn" id="akNo">아니요</button><button class="btn primary" id="akYes">'+esc(yes||'네')+'</button></div>');$('#akNo').onclick=()=>{closeModal();res(false);};$('#akYes').onclick=()=>{closeModal();res(true);};});}
 function renderAdmin(){
  if(!NET.teacher||NET.no==null)return;
- $('#admList').innerHTML=STUDENT_NOS.map(n=>{const p=NET.profs[n]||null,hid=!!NET.hide[n],on=ADM.sel.has(n);
+ admHead();
+ $('#admList').innerHTML=admOrder().map(n=>{const p=NET.profs[n]||null,hid=!!NET.hide[n],on=ADM.sel.has(n);
   return '<div class="adm-row'+(hid?' hid':'')+(on?' on':'')+'" data-no="'+n+'"><span class="ck">'+(on?'☑':'☐')+'</span><b>'+n+'</b><span class="nk">'+(p?esc(String(p.nick||n+'번'))+(p.lid?'<i class="lid">'+esc(String(p.lid))+'</i>':''):'—')+'</span><span class="ac">'+(p?'<i class="pc"></i>'+(+p.acorn||0).toLocaleString():'')+'</span><span class="tm">'+(p&&p.t?ago(p.t):'')+'</span><span class="acts"><button class="btn" data-a="home"'+(p&&!hid?'':' disabled')+'>홈</button><button class="btn" data-a="hide">'+(hid?'보이기':'숨김')+'</button><button class="btn" data-a="pin">비번</button></span></div>';}).join('');
  const k=ADM.sel.size;$('#admCnt').textContent=k?k+'명 골랐어요':'';
  const sb=$('#admSend');sb.disabled=!k;sb.textContent=k?k+'명에게 보내기':'학생을 골라요';
@@ -2244,6 +2252,7 @@ function renderAdmin(){
  renderMgAdmin();
 }
 function initAdminEvents(){
+ $$('.adm-head [data-sk]').forEach(h=>h.onclick=()=>{const k=h.dataset.sk;if(ADM.sk===k)ADM.sd=-ADM.sd;else{ADM.sk=k;ADM.sd=k==='no'?1:-1;}SFX.click();renderAdmin();});
  initMgAdminEvents();
  $('#admAmts').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;SFX.click();ADM.n=+b.dataset.n;$('#admN').value='';renderAdmin();};
  $('#admN').oninput=()=>renderAdmin();
@@ -4626,7 +4635,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797340113';let VERN=0;
+const BUILD_VER='1797340210';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
