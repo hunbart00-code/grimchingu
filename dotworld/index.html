@@ -744,7 +744,7 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 .bp-it.on{border-color:var(--org);background:#fff8f0}
 
 /* ══ 앱 느낌(12/15): 시작 화면·화면 넘김·누름·진동·위 바 숨김·당겨서 새로고침·시트 끌어 닫기 ══ */
-#loading{background:linear-gradient(160deg,#ffe3ef,#dff1ff 60%,#e9f9ef);z-index:200}
+#loading{background:linear-gradient(180deg,#fde4ec 0%,#f7e6f0 40%,#e3eef9 78%,#d8ebf8 100%);z-index:200}
 #genderRow{display:none!important}/* 12/15 캐릭터 꾸미기 단추 뺌(코디 탭에서) */
 .title .t{display:flex;align-items:center;justify-content:center;gap:4px}.title .t .hp-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hp-pen{flex:none;border:0;background:none;padding:0 2px;font-size:12px;cursor:pointer;opacity:.6}.hp-pen:hover{opacity:1}
@@ -795,21 +795,23 @@ body.thv-on{overflow:hidden}
 .ig-how svg{vertical-align:-3px;color:#1a7ae0}
 .ig-skip{margin-top:6px;border:0;background:none;color:#7a8ea3;font:500 13px var(--fb);text-decoration:underline;cursor:pointer;padding:6px}
 body.ig-on{overflow:hidden}
-.spl{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
-.spl::before{content:"";position:absolute;left:50%;top:56px;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,90,.32),rgba(255,170,90,0) 65%);animation:splGlow 1.4s .1s ease-out both;pointer-events:none}
-.spl-w0{filter:drop-shadow(0 10px 16px rgba(200,90,0,.22));animation:splIn .8s cubic-bezier(.2,1.45,.35,1) both}
-.spl-ic{display:block;position:relative;width:112px;height:112px;background:url(m-logo.png?v=m1) center/contain no-repeat;-webkit-mask:url(m-logo.png?v=m1) center/contain no-repeat;mask:url(m-logo.png?v=m1) center/contain no-repeat;animation:splFloat 2.6s 1s ease-in-out infinite}
-.spl-sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 62%) 160% 0/260% 100% no-repeat;animation:splShine .75s .62s ease-out both}
-.spl-w{display:flex;font-family:var(--fh);font-weight:400;font-size:40px;letter-spacing:1px;color:var(--org);line-height:1}
-.spl-w span{display:inline-block;animation:splLet .55s cubic-bezier(.2,1.4,.4,1) both}
-.spl-w span:nth-child(1){animation-delay:.38s}.spl-w span:nth-child(2){animation-delay:.45s}.spl-w span:nth-child(3){animation-delay:.52s}.spl-w span:nth-child(4){animation-delay:.59s}
-@keyframes splIn{0%{transform:scale(.35) rotate(-14deg);opacity:0;filter:blur(6px) drop-shadow(0 10px 16px rgba(200,90,0,0))}55%{opacity:1}100%{transform:none;opacity:1}}
+/* 12/15 시작 화면(제미나이 영상 참고): 카메라 고정, 모두 가운데 그대로. M이 가운데서 톡 커짐 → 빛이 한 번 쓱 → 뒤에 따뜻한 빛 → Mate 한 글자씩 → 가만히 */
+#loading{display:grid!important;place-items:center}
+.spl{position:relative;width:240px;height:236px;flex:none}
+.spl::before{content:"";position:absolute;left:50%;top:76px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,96,.42),rgba(255,190,120,.16) 42%,rgba(255,190,120,0) 68%);opacity:0;transform:scale(.6);animation:splGlow 1s 1.05s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}
+.spl-w0{position:absolute;left:50%;top:16px;width:120px;height:120px;margin-left:-60px;display:block;transform-origin:50% 50%;filter:drop-shadow(0 10px 18px rgba(214,96,0,.24));opacity:0;transform:scale(.12);animation:splIn .6s .18s cubic-bezier(.25,.8,.3,1) forwards}
+.spl-ic{display:block;position:relative;width:120px;height:120px;background:url(m-logo.png?v=m1) center/contain no-repeat;-webkit-mask:url(m-logo.png?v=m1) center/contain no-repeat;mask:url(m-logo.png?v=m1) center/contain no-repeat}
+.spl-sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 62%) 170% 0/260% 100% no-repeat;animation:splShine .8s .9s ease-in-out both}
+.spl-w{position:absolute;left:0;right:0;top:160px;height:56px;display:flex;justify-content:center;align-items:flex-end;font-family:var(--fh);font-weight:400;font-size:44px;letter-spacing:1px;color:var(--org);line-height:1;text-shadow:0 4px 12px rgba(214,96,0,.16)}
+.spl-w span{display:inline-block;opacity:0;transform:translateY(14px) scale(.92);animation:splLet .5s cubic-bezier(.2,1.35,.4,1) forwards}
+.spl-w span:nth-child(1){animation-delay:1.3s}.spl-w span:nth-child(2){animation-delay:1.44s}.spl-w span:nth-child(3){animation-delay:1.58s}.spl-w span:nth-child(4){animation-delay:1.72s}
+@keyframes splIn{0%{opacity:0;transform:scale(.12)}35%{opacity:1}70%{transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
 @keyframes splFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes splShine{from{background-position:160% 0}to{background-position:-60% 0}}
-@keyframes splLet{from{transform:translateY(16px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-@keyframes splGlow{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
-body.ready #loading{animation:splOut .5s ease forwards;transition:none}
-@keyframes splOut{0%{opacity:1}100%{opacity:0;transform:scale(1.05);visibility:hidden}}
+@keyframes splShine{from{background-position:170% 0}to{background-position:-70% 0}}
+@keyframes splLet{to{opacity:1;transform:none}}
+@keyframes splGlow{to{opacity:1;transform:none}}
+body.ready #loading{animation:splOut .45s ease forwards;transition:none}
+@keyframes splOut{0%{opacity:1}100%{opacity:0;visibility:hidden}}
 /* 화면 넘김 */
 @keyframes vinR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes vinL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
@@ -846,7 +848,7 @@ body.ready #loading{animation:splOut .5s ease forwards;transition:none}
  .mwin{transition:transform .2s ease-out}
  .head{padding-top:env(safe-area-inset-top);height:calc(52px + env(safe-area-inset-top))}
 }
-@media (prefers-reduced-motion:reduce){.view,.card.c-new,.tab.on::before,.spl-w0,.spl-ic,.spl-sh,.spl-w span,.spl::before{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.view,.card.c-new,.tab.on::before,.spl-w0,.spl-ic,.spl-sh,.spl-w span,.spl::before{animation:none!important;opacity:1!important;transform:none!important}}
 body.lowfx .view,body.lowfx .card.c-new{animation:none!important}
 
 /* 집: 게시판·사진첩 */
@@ -4935,7 +4937,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797345387';let VERN=0;
+const BUILD_VER='1797345947';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
