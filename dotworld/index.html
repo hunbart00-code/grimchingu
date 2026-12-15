@@ -809,7 +809,7 @@ body.lowfx .view,body.lowfx .card.c-new{animation:none!important}
 
 /* 오락실 */
 .arc-sec{margin-top:18px}
-.arc-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px}.arc-c{flex:0 0 112px}
+.arc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px 6px}
 .arc-c{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;border-radius:14px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .12s}
 .arc-c:hover{background:#f2f8fd}.arc-c:active{transform:scale(.94)}
 .arc-c img{width:76px;height:76px;filter:drop-shadow(0 3px 4px rgba(20,70,106,.22));pointer-events:none}
@@ -820,7 +820,7 @@ body.lowfx .view,body.lowfx .card.c-new{animation:none!important}
 #arcX:hover{opacity:1}
 body.arc-on{overflow:hidden}
 body.arc-on .modal{z-index:950}body.arc-on #toast{z-index:960}
-@media (max-width:640px){.arc-list{gap:12px 0}.arc-c{flex:0 0 25%}.arc-c img{width:62px;height:62px}.arc-c span{font-size:11.5px}}
+@media (max-width:640px){.arc-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 0}.arc-c img{width:62px;height:62px}.arc-c span{font-size:11.5px}}
 
 /* 소식 */
 .tab{position:relative}
@@ -904,7 +904,7 @@ body.gv-on{overflow:hidden}
 
 /* 게임 랭커 */
 #g-lobby>.rk-sec{margin-top:18px}
-.rk-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.rk-c{flex:0 0 calc((100% - 20px)/3);box-sizing:border-box;min-width:0}
+.rk-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rk-c{min-width:0}
 .rk-c{background:#fff;border:1px solid #e3edf4;border-radius:14px;padding:10px 12px;box-shadow:0 2px 6px rgba(20,60,90,.06)}
 .rk-h{display:flex;align-items:center;gap:6px;margin-bottom:6px}.rk-h img{width:28px;height:28px}.rk-h b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-h span{margin-left:auto;font-size:11px;color:#8a96a6;white-space:nowrap}
 .rk-r{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px}
@@ -912,7 +912,7 @@ body.gv-on{overflow:hidden}
 .rk-m{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#b9c4cf}
 .rk-m.m0{background:linear-gradient(#ffd84d,#f0a800);box-shadow:0 0 0 2px #fff3c4}.rk-m.m1{background:linear-gradient(#e3e9ef,#9fadbb)}.rk-m.m2{background:linear-gradient(#f2c29b,#c77b44)}
 .rk-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-s{font-size:12.5px;color:#3c4b5c;white-space:nowrap}
-@media (max-width:640px){.rk-list{gap:8px}.rk-c{flex:0 0 calc((100% - 8px)/2);padding:8px 10px}.rk-h b{font-size:12.5px}.rk-h span{display:none}.rk-r{font-size:12px;gap:6px}.rk-s{font-size:11.5px}}
+@media (max-width:640px){.rk-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rk-c{padding:8px 10px}.rk-h b{font-size:12.5px}.rk-h span{display:none}.rk-r{font-size:12px;gap:6px}.rk-s{font-size:11.5px}}
 </style>
 </head>
 <body data-tab="home">
@@ -4332,7 +4332,7 @@ const RK_CFG={
  farm:{apiKey:'AIzaSyD3GCh0K37fISIE_Rg1hgI5MQCyHz3zKVM',authDomain:'joseon-galimgil.firebaseapp.com',databaseURL:'https://joseon-galimgil-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'joseon-galimgil'}};
 const RK_FORGE='https://script.google.com/macros/s/AKfycbwWGXLa0yZ6nY-bSfXEfKRCdcxNQp5nUEuGtRx-y_oJg4dKN7JygQlJFUm3kLCpLqWgOg/exec';
 const RK_ERA=['','고조선','삼국','통일신라','고려','조선 전기','조선 후기','근현대','현대','우주','외계'];
-const RK_KEY='mate.rk2',RK={busy:false,data:null,at:0};
+const RK_KEY='mate.rk3',RK={busy:false,data:null,at:0};
 const rkCls=()=>{const m=/^c(\d)(\d+)$/.exec(CLASS_ID);return m?{g:+m[1],c:+m[2]}:{g:5,c:2};};
 const rkStu=no=>STUDENT_NOS.includes(+no)&&!(NET.hide&&NET.hide[no]);
 const rkNick=no=>{const p=NET.profs&&NET.profs[no];if(String(no)===myNo())return S.me.nick;return p&&p.nick?String(p.nick):no+'번';};
@@ -4343,9 +4343,9 @@ const RK_GAMES=[
  ['noraebang','노래방','매출',async()=>{const v=await rkRT('nb','nb/p',true),c=rkCls().c;return Object.entries(v).filter(([id])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])).map(([id,p])=>({no:+id.split('_')[1],v:+p.t||0,s:rkFmt(p.t)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
  ['dream5','탈출왕','1부 기록',async()=>{const v=await rkRT('d5','d5/p',true),c=rkCls().c;return Object.entries(v).filter(([id,p])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])&&p&&p.b&&p.b.t).map(([id,p])=>({no:+id.split('_')[1],v:-(+p.b.t),s:rkTime(p.b.t)})).sort((a,b)=>b.v-a.v);}],
  ['mungu','문방구','매출',async()=>{const v=await rkRT('mg','mg/r',true),c=rkCls().c;return Object.entries(v).filter(([id])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])).map(([id,p])=>({no:+id.split('_')[1],v:+p.t||0,s:rkFmt(p.t)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
- ['egg','에그 마스터','푼 문제',async()=>{const k=rkCls(),fs=(await rkApp('egg',true)).firestore();
+ ['egg','에그 마스터','맞춘 문제',async()=>{const k=rkCls(),fs=(await rkApp('egg',true)).firestore();
    const s=await fs.collection('classes').doc(k.g+'-'+k.c).collection('students').orderBy('summary.solved','desc').limit(8).get();
-   return s.docs.filter(d=>rkStu(d.id)).map(d=>{const v=+((d.data().summary||{}).solved)||0;return {no:+d.id,v,s:rkFmt(v)+'문제'};}).filter(x=>x.v>0);}],
+   return s.docs.filter(d=>rkStu(d.id)).map(d=>{const v=+((d.data().summary||{}).solved)||0;return {no:+d.id,v,s:rkFmt(v)};}).filter(x=>x.v>0);}],
  ['history','히스토리 빌더','시대',async()=>{const k=rkCls(),fs=(await rkApp('his',true)).firestore();
    const s=await fs.collection('villages').where('classCode','==',k.g+'-'+k.c).get();
    return s.docs.map(d=>d.data()).filter(v=>rkStu(v.studentNo)).map(v=>{const e=+v.era||1,q=+((v.stats||{}).solved)||0;return {no:+v.studentNo,v:e*1e6+q,s:(RK_ERA[e]||e+'단계')};}).sort((a,b)=>b.v-a.v);}],
@@ -4624,7 +4624,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797339690';let VERN=0;
+const BUILD_VER='1797339870';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
