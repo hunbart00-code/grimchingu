@@ -3580,6 +3580,25 @@ async function init(){
  requestAnimationFrame(loop);
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
+/* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
+const BUILD_VER='1797312918';let VERN=0;
+function verBusy(){try{if($('#modal').classList.contains('on'))return true;
+ if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
+ if(!$('#wStory').classList.contains('hide'))return true;
+ const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value)return true;}catch(e){}return false;}
+async function verCheck(){
+ if(!ONLINE||!/^\d+$/.test(BUILD_VER))return;
+ let t='';try{const r=await fetch('ver.txt?t='+Date.now(),{cache:'no-store'});if(r.ok)t=(await r.text()).trim();}catch(e){return;}
+ if(!/^\d+$/.test(t)||+t<=+BUILD_VER)return;
+ let n=0;try{n=+sessionStorage.getItem('dw.vtry.'+t)||0;}catch(e){}if(n>=3)return;
+ if(TEACHER_MODE){if(!VERN){VERN=1;toast('새 버전이 올라왔어요 · 새로고침하면 바뀌어요');}return;}
+ if(verBusy())return;
+ try{sessionStorage.setItem('dw.vtry.'+t,String(n+1));}catch(e){}
+ try{await withTimeout(netPushNow(),3000);}catch(e){}
+ location.replace(location.pathname+'?v='+t+location.hash);
+}
+setInterval(verCheck,60000);setTimeout(verCheck,15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck();});
 init();
 </script>
 </body>
