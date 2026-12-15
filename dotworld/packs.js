@@ -77,3 +77,12 @@ avAddA([["hair_upswept", "hair", "올린 앞머리", 100, "m", 0], ["hair_manbun
 furnAdd('0877ca49-0c1d-4241-90e3-625fc4f5f4a5.png',{
  redpanda:{x:0,y:0,w:160,h:34,pet:1,sp:24,n:'아기 레서판다',price:500},
  koala:{x:161,y:0,w:132,h:32,pet:1,sp:16,n:'아기 코알라',price:450}});
+
+/* 2026-12-15 18시 추가 (정기) */
+if(typeof avAddA==='function'){
+packAv('55d4bb5a-a6ee-45fa-ac8f-05c811f3bdbd.png',["hair_hero", "hair_ivy", "hair_lowbun", "hair_twobraid", "hat_snapback", "top_flannel", "top_fleece", "bot_slacks", "one_pajama", "shoe_maryjane", "face_goggles", "back_angel"]);
+avAddA([["hair_hero", "hair", "만화 주인공 머리", 150, "m", 0], ["hair_ivy", "hair", "아이비리그컷", 100, "m", 0], ["hair_lowbun", "hair", "낮은 똥머리", 120, "f", 0], ["hair_twobraid", "hair", "두 갈래 땋은 머리", 150, "f", 0], ["hat_snapback", "hat", "뒤로 쓴 캡", 150, "", 1], ["top_flannel", "top", "체크 셔츠", 130, "", 0], ["top_fleece", "top", "뽀글이 점퍼", 200, "", 0], ["bot_slacks", "bot", "회색 긴바지", 110, "", 0], ["one_pajama", "one", "별 잠옷", 220, "", 0], ["shoe_maryjane", "shoe", "메리제인 구두", 120, "", 0], ["face_goggles", "face", "스키 고글", 130, "", 0], ["back_angel", "back", "깃털 날개", 300, "", 0]]);
+}
+furnAdd('3366b45a-9d5e-40bd-8dd6-9df90cf14d03.png',{
+ meerkat:{x:0,y:0,w:140,h:34,pet:1,sp:24,n:'아기 미어캣',price:400},
+ deer:{x:141,y:0,w:132,h:38,pet:1,sp:28,n:'아기 사슴',price:450}});
