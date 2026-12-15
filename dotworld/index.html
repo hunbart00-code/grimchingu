@@ -798,6 +798,21 @@ body.lowfx .view,body.lowfx .card.c-new{animation:none!important}
 .say-sk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 4px}
 .say-sk button{border:2px solid #e3edf4;border-radius:10px;background:#f7fafc;padding:2px;cursor:pointer}.say-sk button.on{border-color:var(--org);background:#fff8f0}
 .say-sk canvas{display:block;width:100px;height:37px}
+
+/* 오락실 */
+.arc-sec{margin-top:18px}
+.arc-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px}.arc-c{flex:0 0 112px}
+.arc-c{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;border-radius:14px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .12s}
+.arc-c:hover{background:#f2f8fd}.arc-c:active{transform:scale(.94)}
+.arc-c img{width:76px;height:76px;filter:drop-shadow(0 3px 4px rgba(20,70,106,.22));pointer-events:none}
+.arc-c span{font-size:12.5px;font-weight:600;line-height:1.25;text-align:center;word-break:keep-all;max-width:100%}
+.arc{position:fixed;inset:0;z-index:900;background:#0b0f1a}
+.arc iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0b0f1a}
+#arcX{position:absolute;left:8px;top:calc(8px + env(safe-area-inset-top));width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(10,14,26,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer;opacity:.7;z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
+#arcX:hover{opacity:1}
+body.arc-on{overflow:hidden}
+body.arc-on .modal{z-index:950}body.arc-on #toast{z-index:960}
+@media (max-width:640px){.arc-list{gap:12px 0}.arc-c{flex:0 0 25%}.arc-c img{width:62px;height:62px}.arc-c span{font-size:11.5px}}
 </style>
 </head>
 <body data-tab="home">
@@ -871,6 +886,7 @@ body.lowfx .view,body.lowfx .card.c-new{animation:none!important}
     <section class="view hide" id="v-game">
      <div id="g-lobby">
       <div class="units"><div class="sec-h"><b>단원 미니게임</b><span class="tag" style="--c:#3a8fd8">5학년 2학기 수학</span><span class="tag hide" id="uX2" style="--c:#e8913a"><i class="pc"></i>×2</span><button class="btn stk-btn" id="stkBtn">📒 스티커 <b id="stkN">0</b>/18</button></div><div id="uRaidBox"></div><div class="ucards" id="unitCards"></div><div id="uRooms"></div></div>
+      <div class="arc-sec"><div class="sec-h"><b>🕹 마을 오락실</b></div><div class="arc-list" id="arcList"></div></div>
       <div class="sec-h u-rh"><b>🌾 분수 농장 짝꿍 놀이</b><span class="tag" style="--c:#5aa64a">한 크롬북 2명</span></div>
       <div class="lob-top"><input id="lobQ" placeholder="방 제목 검색" autocomplete="off"><select id="lobF"><option value="all">전체</option><option value="wait">대기중</option></select><button class="btn" id="lobR">🔄 새로고침</button></div>
       <div class="lob-table"><div class="lob-head"><span>번호</span><span>방 제목</span><span>인원</span><span>상태</span><span>입장</span></div><div id="lobList"></div></div>
@@ -977,6 +993,7 @@ body.lowfx .view,body.lowfx .card.c-new{animation:none!important}
 </div>
 <div class="login" id="login"><div class="lg-box"><div class="lg-logo">Mate<small>5-2 메이트 마을</small></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button><button class="btn hide" id="lgStu">학생</button></div></div></div></div>
 <div class="ytbox hide" id="ytBox"><div class="yt-head"><span id="ytTitle">♪</span><button id="ytClose" title="끄기">✕</button></div><div id="ytPlayer"></div></div>
+<div id="arc" class="arc hide"><button type="button" id="arcX" aria-label="나가기">✕</button></div>
 <div id="toast"></div>
 <div class="wstory hide" id="wStory"><div class="ws-box"><canvas id="wsCv" width="512" height="288"></canvas><p id="wsTxt"></p><button class="btn primary big" id="wsNext">다음 ▶</button></div></div>
 <div class="modal" id="modal"><div class="mwin" id="mwin"></div></div>
@@ -2209,7 +2226,7 @@ function postStory(o){
 function storyMs(s){return s.ms||(s.media?[s.media]:null);}
 function canDel(s){return s.a==='me'||NET.teacher;}
 function storyCard(s){
- const T=TAGS[s.tag],snap=snapSrc(s.snap),mine=s.a==='me',open=FEED.open.has(s.id),lk=s.likes+(s.liked?1:0),ms=storyMs(s);
+ const T=TAGS[s.tag],snap=snapSrc(s.snap),mine=s.a==='me',open=true,lk=s.likes+(s.liked?1:0),ms=storyMs(s);
  let h='<article class="card'+(s.tag==='cert'?' cert-card':'')+(ms?' has-media':'')+'" data-id="'+s.id+'">';
  h+='<div class="c-head"><span class="c-av"><img alt="" src="'+avatarURL(s.a)+'"></span><div class="c-meta"><b class="c-who">'+esc(who(s.a))+'</b><span class="c-sub"><span class="tag" style="--c:'+T.c+'">'+T.n+'</span><span class="c-time">'+ago(s.time)+'</span></span></div>'+
   (!mine&&FRIENDS[s.a]?'<button class="mini" data-act="visit">🏠 방 구경</button>':'')+(canDel(s)?'<button class="mini del" data-act="del" title="지우기">🗑</button>':'')+'</div>';
@@ -2218,7 +2235,7 @@ function storyCard(s){
  if(!ms&&snap)h+='<img class="c-snap" alt="" src="'+snap+'">';
  if(s.tag==='party'&&s.roomNo){const r=S.rooms.find(x=>x.no===s.roomNo);
   h+='<div class="c-party"><span class="pt">🌾 '+(r?'#'+s.roomNo+' '+esc(r.title):'끝난 방')+'</span>'+(r?'<span class="stb '+(r.st==='wait'?'st-wait':'st-play')+'">'+r.n+'/2 '+(r.st==='wait'?'대기중':'게임중')+'</span>':'')+'<button class="btn primary" data-act="join"'+(r?'':' disabled')+'>방 입장</button></div>';}
- h+='<div class="c-foot"><button data-act="like" class="'+(s.liked?'liked':'')+'">'+(s.liked?'♥':'♡')+' 좋아요 '+lk+'</button><button data-act="cm" class="'+(open?'on':'')+'">💬 댓글 '+s.cm.length+'</button></div>';
+ h+='<div class="c-foot"><button data-act="like" class="'+(s.liked?'liked':'')+'">'+(s.liked?'♥':'♡')+' 좋아요 '+lk+'</button><button data-act="cm">💬 댓글 '+s.cm.length+'</button></div>';
  if(open)h+='<div class="c-cm">'+(s.cm.length?'<ul>'+s.cm.map(c=>'<li'+(c.id?' data-cid="'+esc(c.id)+'"':'')+'><img alt="" src="'+avatarURL(c.a)+'"><b>'+esc(who(c.a))+'</b><span>'+esc(c.t)+'</span>'+(NET.teacher&&NET.on&&c.id&&s.net?'<i class="tch-btns"><button type="button" class="mini" data-act="cmedit" title="고치기">✏️</button><button type="button" class="mini del" data-act="cmdel" title="지우기">🗑</button></i>':'')+'</li>').join('')+'</ul>':'')+'<form data-act="cmform"><input maxlength="60" placeholder="댓글 달기" autocomplete="off"><button class="btn">등록</button></form></div>';
  return h+'</article>';
 }
@@ -2255,7 +2272,7 @@ function initStoryEvents(){
   const a=b.dataset.act;
   if(a==='like'){toggleLike(s);renderFeed();hap(12);const lb=$('#feed .card[data-id="'+s.id+'"] [data-act="like"]');if(lb&&lb.classList.contains('liked'))lb.classList.add('pop');}
   else if(a==='play'){playSlide(b.closest('.c-slide'));}
-  else if(a==='cm'){SFX.click();FEED.open.has(s.id)?FEED.open.delete(s.id):FEED.open.add(s.id);renderFeed();const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();}
+  else if(a==='cm'){SFX.click();const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp){inp.focus({preventScroll:true});inp.scrollIntoView({block:'nearest',behavior:'smooth'});}}
   else if(a==='cmedit'||a==='cmdel'){const li=b.closest('li[data-cid]');if(!li)return;const c=s.cm.find(x=>x.id===li.dataset.cid);if(c)tchEdit('cm/'+s.id+'/'+c.id,c.t,80,a==='cmdel');}
   else if(a==='visit')visit(s.a);
   else if(a==='join')joinRoom(s.roomNo);
@@ -2566,7 +2583,7 @@ async function afterLogin(no,isT){
  NET.no=no;NET.on=true;NET.teacher=!!isT;if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=null;try{sv=(await dref('save/'+no).get()).val();}catch(e){}
  const base=defState();clearFakeWorld();
- if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
+ if(sv){try{const o=JSON.parse(sv);S.gk=null;['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
  else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;S.gift={};
   if(isT)S.me.nick='선생님';else{try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}}
  S.gift=S.gift&&typeof S.gift==='object'?S.gift:{};
@@ -2645,7 +2662,7 @@ async function claimGifts(){
  }finally{giftBusy=false;}
 }
 /* ── 올리기 ── */
-function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
+function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
 function netProf(){const o={nick:String(S.me.nick).slice(0,12),intro:String(S.me.intro||'').slice(0,40),mood:S.me.mood,bg:String(S.me.bg||'sky').slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed,say:S.room.say||null,sayT:+S.room.sayT||0,bub:S.room.bub||'b1'},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,bgmT:(TRACKS[S.bgm]||TRACKS[0]).id,acorn:S.acorn,cert:hasCert()?1:0,today:S.visits.today,total:S.visits.total,t:Date.now()};
  if(NET.lid&&!NET.teacher)o.lid=NET.lid;
@@ -3949,6 +3966,38 @@ function initFunEvents(){const p=$('#uPow');if(p)p.onclick=()=>{if(U.stage!==2||
  const s=$('#stkBtn');if(s)s.onclick=openStickers;}
 function uRankHtml(n){const L=classRec(n).slice(0,3);if(!L.length)return '';
  return '<div class="u-rank"><b>우리 반 기록</b>'+L.map((x,i)=>'<span class="r'+(i+1)+(x.me?' me':'')+'"><i>'+(i+1)+'</i>'+esc(x.nick)+'<em>'+fmtT(x.t)+'</em></span>').join('')+'</div>';}
+/* ══════════ 오락실(12/15): 우리 반 게임을 메이트 안에서 열기 + 메이트 통행증(자동 로그인) ══════════
+   게임은 모두 같은 주소(hunbart00-code.github.io) 아래라, 게임 쪽에서 parent.MATE_BRIDGE 로 누가 들어왔는지·통행증을 받음.
+   통행증은 게임마다 따로, 학생 본인 저장(save, 본인만 읽기)에만 둠. 아이콘은 제미나이(mg/games/*.webp) */
+const GAMES=[
+ ['noraebang','두근두근 노래방','/noraebang/'],['dream5','5마을 탈출왕','/dream5/'],['mungu','추억의 문방구','/mungu/'],
+ ['egg','에그 마스터','/egg-master/'],['history','히스토리 빌더','/jocheon-history/'],['forge','학용품 대장간','/forge/'],
+ ['marble','무지개 브루마블','/jocheon/'],['farm','조선 농장','/joseon-farm/'],['galim','조선의 갈림길','/joseon-galimgil/'],
+ ['chef','셰프 마스터','/chef-master/'],['grim','그림친구 놀이터','/grimchingu/']];
+const ARC={on:null,bgm:false,yt:false,hist:false};
+function arcBase(){return /github\.io$/.test(location.hostname)?location.origin:'https://hunbart00-code.github.io';}
+function renderArcade(){const b=$('#arcList');if(!b||b.dataset.done)return;b.dataset.done='1';
+ b.innerHTML=GAMES.map(([k,n])=>'<button type="button" class="arc-c" data-g="'+k+'"><img alt="" src="mg/games/'+k+'.webp" loading="lazy" draggable="false"><span>'+n+'</span></button>').join('');
+ b.onclick=e=>{const c=e.target.closest('[data-g]');if(c)arcOpen(c.dataset.g);};}
+function arcOpen(k){const g=GAMES.find(x=>x[0]===k);if(!g||ARC.on)return;SFX.click();
+ ARC.on=k;ARC.bgm=!!AU.playing;ARC.yt=!!YTB.cur;bgmStop();try{if(YTB.player&&YTB.player.pauseVideo)YTB.player.pauseVideo();}catch(e){}
+ const w=$('#arc');w.classList.remove('hide');document.body.classList.add('arc-on');
+ const f=document.createElement('iframe');f.id='arcF';f.title=g[1];f.allow='autoplay; fullscreen; microphone; camera; clipboard-write; gamepad';f.allowFullscreen=true;f.src=arcBase()+g[2];w.insertBefore(f,w.firstChild);setTimeout(()=>{try{f.focus();}catch(e){}},300);
+ try{history.pushState({arc:k},'');ARC.hist=true;}catch(e){}}
+function arcClose(fromPop){if(!ARC.on)return;const f=$('#arcF');if(f)f.remove();$('#arc').classList.add('hide');document.body.classList.remove('arc-on');ARC.on=null;
+ if(!fromPop&&ARC.hist){ARC.hist=false;try{history.back();}catch(e){}}ARC.hist=false;
+ if(ARC.yt&&YTB.player&&YTB.player.playVideo){try{YTB.player.playVideo();}catch(e){}}else if(ARC.bgm)bgmPlayHome();}
+async function arcAskClose(){if(!ARC.on)return;if(await askBox('게임에서 나갈까요?','나가기'))arcClose(false);}
+window.addEventListener('popstate',()=>{if(!ARC.on)return;ARC.hist=false;askBox('게임에서 나갈까요?','나가기').then(y=>{if(y)arcClose(true);else{try{history.pushState({arc:ARC.on},'');ARC.hist=true;}catch(e){}}});});
+function initArcade(){const x=$('#arcX');if(x)x.onclick=arcAskClose;renderArcade();}
+/* 게임이 부르는 다리 */
+function mateGen(){const a=new Uint8Array(18);crypto.getRandomValues(a);return 'm'+[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,24);}
+window.MATE_BRIDGE={v:1,
+ who(){if(!NET.on||NET.no==null||NET.teacher)return null;const m=/^c(\d)(\d+)$/.exec(CLASS_ID);return{grade:m?+m[1]:5,cls:m?+m[2]:2,no:+NET.no,nick:S.me.nick,game:ARC.on};},
+ key(g){return (S.gk&&S.gk[g])||null;},
+ newKey:mateGen,
+ async setKey(g,k){S.gk=Object.assign({},S.gk||{},{[g]:String(k)});save();try{await withTimeout(netPushNow(),6000);}catch(e){}return true;},
+ close(){arcClose(false);}};
 /* ══════════ 도토리 선물가게 ══════════ */
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
 function shopPreview(c,kind,id){
@@ -4172,7 +4221,7 @@ async function init(){
  await loadPackDefs();
  load();await loadArt();
  if(ART.sky)document.body.style.backgroundImage='url('+ART.sky+')';
- initHomeEvents();initAdminEvents();initRoomEvents();initStoryEvents();initGameEvents();initUnitEvents();initShopEvents();initAvShopEvents();initLoginEvents();initYtEvents();initApp();initHomeBoard();
+ initHomeEvents();initAdminEvents();initRoomEvents();initStoryEvents();initGameEvents();initUnitEvents();initShopEvents();initAvShopEvents();initLoginEvents();initYtEvents();initApp();initHomeBoard();initArcade();
 try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if(b&&b.offsetParent)renderBubShop();});}catch(e){}
  $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();});
@@ -4193,10 +4242,11 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797334714';let VERN=0;
+const BUILD_VER='1797335719';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
+ if(typeof ARC!=='undefined'&&ARC.on)return true;
  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value)return true;}catch(e){}return false;}
 async function verCheck(){
  if(!ONLINE||!/^\d+$/.test(BUILD_VER))return;
