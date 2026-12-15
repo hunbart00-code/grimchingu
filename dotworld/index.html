@@ -809,8 +809,8 @@ body.ig-on{overflow:hidden}
 .spl-ic{display:block;position:relative;width:120px;height:120px;background:url(m-logo.png?v=m1) center/contain no-repeat;-webkit-mask:url(m-logo.png?v=m1) center/contain no-repeat;mask:url(m-logo.png?v=m1) center/contain no-repeat}
 .spl-sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 62%) 170% 0/260% 100% no-repeat;animation:splShine .75s .75s ease-in-out both}
 .spl-w{position:absolute;left:0;right:0;top:160px;height:56px;display:flex;justify-content:center;align-items:flex-end;font-family:var(--fh);font-weight:400;font-size:44px;letter-spacing:1px;color:var(--org);line-height:1;text-shadow:0 4px 12px rgba(214,96,0,.16)}
-.spl-w span{display:inline-block;opacity:0;transform:translateY(14px) scale(.92);animation:splLet .55s cubic-bezier(.2,1.35,.4,1) forwards}
-.spl-w span:nth-child(1){animation-delay:1.25s}.spl-w span:nth-child(2){animation-delay:1.42s}.spl-w span:nth-child(3){animation-delay:1.59s}.spl-w span:nth-child(4){animation-delay:1.76s}
+.spl-w span{display:inline-block;opacity:0;transform:translateY(14px) scale(.92);animation:splLet .5s cubic-bezier(.2,1.35,.4,1) forwards}
+.spl-w span:nth-child(1){animation-delay:1.15s}.spl-w span:nth-child(2){animation-delay:1.3s}.spl-w span:nth-child(3){animation-delay:1.45s}.spl-w span:nth-child(4){animation-delay:1.6s}
 @keyframes splIn{0%{opacity:0;transform:scale(.12)}35%{opacity:1}70%{transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
 @keyframes splFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes splShine{from{background-position:170% 0}to{background-position:-70% 0}}
@@ -1011,6 +1011,8 @@ body.gv-on{overflow:hidden}
 <div id="peekBar" class="hide"><span>👀 <b id="peekNo">21번</b> 학생 화면</span><button id="peekOut">선생님으로 돌아가기</button></div>
 <div id="loading"><div class="spl"><i class="spl-w0"><i class="spl-ic"><i class="spl-sh"></i></i></i><b class="spl-w"><span>M</span><span>a</span><span>t</span><span>e</span></b></div></div>
 <script>/* 12/15 시작 화면: 설치한 앱 창이 켜지면서 커지는 동안(창 최대화 등) 로고가 따라 미끄러지지 않게, 화면 크기가 멈춘 뒤에 움직이기 시작 */
+/* 앱 코드를 늦게 돌리므로 설치 신호는 여기서 먼저 받아 둠 */
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});
 (function(){var L=document.getElementById('loading');if(!L)return;L.classList.add('spl-wait');var w=innerWidth,h=innerHeight,t0=performance.now(),st=t0;
 function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=innerWidth;h=innerHeight;st=n;}if(n-st>=200||n-t0>1500){L.classList.remove('spl-wait');window.__splT=n;return;}requestAnimationFrame(chk);}requestAnimationFrame(chk);})();</script>
 <div class="wrap">
@@ -1208,7 +1210,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
 <div id="toast"></div>
 <div class="wstory hide" id="wStory"><div class="ws-box"><canvas id="wsCv" width="512" height="288"></canvas><p id="wsTxt"></p><button class="btn primary big" id="wsNext">다음 ▶</button></div></div>
 <div class="modal" id="modal"><div class="mwin" id="mwin"></div></div>
-<script>
+<script type="text/x-mate" id="appjs">
 'use strict';
 /* ══════════ 기본 도구 ══════════ */
 const $=(s,r=document)=>r.querySelector(s);
@@ -4891,6 +4893,7 @@ function initApp(){
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&(!navigator.webdriver||localStorage.getItem('mate.swtest')))navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)document.body.classList.add('lowfx');
  addEventListener('click',fsTry,true);addEventListener('touchend',fsTry,true);addEventListener('keydown',fsTry,true);
+ if(window.__bip&&!APPX.prompt)APPX.prompt=window.__bip;
  initInstGate();
  /* 앱 설치 단추(크롬북·안드로이드) */
  const ib=$('#installBtn');
@@ -4937,7 +4940,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  document.addEventListener('pointerdown',()=>ac(),{once:true});
  renderAllHome();bgmUI();renderWallet();setTab('home');
  /* 시작 화면: 로고를 3초 이상 보여 주고, 서버 연결이 끝나면 걷음(연결 중 표시는 안 띄움) */
- const splDone=()=>{const go=()=>{const w=Math.max(0,Math.max(3000,(window.__splT||0)+2900)-performance.now());setTimeout(()=>document.body.classList.add('pre'),Math.max(0,w-800));setTimeout(()=>{document.body.classList.add('ready');setTimeout(()=>{const L=document.getElementById('loading');if(L)L.classList.add('gone');},480);},w);};if(window.__splT||!document.querySelector('#loading.spl-wait'))go();else{const iv=setInterval(()=>{if(window.__splT){clearInterval(iv);go();}},50);}};
+ const splDone=()=>{const go=()=>{let w=Math.max(0,Math.max(3000,(window.__splT||0)+2900)-performance.now());if(w<600){document.body.classList.add('pre');w=600;}else setTimeout(()=>document.body.classList.add('pre'),w-800>0?w-800:0);setTimeout(()=>{document.body.classList.add('ready');setTimeout(()=>{const L=document.getElementById('loading');if(L)L.classList.add('gone');},480);},w);};if(window.__splT||!document.querySelector('#loading.spl-wait'))go();else{const iv=setInterval(()=>{if(window.__splT){clearInterval(iv);go();}},50);}};
  Promise.resolve(netBoot()).catch(e=>console.warn(e)).finally(splDone);
  loadPacks();
  window.addEventListener('resize',fitPixels);fitPixels();
@@ -4952,7 +4955,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797347268';let VERN=0;
+const BUILD_VER='1797347652';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
@@ -4973,5 +4976,11 @@ setInterval(verCheck,60000);setTimeout(verCheck,15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck();});
 init();
 </script>
+<script>/* 12/16 폰에서 로고가 끊기지 않게: 앱 코드(약 6MB)는 시작 화면의 등장 움직임(약 2.3초)이 끝나 로고가 멈춘 뒤에 읽어서 돌림.
+   폰은 앱 코드를 읽는 동안 화면이 멈추는데, 그때 로고가 움직이고 있으면 툭툭 끊겨 보였음 */
+(function(){var done=false;function run(){if(done)return;done=true;var src=document.getElementById('appjs');if(!src)return;var s=document.createElement('script');s.text=src.text;src.parentNode.removeChild(src);document.body.appendChild(s);}
+ var L=document.getElementById('loading'),t0=performance.now();
+ if(!L||navigator.webdriver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){run();return;}
+ (function w(){var st=window.__splT,n=performance.now();if((st&&n-st>=2150)||n-t0>6000){run();return;}setTimeout(w,40);})();})();</script>
 </body>
 </html>
