@@ -1079,6 +1079,9 @@ const HAIR_A={hair_short:['짧은 머리','m',0],hair_long:['긴 생머리','f',
 const SKIN_A=[[236,162,138],[248,209,186],[248,216,196]];
 const SKIN_TO=[[[236,162,138],[248,209,186],[248,216,196]],[[236,152,121],[248,196,164],[248,203,172]],[[212,123,86],[223,159,115],[223,164,122]],[[179,94,63],[188,121,86],[188,125,90]],[[130,65,44],[136,84,60],[136,86,63]]];
 const headCache={};
+/* 염색 색: 머리카락의 어두운·중간·밝은 칸을 각각 이 색으로 */
+const DYE_RAMP={black:[[25,22,28],[45,42,52],[78,74,88]],blonde:[[150,105,40],[214,170,80],[240,214,140]],red:[[90,30,25],[160,60,40],[205,110,80]],
+ blue:[[30,45,95],[55,85,160],[100,140,210]],pink:[[150,70,105],[225,125,165],[245,175,205]],silver:[[110,115,128],[170,175,188],[215,218,228]]};
 /* 머리(얼굴 포함) 한 장: 염색은 머리카락 갈색만, 피부색은 얼굴 살색만 바꿈 */
 function headA(id,dye,skin){
  const im=IMG['av_'+id];if(!im)return null;const D=dye&&dye!=='brown'&&AV_DYES[dye];skin=skin||0;
@@ -1087,7 +1090,7 @@ function headA(id,dye,skin){
  const px=d.data;
  for(let i=0;i<px.length;i+=4){if(px[i+3]<128)continue;const r=px[i],gg=px[i+1],b=px[i+2];
   if(skin){const k=SKIN_A.findIndex(s=>Math.abs(s[0]-r)+Math.abs(s[1]-gg)+Math.abs(s[2]-b)<=6);if(k>=0){const t=SKIN_TO[skin][k];px[i]=t[0];px[i+1]=t[1];px[i+2]=t[2];continue;}}
-  if(D&&r<175&&r>=gg&&gg>=b-4&&r-b>12&&r+gg+b>70){const [h,s,v]=rgb2hsv(r,gg,b);const nv=D.v>1?v*D.v+(D.v-1)*.55:v*D.v;const [nr,ng,nb]=hsv2rgb(D.h,Math.min(1,D.s*(s/.55)),Math.min(1,nv));px[i]=nr;px[i+1]=ng;px[i+2]=nb;}}
+  if(D&&r<175&&r>=gg&&gg>=b-4&&r-b>12&&r+gg+b>70){const R=DYE_RAMP[dye],l=(r+gg+b)/3;let t;if(R)t=R[l<52?0:l<100?1:2];else{const [h,s,v]=rgb2hsv(r,gg,b);t=hsv2rgb(D.h,Math.min(1,D.s*(s/.55)),Math.min(1,v*D.v));}px[i]=t[0];px[i+1]=t[1];px[i+2]=t[2];}}
  g.putImageData(d,0,0);return headCache[key]=c;
 }
 function avA(){return !!IMG.av_baseA0;}
