@@ -504,6 +504,13 @@ canvas.px{image-rendering:pixelated}
 .u-raid.done{animation:none;border-color:#7ac46b;background:linear-gradient(#f3fff0,#e0f6d8);cursor:default}.u-raid.done em{background:#5aa64a}
 .rb-hp{display:block;height:8px;border-radius:5px;background:#f3c9c2;overflow:hidden}.rb-hp i{display:block;height:100%;background:linear-gradient(90deg,#ff7a5c,#e8453c)}
 @keyframes raidGlow{from{box-shadow:0 0 0 rgba(232,69,60,0)}to{box-shadow:0 0 12px rgba(232,69,60,.45)}}
+.u-foot{display:flex;justify-content:center;margin-top:10px}
+.lob-row .tt .rm-h{font-style:normal;font-size:11px;color:var(--sub);margin-left:6px}
+.u-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.u-pick .btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;min-width:0}
+.u-pick .btn b{font-size:13px;white-space:nowrap}
+.u-pick .btn span{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:560px){.u-pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .u-rh{margin-top:12px}
 .u-rm{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:8px;align-items:center;width:100%;margin-top:6px;padding:8px 10px;border:1px solid #cfe0f5;border-radius:10px;background:#fff;cursor:pointer;font:inherit;text-align:left}
 .u-rm:hover{border-color:#7fb6ea}
@@ -3195,7 +3202,7 @@ function initUnitEvents(){
  $('#uOpts').onclick=e=>{const b=e.target.closest('.uopt');if(b)uPick(+b.dataset.i);};
  $('#uTogether').onclick=()=>{if(U.u)roomCreate(U.u.n);};
  $('#uRoom').onclick=e=>{const b=e.target.closest('button[data-r]');if(b&&!b.disabled)roomAction(b.dataset.r);};
- $('#uRooms').onclick=e=>{const b=e.target.closest('[data-k]');if(b)roomJoin(b.dataset.k);};
+ $('#uRooms').onclick=e=>{if(e.target.closest('[data-mk]')){openRoomPick();return;}const b=e.target.closest('[data-k]');if(b&&!b.disabled)roomJoin(b.dataset.k);};
  $('#uRaidBox').onclick=e=>{if(e.target.closest('[data-raid]'))raidJoin();};
  document.addEventListener('keydown',e=>{if(G.view!=='unit'||TAB!=='game'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||''))return;if(e.key===' '&&!U.ready&&U.mode!=='room'){e.preventDefault();uStart();}const n=+e.key;if(n>=1&&n<=4&&U.p&&U.p.opts&&!U.lock&&n<=U.p.opts.length)uPick(n-1);if((e.key==='s'||e.key==='S')&&!$('#uSp').classList.contains('hide'))uSpecial();});
 }
@@ -3299,9 +3306,22 @@ function uRaidEnd(win){const M=mgState(),rd=MP.rd,T=raidTotal(rd.id),mine=(M.rdd
 function renderRaidBox(){const box=$('#uRaidBox');if(!box)return;const rd=mpOK()?mgCfg().rd:null;if(!rd){box.innerHTML='';return;}
  const u=UNITS.find(x=>x.n===+rd.u),T=raidTotal(rd.id),hp=Math.max(0,+rd.hp-T.s),done=hp<=0;
  box.innerHTML='<button class="u-raid'+(done?' done':'')+'" data-raid="1"'+(done?' disabled':'')+'><b>⚔️ 반 레이드</b><span class="rb-n">'+u.n+'단원 · '+esc(u.boss)+'</span><span class="rb-hp"><i style="width:'+(100*hp/+rd.hp).toFixed(1)+'%"></i></span><span class="rb-c">'+(done?'성공!':'⚔️ '+T.n+'명')+'</span><em>'+(done?'🏆':'참여')+'</em></button>';}
-function renderRoomList(){const box=$('#uRooms');if(!box)return;const R=mpOK()?openRooms():[];
- box.innerHTML=R.length?'<div class="sec-h u-rh"><b>👥 친구 방</b></div>'+R.map(r=>{const u=UNITS.find(x=>x.n===r.u);return '<button class="u-rm" data-k="'+esc(r.k)+'"><span class="u-no">'+u.n+'단원</span><b>'+esc(u.name)+'</b><span class="rm-h">👑 '+esc(whoNick(r.h))+'</span><span class="rm-n">'+r.n+'/'+MP_MAX+'</span><em>입장</em></button>';}).join(''):'';}
-function lobbySig(){const c=mgCfg();return JSON.stringify([c,openRooms().map(r=>r.k+':'+r.n),c.rd?raidTotal(c.rd.id).s:0,mpOK()]);}
+/* 단원 같이 하기 방 목록(분수 농장 방 목록과 같은 모양) */
+function unitRooms(){const A=mpProfs(),R=[];
+ for(const no in A){const m=A[no];if(+no!==+m.h||!m.k||m.k[0]!=='r'||m.s==='e'||!mpFresh(m)||String(no)===myNo())continue;
+  const n=roomMembers(m.k).length;if(!n)continue;const play=!m.o;R.push({k:m.k,h:+no,u:+m.u,n,play,open:!play&&n<MP_MAX&&unitOpen(+m.u)});}
+ return R.sort((a,b)=>(b.open-a.open)||a.u-b.u||a.h-b.h);}
+function renderRoomList(){const box=$('#uRooms');if(!box)return;const R=NET.on?unitRooms():[];
+ box.innerHTML='<div class="sec-h u-rh"><b>👥 단원 같이 하기</b><span class="tag" style="--c:#3a8fd8">각자 크롬북 · 최대 '+MP_MAX+'명</span></div>'+
+  '<div class="lob-table"><div class="lob-head"><span>단원</span><span>방 제목</span><span>인원</span><span>상태</span><span>입장</span></div>'+
+  (R.length?R.map(r=>{const u=UNITS.find(x=>x.n===r.u);
+   return '<div class="lob-row"><span>'+u.n+'</span><span class="tt">'+esc(u.name)+'<i class="rm-h">👑 '+esc(whoNick(r.h))+'</i></span><span>'+r.n+'/'+MP_MAX+'</span><span class="stb '+(r.play?'st-play':'st-wait')+'">'+(r.play?'게임중':'대기중')+'</span><button class="btn'+(r.open?' primary':'')+'" data-k="'+esc(r.k)+'"'+(r.open?'':' disabled')+'>입장</button></div>';}).join(''):'<div class="empty">열린 방이 없어요</div>')+'</div>'+
+  (NET.teacher?'':'<div class="u-foot"><button class="btn primary" data-mk="1">+ 방 만들기</button></div>');}
+function openRoomPick(){if(!mpOK()){SFX.fail();toast('로그인하면 같이 할 수 있어요');return;}SFX.click();
+ openModal('<h3>👥 방 만들기</h3><div class="u-pick">'+UNITS.map(u=>{const op=unitOpen(u.n);return '<button class="btn" data-pu="'+u.n+'"'+(op?'':' disabled')+'><b>'+u.n+'단원'+(op?'':' 🔒')+'</b><span>'+esc(u.name)+'</span></button>';}).join('')+'</div><div class="m-btns"><button class="btn" id="upNo">닫기</button></div>');
+ $('#upNo').onclick=()=>closeModal();
+ $$('#mwin [data-pu]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closeModal();roomCreate(+b.dataset.pu);});}
+function lobbySig(){const c=mgCfg();return JSON.stringify([c,unitRooms().map(r=>r.k+':'+r.n+':'+r.play+':'+whoNick(r.h)),c.rd?raidTotal(c.rd.id).s:0,mpOK()]);}
 /* 프로필이 바뀔 때마다(친구 진행 상황) 불림 */
 function mpSync(){try{
  if(TAB==='game'&&G.view==='lobby'){const sig=lobbySig();if(sig!==MP.lobbySig){MP.lobbySig=sig;renderUnits();}}
