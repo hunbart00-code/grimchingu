@@ -1724,7 +1724,7 @@ const AV_A_LIST=[['hair_twoblock','hair','투블럭',100,'m',0],['hair_buzz','ha
 AV_A_LIST.forEach(([id,sl,n,p,g])=>{if(sl==='hair')HAIR_A[id]=[n,g,p];});
 for(const id in HAIR_A)AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:'hair',n:HAIR_A[id][0],g:HAIR_A[id][1],p:HAIR_A[id][2],A:1});
 AV_A_LIST.forEach(([id,sl,n,p,g,clip])=>{if(sl==='hair')return;AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:sl,n,p,A:1,clip:clip,pk:1});});
-delete AV_ITEMS.bot_black;/* 검은 바지는 그림이 깨져서 뺌 */
+if(!(AV_ITEMS.bot_black&&AV_ITEMS.bot_black.A))delete AV_ITEMS.bot_black;/* 예전 검은 바지는 그림이 깨져서 뺌(시안 몸용은 남김) */
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
 let TAB='home';
 function setTab(t){
