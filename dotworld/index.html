@@ -2540,10 +2540,14 @@ function setDraftSnap(on){
  $('#cSnap').classList.toggle('on',on);
  const pv=$('#cPrev');if(on){pv.classList.remove('hide');pv.innerHTML='<img alt="" src="'+FEED.draftSnap+'">';}else if(!MEDIA.busy){pv.classList.add('hide');pv.innerHTML='';}
 }
+/* 12/15 글·댓글 보상: 스토리 글은 하루 처음 한 번만 1000(여러 개 올려도 1000), 댓글은 하나에 50. 선생님은 없음 */
+function rwDay(){const d=dayKey();if(!S.rw||S.rw.day!==d)S.rw={day:d,post:0,cm:0};return S.rw;}
+function rewardPost(){if(NET.teacher)return;const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');}
+function rewardCm(){if(NET.teacher)return;const r=rwDay();r.cm=(r.cm||0)+1;addAcorn(50);toast('💬 댓글 솔방울 +50');}
 function postStory(o){
  const s=Object.assign({id:'s'+now()+rnd(0,99),a:'me',time:now(),likes:0,liked:false,cm:[]},o);
- if(NET.on){netPostStory(o).catch(e=>{console.warn(e);toast('올리지 못했어요');});return s;}
- S.stories.unshift(s);if(S.stories.length>60)S.stories.splice(60).forEach(x=>(x.ms||[]).forEach(m=>mediaDel(m.id)));save();renderNews();renderProfile();return s;
+ if(NET.on){netPostStory(o).then(rewardPost).catch(e=>{console.warn(e);toast('올리지 못했어요');});return s;}
+ S.stories.unshift(s);if(S.stories.length>60)S.stories.splice(60).forEach(x=>(x.ms||[]).forEach(m=>mediaDel(m.id)));save();renderNews();renderProfile();rewardPost();return s;
 }
 function storyMs(s){return s.ms||(s.media?[s.media]:null);}
 function canDel(s){return s.a==='me'||NET.teacher;}
@@ -2606,8 +2610,8 @@ function initStoryEvents(){
  feed.addEventListener('dblclick',e=>{const car=e.target.closest('.c-car');if(!car||e.target.closest('video'))return;const card=car.closest('.card'),s=S.stories.find(x=>x.id===card.dataset.id);if(!s)return;
   heartPop(car);if(!s.liked){toggleLike(s,true);const lb=card.querySelector('[data-act="like"]');if(lb){lb.classList.add('liked');lb.textContent='♥ 좋아요 '+(s.likes+1);}}});
  feed.onsubmit=e=>{e.preventDefault();const f=e.target,card=f.closest('.card'),s=S.stories.find(x=>x.id===card.dataset.id),i=f.querySelector('input'),v=i.value.trim();if(!v){shake(i);return;}
-  if(NET.on&&s.net){netComment(s.id,v).catch(()=>toast('댓글을 못 달았어요'));i.value='';SFX.plant();return;}
-  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();renderFeed();const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
+  if(NET.on&&s.net){netComment(s.id,v).then(rewardCm).catch(()=>toast('댓글을 못 달았어요'));i.value='';SFX.plant();return;}
+  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();renderFeed();rewardCm();const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
 }
 
 /* 펌 가능 / 불펌 (사진·영상을 붙였을 때만 보임, 기본 불펌) */
@@ -2910,8 +2914,8 @@ function clearFakeWorld(){for(const k in FRIENDS)delete FRIENDS[k];S.stories=[];
 async function afterLogin(no,isT){
  NET.no=no;NET.on=true;NET.teacher=!!isT;if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=null;try{sv=(await dref('save/'+no).get()).val();}catch(e){}
- const base=defState();clearFakeWorld();S.gk=null;S.ns=0;
- if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
+ const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;
+ if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
  else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;S.gift={};
   if(isT)S.me.nick='선생님';else{try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}}
  S.gift=S.gift&&typeof S.gift==='object'?S.gift:{};
@@ -2991,7 +2995,7 @@ async function claimGifts(){
  }finally{giftBusy=false;}
 }
 /* ── 올리기 ── */
-function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
+function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
 function netProf(){const o={nick:String(S.me.nick).slice(0,12),intro:String(S.me.intro||'').slice(0,40),mood:S.me.mood,bg:String(S.me.bg||'sky').slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed,say:S.room.say||null,sayT:+S.room.sayT||0,bub:S.room.bub||'b1'},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,bgmT:(TRACKS[S.bgm]||TRACKS[0]).id,acorn:S.acorn,cert:hasCert()?1:0,today:S.visits.today,total:S.visits.total,t:Date.now()};
  if(NET.lid&&!NET.teacher)o.lid=NET.lid;
@@ -4635,7 +4639,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797340286';let VERN=0;
+const BUILD_VER='1797340640';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
