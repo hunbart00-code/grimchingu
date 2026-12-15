@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>arctest</title>
+<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>
+<iframe id="f" allow="autoplay; fullscreen; microphone"></iframe>
+<script>
+/* 통행증 시험용(지울 것): 19반 시험 번호로 메이트 다리 흉내 */
+const Q=new URLSearchParams(location.search),NO=+(Q.get('no')||39),G=Q.get('g')||'noraebang';
+const KS='arctest.gk.'+NO;const gk=()=>{try{return JSON.parse(localStorage.getItem(KS)||'{}')}catch(e){return{}}};
+window.LOG=[];
+window.MATE_BRIDGE={v:1,who(){return{grade:5,cls:19,no:NO,nick:'시험'+NO,game:G}},key(g){LOG.push('key '+g);return gk()[g]||null},
+ newKey(){const a=new Uint8Array(18);crypto.getRandomValues(a);return 'm'+[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,24)},
+ async setKey(g,k){LOG.push('setKey '+g+' '+String(k).length);const o=gk();o[g]=String(k);localStorage.setItem(KS,JSON.stringify(o));return true},close(){}};
+document.getElementById('f').src={noraebang:'/noraebang/',dream5:'/dream5/',mungu:'/mungu/'}[G]||G;
+</script>
