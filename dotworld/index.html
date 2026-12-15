@@ -403,11 +403,13 @@ canvas.px{image-rendering:pixelated}
 .lg-nos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
 .lg-nos button{width:calc((100% - 32px)/5);height:48px;border-radius:12px;border:2px solid #e3edf4;background:#f7fbfe;font-size:17px;font-weight:700;color:#345}
 .lg-nos button:hover{border-color:var(--org);color:var(--org)}
-.lg-dots{display:flex;gap:12px;justify-content:center}
-.lg-dots i{width:16px;height:16px;border-radius:50%;border:2px solid #c8d6e2}
-.lg-dots i.f{background:var(--org);border-color:var(--org)}
-.lg-pad{display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center}
-.lg-pad button{height:56px;border-radius:14px;border:2px solid #e3edf4;background:#fff;font-size:22px;font-weight:700;color:#345}
+.lg-form{display:flex;flex-direction:column;gap:8px;width:100%}
+.lg-form input{width:100%;height:46px;border:2px solid #e3edf4;border-radius:12px;padding:0 14px;font-size:16px;color:#234;background:#f7fbfe;outline:none;font-family:inherit}
+.lg-form input:focus{border-color:var(--org);background:#fff}
+.lg-form input::placeholder{color:#9aabba}
+.lg-go{height:48px;border-radius:12px;font-size:17px;margin-top:2px}
+.lg-out{align-self:center;background:none;border:0;color:var(--sub);font-size:12px;text-decoration:underline;cursor:pointer;padding:2px 6px}
+.adm-row .nk .lid{font-style:normal;color:var(--sub);font-size:11px;margin-left:5px}
 .lg-msg{min-height:18px;color:#e0473c;font-size:13px;white-space:nowrap}
 .lg-row{display:flex;gap:8px;justify-content:center}
 .lg-wait{display:flex;gap:8px;padding:10px}
@@ -595,6 +597,7 @@ canvas.px{image-rendering:pixelated}
      <ul class="stats" id="stats"></ul>
      <div class="cert" id="certBox"></div>
      <div class="surf"><span class="lbl">파도타기</span><select id="surfSel"></select></div>
+     <button class="lg-out hide" id="logoutBtn">로그아웃</button>
     </div>
    </aside>
    <div class="rings"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i></div>
@@ -737,7 +740,7 @@ canvas.px{image-rendering:pixelated}
   </div>
  </div>
 </div>
-<div class="login" id="login"><div class="lg-box"><div class="lg-logo">DotWorld<small>5-2 도트월드</small></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><div class="lg-dots hide" id="lgDots"></div><div class="lg-pad hide" id="lgPad"></div><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgBack">← 번호</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button></div></div></div>
+<div class="login" id="login"><div class="lg-box"><div class="lg-logo">DotWorld<small>5-2 도트월드</small></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button></div></div></div></div>
 <div class="ytbox hide" id="ytBox"><div class="yt-head"><span id="ytTitle">♪</span><button id="ytClose" title="끄기">✕</button></div><div id="ytPlayer"></div></div>
 <div id="toast"></div>
 <div class="wstory hide" id="wStory"><div class="ws-box"><canvas id="wsCv" width="512" height="288"></canvas><p id="wsTxt"></p><button class="btn primary big" id="wsNext">다음 ▶</button></div></div>
@@ -1805,7 +1808,7 @@ function askBox(msg,yes){return new Promise(res=>{openModal('<h3>'+esc(msg)+'</h
 function renderAdmin(){
  if(!NET.teacher||NET.no==null)return;
  $('#admList').innerHTML=STUDENT_NOS.map(n=>{const p=NET.profs[n]||null,hid=!!NET.hide[n],on=ADM.sel.has(n);
-  return '<div class="adm-row'+(hid?' hid':'')+(on?' on':'')+'" data-no="'+n+'"><span class="ck">'+(on?'☑':'☐')+'</span><b>'+n+'</b><span class="nk">'+(p?esc(String(p.nick||n+'번')):'—')+'</span><span class="ac">'+(p?'🌰 '+(+p.acorn||0).toLocaleString():'')+'</span><span class="tm">'+(p&&p.t?ago(p.t):'')+'</span><span class="acts"><button class="btn" data-a="home"'+(p&&!hid?'':' disabled')+'>홈</button><button class="btn" data-a="hide">'+(hid?'보이기':'숨김')+'</button><button class="btn" data-a="pin">비번</button></span></div>';}).join('');
+  return '<div class="adm-row'+(hid?' hid':'')+(on?' on':'')+'" data-no="'+n+'"><span class="ck">'+(on?'☑':'☐')+'</span><b>'+n+'</b><span class="nk">'+(p?esc(String(p.nick||n+'번'))+(p.lid?'<i class="lid">'+esc(String(p.lid))+'</i>':''):'—')+'</span><span class="ac">'+(p?'🌰 '+(+p.acorn||0).toLocaleString():'')+'</span><span class="tm">'+(p&&p.t?ago(p.t):'')+'</span><span class="acts"><button class="btn" data-a="home"'+(p&&!hid?'':' disabled')+'>홈</button><button class="btn" data-a="hide">'+(hid?'보이기':'숨김')+'</button><button class="btn" data-a="pin">비번</button></span></div>';}).join('');
  const k=ADM.sel.size;$('#admCnt').textContent=k?k+'명 골랐어요':'';
  const sb=$('#admSend');sb.disabled=!k;sb.textContent=k?k+'명에게 보내기':'학생을 골라요';
  $('#admAll').textContent=k===STUDENT_NOS.length?'선택 풀기':'전체 선택';
@@ -1828,7 +1831,7 @@ function initAdminEvents(){
   if(a==='hide'){const hid=!!NET.hide[n];if(!hid&&!await askBox(n+'번을 친구 목록에서 숨길까요?','숨기기'))return;
    try{await gref('hide/'+n).set(hid?null:true);SFX.click();toast(n+'번 '+(hid?'다시 보여요':'숨겼어요'));}catch(err){toast('바꾸지 못했어요');}return;}
   if(a==='pin'){if(!await askBox(n+'번 비밀번호를 초기화할까요?','초기화'))return;
-   try{await gref().update({['pin/'+n]:null,['own/'+n]:null,['card/'+n+'/p']:null});SFX.click();toast(n+'번은 새 비밀번호를 두 번 누르면 들어와요');}catch(err){toast('초기화하지 못했어요');}}
+   try{await gref().update({['pin/'+n]:null,['own/'+n]:null,['card/'+n+'/p']:null});SFX.click();toast(n+'번은 아이디와 새 비밀번호를 두 번 넣으면 들어와요');}catch(err){toast('초기화하지 못했어요');}}
  };
  $('#admSend').onclick=async()=>{const typed=parseInt($('#admN').value,10),n=typed||ADM.n;
   if(!n||Math.abs(n)>99999){shake($('#admN'));return;}
@@ -2050,7 +2053,7 @@ const FB_CONFIG={apiKey:'AIzaSyCBSp0Ace88oigeyD9E0wTjD-j3KJLP9e8',authDomain:'gr
 const CLASS_ID='c52';
 const STUDENT_NOS=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 const TEACHER_NO=99;   /* 선생님 홈피 번호(번호판에는 안 보임) */
-const NET={on:false,ready:false,db:null,uid:null,no:null,teacher:false,profs:{},story:{},like:{},cm:{},gb:{},hide:{},pushT:0,lastSave:'',lastProf:'',fails:0,lockUntil:0};
+const NET={lid:null,on:false,ready:false,db:null,uid:null,no:null,teacher:false,profs:{},story:{},like:{},cm:{},gb:{},hide:{},pushT:0,lastSave:'',lastProf:'',fails:0,lockUntil:0};
 const ONLINE=/^https?:$/.test(location.protocol)&&!/[?&]local\b/.test(location.search);
 const TEACHER_MODE=location.hash==='#teacher';
 const SESS_KEY='dotworld.sess';
@@ -2079,58 +2082,111 @@ const nid=no=>'n'+no;
 const aid=a=>String(a)===String(NET.no)?'me':nid(a);
 function myNo(){return String(NET.no);}
 
-/* ── 로그인 화면 ── */
-const LG={mode:'',no:null,pin:'',first:'',len:4,busy:false};
-function lgShow(parts){['lgWait','lgNos','lgDots','lgPad','lgBack','lgRetry','lgSolo'].forEach(k=>$('#'+k).classList.toggle('hide',!parts.includes(k)));}
+/* ── 로그인 화면: 아이디 + 비밀번호 ── */
+const LG={mode:'',no:null,has:false,first:'',bad:'',busy:false};
+const ID_RE=/^[a-z][a-z0-9]{3,11}$/;
+/* 한글 자판 상태로 친 글자를 영어 자판 글자로 되돌림(두벌식) */
+const KO_KEY={'ㄱ':'r','ㄲ':'R','ㄴ':'s','ㄷ':'e','ㄸ':'E','ㄹ':'f','ㅁ':'a','ㅂ':'q','ㅃ':'Q','ㅅ':'t','ㅆ':'T','ㅇ':'d','ㅈ':'w','ㅉ':'W','ㅊ':'c','ㅋ':'z','ㅌ':'x','ㅍ':'v','ㅎ':'g','ㅏ':'k','ㅐ':'o','ㅑ':'i','ㅒ':'O','ㅓ':'j','ㅔ':'p','ㅕ':'u','ㅖ':'P','ㅗ':'h','ㅘ':'hk','ㅙ':'ho','ㅚ':'hl','ㅛ':'y','ㅜ':'n','ㅝ':'nj','ㅞ':'np','ㅟ':'nl','ㅠ':'b','ㅡ':'m','ㅢ':'ml','ㅣ':'l','ㄳ':'rt','ㄵ':'sw','ㄶ':'sg','ㄺ':'fr','ㄻ':'fa','ㄼ':'fq','ㄽ':'ft','ㄾ':'fx','ㄿ':'fv','ㅀ':'fg','ㅄ':'qt'};
+const KO_CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',KO_JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',KO_JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function ko2en(s){let o='';for(const ch of String(s||'')){const c=ch.charCodeAt(0);
+ if(c>=0xAC00&&c<=0xD7A3){const i=c-0xAC00,j=i%28,m=Math.floor(i%588/28),f=Math.floor(i/588);o+=KO_KEY[KO_CHO[f]]+KO_KEY[KO_JUNG[m]]+(j?KO_KEY[KO_JONG[j]]:'');}
+ else o+=KO_KEY[ch]||ch;}return o;}
+/* 아이디는 각 학생 프로필(prof/번호/lid)에 들어 있음 */
+function lidNo(profs,id){for(const no in profs){const p=profs[no];if(p&&STUDENT_NOS.includes(+no)&&String(p.lid||'')===id)return +no;}return null;}
+function lgShow(parts){['lgWait','lgNos','lgForm','lgNew','lgBack','lgRetry','lgSolo'].forEach(k=>$('#'+k).classList.toggle('hide',!parts.includes(k)));}
 function lgMsg(t){$('#lgMsg').textContent=t||'';}
+function lgMode(m){
+ LG.mode=m;LG.first='';lgMsg('');
+ const T=$('#lgTitle'),id=$('#lgId'),pw=$('#lgPw'),pw2=$('#lgPw2');id.value='';pw.value='';pw2.value='';
+ if(m==='nos'){T.textContent='번호';lgShow(['lgNos','lgBack']);return;}
+ const mk=m==='mk',t=m==='t',nw=mk&&!LG.has;
+ id.classList.toggle('hide',t);pw2.classList.toggle('hide',!nw);
+ id.placeholder=mk?'새 아이디 (영어·숫자 4~12자)':'아이디';id.setAttribute('autocomplete',mk?'off':'username');
+ pw.placeholder=t?'선생님 비밀번호':nw?'비밀번호 만들기 (4~12자)':'비밀번호';pw.setAttribute('autocomplete',nw?'new-password':'current-password');
+ $('#lgGo').textContent=mk?'만들기':'들어가기';
+ T.textContent=t?'선생님':mk?LG.no+'번 · 아이디 만들기':'';
+ lgShow(m==='in'?['lgForm','lgNew']:t?['lgForm']:['lgForm','lgBack']);
+ setTimeout(()=>{try{(t?pw:id).focus();}catch(e){}},40);
+}
 function showLogin(state){
  document.body.classList.add('lg-on');$('#login').classList.add('on');lgMsg('');
  if(state==='wait'){$('#lgTitle').textContent='';lgShow(['lgWait']);return;}
  if(state==='off'){$('#lgTitle').textContent='';lgMsg('연결이 안 돼요');lgShow(['lgRetry','lgSolo']);return;}
- if(TEACHER_MODE){LG.mode='t';LG.first='';lgPinStep('선생님',6);$('#lgBack').classList.add('hide');return;}
- LG.mode='';LG.no=null;LG.pin='';LG.first='';$('#lgTitle').textContent='번호';lgShow(['lgNos']);
+ LG.no=null;LG.has=false;lgMode(TEACHER_MODE?'t':'in');
 }
 function hideLogin(){$('#login').classList.remove('on');document.body.classList.remove('lg-on');}
-function lgDots(){$('#lgDots').innerHTML=Array.from({length:LG.len},(_,i)=>'<i'+(i<LG.pin.length?' class="f"':'')+'></i>').join('');}
-function lgPinStep(title,len){LG.pin='';LG.len=len||4;$('#lgTitle').textContent=title;lgDots();lgShow(['lgDots','lgPad','lgBack']);}
-function lgShake(){shake($('#lgDots'));LG.pin='';setTimeout(lgDots,350);}
-async function lgKey(k){
- if(LG.busy)return;if(Date.now()<NET.lockUntil){lgMsg('잠깐 기다려요');return;}
- if(k==='del'){LG.pin=LG.pin.slice(0,-1);lgDots();return;}
- if(LG.pin.length>=LG.len)return;LG.pin+=k;lgDots();SFX.click();if(LG.pin.length<LG.len)return;
- LG.busy=true;const pin=LG.pin;
- try{
-  if(LG.mode==='in'){const h=await pinHash(LG.no,pin);
-   try{await gref('own/'+LG.no+'/'+NET.uid).set(h);LG.busy=false;LG.bad='';await afterLogin(LG.no);return;}
-   catch(err){if(!denied(err)){lgMsg('연결이 안 돼요');lgShake();}else{
-    if(LG.bad===pin){try{await gref('pin/'+LG.no).set(h);await gref('own/'+LG.no+'/'+NET.uid).set(h);LG.busy=false;LG.bad='';await afterLogin(LG.no);toast('새 비밀번호로 정했어요');return;}catch(e2){}}
-    LG.bad=pin;NET.fails++;lgMsg('비밀번호가 달라요');lgShake();if(NET.fails>=5){NET.fails=0;NET.lockUntil=Date.now()+30000;lgMsg('잠깐 기다려요');}}}}
-  else if(LG.mode==='new'){
-   if(!LG.first){LG.first=pin;lgPinStep('한 번 더');}
-   else if(pin!==LG.first){LG.first='';lgMsg('다시');lgPinStep(LG.no+'번 · 비밀번호 만들기');}
-   else{const h=await pinHash(LG.no,pin);try{await gref('pin/'+LG.no).set(h);}catch(err){}
-    try{await gref('own/'+LG.no+'/'+NET.uid).set(h);LG.busy=false;await afterLogin(LG.no);return;}
-    catch(err){LG.first='';lgMsg(denied(err)?'이미 쓰는 번호예요':'연결이 안 돼요');LG.mode='in';lgPinStep(LG.no+'번');}}}
-  else if(LG.mode==='t'){const h=await tpinHash(pin);let ok=false;try{await gref('tch/'+NET.uid).set(h);ok=true;}catch(err){}
-   if(ok){LG.busy=false;await teacherAccount(pin);return;}
-   if(!LG.first){LG.first=pin;lgPinStep('선생님 · 한 번 더',6);}
-   else if(pin!==LG.first){LG.first='';lgMsg('다시');lgPinStep('선생님',6);}
-   else{try{await gref('tpin').set(h);}catch(err){}try{await gref('tch/'+NET.uid).set(h);LG.busy=false;await teacherAccount(pin);return;}catch(err){LG.first='';lgMsg('비밀번호가 달라요');lgPinStep('선생님',6);}}}
- }catch(err){console.warn(err);lgMsg('연결이 안 돼요');lgShake();}
- LG.busy=false;
+function lgErr(el,msg,keep){lgMsg(msg);if(!keep)el.value='';shake(el);try{el.focus();}catch(e){}}
+function lgWrong(){NET.fails++;lgErr($('#lgPw'),'비밀번호가 달라요');if(NET.fails>=5){NET.fails=0;NET.lockUntil=Date.now()+30000;lgMsg('잠깐 기다려요');}}
+/* 비밀번호 확인: 맞으면 이 기기를 그 번호에 연결. 선생님이 초기화한 번호는 같은 비밀번호를 두 번 넣으면 새 비밀번호가 됨 */
+async function lgOwn(no,pw){
+ const h=await pinHash(no,pw);
+ try{await gref('own/'+no+'/'+NET.uid).set(h);LG.bad='';return 'ok';}
+ catch(err){if(!denied(err))return 'net';
+  const k=no+'|'+pw;
+  if(LG.bad===k){try{await gref('pin/'+no).set(h);await gref('own/'+no+'/'+NET.uid).set(h);LG.bad='';return 'reset';}catch(e2){}}
+  LG.bad=k;return 'bad';}
+}
+async function lgIn(id,pw){
+ const profs=ID_RE.test(id)?((await dref('prof').get()).val()||{}):{},no=lidNo(profs,id);
+ if(no==null){lgErr($('#lgId'),'없는 아이디예요',true);return;}
+ const r=await lgOwn(no,pw);
+ if(r==='net'){lgMsg('연결이 안 돼요');return;}
+ if(r==='bad'){lgWrong();return;}
+ NET.lid=id;await afterLogin(no);if(r==='reset')toast('새 비밀번호로 정했어요');
+}
+async function lgMake(id,pw,pw2){
+ const no=LG.no,idEl=$('#lgId');
+ if(!ID_RE.test(id)){lgErr(idEl,id&&!/^[a-z]/.test(id)?'영어로 시작해요':'영어·숫자 4~12자',true);return;}
+ if(pw.length<4){lgErr($('#lgPw'),'비밀번호는 4자 이상');return;}
+ if(!LG.has&&pw!==pw2){lgErr($('#lgPw2'),'비밀번호가 서로 달라요');return;}
+ const profs=(await dref('prof').get()).val()||{},o=lidNo(profs,id);
+ if(o!=null&&o!==no){lgErr(idEl,'이미 있는 아이디예요',true);return;}
+ let r='ok';
+ if(LG.has)r=await lgOwn(no,pw);
+ else{const h=await pinHash(no,pw);try{await gref('pin/'+no).set(h);}catch(err){}
+  try{await gref('own/'+no+'/'+NET.uid).set(h);}
+  catch(err){if(!denied(err)){lgMsg('연결이 안 돼요');return;}LG.has=true;lgMode('mk');$('#lgId').value=id;lgMsg('이미 쓰는 번호예요');return;}}
+ if(r==='net'){lgMsg('연결이 안 돼요');return;}
+ if(r==='bad'){lgWrong();return;}
+ if(profs[no]){try{await dref('prof/'+no).update({lid:id,t:Date.now()});}catch(err){}}
+ NET.lid=id;await afterLogin(no);toast('아이디 '+id+' 로 들어왔어요');
+}
+async function lgTeacher(pw){
+ const pwEl=$('#lgPw'),h=await tpinHash(pw);let ok=false;try{await gref('tch/'+NET.uid).set(h);ok=true;}catch(err){}
+ if(ok){await teacherAccount(pw);return;}
+ if(!LG.first){LG.first=pw;$('#lgTitle').textContent='선생님 · 한 번 더';pwEl.value='';pwEl.focus();return;}
+ if(pw===LG.first){try{await gref('tpin').set(h);}catch(err){}
+  try{await gref('tch/'+NET.uid).set(h);await teacherAccount(pw);return;}catch(err){}}
+ LG.first='';$('#lgTitle').textContent='선생님';lgErr(pwEl,'비밀번호가 달라요');
+}
+async function lgSubmit(){
+ if(LG.busy)return;
+ if(Date.now()<NET.lockUntil){lgMsg('잠깐 기다려요');return;}
+ const idEl=$('#lgId'),pwEl=$('#lgPw'),t=LG.mode==='t';
+ const id=ko2en(idEl.value.trim()).toLowerCase().replace(/\s/g,''),pw=ko2en(pwEl.value),pw2=ko2en($('#lgPw2').value);
+ if(!t){idEl.value=id;if(!id){lgErr(idEl,'',true);return;}}
+ if(!pw){lgErr(pwEl,'');return;}
+ SFX.click();LG.busy=true;$('#lgGo').disabled=true;
+ try{if(t)await lgTeacher(pw);else if(LG.mode==='mk')await lgMake(id,pw,pw2);else await lgIn(id,pw);}
+ catch(err){console.warn(err);lgMsg('연결이 안 돼요');}
+ LG.busy=false;$('#lgGo').disabled=false;
 }
 function initLoginEvents(){
- $('#lgNos').innerHTML=STUDENT_NOS.map(n=>'<button data-no="'+n+'">'+n+'</button>').join('');
- $('#lgPad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>'<button data-k="'+n+'">'+n+'</button>').join('')+'<button data-k="del">⌫</button><button data-k="0">0</button><span></span>';
+ $('#lgNos').innerHTML=STUDENT_NOS.map(n=>'<button type="button" data-no="'+n+'">'+n+'</button>').join('');
  $('#lgNos').onclick=async e=>{const b=e.target.closest('[data-no]');if(!b||LG.busy)return;SFX.click();
   const no=+b.dataset.no;LG.no=no;LG.bad='';LG.busy=true;lgShow(['lgWait']);lgMsg('');
   let has=false;try{has=!!(await gref('card/'+no+'/p').get()).val()||!!(await dref('prof/'+no+'/t').get()).val();}catch(err){}
-  LG.busy=false;LG.first='';if(has){LG.mode='in';lgPinStep(no+'번');}else{LG.mode='new';lgPinStep(no+'번 · 비밀번호 만들기');}};
- $('#lgPad').onclick=e=>{const b=e.target.closest('[data-k]');if(b)lgKey(b.dataset.k);};
- $('#lgBack').onclick=()=>{if(LG.mode!=='t')showLogin();};
+  LG.busy=false;LG.has=has;lgMode('mk');};
+ $('#lgForm').onsubmit=e=>{e.preventDefault();lgSubmit();};
+ $('#lgNew').onclick=()=>{if(LG.busy)return;SFX.click();lgMode('nos');};
+ $('#lgBack').onclick=()=>{if(LG.busy)return;SFX.click();lgMode(LG.mode==='mk'?'nos':'in');};
  $('#lgRetry').onclick=()=>netBoot();
  $('#lgSolo').onclick=()=>{hideLogin();};
- window.addEventListener('keydown',e=>{if(!$('#login').classList.contains('on')||$('#lgPad').classList.contains('hide'))return;if(/^[0-9]$/.test(e.key))lgKey(e.key);else if(e.key==='Backspace')lgKey('del');});
+ $('#logoutBtn').onclick=async()=>{if(!await askBox('로그아웃할까요?','로그아웃'))return;
+  try{await netPushNow();}catch(e){}
+  try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
+  try{localStorage.removeItem(SESS_KEY);}catch(e){}
+  location.reload();};
 }
 async function netBoot(){
  if(!ONLINE)return;
@@ -2155,6 +2211,8 @@ async function afterLogin(no,isT){
  S.me=Object.assign(defState().me,S.me);S.me.look=Object.assign(defLook(false),S.me.look||{});
  S.owned=Object.assign(defState().owned,S.owned);fixRoom(S.room);
  if(S.visits.day!==dayKey()){S.visits.day=dayKey();S.visits.today=0;}S.visits.today++;S.visits.total++;
+ if(!isT&&!NET.lid){try{NET.lid=(await dref('prof/'+no+'/lid').get()).val()||null;}catch(e){}}
+ $('#logoutBtn').classList.remove('hide');
  hideLogin();netSubscribe();netPushNow();VIEW='me';renderAllHome();renderWallet();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
 }
 /* 선생님 홈피: 선생님 비밀번호로 TEACHER_NO 번 홈피를 엶(도토리 무제한, 학생 관리) */
@@ -2169,7 +2227,7 @@ async function teacherAccount(pin){
 async function afterTeacher(){NET.teacher=true;NET.on=true;clearFakeWorld();hideLogin();netSubscribe();renderAllHome();setTab('story');toast('선생님 화면');}
 function netSubscribe(){
  gref('hide').on('value',s=>{NET.hide=s.val()||{};syncFriends();});
- dref('prof').on('value',s=>{const v=s.val()||{},sig=profSig(v);NET.profs=v;if(sig!==NET.profSig){NET.profSig=sig;syncFriends();}else mpSync();});
+ dref('prof').on('value',s=>{const v=s.val()||{},sig=profSig(v);NET.profs=v;{const m=NET.no!=null&&!NET.teacher&&v[NET.no];if(m&&m.lid&&ID_RE.test(String(m.lid)))NET.lid=String(m.lid);}if(sig!==NET.profSig){NET.profSig=sig;syncFriends();}else mpSync();});
  try{NET.db.ref('.info/serverTimeOffset').on('value',s=>{NET.off=+s.val()||0;});}catch(e){}
  dref('story').orderByChild('t').limitToLast(80).on('value',s=>{NET.story=s.val()||{};syncStories();});
  dref('like').on('value',s=>{NET.like=s.val()||{};syncStories();});
@@ -2177,7 +2235,7 @@ function netSubscribe(){
  dref('gb').on('value',s=>{NET.gb=s.val()||{};syncGuest();});
 }
 /* 친구 방·레이드 진행만 바뀐 경우에는 홈 화면을 다시 그리지 않음 */
-function profSig(v){const o={};for(const k in v){const p=v[k];if(p&&typeof p==='object'){const q=Object.assign({},p);['mp','t','rdd','mgg','mgs','mgday','mgc'].forEach(f=>delete q[f]);o[k]=q;}else o[k]=p;}return JSON.stringify(o);}
+function profSig(v){const o={};for(const k in v){const p=v[k];if(p&&typeof p==='object'){const q=Object.assign({},p);['mp','t','rdd','mgg','mgs','mgday','mgc','lid'].forEach(f=>delete q[f]);o[k]=q;}else o[k]=p;}return JSON.stringify(o);}
 function syncFriends(){
  const seen=new Set();
  for(const no in NET.profs){if(String(no)===myNo())continue;const p=NET.profs[no];if(!p||NET.hide[no])continue;const k=nid(no);seen.add(k);
@@ -2225,8 +2283,9 @@ async function claimGifts(){
 }
 /* ── 올리기 ── */
 function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
-function netProf(){return {nick:String(S.me.nick).slice(0,12),intro:String(S.me.intro||'').slice(0,40),mood:S.me.mood,look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed},
+function netProf(){const o={nick:String(S.me.nick).slice(0,12),intro:String(S.me.intro||'').slice(0,40),mood:S.me.mood,look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,acorn:S.acorn,cert:hasCert()?1:0,today:S.visits.today,total:S.visits.total,t:Date.now()};
+ if(NET.lid&&!NET.teacher)o.lid=NET.lid;
  return netProfMg(o);}
 /* 미니게임: 단원별 별(mgs), 오늘 받은 도토리(mgg), 레이드 피해(rdd), 친구 방(mp), 선생님 설정(mgc) */
 function netProfMg(o){const M=S.mg||{};o.mgs=UNITS.map(u=>Math.min(9,(M.u&&M.u[u.n]&&M.u[u.n].stars)||0)).join('');o.mgday=String(M.day||'');o.mgg=+M.got||0;
@@ -3138,7 +3197,7 @@ function initUnitEvents(){
  $('#uRoom').onclick=e=>{const b=e.target.closest('button[data-r]');if(b&&!b.disabled)roomAction(b.dataset.r);};
  $('#uRooms').onclick=e=>{const b=e.target.closest('[data-k]');if(b)roomJoin(b.dataset.k);};
  $('#uRaidBox').onclick=e=>{if(e.target.closest('[data-raid]'))raidJoin();};
- document.addEventListener('keydown',e=>{if(G.view!=='unit'||TAB!=='game')return;if(e.key===' '&&!U.ready&&U.mode!=='room'){e.preventDefault();uStart();}const n=+e.key;if(n>=1&&n<=4&&U.p&&U.p.opts&&!U.lock&&n<=U.p.opts.length)uPick(n-1);if((e.key==='s'||e.key==='S')&&!$('#uSp').classList.contains('hide'))uSpecial();});
+ document.addEventListener('keydown',e=>{if(G.view!=='unit'||TAB!=='game'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||''))return;if(e.key===' '&&!U.ready&&U.mode!=='room'){e.preventDefault();uStart();}const n=+e.key;if(n>=1&&n<=4&&U.p&&U.p.opts&&!U.lock&&n<=U.p.opts.length)uPick(n-1);if((e.key==='s'||e.key==='S')&&!$('#uSp').classList.contains('hide'))uSpecial();});
 }
 /* ══════════ 같이 하기(친구 방) · 반 레이드 · 선생님 미니게임 설정 ══════════
    서버 규칙에 새 칸을 열지 않고, 각자 자기 프로필(prof/번호)에 진행 상황을 올림.
