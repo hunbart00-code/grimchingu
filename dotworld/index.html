@@ -1321,7 +1321,7 @@ function avItemIcon(c,id,L){
  const t=cv(AV_FW,AV_FH),tg=t.getContext('2d');tg.drawImage(src,0,0,AV_FW,AV_FH,0,0,AV_FW,AV_FH);
  let d;try{d=tg.getImageData(0,0,AV_FW,AV_FH).data;}catch(e){return;}
  let x0=AV_FW,y0=AV_FH,x1=-1,y1=-1;for(let y=0;y<AV_FH;y++)for(let x=0;x<AV_FW;x++)if(d[(y*AV_FW+x)*4+3]>100){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
- if(x1<0)return;if(id.startsWith('skin:')){y1=Math.min(y1,y0+30);}if(id.startsWith('head:')){y1=Math.min(y1,y0+31);x0=Math.max(x0,AV_AX-15);x1=Math.min(x1,AV_AX+14);}if(id.startsWith('feet:'))y0=Math.max(y0,y1-12);if(id.startsWith('legs:'))y0=Math.max(y0,y1-22);
+ if(x1<0)return;if(id.startsWith('skin:')){y1=Math.min(y1,y0+30);}if(id.startsWith('head:')){y1=Math.min(y1,y0+31);x0=Math.max(x0,AV_AX-15);x1=Math.min(x1,AV_AX+14);}if(id.startsWith('feet:'))y0=Math.max(y0,y1-12);if(id.startsWith('body:'))y0=Math.min(y1-20,y0+16);if(id.startsWith('legs:'))y0=Math.max(y0,y1-22);
  const w=x1-x0+1,h=y1-y0+1,sc=Math.max(1,Math.floor(Math.min((W-6)/w,(H-6)/h)));
  g.drawImage(t,x0,y0,w,h,Math.round((W-w*sc)/2),Math.round((H-h*sc)/2),w*sc,h*sc);
 }
