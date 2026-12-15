@@ -961,10 +961,11 @@ const hairFillCache={},hatLiftCache={};
 const avCacheSheet={};
 let headGeoC=null;
 function pxData(im){const c=cv(AV_FW*8,AV_FH),g=c.getContext('2d');g.drawImage(im,0,0);try{return {c,g,d:g.getImageData(0,0,c.width,c.height)};}catch(e){return null;}}
-function headGeo(){
- if(headGeoC)return headGeoC;const im=IMG.av_base0;if(!im)return null;const P=pxData(im);if(!P)return null;
- const W=AV_FW*8,H=AV_FH,d=P.d.data,A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>128;
- const head=new Uint8Array(W*H),edge=new Uint8Array(W*H),mask=new Uint8Array(W*H),fr=[];
+/* 기본 몸 뒤통수를 둥글게 줄임(머리카락보다 크게 튀어나와 맨머리가 보이던 것) → 그다음 머리 위치 계산 */
+const HEAD_TRIM=4;
+function baseScan(d,W,H){
+ const A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>128;
+ const head=new Uint8Array(W*H),edge=new Uint8Array(W*H),fr=[];
  for(let f=0;f<8;f++){const x0=f*AV_FW,x1=x0+AV_FW;
   const wid=[];for(let y=0;y<H;y++){let n=0;for(let x=x0;x<x1;x++)if(A(x,y))n++;wid.push(n);}
   let top=0;while(top<H&&!wid[top])top++;let mx=0,my=top;for(let y=top;y<Math.min(H,top+30);y++)if(wid[y]>mx){mx=wid[y];my=y;}
@@ -976,8 +977,31 @@ function headGeo(){
    let inner=true;for(let dy=-2;dy<=2&&inner;dy++)for(let dx=-2;dx<=2;dx++)if(!A(x+dx,y+dy)){inner=false;break;}
    if(inner){eT=Math.min(eT,y);eR=Math.max(eR,x);}}
   if(eR<0){eT=top+18;eR=x0+25;}
-  for(let y=top;y<neck;y++)for(let x=x0;x<x1;x++)if(head[y*W+x]&&((y<=eT-9&&x>=eR-8)||(x>=eR+3&&y<=eT-6)))mask[y*W+x]=1;
   fr.push({top,neck,eT,eR});}
+ return {head,edge,fr};
+}
+function trimBase(im,fr,head){
+ const P=pxData(im);if(!P)return im;const W=AV_FW*8,H=AV_FH,d=P.d.data,op=i=>d[i*4+3]>128;
+ let oc=[60,40,40],best=999;for(let i=0;i<W*H;i++){if(!op(i))continue;const l=d[i*4]+d[i*4+1]+d[i*4+2];if(l<best){best=l;oc=[d[i*4],d[i*4+1],d[i*4+2]];}}
+ const dist=new Int16Array(W*H).fill(-1),q=[];
+ for(let i=0;i<W*H;i++)if(!op(i)){dist[i]=0;q.push(i);}
+ for(let h=0;h<q.length;h++){const i=q[h],x=i%W,y=(i/W)|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||Math.floor(nx/AV_FW)!==Math.floor(x/AV_FW))continue;const j=ny*W+nx;if(dist[j]<0){dist[j]=dist[i]+1;q.push(j);}}}
+ const rm=new Uint8Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!head[i])continue;const F=fr[Math.floor(x/AV_FW)];
+  const tv=Math.max(0,Math.min(1,(F.eT-5-y)/3)),th=Math.max(0,Math.min(1,(x-(F.eR-8))/6)),del=Math.round(HEAD_TRIM*tv*th);
+  if(del>0&&dist[i]>=0&&dist[i]<=del)rm[i]=1;}
+ for(let i=0;i<W*H;i++)if(rm[i])d[i*4+3]=0;
+ for(let i=0;i<W*H;i++){if(!rm[i])continue;const x=i%W,y=(i/W)|0;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx;if(op(j)&&!rm[j]){d[j*4]=oc[0];d[j*4+1]=oc[1];d[j*4+2]=oc[2];}}}
+ P.g.putImageData(P.d,0,0);return P.c;
+}
+function headGeo(){
+ if(headGeoC)return headGeoC;const im=IMG.av_base0;if(!im)return null;let P=pxData(im);if(!P)return null;
+ const W=AV_FW*8,H=AV_FH,S0=baseScan(P.d.data,W,H);
+ for(let s=0;s<AV_SKINS.length;s++)if(IMG['av_base'+s])IMG['av_base'+s]=trimBase(IMG['av_base'+s],S0.fr,S0.head);
+ P=pxData(IMG.av_base0);const S1=baseScan(P.d.data,W,H),{head,edge}=S1,fr=S0.fr,mask=new Uint8Array(W*H);
+ for(let f=0;f<8;f++){const F=fr[f];for(let y=0;y<H;y++)for(let x=f*AV_FW;x<(f+1)*AV_FW;x++)if(head[y*W+x]&&((y<=F.eT-9&&x>=F.eR-8)||(x>=F.eR+3&&y<=F.eT-6)))mask[y*W+x]=1;}
+ for(const k in avCacheSheet)delete avCacheSheet[k];for(const k in avCache)delete avCache[k];
  return headGeoC={W,H,head,edge,mask,fr};
 }
 function hairImg(id){
@@ -1048,7 +1072,7 @@ function hatLifted(hatId,hairId){
  return hatLiftCache[key]=any?out:im;
 }
 function avatarSheet(L){
- L=L||S.me.look;const key=lookKey(L);if(avCacheSheet[key])return avCacheSheet[key];
+ headGeo();L=L||S.me.look;const key=lookKey(L);if(avCacheSheet[key])return avCacheSheet[key];
  const c=cv(AV_FW*8,AV_FH),g=c.getContext('2d');
  const hatIt=L.hat&&AV_ITEMS[L.hat];
  for(const s of AV_ORDER){
