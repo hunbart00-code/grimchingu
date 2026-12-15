@@ -15,13 +15,14 @@
 `~/dw/tools/{layer.py,pack.py,proc_furn.py,proc_pet.py,mkguide.py}`, `~/dw/av/base.png`
 ```
 mkdir -p ~/dw/tools ~/dw/av ~/dw/g2/out ~/dw/pet/raw && cd ~/dw/tools && for f in layer.py pack.py proc_furn.py proc_pet.py mkguide.py; do curl -sO https://raw.githubusercontent.com/hunbart00-code/grimchingu/main/dotworld/tools/$f; done
-curl -s -o ~/dw/av/base.png https://raw.githubusercontent.com/hunbart00-code/grimchingu/main/dotworld/tools/base_magenta.png
+curl -s -o ~/dw/av/base.png https://d2ol7oe51mr4n9.cloudfront.net/user_3MUXWuWpoPPYaAbRruXyoLZttgQ/edf5c7a0-6d5e-44b4-a418-ec6f887b2623.png
 ```
 
 ## 1) 옷·머리·모자 (층 그림)
-- 참고 그림 media id: `e680ac02-4616-4104-8615-56eee2c5bd3f` (role `image_references`), model `auto`, aspect_ratio `3:2`, resolution `2k`, quality `high`, background `transparent`. 한 번에 8개씩 `generate_image_batch` (동시 8개 제한).
+- 12/15부터 기본 몸 밑그림은 **뒤통수가 작은 둥근 머리**(media `edf5c7a0-…`)다. 예전 밑그림(e680ac02)은 쓰지 않는다. `~/dw/av/base.png` 도 새 밑그림이다.
+- 참고 그림 media id: `edf5c7a0-6d5e-44b4-a418-ec6f887b2623` (role `image_references`), model `auto`, aspect_ratio `3:2`, resolution `2k`, quality `high`, background `transparent`. 한 번에 8개씩 `generate_image_batch` (동시 8개 제한).
 - 프롬프트(그대로 쓰고 {d},{n},{x}만 바꿈):
-  `The reference image shows 8 placeholder bodies of a chibi pixel-art kid in 8 poses (solid magenta #FF00FF silhouettes with dark face lines) on a transparent background, in a 4x2 grid. Output an image of exactly the same layout and size, keeping every magenta body EXACTLY where it is with the same size and pose. On each of the 8 bodies draw ONLY {d}, perfectly fitted to that body's pose, in cute MapleStory-style pixel art with a clean dark-brown 1-pixel outline, soft cel shading lit from the top-left and crisp square pixels. Everything the {n} does not cover must stay plain solid magenta. Do not draw skin, faces, {x} or any other clothes or shoes. Never cover the dark eye and mouth lines. Fully transparent background, no text, no grid lines.`
+  `The reference image shows 8 placeholder bodies of a chibi pixel-art kid in 8 poses (solid magenta #FF00FF silhouettes with dark face lines) on a transparent background, in a 4x2 grid. Each head is small and perfectly round. Output an image of exactly the same layout and size, keeping every magenta body EXACTLY where it is with the same size and pose. On each of the 8 bodies draw ONLY {d}, perfectly fitted to that body's pose and hugging the small round head closely (no bulge at the back of the head), in cute MapleStory-style pixel art with a clean dark-brown 1-pixel outline, soft cel shading lit from the top-left and crisp square pixels. Everything the {n} does not cover must stay plain solid magenta. Do not draw skin, faces, {x} or any other clothes or shoes. Never cover the dark eye and mouth lines. Fully transparent background, no text, no grid lines.`
   - {d} 끝맺음: 머리 `..., covering the top and back of the round head` (머리색은 반드시 **medium-brown** — 앱이 염색함), 모자 `..., worn on the top of the round head`, 상의 `..., covering the torso to the hips`, 하의 `... covering both legs from the hips down to the ankles`, 신발 `... on both feet`, 한벌옷 `..., covering the torso, both arms and both legs`, 얼굴 `... worn over the eyes`, 등 `... attached to the back, sticking out behind the shoulders`.
   - {x}: 머리면 `hats, clothes`, 나머지는 `hair`.
 - 결과를 `~/dw/av/raw<N>/<id>.png` 로 받고(`curl` 로 result_url), `cp ~/dw/av/base.png ~/dw/av/raw<N>/base.png`, 처리:
