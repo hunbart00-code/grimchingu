@@ -1775,8 +1775,12 @@ async function afterLogin(no){
   if(!chars.length)openDraw('char');
 }
 function loginLost(){liveStop();NET.on=false;clearInterval(NET.vt);showLogin();}
+/* 메이트 통행증(12/15): 메이트 오락실에서 열면 같은 서버의 메이트 로그인(이 기기 연결)으로 바로 들어감 */
+const MATE=(()=>{try{if(window.parent!==window&&parent.location.origin===location.origin&&parent.MATE_BRIDGE&&parent.MATE_BRIDGE.who())return parent.MATE_BRIDGE;}catch(e){}return null;})();
 async function netBoot(){
   if(!FB_CONFIG.apiKey){hideLogin();if(!chars.length)openDraw('char');return;}
+  if(MATE&&!TEACHER){const w=MATE.who();if(w){const ok=await netInit();
+    if(ok){let mine=false;try{mine=(await ref('own/'+w.no+'/'+NET.uid).get()).exists();}catch(e){}if(mine){hideLogin();await afterLogin(w.no);return;}}}}
   const sess=loadSess(),quick=!!(sess&&chars.length);
   if(!quick)showLogin('wait');
   const ok=await netInit();
@@ -1795,6 +1799,7 @@ function ask(msg,yes,no){
   });
 }
 $('bOut').addEventListener('click',async()=>{
+  if(typeof MATE!=='undefined'&&MATE)return;
   chalPick.classList.remove('on');
   if(!await ask(NET.no+'번에서 나갈까요?'))return;
   await netPush();liveStop();try{await ref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
