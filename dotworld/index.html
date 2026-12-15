@@ -2638,10 +2638,10 @@ function mLane(){const a=rnd(2,6)*5,b=a+rnd(2,4)*5,set=Math.random()<.5;
 
 /* ── 1단원 ② 트럭 배차(올림) ── */
 function mTruck(){const big=Math.random()<.4,c=big?100:10,n=big?rnd(2,5)*100+rnd(1,9)*10+rnd(0,9):rnd(2,5)*10+rnd(1,9),need=Math.ceil(n/c);
- return {q:'🚚 택배 <b>'+n+'개</b>를 한 대에 <b>'+c+'개</b>씩 싣는 트럭으로 모두 옮기려면 트럭이 몇 대?',man:{w:330,h:150,init:()=>({t:0}),
+ return {q:'🚚 택배 <b>'+n+'개</b>를 한 대에 <b>'+c+'개</b>씩 싣는 트럭으로 모두 옮기려면 트럭이 몇 대?',man:{w:330,h:196,init:()=>({t:0}),
   draw(g,st){const left=Math.max(0,n-st.t*c);
-   for(let i=0;i<st.t;i++){const x=40+(i%3)*110,y=60+Math.floor(i/3)*68,load=Math.min(c,Math.max(0,n-i*c));prop(g,'truck',x+24,y,76,'🚚');tBox(g,load+'/'+c,x+24,y+14,{sz:11,c:load<c?'#c4302a':'#2a3b52'});}
-   rrect(g,236,116,88,28,8,left?'#fff2c4':'#dff5d8',left?'#e0a020':'#5aa64a');tBox(g,left?'남은 택배 '+left:'다 실었어요',280,135,{sz:12,c:left?'#7a3d10':'#2f8a3e'});},
+   for(let i=0;i<st.t;i++){const x=40+(i%3)*110,y=62+Math.floor(i/3)*70,load=Math.min(c,Math.max(0,n-i*c));prop(g,'truck',x+24,y,76,'🚚');tBox(g,load+'/'+c,x+24,y+14,{sz:11,c:load<c?'#c4302a':'#2a3b52'});}
+   rrect(g,115,162,100,28,8,left?'#fff2c4':'#dff5d8',left?'#e0a020':'#5aa64a');tBox(g,left?'남은 택배 '+left:'다 실었어요',165,181,{sz:12,c:left?'#7a3d10':'#2f8a3e'});},
   tap:()=>false,btns:[['🚚 트럭 +1',st=>{if(st.t<6)st.t++;}],['− 1',st=>{if(st.t>0)st.t--;}]],
   ok:st=>st.t===need,solve:st=>{st.t=need;},why:'택배가 하나라도 남으면 트럭이 한 대 더 필요해요. 너무 많으면 빈 트럭이 생겨요.',good:n+' → '+(big?'백':'십')+'의 자리까지 올림 '+need*c+' → 트럭 '+need+'대 (올림)'}};}
 
@@ -2670,7 +2670,7 @@ function mRound(){const big=Math.random()<.5,u=big?100:10,base=big?rnd(12,89)*10
 
 /* ── 2단원 ① 단위분수끼리 곱하기 (울타리로 밭 나누기) ── */
 function mFracU(){const b=rnd(2,5),d=rnd(2,5);
- return mArea(b,d,1,1,{q:'🌾 무너진 울타리 다시 치기: '+frH(1,b,false)+' 의 '+frH(1,d,false)+' 만큼',col:'#bde29b',row:'#f7e3a0',both:'#f2c230',colD:'#5aa64a',rowD:'#d9a520',
+ return mArea(b,d,1,1,{q:'🌾 무너진 울타리 다시 치기: <b style="color:#3f8f35">▼ '+frH(1,b,false)+'</b> 의 <b style="color:#c08a10">▶ '+frH(1,d,false)+'</b> 만큼',col:'#bde29b',row:'#f7e3a0',both:'#f2c230',colD:'#5aa64a',rowD:'#d9a520',
   why:frH(1,b,false)+' → ▼ 세로줄 1개, '+frH(1,d,false)+' → ▶ 가로줄 1개',good:'밭이 '+(b*d)+'칸으로 나뉘고 1칸 → '+frH(1,b,false)+' × '+frH(1,d,false)+' = '+frH(1,b*d,false)+' (분모끼리 곱해요)'});}
 
 /* ── 2단원 ② 여러 밭에 심기: (자연수) × (분수) ── */
@@ -2720,12 +2720,13 @@ function mSketch(){const w=rnd(90,130),h=rnd(60,80),dx=rnd(36,50),dy=rnd(26,34),
  const hid=[6,7,11],vis=shuf([1,2,4,5,8,9,10]).slice(0,rnd(1,2)),miss=shuf([...shuf(hid).slice(0,rnd(2,3)),...vis]);
  const seg=(g,e,m)=>{g.beginPath();g.setLineDash(m===2?[7,6]:[]);g.moveTo(e[0][0],e[0][1]);g.lineTo(e[1][0],e[1][1]);g.stroke();g.setLineDash([]);};
  const dist=(px,py,[x1,y1],[x2,y2])=>{const L=(x2-x1)**2+(y2-y1)**2,t=Math.max(0,Math.min(1,((px-x1)*(x2-x1)+(py-y1)*(y2-y1))/L));return Math.hypot(px-x1-t*(x2-x1),py-y1-t*(y2-y1));};
- return {q:'📦 찌그러진 상자 고치기 · 보이는 모서리는 <b>실선</b>, 보이지 않는 모서리는 <b>점선</b>',man:{w:330,h:170,init:()=>({m:{}}),
+ return {q:'📦 찌그러진 상자 고치기 · 보이는 모서리는 <b>실선</b>, 보이지 않는 모서리는 <b>점선</b>',man:{w:330,h:170,init:()=>({m:{},tool:1}),
   draw(g,st){g.fillStyle='rgba(143,208,255,.25)';g.beginPath();[F.a,F.b,F.c,F.d].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill();
    E.forEach((e,i)=>{if(miss.includes(i)){const m=st.m[i]||0;if(!m){g.strokeStyle='rgba(232,69,60,.35)';g.lineWidth=8;seg(g,e,1);}else{g.strokeStyle='#e0761a';g.lineWidth=3;seg(g,e,m);}return;}
     g.strokeStyle='#2a3b52';g.lineWidth=2.5;seg(g,e,e[2]?1:2);});
    tBox(g,'면 6 · 모서리 12 · 꼭짓점 8',165,164,{sz:11,b:false,c:'#5b6b7d'});},
-  tap(x,y,st){let best=-1,bd=14;miss.forEach(i=>{const d=dist(x,y,E[i][0],E[i][1]);if(d<bd){bd=d;best=i;}});if(best<0)return false;st.m[best]=((st.m[best]||0)+1)%3;return true;},
+  tap(x,y,st){let best=-1,bd=16;miss.forEach(i=>{const d=dist(x,y,E[i][0],E[i][1]);if(d<bd){bd=d;best=i;}});if(best<0)return false;const tl=st.tool||1;st.m[best]=st.m[best]===tl?0:tl;return true;},
+  btns:[[st=>(st.tool===2?'':'✔ ')+'━ 실선',st=>{st.tool=1;}],[st=>(st.tool===2?'✔ ':'')+'┅ 점선',st=>{st.tool=2;}]],
   ok:st=>miss.every(i=>(st.m[i]||0)===(E[i][2]?1:2)),solve:st=>{miss.forEach(i=>{st.m[i]=E[i][2]?1:2;});},
   why:'앞에서 보이지 않는 뒤쪽·아래쪽 모서리 3개만 점선이에요.',good:'보이는 모서리 9개는 실선, 보이지 않는 모서리 3개는 점선!'}};}
 
@@ -2894,16 +2895,16 @@ function mArea(B,D,a,c,o){const cs=B>6?22:40,P=24,w=P+B*cs+4,h=P+D*cs+4;
   draw(g,st){for(let y=0;y<D;y++)for(let x=0;x<B;x++){const ic=st.c.has(x),ir=st.r.has(y);g.fillStyle=ic&&ir?o.both:ic?o.col:ir?o.row:'#f8f1e0';g.fillRect(P+x*cs,P+y*cs,cs,cs);}
    g.strokeStyle='#6b5034';g.lineWidth=B>6?1.2:2;for(let x=0;x<=B;x++){g.beginPath();g.moveTo(P+x*cs,P);g.lineTo(P+x*cs,P+D*cs);g.stroke();}for(let y=0;y<=D;y++){g.beginPath();g.moveTo(P,P+y*cs);g.lineTo(P+B*cs,P+y*cs);g.stroke();}
    g.font='12px sans-serif';g.textAlign='center';
-   for(let x=0;x<B;x++){g.fillStyle=st.c.has(x)?o.colD:'#dfe6ee';g.fillRect(P+x*cs+2,2,cs-4,P-5);g.fillStyle=st.c.has(x)?'#fff':'#7a8898';g.fillText('▼',P+x*cs+cs/2,16);}
-   for(let y=0;y<D;y++){g.fillStyle=st.r.has(y)?o.rowD:'#dfe6ee';g.fillRect(2,P+y*cs+2,P-5,cs-4);g.fillStyle=st.r.has(y)?'#fff':'#7a8898';g.fillText('▶',P/2,P+y*cs+cs/2+4);}},
-  tap(x,y,st){if(y<P&&x>=P){const i=Math.floor((x-P)/cs);if(i>=0&&i<B){st.c.has(i)?st.c.delete(i):st.c.add(i);return true;}}
+   for(let x=0;x<B;x++){g.fillStyle=st.c.has(x)?o.colD:'#c9d8ea';g.fillRect(P+x*cs+2,2,cs-4,P-5);g.fillStyle=st.c.has(x)?'#fff':'#7a8898';g.fillText('▼',P+x*cs+cs/2,16);}
+   for(let y=0;y<D;y++){g.fillStyle=st.r.has(y)?o.rowD:'#c9d8ea';g.fillRect(2,P+y*cs+2,P-5,cs-4);g.fillStyle=st.r.has(y)?'#fff':'#7a8898';g.fillText('▶',P/2,P+y*cs+cs/2+4);}},
+  tap(x,y,st){if(x>=P){const i=Math.floor((x-P)/cs);if(i>=0&&i<B&&(y<P||y<P+D*cs)){st.c.has(i)?st.c.delete(i):st.c.add(i);return true;}}
    if(x<P&&y>=P){const i=Math.floor((y-P)/cs);if(i>=0&&i<D){st.r.has(i)?st.r.delete(i):st.r.add(i);return true;}}return false;},
   ok:st=>st.c.size===a&&st.r.size===c,solve:st=>{st.c=new Set([...Array(a).keys()]);st.r=new Set([...Array(c).keys()]);},why:o.why,good:o.good}};}
 function mFrac(){const b=rnd(2,5),d=rnd(2,5),a=rnd(1,b-1),c=rnd(1,d-1);if(fgcd(a,b)>1||fgcd(c,d)>1)return mFrac();
- return mArea(b,d,a,c,{q:'🌾 '+frH(a,b,false)+' 의 '+frH(c,d,false)+' 만들기',col:'#bde29b',row:'#f7e3a0',both:'#f2c230',colD:'#5aa64a',rowD:'#d9a520',
+ return mArea(b,d,a,c,{q:'🌾 <b style="color:#3f8f35">▼ '+frH(a,b,false)+'</b> 의 <b style="color:#c08a10">▶ '+frH(c,d,false)+'</b> 만큼 울타리 치기',col:'#bde29b',row:'#f7e3a0',both:'#f2c230',colD:'#5aa64a',rowD:'#d9a520',
   why:frH(a,b,false)+' → ▼ 세로줄 '+a+'개, '+frH(c,d,false)+' → ▶ 가로줄 '+c+'개',good:'겹친 칸 '+(a*c)+' / 전체 '+(b*d)+' → '+frH(a,b,false)+' × '+frH(c,d,false)+' = '+frH(a*c,b*d,false)});}
 function mDec(){const a=rnd(1,9),b=rnd(1,9);
- return mArea(10,10,a,b,{q:'🏁 경기장 모눈 잔디밭에 <b>0.'+a+' × 0.'+b+'</b> 만들기',col:'#ffd9cc',row:'#cfe6ff',both:'#e8453c',colD:'#e8453c',rowD:'#3a8fd8',
+ return mArea(10,10,a,b,{q:'🏁 경기장 모눈 잔디밭에 <b style="color:#c4302a">▼ 0.'+a+'</b> × <b style="color:#2f6fb0">▶ 0.'+b+'</b> 만들기',col:'#ffd9cc',row:'#cfe6ff',both:'#e8453c',colD:'#e8453c',rowD:'#3a8fd8',
   why:'0.'+a+' → ▼ 세로줄 '+a+'개, 0.'+b+' → ▶ 가로줄 '+b+'개 (한 줄이 0.1)',good:'겹친 칸 '+(a*b)+'개 = 0.01이 '+(a*b)+'개 → 0.'+a+' × 0.'+b+' = '+dec(a*b/100)});}
 /* 조각을 돌리고 뒤집어서 똑같이 포개기 */
 function mPiece(){const ks=Object.keys(PENTO),T=randTf(PENTO[pick(ks)]);let P0=randTf(T);for(let i=0;i<9&&JSON.stringify(norm(P0))===JSON.stringify(norm(T));i++)P0=randTf(T);if(JSON.stringify(norm(P0))===JSON.stringify(norm(T)))return mPiece();
@@ -2965,7 +2966,7 @@ const UNITS=[
   c:'<b>평균</b> = 자료 값을 모두 더한 수 ÷ 자료의 수<br><b>가능성</b>: 불가능하다(0) · ~아닐 것 같다 · 반반이다(½) · ~일 것 같다 · 확실하다(1)',
   m:[['평균 고르게',mLevel],['뽑기·회전판',()=>Math.random()<.5?mBalls():mSpin()]],b:()=>Math.random()<.5?u6Avg():u6Chance(true)},
 ];
-const MG_N=5,MG_NS=[3,3],MG_BOSS_HP=100,MG_HIT=14,MG_SP=40,MG_TIME=20,MG_DAY_MAX=500;
+const MG_N=5,MG_NS=[3,3],MG_BOSS_HP=100,MG_HIT=14,MG_SP=40,MG_TIME=30,MG_DAY_MAX=500;
 
 /* ── 진행 상태 ── (U.mode: solo 혼자 / room 친구 방 / raid 반 레이드) */
 const U={u:null,mode:'solo',stage:0,i:0,p:null,ok:0,wrong:0,streak:0,gauge:0,hp:MG_BOSS_HP,hearts:3,lock:false,ready:false,ended:false,down:0,tq:0,fx:[],t0:0,T:MG_N,HPmax:MG_BOSS_HP,act:{pl:0,pf:0,bo:0,bf:0,shake:0,flash:0},stars:[0,0,0],stWrong:0,res:null,raf:0};
@@ -3026,16 +3027,19 @@ function uConcept(){U.lock=true;$('#uPanel').classList.remove('hide');$('#uStage
 function uManInit(M){const c=$('#uManCv');c.width=M.w;c.height=M.h;c.style.width=Math.min(330,M.w)+'px';c.style.height=Math.round(Math.min(330,M.w)*M.h/M.w)+'px';M.st=M.init();uManDraw();
  c.onclick=e=>{if(U.lock)return;const r=c.getBoundingClientRect();const t=M.tap((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height,M.st);
   if(t&&t.bad){uManBad(t.bad);uManDraw();return;}if(t){SFX.pop();uManDraw();if(M.auto&&M.ok(M.st))uManDone();}};
- const B=$('#uManBtns');B.innerHTML=(M.btns||[]).map((b,i)=>'<button class="btn" data-mb="'+i+'">'+b[0]+'</button>').join('')+(M.auto?'':'<button class="btn" data-mb="r">다시</button><button class="btn primary big" data-mb="ok">완성!</button>');B.classList.toggle('hide',!B.innerHTML);
+ const B=$('#uManBtns'),lab=b=>typeof b[0]==='function'?b[0](M.st):b[0];B.innerHTML=(M.btns||[]).map((b,i)=>'<button class="btn" data-mb="'+i+'">'+lab(b)+'</button>').join('')+(M.auto?'':'<button class="btn" data-mb="r">다시</button><button class="btn primary big" data-mb="ok">완성!</button>');B.classList.toggle('hide',!B.innerHTML);
  B.onclick=e=>{const b=e.target.closest('[data-mb]');if(!b||U.lock)return;const k=b.dataset.mb;
-  if(k==='ok'){uManDone();return;}if(k==='r'){M.st=M.init();SFX.click();uManDraw();return;}M.btns[+k][1](M.st);SFX.pop();uManDraw();};}
+  if(k==='ok'){uManDone();return;}if(k==='r'){M.st=M.init();SFX.click();uManDraw();}else{M.btns[+k][1](M.st);SFX.pop();uManDraw();}
+  (M.btns||[]).forEach((bb,i)=>{const el=B.querySelector('[data-mb="'+i+'"]');if(el)el.textContent=lab(bb);});};}
 function uManDraw(){const M=U.p&&U.p.man;if(!M)return;const c=$('#uManCv'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);M.draw(g,M.st);}
 function uManDone(){const M=U.p&&U.p.man;if(!M||U.lock)return;
  if(M.ok(M.st)){uFloatWhy(M.good,true);uAnswer(true,null,1600);return;}
  uManBad(M.why);}
 /* 조작 활동에서 틀림: 미션 중에는 다시 해 보고, 보스 앞(문제 풀이)에서는 하트가 깎이고 다음 문제로 */
 function uManBad(msg){if(U.stage===2){U.p.why=msg;uAnswer(false,null);return;}
- U.wrong++;U.stWrong++;U.streak=0;SFX.fail();shake($('#uManCv'));uFloatWhy(msg);uHud();}
+ U.wrong++;U.stWrong++;U.streak=0;SFX.fail();shake($('#uManCv'));uFloatWhy(msg);uHud();
+ const M=U.p&&U.p.man;if(!M)return;M.miss=(M.miss||0)+1;
+ if(M.miss>=3&&!M.gave){M.gave=1;U.lock=true;const P=U.p;setTimeout(()=>{if(U.ended||U.p!==P)return;M.solve(M.st);uManDraw();uFloatWhy('이렇게 해요 → '+M.good,true);setTimeout(()=>{if(U.ended||U.p!==P)return;U.i++;uNext();},2600);},1400);}}
 function uPick(i){if(U.lock)return;uAnswer(i===U.p.a,i);}
 /* 내가 넣은 점수를 서버 칸에 기록 (친구 방: c0·c1·d, 레이드: rdd.d) */
 function uScore(f,n){if(U.mode==='room'&&MP.my){MP.my[f]=(+MP.my[f]||0)+n;mpPush();}
