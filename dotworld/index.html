@@ -644,7 +644,7 @@ canvas.px{image-rendering:pixelated}
  .nick-row{justify-content:flex-start;font-size:15px}
  .intro{text-align:left;border:0;padding:0;min-height:0;color:#3c4a59}
  .prof>.gender{grid-column:1/7;display:block}.gender button{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 6px;border-radius:10px;font-size:13px}
- .bgpick{justify-content:flex-start;gap:7px}.bgpick button{width:24px;height:24px}
+ .prof .bgpick{justify-content:flex-start;gap:7px}.prof .bgpick button{width:24px;height:24px}
  .prof>.surf{grid-column:7/-1;margin:0;padding:0;border:0;gap:0}.surf .lbl{display:none}.surf select{width:100%;padding:8px 6px;border-radius:10px;border:1px solid #d6e3ec;background:#f5f8fb;font-size:13px}
  .roomwrap{margin:0 -12px}.roomwrap canvas{border-radius:0}
  /* 스토리: 인스타 피드처럼 */
@@ -703,6 +703,9 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 .tch-btns{display:inline-flex;gap:2px;margin-left:auto;flex:none;font-style:normal}.tch-btns .mini{padding:1px 5px;font-size:11px}
 .gb.tch li{grid-template-columns:auto minmax(0,1fr) auto auto}
 .tch-q{margin:0 0 10px;padding:8px 10px;background:#f5f8fb;border-radius:8px;font-size:13px;word-break:break-all}
+
+/* 솔방울(돈) 아이콘 — 제미나이 그림 */
+.pc{display:inline-block;width:1.15em;height:1.15em;margin-right:.18em;vertical-align:-.2em;background:url(data:image/png;base64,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) center/contain no-repeat;font-style:normal}
 </style>
 </head>
 <body data-tab="home">
@@ -749,8 +752,8 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
       <div class="inv hide" id="inv"></div>
      </div>
      <div class="sec">
-      <div class="sec-h"><b>방명록</b></div>
-      <form class="gb-form" id="gbForm"><input id="gbIn" maxlength="40" placeholder="방명록 한마디" autocomplete="off"><button class="btn primary">확인</button></form>
+      <div class="sec-h"><b>우체통</b></div>
+      <form class="gb-form" id="gbForm"><input id="gbIn" maxlength="40" placeholder="편지 한 줄" autocomplete="off"><button class="btn primary">확인</button></form>
       <ul class="gb" id="gbList"></ul>
      </div>
     </section>
@@ -773,11 +776,11 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 
     <section class="view hide" id="v-game">
      <div id="g-lobby">
-      <div class="units"><div class="sec-h"><b>단원 미니게임</b><span class="tag" style="--c:#3a8fd8">5학년 2학기 수학</span><span class="tag hide" id="uX2" style="--c:#e8913a">🪙 ×2</span><button class="btn stk-btn" id="stkBtn">📒 스티커 <b id="stkN">0</b>/18</button></div><div id="uRaidBox"></div><div class="ucards" id="unitCards"></div><div id="uRooms"></div></div>
+      <div class="units"><div class="sec-h"><b>단원 미니게임</b><span class="tag" style="--c:#3a8fd8">5학년 2학기 수학</span><span class="tag hide" id="uX2" style="--c:#e8913a"><i class="pc"></i>×2</span><button class="btn stk-btn" id="stkBtn">📒 스티커 <b id="stkN">0</b>/18</button></div><div id="uRaidBox"></div><div class="ucards" id="unitCards"></div><div id="uRooms"></div></div>
       <div class="sec-h u-rh"><b>🌾 분수 농장 짝꿍 놀이</b><span class="tag" style="--c:#5aa64a">한 크롬북 2명</span></div>
       <div class="lob-top"><input id="lobQ" placeholder="방 제목 검색" autocomplete="off"><select id="lobF"><option value="all">전체</option><option value="wait">대기중</option></select><button class="btn" id="lobR">🔄 새로고침</button></div>
       <div class="lob-table"><div class="lob-head"><span>번호</span><span>방 제목</span><span>인원</span><span>상태</span><span>입장</span></div><div id="lobList"></div></div>
-      <div class="lob-foot"><button class="btn gold" id="fastBtn">⚡ 고속 수확 (코인 파밍)</button><button class="btn primary" id="mkBtn">+ 방 만들기</button></div>
+      <div class="lob-foot"><button class="btn gold" id="fastBtn">⚡ 고속 수확 (솔방울 파밍)</button><button class="btn primary" id="mkBtn">+ 방 만들기</button></div>
      </div>
      <div id="g-field" class="hide">
       <div class="g-top"><button class="btn" id="fBack">← 방 목록으로</button><div class="g-room" id="fRoom"></div><button class="btn" id="fChest">🔐 공식 보물상자</button></div>
@@ -819,7 +822,7 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
        <span class="fin"><input id="qNum" type="number" inputmode="numeric" min="0" max="999"><span class="bar"></span><input id="qDen" type="number" inputmode="numeric" min="0" max="999"></span>
        <button class="btn primary big" id="qGo">수확!</button>
       </form>
-      <div class="fstat"><span>오늘 수확 <b id="qCount">0</b></span><span>연속 정답 <b id="qCombo">0</b></span><span class="lights" id="qLights">경고등<i></i><i></i></span><span class="tag" style="--c:#c99400">정답 🪙8 · 약분 🪙12 · 하루 300</span></div>
+      <div class="fstat"><span>오늘 수확 <b id="qCount">0</b></span><span>연속 정답 <b id="qCombo">0</b></span><span class="lights" id="qLights">경고등<i></i><i></i></span><span class="tag" style="--c:#c99400">정답 <i class="pc"></i>8 · 약분 <i class="pc"></i>12 · 하루 300</span></div>
       <div class="fix hide" id="qFix"><button class="btn primary big" id="qFixBtn">🔧 밭에서 직접 고치기</button></div>
      </div>
     </section>
@@ -829,7 +832,7 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
      <div class="sec"><div class="sec-h"><b>벽지 테마</b></div><div class="grid" id="shopThemes"></div></div>
      <div class="sec"><div class="sec-h"><b>가구</b></div><div class="grid" id="shopItems"></div></div>
      <div class="sec"><div class="sec-h"><b>펫</b></div><div class="grid" id="shopPets"></div></div>
-     <div class="sec"><div class="sec-h"><b>유튜브 BGM</b><span class="tag" style="--c:#c99400" id="ytCost">등록 🪙</span></div>
+     <div class="sec"><div class="sec-h"><b>유튜브 BGM</b><span class="tag" style="--c:#c99400" id="ytCost">등록 <i class="pc"></i></span></div>
       <div class="yt-form"><input id="ytIn" placeholder="유튜브 링크 붙여 넣기" autocomplete="off"><button class="btn" id="ytTry">▶ 미리 듣기</button><button class="btn gold" id="ytAdd">등록하기</button></div>
       <div class="yt-list" id="ytList"></div></div>
      <div class="sec"><div class="sec-h"><b>기본 BGM</b></div><div class="grid" id="shopTracks"></div></div>
@@ -853,10 +856,10 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
     </section>
 
     <section class="view hide" id="v-admin">
-     <div class="shop-top"><b style="color:var(--org)">우리 반 관리</b><span class="wallet">🪙 ∞</span></div>
-     <div class="sec"><div class="sec-h"><b>코인 보내기</b></div>
+     <div class="shop-top"><b style="color:var(--org)">우리 반 관리</b><span class="wallet"><i class="pc"></i>∞</span></div>
+     <div class="sec"><div class="sec-h"><b>솔방울 보내기</b></div>
       <div class="adm-give">
-       <div class="adm-amts" id="admAmts"><button class="btn" data-n="10">🪙 10</button><button class="btn" data-n="50">🪙 50</button><button class="btn on" data-n="100">🪙 100</button><button class="btn" data-n="300">🪙 300</button><button class="btn" data-n="500">🪙 500</button></div>
+       <div class="adm-amts" id="admAmts"><button class="btn" data-n="10"><i class="pc"></i>10</button><button class="btn" data-n="50"><i class="pc"></i>50</button><button class="btn on" data-n="100"><i class="pc"></i>100</button><button class="btn" data-n="300"><i class="pc"></i>300</button><button class="btn" data-n="500"><i class="pc"></i>500</button></div>
        <div class="adm-in"><input id="admN" type="number" inputmode="numeric" placeholder="직접" step="1"><input id="admMemo" maxlength="16" placeholder="이유 (예: 수학 미션 성공)" autocomplete="off"></div>
        <div class="adm-act"><button class="btn" id="admAll">전체 선택</button><button class="btn primary" id="admSend" disabled>학생을 골라요</button></div>
       </div></div>
@@ -869,7 +872,7 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
       <div class="mga-tbl" id="mgaTbl"></div>
      </div>
      <div class="sec"><div class="sec-h"><b>학생</b><span class="adm-cnt" id="admCnt"></span></div>
-      <div class="adm-table"><div class="adm-head"><span>✓</span><span>번호</span><span>별명</span><span>코인</span><span>접속</span><span>관리</span></div><div id="admList"></div></div></div>
+      <div class="adm-table"><div class="adm-head"><span>✓</span><span>번호</span><span>별명</span><span>솔방울</span><span>접속</span><span>관리</span></div><div id="admList"></div></div></div>
      <div class="sec"><div class="sec-h"><b>보낸 기록</b></div><ul class="gb" id="admLog"></ul></div>
     </section>
 
@@ -877,7 +880,7 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
   </div>
  </div>
 </div>
-<div class="login" id="login"><div class="lg-box"><div class="lg-logo">Mate<small>5-2 메이트</small></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button></div></div></div></div>
+<div class="login" id="login"><div class="lg-box"><div class="lg-logo">Mate<small>5-2 메이트 마을</small></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button></div></div></div></div>
 <div class="ytbox hide" id="ytBox"><div class="yt-head"><span id="ytTitle">♪</span><button id="ytClose" title="끄기">✕</button></div><div id="ytPlayer"></div></div>
 <div id="toast"></div>
 <div class="wstory hide" id="wStory"><div class="ws-box"><canvas id="wsCv" width="512" height="288"></canvas><p id="wsTxt"></p><button class="btn primary big" id="wsNext">다음 ▶</button></div></div>
@@ -915,7 +918,7 @@ const FRIENDS={
  f3:{nick:'냥냥이',ch:'f3',intro:'코기랑 고양이 둘 다 좋아 🐱',mood:'sun',acorn:560,cert:1,room:{theme:'wood',placed:[{id:'bed',u:0,v:0,f:1},{id:'desk',u:66,v:0,f:0},{id:'corgi',u:120,v:130,f:0},{id:'plant',u:146,v:0,f:0}]},today:4,total:251,likes:17},
  f4:{nick:'고구마왕',ch:'f4',intro:'군고구마는 겨울의 맛 🍠',mood:'moon',acorn:300,cert:0,room:{theme:'space',placed:[{id:'computer',u:40,v:0,f:0},{id:'sofa',u:0,v:70,f:1},{id:'plant',u:0,v:0,f:0}]},today:9,total:530,likes:19},
 };
-const ROOM_TITLES=['분수 밭 같이 갈 사람','황금 작물 많이 만들기','출하왕 누구?','당근 심기 대회','짝꿍 구해요 🥬','코인 부자 되자'];
+const ROOM_TITLES=['분수 밭 같이 갈 사람','황금 작물 많이 만들기','출하왕 누구?','당근 심기 대회','짝꿍 구해요 🥬','솔방울 부자 되자'];
 
 /* ══════════ 상태 ══════════ */
 let S;
@@ -1743,7 +1746,7 @@ function toggleEdit(on){RV.edit=on;RV.sel=null;RV.pet=null;$('#roomCv').classLis
 function renderRoomTools(){
  const el=$('#roomTools');
  if(VIEW==='me')el.innerHTML='<button class="btn'+(RV.edit?' on':'')+'" id="editBtn">'+(RV.edit?'✔ 편집 끝':'🛋 배치 편집')+'</button><button class="btn primary" id="snapBtn">📸 스토리 방자랑</button>';
- else{const f=FRIENDS[VIEW],liked=!!S.fLike[VIEW];el.innerHTML='<button class="btn'+(liked?' on':'')+'" id="likeRoom">'+(liked?'♥':'♡')+' 좋아요 '+(f.likes+(liked?1:0))+'</button><button class="btn" id="goHome">🏠 내 홈피로</button>';}
+ else{const f=FRIENDS[VIEW],liked=!!S.fLike[VIEW];el.innerHTML='<button class="btn'+(liked?' on':'')+'" id="likeRoom">'+(liked?'♥':'♡')+' 좋아요 '+(f.likes+(liked?1:0))+'</button><button class="btn" id="goHome">🏠 우리 집으로</button>';}
  const eb=$('#editBtn');if(eb)eb.onclick=()=>{SFX.click();toggleEdit(!RV.edit);};
  const sb=$('#snapBtn');if(sb)sb.onclick=()=>{SFX.click();if(RV.edit)toggleEdit(false);openCompose('room',true);};
  const lb=$('#likeRoom');if(lb)lb.onclick=()=>{S.fLike[VIEW]=!S.fLike[VIEW];save();SFX.coin();renderRoomTools();};
@@ -1889,7 +1892,7 @@ function setTab(t){
  $('#rightPage').scrollTop=0;requestAnimationFrame(fitPixels);
  if(window.innerWidth<840)window.scrollTo(0,0);
 }
-function hpName(n){n=String(n||'');return n+(n.endsWith('님')?'':'님')+'의 홈';}
+function hpName(n){n=String(n||'');return n+'네 집';}
 function renderHeader(){
  if(VIEW==='me'){$('#cToday').textContent=S.visits.today;$('#cTotal').textContent=S.visits.total;$('#hpTitle').textContent=hpName(S.me.nick);$('#hpDomain').textContent='mate.kr/5-2/me';}
  else{const f=FRIENDS[VIEW];$('#cToday').textContent=f.today;$('#cTotal').textContent=f.total;$('#hpTitle').textContent=hpName(f.nick);$('#hpDomain').textContent='mate.kr/5-2/'+VIEW;}
@@ -1905,9 +1908,9 @@ function renderProfile(){
  const certN=me?S.certs.length:P.cert;
  $('#genderRow').classList.toggle('hide',!me);
  const acTxt=(me&&NET.teacher&&NET.no!=null)||(!me&&P.no===TEACHER_NO)?'∞':(me?S.acorn:P.acorn).toLocaleString();
- $('#stats').innerHTML=[['🪙 코인',acTxt],['🏅 마을 훈장',certN+' / 12'],['📝 스토리',myStories],['💬 방명록',gb]].map(([a,b])=>'<li><span>'+a+'</span><b>'+b+'</b></li>').join('');
+ $('#stats').innerHTML=[['<i class="pc"></i>솔방울',acTxt],['🏅 마을 훈장',certN+' / 12'],['📝 스토리',myStories],['📮 우체통',gb]].map(([a,b])=>'<li><span>'+a+'</span><b>'+b+'</b></li>').join('');
  const got=me?hasCert():!!P.cert;const cb=$('#certBox');cb.className='cert'+(got?' got':'');cb.textContent=got?'🏅 #분수장인':'🔒 #분수장인';
- const ss=$('#surfSel');ss.innerHTML='<option value="me">🏠 내 홈피</option>'+Object.keys(FRIENDS).map(k=>'<option value="'+k+'"'+(VIEW===k?' selected':'')+'>🌊 '+FRIENDS[k].nick+'</option>').join('');ss.value=VIEW;
+ const ss=$('#surfSel');ss.innerHTML='<option value="me">🏠 우리 집</option>'+Object.keys(FRIENDS).map(k=>'<option value="'+k+'"'+(VIEW===k?' selected':'')+'>🏡 '+FRIENDS[k].nick+'네 집</option>').join('');ss.value=VIEW;
  const np=$('#nickPen');if(np)np.onclick=()=>inlineEdit($('#nickRow'),S.me.nick,12,v=>{S.me.nick=v;save();renderHeader();renderProfile();renderNews();renderGuest();});
  const ip=$('#introPen');if(ip)ip.onclick=()=>inlineEdit($('#intro'),S.me.intro,30,v=>{S.me.intro=v;save();renderProfile();});
 }
@@ -1930,9 +1933,9 @@ function renderNews(){
 }
 function renderGuest(){
  const k=VIEW==='me'?'me':VIEW,L=(S.guest[k]||[]).slice().sort((a,b)=>b.time-a.time);
- $('#gbIn').placeholder=VIEW==='me'?'방명록 한마디':FRIENDS[VIEW].nick+'님께 방명록 한마디';
+ $('#gbIn').placeholder=VIEW==='me'?'편지 한 줄':FRIENDS[VIEW].nick+'네 우체통에 편지 한 줄';
  const T=NET.teacher&&NET.on;$('#gbList').classList.toggle('tch',!!T);
- $('#gbList').innerHTML=L.length?L.map(x=>'<li'+(x.id?' data-gid="'+esc(x.id)+'"':'')+'><span class="who">'+esc(who(x.a))+'</span><span class="tx">'+esc(x.t)+'</span><span class="tm">'+ago(x.time)+'</span>'+(T&&x.id?'<span class="tch-btns"><button class="mini" data-gb="edit" title="고치기">✏️</button><button class="mini del" data-gb="del" title="지우기">🗑</button></span>':'')+'</li>').join(''):'<li class="empty">첫 방명록을 남겨 보세요</li>';
+ $('#gbList').innerHTML=L.length?L.map(x=>'<li'+(x.id?' data-gid="'+esc(x.id)+'"':'')+'><span class="who">'+esc(who(x.a))+'</span><span class="tx">'+esc(x.t)+'</span><span class="tm">'+ago(x.time)+'</span>'+(T&&x.id?'<span class="tch-btns"><button class="mini" data-gb="edit" title="고치기">✏️</button><button class="mini del" data-gb="del" title="지우기">🗑</button></span>':'')+'</li>').join(''):'<li class="empty">첫 편지를 넣어 보세요</li>';
 }
 function visit(id){
  VIEW=id;RV.sel=null;if(RV.edit)toggleEdit(false);
@@ -1962,7 +1965,7 @@ function askBox(msg,yes){return new Promise(res=>{openModal('<h3>'+esc(msg)+'</h
 function renderAdmin(){
  if(!NET.teacher||NET.no==null)return;
  $('#admList').innerHTML=STUDENT_NOS.map(n=>{const p=NET.profs[n]||null,hid=!!NET.hide[n],on=ADM.sel.has(n);
-  return '<div class="adm-row'+(hid?' hid':'')+(on?' on':'')+'" data-no="'+n+'"><span class="ck">'+(on?'☑':'☐')+'</span><b>'+n+'</b><span class="nk">'+(p?esc(String(p.nick||n+'번'))+(p.lid?'<i class="lid">'+esc(String(p.lid))+'</i>':''):'—')+'</span><span class="ac">'+(p?'🪙 '+(+p.acorn||0).toLocaleString():'')+'</span><span class="tm">'+(p&&p.t?ago(p.t):'')+'</span><span class="acts"><button class="btn" data-a="home"'+(p&&!hid?'':' disabled')+'>홈</button><button class="btn" data-a="hide">'+(hid?'보이기':'숨김')+'</button><button class="btn" data-a="pin">비번</button></span></div>';}).join('');
+  return '<div class="adm-row'+(hid?' hid':'')+(on?' on':'')+'" data-no="'+n+'"><span class="ck">'+(on?'☑':'☐')+'</span><b>'+n+'</b><span class="nk">'+(p?esc(String(p.nick||n+'번'))+(p.lid?'<i class="lid">'+esc(String(p.lid))+'</i>':''):'—')+'</span><span class="ac">'+(p?'<i class="pc"></i>'+(+p.acorn||0).toLocaleString():'')+'</span><span class="tm">'+(p&&p.t?ago(p.t):'')+'</span><span class="acts"><button class="btn" data-a="home"'+(p&&!hid?'':' disabled')+'>홈</button><button class="btn" data-a="hide">'+(hid?'보이기':'숨김')+'</button><button class="btn" data-a="pin">비번</button></span></div>';}).join('');
  const k=ADM.sel.size;$('#admCnt').textContent=k?k+'명 골랐어요':'';
  const sb=$('#admSend');sb.disabled=!k;sb.textContent=k?k+'명에게 보내기':'학생을 골라요';
  $('#admAll').textContent=k===STUDENT_NOS.length?'선택 풀기':'전체 선택';
@@ -1970,7 +1973,7 @@ function renderAdmin(){
  const log=[];for(const host in NET.gb){const o=NET.gb[host]||{};for(const id in o)if(isGift(o[id]))log.push({host,t:o[id].t,time:o[id].time||0});}
  log.sort((a,b)=>b.time-a.time);
  $('#admLog').innerHTML=log.length?log.slice(0,20).map(x=>{const m=String(x.t).match(GIFT_RE),n=parseInt(m[1],10),p=NET.profs[x.host];
-  return '<li><span class="who">'+esc(x.host+'번'+(p&&p.nick&&p.nick!==x.host+'번'?' '+p.nick:''))+'</span><span class="tx">🪙 '+(n>0?'+':'')+n.toLocaleString()+(m[2]?' · '+esc(m[2]):'')+'</span><span class="tm">'+ago(x.time)+'</span></li>';}).join(''):'<li class="empty">아직 보낸 코인이 없어요</li>';
+  return '<li><span class="who">'+esc(x.host+'번'+(p&&p.nick&&p.nick!==x.host+'번'?' '+p.nick:''))+'</span><span class="tx"><i class="pc"></i>'+(n>0?'+':'')+n.toLocaleString()+(m[2]?' · '+esc(m[2]):'')+'</span><span class="tm">'+ago(x.time)+'</span></li>';}).join(''):'<li class="empty">아직 보낸 솔방울이 없어요</li>';
  renderMgAdmin();
 }
 function initAdminEvents(){
@@ -1990,11 +1993,11 @@ function initAdminEvents(){
  $('#admSend').onclick=async()=>{const typed=parseInt($('#admN').value,10),n=typed||ADM.n;
   if(!n||Math.abs(n)>99999){shake($('#admN'));return;}
   const nos=[...ADM.sel];if(!nos.length)return;const memo=$('#admMemo').value.trim().slice(0,16);
-  if(n<0&&!await askBox(nos.length+'명에게서 코인 '+(-n).toLocaleString()+'개를 뺄까요?','빼기'))return;
+  if(n<0&&!await askBox(nos.length+'명에게서 솔방울 '+(-n).toLocaleString()+'개를 뺄까요?','빼기'))return;
   const sb=$('#admSend');sb.disabled=true;sb.textContent='보내는 중…';let ok=0;
   for(const no of nos){try{await netGuest(no,giftText(n,memo));ok++;}catch(err){console.warn(err);}}
   if(ok)SFX.coin();else SFX.fail();
-  toast(ok===nos.length?ok+'명에게 🪙 '+n.toLocaleString()+'개를 '+(n>0?'보냈어요':'뺐어요'):'못 보낸 학생이 있어요 ('+ok+'/'+nos.length+')');
+  toast(ok===nos.length?ok+'명에게 솔방울 '+n.toLocaleString()+'개를 '+(n>0?'보냈어요':'뺐어요'):'못 보낸 학생이 있어요 ('+ok+'/'+nos.length+')');
   ADM.sel.clear();$('#admN').value='';renderAdmin();};
 }
 
@@ -2449,8 +2452,8 @@ async function claimGifts(){
   let sum=0,memo='';
   for(const id of Object.keys(o)){if(S.gift[id]||!isGift(o[id]))continue;const m=String(o[id].t).match(GIFT_RE);S.gift[id]=1;sum+=parseInt(m[1],10);if(m[2])memo=m[2];}
   if(sum){S.acorn=Math.max(0,S.acorn+sum);renderProfile();renderWallet();
-   if(sum>0){SFX.coin();toast('🪙 선생님이 코인 '+sum.toLocaleString()+'개를 보냈어요'+(memo?' · '+memo:''));}
-   else{SFX.fail();toast('🪙 코인 '+(-sum).toLocaleString()+'개가 빠졌어요'+(memo?' · '+memo:''));}}
+   if(sum>0){SFX.coin();toast('선생님이 솔방울 '+sum.toLocaleString()+'개를 보냈어요'+(memo?' · '+memo:''));}
+   else{SFX.fail();toast('솔방울 '+(-sum).toLocaleString()+'개가 빠졌어요'+(memo?' · '+memo:''));}}
   save();await netPushNow();
  }finally{giftBusy=false;}
 }
@@ -2520,7 +2523,7 @@ function renderLobby(){
  const L=S.rooms.filter(r=>(!q||r.title.includes(q))&&(f==='all'||r.st==='wait')).sort((a,b)=>b.no-a.no);
  $('#lobList').innerHTML=L.length?L.map(r=>{const mine=r.host==='me',can=mine||r.st==='wait';
   return '<div class="lob-row'+(mine?' mine':'')+'"><span>'+r.no+'</span><span class="tt">'+(mine?'⭐ ':'')+esc(r.title)+'</span><span>'+r.n+'/2</span><span class="stb '+(r.st==='wait'?'st-wait':'st-play')+'">'+(r.st==='wait'?'대기중':'게임중')+'</span><button class="btn'+(can?' primary':'')+'" data-no="'+r.no+'"'+(can?'':' disabled')+'>입장</button></div>';}).join(''):'<div class="empty">찾는 방이 없어요</div>';
- $('#fastBtn').textContent=(hasCert()?'⚡':'🔒')+' 고속 수확 (코인 파밍)';
+ $('#fastBtn').textContent=(hasCert()?'⚡':'🔒')+' 고속 수확 (솔방울 파밍)';
 }
 function joinRoom(no){
  const r=S.rooms.find(x=>x.no===no);if(!r){toast('없어진 방이에요');return;}
@@ -2668,7 +2671,7 @@ async function harvest(tk){
  for(let i=0;i<10;i++)F.coins.push({x:BX+BW/2,y:BY+6,vx:rnd(-110,70),vy:rnd(-230,-150),t:0,f:i%2});
  [0,140,280].forEach(d=>setTimeout(SFX.coin,d));
  const rep=F.mode==='repair',bn=$('#fBanner'),got=rep?0:farmGain(20);
- bn.innerHTML=rep?'🔧 수리 완료!<small>고속 수확으로 돌아가요</small>':'📦 출하 완료!<small>'+(got?'+'+got+' 🪙':'+0 (오늘 한도)')+'</small>';bn.classList.remove('hide');
+ bn.innerHTML=rep?'🔧 수리 완료!<small>고속 수확으로 돌아가요</small>':'📦 출하 완료!<small>'+(got?'+'+got+' <i class="pc"></i>':'+0 (오늘 한도)')+'</small>';bn.classList.remove('hide');
  await sleep(1900);if(tk!==F.tk)return;bn.classList.add('hide');
  if(rep){Object.assign(S.game.fast,{broken:null,wrong:0,q:null});save();G.view='fast';renderGame();return;}
  if(S.game.stage<2){S.game.stage++;save();}
@@ -2761,7 +2764,7 @@ function openChest(){
   drawLock(true);SFX.fanfare();
   const first=!hasCert();
   if(first){S.certs.push('frac');S.acorn+=300;save();renderProfile();renderWallet();}
-  setTimeout(()=>{openModal('<h3>'+(first?'🏅 #분수장인 자격증 획득!':'🔓 이미 연 보물상자예요')+'</h3>'+(first?'<ul class="stats"><li><span>🪙 코인</span><b>+300</b></li><li><span>🏡 상점</span><b>황금 유리 온실</b></li><li><span>⚡ 미니게임</span><b>고속 수확</b></li><li><span>📝 스토리</span><b>축하 카드</b></li></ul>':'')+'<div class="m-btns"><button class="btn primary big" id="chOk">확인</button></div>');$('#chOk').onclick=()=>{closeModal();if(TAB==='game')renderGame();};},650);
+  setTimeout(()=>{openModal('<h3>'+(first?'🏅 #분수장인 자격증 획득!':'🔓 이미 연 보물상자예요')+'</h3>'+(first?'<ul class="stats"><li><span><i class="pc"></i>솔방울</span><b>+300</b></li><li><span>🏡 상점</span><b>황금 유리 온실</b></li><li><span>⚡ 미니게임</span><b>고속 수확</b></li><li><span>📝 스토리</span><b>축하 카드</b></li></ul>':'')+'<div class="m-btns"><button class="btn primary big" id="chOk">확인</button></div>');$('#chOk').onclick=()=>{closeModal();if(TAB==='game')renderGame();};},650);
  };
 }
 function drawLock(open){const c=$('#chLock');if(!c)return;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,40,50);const im=open?IMG.ui_unlock:IMG.ui_lock;if(im)g.drawImage(im,Math.round(20-im.width/2),50-im.height);}
@@ -2799,7 +2802,7 @@ function fastSubmit(){
   st.combo++;st.count++;st.wrong=0;SFX.coin();setTimeout(SFX.coin,120);
   for(let i=0;i<(red?2:1);i++)FA.items.push({t:-i*.18,s:pick(['carrot','cabbage','gold'])});FA.bump=.4;
   FA.txt.push({v:'+'+got,t:0});for(let i=0;i<8;i++)FA.coins.push({x:CRX+28,y:CRY+4,vx:rnd(-90,70),vy:rnd(-220,-140),t:0,f:i%2});
-  const bn=$('#qBanner');bn.innerHTML=(red?'✨ 약분 정답!':'⭕ 정답!')+'<small>'+(got?'+'+got+' 🪙':'+0 (오늘 한도)')+'</small>';bn.classList.remove('hide');setTimeout(()=>bn.classList.add('hide'),850);
+  const bn=$('#qBanner');bn.innerHTML=(red?'✨ 약분 정답!':'⭕ 정답!')+'<small>'+(got?'+'+got+' <i class="pc"></i>':'+0 (오늘 한도)')+'</small>';bn.classList.remove('hide');setTimeout(()=>bn.classList.add('hide'),850);
   ni.value='';di.value='';newFastQ();renderFast();ni.focus();}
  else{st.wrong++;st.combo=0;FA.shake=.35;FA.flash=.5;
   if(st.wrong>=2){st.broken=Object.assign({},q);ni.value='';di.value='';SFX.broken();toast('기계가 고장 났어요! 밭에서 직접 고쳐요');}
@@ -3368,7 +3371,7 @@ function uEnd(win){if(U.ended)return;U.ended=performance.now();U.lock=true;$('#u
  const allOk=UNITS.every(x=>S.certs.includes(x.cert)),sn=wSeen(),fin=win&&allOk&&!sn.fin;if(fin){sn.fin=1;save();}
  openModal('<h3>'+(win?'🏆 '+u.boss+' 격파!':'💫 아쉬워요!')+'</h3>'+
   '<div class="u-res">'+(win&&cert&&MGW.clear[u.n]?'<canvas class="u-resimg" id="uResCv" width="512" height="288"></canvas><p class="u-resline">'+MGW.clear[u.n][1]+'</p>':'')+'<span class="u-star big">'+'★'.repeat(stars)+'<i>'+'★'.repeat(3-stars)+'</i></span>'+
-  '<ul class="stats">'+(team.length?'<li><span>👥 함께</span><b>'+esc(team.join(', '))+'</b></li>':'')+'<li><span>정답</span><b>'+U.ok+' / '+(U.ok+U.wrong)+' ('+acc+'%)</b></li>'+'<li><span>🪙 코인'+(mult>1?' ×2':'')+'</span><b>+'+get+(get<want?' (오늘 한도)':'')+'</b></li>'+(win?'<li><span>⏱ 기록</span><b>'+fmtT(sec)+(newRec?' 🎉 신기록':'')+'</b></li><li><span>🔥 최고 콤보</span><b>'+(U.cmax||0)+'</b></li>':'')+(dly?'<li><span>🔥 오늘의 도전</span><b>+'+dly+'</b></li>':'')+(cert?'<li><span>🏅 마을 훈장</span><b>'+u.certN+'</b></li>':'')+'</ul>'+(newStk.length?'<div class="u-stk">'+newStk.map(t=>'<canvas class="on" width="72" height="72" data-stk="'+u.n+t+'"></canvas>').join('')+'</div>':'')+uRankHtml(u.n)+'</div>'+
+  '<ul class="stats">'+(team.length?'<li><span>👥 함께</span><b>'+esc(team.join(', '))+'</b></li>':'')+'<li><span>정답</span><b>'+U.ok+' / '+(U.ok+U.wrong)+' ('+acc+'%)</b></li>'+'<li><span><i class="pc"></i>솔방울'+(mult>1?' ×2':'')+'</span><b>+'+get+(get<want?' (오늘 한도)':'')+'</b></li>'+(win?'<li><span>⏱ 기록</span><b>'+fmtT(sec)+(newRec?' 🎉 신기록':'')+'</b></li><li><span>🔥 최고 콤보</span><b>'+(U.cmax||0)+'</b></li>':'')+(dly?'<li><span>🔥 오늘의 도전</span><b>+'+dly+'</b></li>':'')+(cert?'<li><span>🏅 마을 훈장</span><b>'+u.certN+'</b></li>':'')+'</ul>'+(newStk.length?'<div class="u-stk">'+newStk.map(t=>'<canvas class="on" width="72" height="72" data-stk="'+u.n+t+'"></canvas>').join('')+'</div>':'')+uRankHtml(u.n)+'</div>'+
   '<div class="m-btns"><button class="btn" id="uResBack">나가기</button>'+'<button class="btn primary" id="uResAgain">다시 하기</button></div>');
  $('#uResBack').onclick=()=>{closeModal();uLeave();if(fin)wStory([MGW.fin]);};
  const rc=$('#uResCv');if(rc){const g=rc.getContext('2d'),d=MGW.clear[u.n][0];const lp=()=>{if(!document.body.contains(rc))return;wScene(g,d,performance.now());requestAnimationFrame(lp);};lp();}const ag=$('#uResAgain');if(ag)ag.onclick=()=>{closeModal();if(mode==='room'&&mpOK()){uLeave();roomCreate(u.n);}else openUnit(u.n);};drawStk('#mwin');renderStkBtn();}
@@ -3476,7 +3479,7 @@ function uRaidBoard(g){const T=raidTotal(MP.rd.id);g.textAlign='left';g.font='bo
 function uRaidEnd(win){const M=mgState(),rd=MP.rd,T=raidTotal(rd.id),mine=(M.rdd&&M.rdd.d)||0,rank=T.L.findIndex(x=>String(x.no)===myNo())+1;let get=0;
  if(win&&mine>0&&M.rdw!==rd.id){M.rdw=rd.id;get=RAID_REWARD*mgMult();S.acorn+=get;}
  if(win)SFX.fanfare();else SFX.broken();save();renderWallet();renderProfile();netSchedule();
- openModal('<h3>'+(win?'🏆 반 레이드 성공!':'💫 레이드 끝')+'</h3><div class="u-res"><ul class="stats"><li><span>⚔️ 함께</span><b>'+T.n+'명</b></li><li><span>내 공격</span><b>'+mine+(rank?' ('+rank+'등)':'')+'</b></li>'+(get?'<li><span>🪙 코인'+(mgMult()>1?' ×2':'')+'</span><b>+'+get+'</b></li>':'')+'</ul></div><div class="m-btns"><button class="btn primary" id="uResBack">단원 고르기</button></div>');
+ openModal('<h3>'+(win?'🏆 반 레이드 성공!':'💫 레이드 끝')+'</h3><div class="u-res"><ul class="stats"><li><span>⚔️ 함께</span><b>'+T.n+'명</b></li><li><span>내 공격</span><b>'+mine+(rank?' ('+rank+'등)':'')+'</b></li>'+(get?'<li><span><i class="pc"></i>솔방울'+(mgMult()>1?' ×2':'')+'</span><b>+'+get+'</b></li>':'')+'</ul></div><div class="m-btns"><button class="btn primary" id="uResBack">단원 고르기</button></div>');
  $('#uResBack').onclick=()=>{closeModal();uLeave();};}
 /* ── 로비(단원 고르기) ── */
 function renderRaidBox(){const box=$('#uRaidBox');if(!box)return;const rd=mpOK()?mgCfg().rd:null;if(!rd){box.innerHTML='';return;}
@@ -3507,11 +3510,11 @@ function mpSync(){try{
 /* ══════════ 선생님: 미니게임 관리 ══════════ */
 const MGA={u:1,hp:1200,watch:{},flag:{}};
 function mgcNow(){if(!S.mgc||typeof S.mgc!=='object'){const P=NET.profs&&NET.profs[TEACHER_NO];S.mgc=Object.assign({lk:'111111',x2:0,rd:null},(P&&P.mgc)||{});}if(!S.mgc.rd)S.mgc.rd=null;return S.mgc;}
-async function mgcSave(){if(!NET.teacher||NET.no==null){toast('선생님 홈피로 들어와야 바꿀 수 있어요');return false;}
+async function mgcSave(){if(!NET.teacher||NET.no==null){toast('선생님 화면으로 들어와야 바꿀 수 있어요');return false;}
  const c=mgcNow();try{await dref('prof/'+NET.no+'/mgc').set(c);}catch(e){console.warn(e);netSchedule();}save();renderMgAdmin();return true;}
 function renderMgAdmin(){const box=$('#mgaBox');if(!box||!NET.teacher)return;const c=mgcNow(),lk=String(c.lk||'111111');
  $('#mgaUnits').innerHTML=UNITS.map(u=>'<button class="btn'+(lk[u.n-1]!=='0'?' on':'')+'" data-mu="'+u.n+'" title="'+esc(u.sub)+'">'+u.n+'단원 '+(lk[u.n-1]!=='0'?'열림':'🔒')+'</button>').join('');
- const x=$('#mgaX2');x.textContent=c.x2?'켜짐 (🪙 ×2)':'꺼짐';x.classList.toggle('on',!!c.x2);
+ const x=$('#mgaX2');x.innerHTML=c.x2?'켜짐 (<i class="pc"></i>×2)':'꺼짐';x.classList.toggle('on',!!c.x2);
  const rd=c.rd&&c.rd.on?c.rd:null,R=$('#mgaRd');
  if(rd){const u=UNITS.find(v=>v.n===+rd.u),T=raidTotal(rd.id),hp=Math.max(0,+rd.hp-T.s);
   R.innerHTML='<div class="mga-live"><b>'+u.n+'단원 · '+esc(u.boss)+'</b><span class="rb-hp"><i style="width:'+(100*hp/+rd.hp).toFixed(1)+'%"></i></span><span>남은 체력 '+hp+' / '+rd.hp+' · 참여 '+T.n+'명'+(hp<=0?' · 성공!':'')+'</span>'+
@@ -3523,8 +3526,8 @@ function renderMgAdmin(){const box=$('#mgaBox');if(!box||!NET.teacher)return;con
   if(!w||t-w.t>30*60000)MGA.watch[n]={a,t};else if(a-w.a>1500&&a-w.a-giftSum(n,w.t)>1500)MGA.flag[n]=1;
   const g=p.mgday===today?+p.mgg||0:0;if(g>MG_DAY_MAX*2)MGA.flag[n]=1;
   const st=String(p.mgs||'').padEnd(6,'0').slice(0,6).split('');
-  return '<div class="mga-r'+(MGA.flag[n]?' warn':'')+'"><b>'+n+'</b><span class="nk">'+esc(String(p.nick||n+'번'))+'</span>'+st.map(v=>'<span class="st">'+(+v?'★'+v:'·')+'</span>').join('')+'<span class="g">'+(g?'🪙'+g:'')+'</span><span class="a">'+a.toLocaleString()+(MGA.flag[n]?' ⚠':'')+'</span></div>';}).join('');
- $('#mgaTbl').innerHTML='<div class="mga-r hd"><b>번</b><span class="nk">별명</span>'+UNITS.map(u=>'<span class="st">'+u.n+'</span>').join('')+'<span class="g">오늘</span><span class="a">코인</span></div>'+rows;}
+  return '<div class="mga-r'+(MGA.flag[n]?' warn':'')+'"><b>'+n+'</b><span class="nk">'+esc(String(p.nick||n+'번'))+'</span>'+st.map(v=>'<span class="st">'+(+v?'★'+v:'·')+'</span>').join('')+'<span class="g">'+(g?'<i class="pc"></i>'+g:'')+'</span><span class="a">'+a.toLocaleString()+(MGA.flag[n]?' ⚠':'')+'</span></div>';}).join('');
+ $('#mgaTbl').innerHTML='<div class="mga-r hd"><b>번</b><span class="nk">별명</span>'+UNITS.map(u=>'<span class="st">'+u.n+'</span>').join('')+'<span class="g">오늘</span><span class="a">솔방울</span></div>'+rows;}
 function giftSum(no,since){const o=NET.gb&&NET.gb[no]||{};let s=0;for(const id in o){const x=o[id];if(isGift(x)&&(x.time||0)>=since){const m=String(x.t).match(GIFT_RE);if(m)s+=parseInt(m[1],10);}}return s;}
 function initMgAdminEvents(){const box=$('#mgaBox');if(!box)return;
  box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=mgcNow();SFX.click();
@@ -3573,7 +3576,7 @@ function wStory(list,done){const box=$('#wStory');if(!box||!list.length){done&&d
  box.classList.remove('hide');show();SFX.open();requestAnimationFrame(loop);
  $('#wsNext').onclick=()=>{SFX.click();k++;if(k<list.length){show();return;}box.classList.add('hide');done&&done();};}
 function wRestored(n){const u=UNITS.find(x=>x.n===n);return !!(u&&S.certs.includes(u.cert));}
-function wDailyHtml(){const M=mgState(),D=daily(),dd=D&&M.dly===dayKey();return D?'<div class="u-daily'+(dd?' done':'')+'"><b>🔥 오늘의 도전</b><span>'+D.n+' '+MGW.place[D.n]+' · '+D.s+'</span><em>'+(dd?'완료':'🪙 +100')+'</em></div>':'';}
+function wDailyHtml(){const M=mgState(),D=daily(),dd=D&&M.dly===dayKey();return D?'<div class="u-daily'+(dd?' done':'')+'"><b>🔥 오늘의 도전</b><span>'+D.n+' '+MGW.place[D.n]+' · '+D.s+'</span><em>'+(dd?'완료':'<i class="pc"></i>+100')+'</em></div>':'';}
 function wMapHtml(){const M=mgState();
  const D=daily(),dd=D&&M.dly===dayKey();
  return '<div class="umap-in"><img class="umap-img" src="mg/map.jpg" alt="">'+UNITS.map(u=>{const r=M.u[u.n]||{},st=r.stars||0,lk=!unitOpen(u.n),ok=wRestored(u.n),[x,y]=MGW.pos[u.n];
@@ -3760,7 +3763,7 @@ function initFunEvents(){const p=$('#uPow');if(p)p.onclick=()=>{if(U.stage!==2||
 function uRankHtml(n){const L=classRec(n).slice(0,3);if(!L.length)return '';
  return '<div class="u-rank"><b>우리 반 기록</b>'+L.map((x,i)=>'<span class="r'+(i+1)+(x.me?' me':'')+'"><i>'+(i+1)+'</i>'+esc(x.nick)+'<em>'+fmtT(x.t)+'</em></span>').join('')+'</div>';}
 /* ══════════ 도토리 선물가게 ══════════ */
-function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.textContent='🪙 '+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
+function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
 function shopPreview(c,kind,id){
  const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
  if(kind==='theme'){const im=IMG['room_'+id];if(!im)return;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const sc=Math.min(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);return;}
@@ -3771,7 +3774,7 @@ function shopPreview(c,kind,id){
  const i=TRACKS.findIndex(t=>t.id===id),im=IMG['bgm_i'+(i+1)];if(im){const sc=Math.max(1,Math.floor(Math.min((W-8)/im.width,(H-8)/im.height)));g.drawImage(im,Math.round((W-im.width*sc)/2),Math.round((H-im.height*sc)/2),im.width*sc,im.height*sc);}
 }
 function shopCard(kind,id,name,price,btn,owned){
- return '<div class="item"><canvas class="px" width="132" height="100" data-k="'+kind+'" data-id="'+id+'"></canvas><span class="nm">'+name+'</span><span class="pr">'+(owned?'보유 중':'🪙 '+price.toLocaleString())+'</span>'+btn+'</div>';
+ return '<div class="item"><canvas class="px" width="132" height="100" data-k="'+kind+'" data-id="'+id+'"></canvas><span class="nm">'+name+'</span><span class="pr">'+(owned?'보유 중':'<i class="pc"></i>'+price.toLocaleString())+'</span>'+btn+'</div>';
 }
 function renderShop(){
  renderWallet();
@@ -3792,7 +3795,7 @@ function renderShop(){
  $$('#v-shop canvas[data-k]').forEach(c=>shopPreview(c,c.dataset.k,c.dataset.id));
  renderYtShop();
 }
-function pay(price){if(NET.teacher&&NET.no!=null){SFX.buy();return true;}if(S.acorn<price){SFX.fail();shake($('#wallet'));toast('코인이 '+(price-S.acorn).toLocaleString()+'개 모자라요');return false;}S.acorn-=price;SFX.buy();return true;}
+function pay(price){if(NET.teacher&&NET.no!=null){SFX.buy();return true;}if(S.acorn<price){SFX.fail();shake($('#wallet'));toast('솔방울이 '+(price-S.acorn).toLocaleString()+'개 모자라요');return false;}S.acorn-=price;SFX.buy();return true;}
 function initShopEvents(){
  $('#v-shop').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id,a=b.dataset.act;
   if(a==='buyT'){if(!pay(cost(THEMES[id].price)))return;S.owned.themes.push(id);S.room.theme=id;toast('벽지를 '+THEMES[id].n+'(으)로 바꿨어요!');}
@@ -3837,13 +3840,13 @@ function renderAvShop(){
  sub.innerHTML=[['all','전체'],['m','남자 머리'],['f','여자 머리']].map(([k,n])=>'<button class="chip'+(AVS.g===k?' on':'')+'" data-g="'+k+'">'+n+'</button>').join('');
  const saved=S.me.look;
  $('#avGrid').innerHTML=avCatIds(AVS.cat).map(id=>{const own=avOwned(id),p=avPrice(id),on=avInDraft(id),wear=avInDraft(id,saved);
-  return '<button class="avc'+(on?' on':'')+'" data-id="'+id+'"><canvas class="px" width="72" height="72" data-icon="'+id+'"></canvas><span class="nm">'+avName(id)+'</span><span class="pr'+(own?' own':'')+'">'+(wear?'입는 중':own?'보유':'🪙 '+p.toLocaleString())+'</span></button>';}).join('');
+  return '<button class="avc'+(on?' on':'')+'" data-id="'+id+'"><canvas class="px" width="72" height="72" data-icon="'+id+'"></canvas><span class="nm">'+avName(id)+'</span><span class="pr'+(own?' own':'')+'">'+(wear?'입는 중':own?'보유':'<i class="pc"></i>'+p.toLocaleString())+'</span></button>';}).join('');
  $$('#avGrid canvas[data-icon]').forEach(c=>avItemIcon(c,c.dataset.icon,AVS.draft));
  const cart=avCart(),tot=cart.reduce((a,id)=>a+avPrice(id),0),same=lookKey(AVS.draft)===lookKey(saved);
- $('#avCart').innerHTML=cart.length?cart.map(id=>'<span class="cart-it">'+avName(id)+' <b>🪙 '+avPrice(id).toLocaleString()+'</b></span>').join(''):'';
+ $('#avCart').innerHTML=cart.length?cart.map(id=>'<span class="cart-it">'+avName(id)+' <b><i class="pc"></i>'+avPrice(id).toLocaleString()+'</b></span>').join(''):'';
  $('#avCart').classList.toggle('hide',!cart.length);
  const buy=$('#avBuy');
- if(cart.length){buy.textContent='사고 입기 🪙 '+tot.toLocaleString();buy.className='btn gold';buy.disabled=false;}
+ if(cart.length){buy.innerHTML='사고 입기 <i class="pc"></i>'+tot.toLocaleString();buy.className='btn gold';buy.disabled=false;}
  else{buy.textContent='이대로 입기';buy.className='btn primary';buy.disabled=same;}
  $('#avReset').disabled=same;
  requestAnimationFrame(fitPixels);
@@ -3893,7 +3896,7 @@ function renderYtShop(){
  $('#ytList').innerHTML=L.length?L.map(y=>'<div class="yt-it'+(S.ytCur===y.v?' on':'')+'" data-v="'+y.v+'"><img alt="" src="https://i.ytimg.com/vi/'+y.v+'/mqdefault.jpg"><span class="nm">'+esc(y.title||'유튜브 음악')+'</span><button class="btn" data-yt="play">▶</button>'+(S.ytCur===y.v?'<button class="btn" disabled>내 BGM ✓</button>':'<button class="btn primary" data-yt="cur">내 BGM으로</button>')+'<button class="btn" data-yt="del" title="빼기">✕</button></div>').join(''):'';
 }
 function initYtEvents(){
- $('#ytCost').textContent='등록 🪙 '+cost(YT_PRICE).toLocaleString();
+ $('#ytCost').innerHTML='등록 <i class="pc"></i>'+cost(YT_PRICE).toLocaleString();
  const play=$('#bgmPlay'),stop=$('#bgmStop'),next=$('#bgmNext');
  play.onclick=()=>{if(play.classList.contains('on')&&matchMedia('(max-width:640px)').matches){ytStop();bgmStop();return;}/* 휴대폰: ♪ 한 단추로 켜고 끔 */const y=homeYt();if(y)ytPlay(y.v,y.title);else{ytStop();bgmStart();}};
  stop.onclick=()=>{ytStop();bgmStop();};
@@ -3932,7 +3935,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797324757';let VERN=0;
+const BUILD_VER='1797325426';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
