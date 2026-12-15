@@ -948,7 +948,7 @@ body.lowfx .view,body.lowfx .card.c-new{animation:none!important}
   </div>
  </div>
 </div>
-<div class="login" id="login"><div class="lg-box"><div class="lg-logo">Mate<small>5-2 메이트 마을</small></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button></div></div></div></div>
+<div class="login" id="login"><div class="lg-box"><div class="lg-logo">Mate<small>5-2 메이트 마을</small></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button><button class="btn hide" id="lgStu">학생</button></div></div></div></div>
 <div class="ytbox hide" id="ytBox"><div class="yt-head"><span id="ytTitle">♪</span><button id="ytClose" title="끄기">✕</button></div><div id="ytPlayer"></div></div>
 <div id="toast"></div>
 <div class="wstory hide" id="wStory"><div class="ws-box"><canvas id="wsCv" width="512" height="288"></canvas><p id="wsTxt"></p><button class="btn primary big" id="wsNext">다음 ▶</button></div></div>
@@ -2300,7 +2300,9 @@ const STUDENT_NOS=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 const TEACHER_NO=99;   /* 선생님 홈피 번호(번호판에는 안 보임) */
 const NET={lid:null,on:false,ready:false,db:null,uid:null,no:null,teacher:false,profs:{},story:{},like:{},cm:{},gb:{},hide:{},pushT:0,lastSave:'',lastProf:'',fails:0,lockUntil:0};
 const ONLINE=/^https?:$/.test(location.protocol)&&!/[?&]local\b/.test(location.search);
-const TEACHER_MODE=location.hash==='#teacher';
+/* 선생님 화면: 주소 끝 #teacher(또는 ?t=1), 또는 이 기기에서 선생님으로 로그인한 적이 있으면(설치한 앱은 #teacher 없이 열려서) */
+const T_APP=(()=>{try{return (matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true)&&localStorage.getItem('mate.tmode')==='1';}catch(e){return false;}})();
+const TEACHER_MODE=location.hash==='#teacher'||/[?&]t=1\b/.test(location.search)||T_APP;
 const SESS_KEY='dotworld.sess';
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);}
 function loadScript(src){return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc);});}
@@ -2338,7 +2340,7 @@ function ko2en(s){let o='';for(const ch of String(s||'')){const c=ch.charCodeAt(
  else o+=KO_KEY[ch]||ch;}return o;}
 /* 아이디는 각 학생 프로필(prof/번호/lid)에 들어 있음 */
 function lidNo(profs,id){for(const no in profs){const p=profs[no];if(p&&STUDENT_NOS.includes(+no)&&String(p.lid||'')===id)return +no;}return null;}
-function lgShow(parts){['lgWait','lgNos','lgForm','lgNew','lgBack','lgRetry','lgSolo'].forEach(k=>$('#'+k).classList.toggle('hide',!parts.includes(k)));}
+function lgShow(parts){['lgWait','lgNos','lgForm','lgNew','lgBack','lgRetry','lgSolo','lgStu'].forEach(k=>$('#'+k).classList.toggle('hide',!parts.includes(k)));}
 function lgMsg(t){$('#lgMsg').textContent=t||'';}
 function lgMode(m){
  LG.mode=m;LG.first='';lgMsg('');
@@ -2350,7 +2352,7 @@ function lgMode(m){
  pw.placeholder=t?'선생님 비밀번호':nw?'비밀번호 만들기 (4~12자)':'비밀번호';pw.setAttribute('autocomplete',nw?'new-password':'current-password');
  $('#lgGo').textContent=mk?'만들기':'들어가기';
  T.textContent=t?'선생님':mk?LG.no+'번 · 아이디 만들기':'';
- lgShow(m==='in'?['lgForm','lgNew']:t?['lgForm']:['lgForm','lgBack']);
+ lgShow(m==='in'?['lgForm','lgNew']:t?(T_APP?['lgForm','lgStu']:['lgForm']):['lgForm','lgBack']);
  setTimeout(()=>{try{(t?pw:id).focus();}catch(e){}},40);
 }
 function showLogin(state){
@@ -2427,11 +2429,13 @@ function initLoginEvents(){
  $('#lgBack').onclick=()=>{if(LG.busy)return;SFX.click();lgMode(LG.mode==='mk'?'nos':'in');};
  $('#lgRetry').onclick=()=>netBoot();
  $('#lgSolo').onclick=()=>{hideLogin();};
+ $('#lgStu').onclick=()=>{try{localStorage.removeItem('mate.tmode');}catch(e){}location.reload();};
  $('#logoutBtn').onclick=async()=>{if(!await askBox('로그아웃할까요?','로그아웃'))return;
   try{await netPushNow();}catch(e){}
   try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
   try{if(NET.teacher)await gref('tch/'+NET.uid).remove();}catch(e){}
-  try{localStorage.removeItem(SESS_KEY);}catch(e){}
+  try{localStorage.removeItem(SESS_KEY);localStorage.removeItem('mate.tmode');}catch(e){}
+  if(location.hash==='#teacher')history.replaceState(null,'',location.pathname);
   location.reload();};
 }
 async function netBoot(){
@@ -2450,7 +2454,7 @@ async function netBoot(){
 /* ── 로그인 뒤 ── */
 function clearFakeWorld(){for(const k in FRIENDS)delete FRIENDS[k];S.stories=[];S.guest={};S.rooms=S.rooms.filter(r=>r.host==='me');}
 async function afterLogin(no,isT){
- NET.no=no;NET.on=true;NET.teacher=!!isT;if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));}catch(e){}}
+ NET.no=no;NET.on=true;NET.teacher=!!isT;if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=null;try{sv=(await dref('save/'+no).get()).val();}catch(e){}
  const base=defState();clearFakeWorld();
  if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
@@ -4054,7 +4058,7 @@ function initApp(){
 /* ══════════ 시작 ══════════ */
 async function init(){
  /* 자동 새로고침 때 붙는 ?v=숫자를 주소창에서 지움(주소는 늘 같게) */
- try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+ try{if(/[?&]v=/.test(location.search)){const q=location.search.replace(/[?&]v=[^&]*/,'').replace(/^&/,'?');history.replaceState(null,'',location.pathname+(q==='?'?'':q)+location.hash);}}catch(e){}
  await loadPackDefs();
  load();await loadArt();
  if(ART.sky)document.body.style.backgroundImage='url('+ART.sky+')';
@@ -4078,7 +4082,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797328588';let VERN=0;
+const BUILD_VER='1797333056';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
