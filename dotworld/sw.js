@@ -1,7 +1,28 @@
 /* Mate 앱 설치용 서비스워커: 페이지는 늘 인터넷에서 새로 받음(저장 안 함), 끊겼을 때만 짧은 안내 */
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+/* 극장: thv/*.mp4?f=…&k=…&iv=…&s=… → 깃허브의 잠근 파일에서 필요한 부분만 받아 풀어서 줌(넘기기 됨) */
+const THK={};
+const hex=h=>{const a=new Uint8Array(h.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;};
+function ctrAt(iv,n){const c=hex(iv);let x=BigInt(n);for(let i=15;i>=8&&x>0n;i--){const v=BigInt(c[i])+(x&255n);c[i]=Number(v&255n);x=(x>>8n)+(v>>8n);}return c;}
+async function thServe(req,u){
+  const f=u.searchParams.get('f'),k=u.searchParams.get('k'),iv=u.searchParams.get('iv'),size=+u.searchParams.get('s');
+  if(!f||!k||!iv||!size)return new Response('',{status:400});
+  const key=THK[k]||(THK[k]=crypto.subtle.importKey('raw',hex(k),'AES-CTR',false,['decrypt']));
+  const m=/bytes=(\d+)-(\d*)/.exec(req.headers.get('range')||'');
+  let a=m?+m[1]:0,b=m&&m[2]?+m[2]:size-1;if(a>=size)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+size}});
+  b=Math.min(b,size-1,a+2*1024*1024-1);
+  const a0=a-(a%16);
+  const r=await fetch(new URL(f,self.registration.scope).href,{headers:{Range:'bytes='+a0+'-'+b}});
+  if(!r.ok)return new Response('',{status:r.status});
+  let buf=await r.arrayBuffer();if(r.status===200)buf=buf.slice(a0,b+1);
+  const pt=await crypto.subtle.decrypt({name:'AES-CTR',counter:ctrAt(iv,a0/16),length:64},await key,buf);
+  const out=pt.slice(a-a0);
+  return new Response(out,{status:206,headers:{'Content-Type':'video/mp4','Content-Range':'bytes '+a+'-'+(a+out.byteLength-1)+'/'+size,'Content-Length':String(out.byteLength),'Accept-Ranges':'bytes','Cache-Control':'no-store'}});
+}
 self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(u.origin===self.location.origin&&u.pathname.includes('/thv/')){e.respondWith(thServe(e.request,u).catch(()=>new Response('',{status:500})));return;}
   if(e.request.mode!=='navigate')return;
   e.respondWith(fetch(e.request).catch(()=>new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mate</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif;background:#ffe3ef;color:#14466a;font-size:18px">인터넷 연결이 필요해요</body>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));
 });
