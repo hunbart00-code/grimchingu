@@ -1057,13 +1057,13 @@ body.gv-on{overflow:hidden}
     <section class="view hide" id="v-story">
      <div class="st-top">
       <div class="chips" id="chips">
-       <button class="fchip on" data-f="all">전체</button><button class="fchip" data-f="daily">일상</button><button class="fchip" data-f="room">룸투어</button><button class="fchip" data-f="math">수학꿀팁</button>
+       <button class="fchip on" data-f="all">전체</button><button class="fchip" data-f="daily">일상</button><button class="fchip" data-f="room">놀러 와</button><button class="fchip" data-f="math">수학꿀팁</button>
       </div>
       <button class="btn primary" id="writeBtn">+ 글쓰기</button>
      </div>
      <form class="compose hide" id="compose" autocomplete="off">
       <div class="cmp-media hide" id="cmpMedia"><div class="cmp-stage" id="cmpStage"></div><div class="cmp-strip" id="cmpStrip"></div><div class="cmp-filters hide" id="cmpFilters"></div></div>
-      <div class="c-row"><select id="cTag"><option value="daily">일상</option><option value="room">룸투어</option><option value="math">수학꿀팁</option></select><input id="cText" maxlength="150" placeholder="문구를 적어요"></div>
+      <div class="c-row"><select id="cTag"><option value="daily">일상</option><option value="room">놀러 와</option><option value="math">수학꿀팁</option></select><input id="cText" maxlength="150" placeholder="문구를 적어요"></div>
       <div class="c-row"><label class="chip" id="cMediaBtn">🖼 사진·영상<input type="file" id="cFile" accept="image/*,video/*" multiple hidden></label><button type="button" class="chip" id="cSnap">📸 내 방</button><button type="button" class="chip hide" id="cShare" aria-pressed="false">🔒 불펌</button><span class="grow"></span><button class="btn primary" id="cPost">공유하기</button></div>
       <div class="c-prev hide" id="cPrev"></div>
      </form>
@@ -1218,7 +1218,7 @@ function fracHTML(n,d){return '<span class="frac"><span>'+n+'</span><span>'+d+'<
 /* ══════════ 고정 데이터 ══════════ */
 const CVF='"Pretendard Variable",Pretendard,sans-serif',CVH='Jua,'+CVF;
 const GAME_TAG={party:1,cert:1};/* 게임 소식은 스토리에 안 보임 */
-const TAGS={daily:{n:'일상',c:'#2fa36b'},party:{n:'파티모집',c:'#ff7a1a'},room:{n:'룸투어',c:'#e0679a'},math:{n:'수학꿀팁',c:'#2f7fc9'},cert:{n:'축하',c:'#c99400'}};
+const TAGS={daily:{n:'일상',c:'#2fa36b'},party:{n:'파티모집',c:'#ff7a1a'},room:{n:'놀러 와',c:'#e0679a'},math:{n:'수학꿀팁',c:'#2f7fc9'},cert:{n:'축하',c:'#c99400'}};
 const MOODS={sun:'☀ 맑음',notes:'🎵 신남',fire:'🔥 열공',moon:'🌙 감성'};
 const THEMES={basic:{n:'기본 하늘방',price:0},sakura:{n:'벚꽃 카페',price:300},wood:{n:'원목 서재',price:300},space:{n:'우주 관측실',price:500}};
 const ITEMS={
@@ -4935,7 +4935,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797344983';let VERN=0;
+const BUILD_VER='1797345260';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
