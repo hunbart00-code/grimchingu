@@ -538,6 +538,13 @@ canvas.px{image-rendering:pixelated}
 .mga-r .g{text-align:right;color:#8a6a2a;white-space:nowrap}.mga-r .a{text-align:right;white-space:nowrap}
 .mga-r.warn{background:#fff2f0}.mga-r.warn .a{color:#d33}
 @media(max-width:560px){.mga-r{grid-template-columns:22px minmax(0,1fr) repeat(6,20px) 46px 56px;gap:3px;padding:5px 4px}.u-rm{grid-template-columns:auto minmax(0,1fr) auto auto}.u-rm .rm-h{display:none}}
+.u-man{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}
+.u-man canvas{max-width:100%;cursor:pointer;border-radius:6px;background:#fff;image-rendering:auto}
+.u-concept{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 4px;max-width:440px}
+.u-concept .uc-t{font-weight:bold;color:#3a8fd8;font-size:15px}
+.u-concept .uc-b{font-size:15px;line-height:1.8;color:#2a3b52;text-align:center}
+.u-concept .uc-b .frac{font-size:13px;vertical-align:middle}
+.u-why2.good{background:#f0fbec;border-color:#5dbb4f;color:#2f6b25}
 .u-res{display:flex;flex-direction:column;align-items:center;gap:6px}
 @media (max-width:560px){.u-opts.lanes>.uopt{flex-basis:100%}.ucards{grid-template-columns:repeat(2,minmax(0,1fr))}.uopt canvas{width:90px;height:72px}}
 </style>
@@ -638,11 +645,12 @@ canvas.px{image-rendering:pixelated}
       </div>
       <div class="u-panel hide" id="uPanel">
        <div class="u-stage" id="uStage"></div>
+       <div class="u-concept hide" id="uConcept"></div>
        <div class="u-q" id="uQ"></div>
        <canvas class="u-fig hide" id="uFig" width="220" height="150"></canvas>
        <div class="u-opts" id="uOpts"></div>
        <div class="u-why2 hide" id="uWhy2"></div>
-       <div class="u-paint hide" id="uPaint"><canvas id="uGrid" width="240" height="240"></canvas><div class="u-pbtns"><button class="btn" id="uPaintClr">지우기</button><button class="btn primary big" id="uPaintGo">완성!</button></div></div>
+       <div class="u-man hide" id="uMan"><canvas id="uManCv" width="320" height="200"></canvas><div class="u-pbtns" id="uManBtns"></div></div>
       </div>
      </div>
      <div id="g-fast" class="hide">
@@ -1191,12 +1199,19 @@ function hatLifted(hatId,hairId){
   og.drawImage(im,x0,0,AV_FW,H,x0,-lift,AV_FW,H);}
  return hatLiftCache[key]=any?out:im;
 }
-/* 기본 캐릭터는 대머리가 아니라 짧은 머리: 어떤 머리를 골라도 귀 뒤·뒤통수에 짧은 머리(원래 그림)를 깔아 둠 */
-const BASE_HAIR='hair_short',UNDER_HAIR='hair_bowl',underCache={};
-function underHair(dye){const src=dyedHair(UNDER_HAIR,dye);if(!src)return null;const key=(dye||'')+'|'+(src.width||0);if(underCache[key])return underCache[key];
- const G=headGeo(),c=cv(AV_FW*8,AV_FH),g=c.getContext('2d');
- for(let f=0;f<8;f++){const x0=f*AV_FW,F=G&&G.fr&&G.fr[f],cut=F?Math.min(x0+AV_FW-1,F.eR+3):x0+26;g.drawImage(src,cut,0,x0+AV_FW-cut,AV_FH,cut,0,x0+AV_FW-cut,AV_FH);}
- return underCache[key]=c;}
+/* 기본 캐릭터는 대머리가 아니라 짧은 머리 빡빡이: 원래 몸의 머리를 이마·관자놀이 머리선을 따라 머리카락 색으로 칠한 층(염색 따라감) */
+function scalpImg(){if(IMG.av__scalp)return IMG.av__scalp;const im=IMG.av_base0,G=headGeo();if(!im||!G)return null;const W=AV_FW*8,H=AV_FH;
+ const c=cv(W,H),g=c.getContext('2d');g.drawImage(im,0,0);let d;try{d=g.getImageData(0,0,W,H).data;}catch(e){return null;}
+ const A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>128,lum=(x,y)=>{const i=(y*W+x)*4;return (d[i]+d[i+1]+d[i+2])/3;};
+ const o=cv(W,H),og=o.getContext('2d'),O=og.createImageData(W,H),od=O.data;
+ for(let f=0;f<8;f++){const F=G.fr[f],x0=f*AV_FW;let eL=99;
+  for(let y=F.eT;y<F.eT+4;y++)for(let x=x0;x<x0+AV_FW;x++){if(!A(x,y)||lum(x,y)>=70)continue;let inner=true;for(let dy=-2;dy<=2&&inner;dy++)for(let dx=-2;dx<=2;dx++)if(!A(x+dx,y+dy)){inner=false;break;}if(inner)eL=Math.min(eL,x);}
+  if(eL>W)eL=F.eR-8;const cx=(eL+F.eR)/2,w=(F.eR-eL)/2+1;
+  const lim=x=>{const dd=Math.abs(x-cx)-w;return dd<=0?F.eT-4:Math.min(F.eT+2,F.eT-4+Math.round(dd*1.5));};
+  const isH=(x,y)=>y>=F.top&&y<F.neck&&A(x,y)&&lum(x,y)>=90&&y<=lim(x);
+  for(let y=F.top;y<F.neck;y++)for(let x=x0;x<x0+AV_FW;x++){if(!isH(x,y))continue;const i=(y*W+x)*4;let v=Math.min(1,.3+.5*Math.max(0,(lum(x,y)-120)/135));
+   if(!isH(x,y+1)&&A(x,y+1)&&lum(x,y+1)>=90)v=Math.max(.18,v-.12);const [r,gg,b]=hsv2rgb(22,.62,v);od[i]=r;od[i+1]=gg;od[i+2]=b;od[i+3]=255;}}
+ og.putImageData(O,0,0);return IMG.av__scalp=o;}
 function avatarSheet(L){
  headGeo();L=L||S.me.look;const key=lookKey(L);if(avCacheSheet[key])return avCacheSheet[key];
  const c=cv(AV_FW*8,AV_FH),g=c.getContext('2d');
@@ -1206,8 +1221,8 @@ function avatarSheet(L){
   if(s==='base')im=baseImg(L.skin||0);
   else if(s==='top'||s==='bot'){if(L.one)continue;im=L[s]&&IMG['av_'+L[s]];}
   else if(s==='hair'){const clipH=x=>{if(x&&hatIt&&hatIt.clip&&IMG['av_'+L.hat])return clipUnderHat(x instanceof HTMLCanvasElement?x:(()=>{const t=cv(x.width,x.height);t.getContext('2d').drawImage(x,0,0);return t;})(),IMG['av_'+L.hat]);return x;};
-   const uh=clipH(underHair(L.dye));if(uh)g.drawImage(uh,0,0);
-   im=clipH(dyedHair(L.hair||BASE_HAIR,L.dye));}
+   if(scalpImg()){const sc=clipH(dyedHair('_scalp',L.dye));if(sc)g.drawImage(sc,0,0);}
+   im=clipH(dyedHair(L.hair,L.dye));}
   else if(s==='hat'){im=L.hat&&IMG['av_'+L.hat];if(im&&hatIt&&!hatIt.clip)im=hatLifted(L.hat,L.hair);}
   else im=L[s]&&IMG['av_'+L[s]];
   if(im)g.drawImage(im,0,0);
@@ -1291,7 +1306,7 @@ async function packImg(f){
 }
 function packRefresh(){
  for(const k in avCacheSheet)delete avCacheSheet[k];
- for(const k in underCache)delete underCache[k];
+ delete IMG.av__scalp;
  for(const k in dyeCache)delete dyeCache[k];
  for(const k in hairFillCache)delete hairFillCache[k];
  for(const k in hatLiftCache)delete hatLiftCache[k];
@@ -2658,15 +2673,95 @@ function u6Chance(num){const r=rnd(0,4),b=pick([0,1,2,3,4]);const tot=r+b;if(!to
  if(num&&(k===0||k===2||k===4)){const ok=k===0?'0':k===4?'1':rawFrH(1,2);return numQ(q+' (수로)',ok,['0','1',rawFrH(1,2),rawFrH(1,4)].filter(x=>x!==ok),'불가능 0, 반반 1/2, 확실 1이에요.');}
  return numQ(q,W[k],W.filter((_,i)=>i!==k),'빨간 공이 전체 '+tot+'개 중 '+r+'개예요.');}
 
+/* ══ ② 원리 파악: 조작 활동 (탭해서 직접 만들기) ══
+   man: {w,h,init()→상태, draw(g,상태), tap(x,y,상태)→바뀜?, ok(상태), btns:[[이름,함수]], why(틀렸을 때), good(맞았을 때 한 줄)} */
+function mNumLine(){const s=rnd(1,8)*5,lo=s+rnd(2,5),hi=lo+rnd(3,6),a=pick(['이상','초과']),b=pick(['이하','미만','이하','미만',null]);
+ const inS=x=>(a==='이상'?x>=lo:x>lo)&&(b==null?true:b==='이하'?x<=hi:x<hi),xs=[];for(let x=s;x<=s+12;x++)xs.push(x);
+ const cond=lo+' '+a+(b?' '+hi+' '+b:''),X=i=>24+i*25;
+ return {q:'📏 <b>'+cond+'</b>인 수를 수직선에서 모두 골라요',man:{w:350,h:84,init:()=>({sel:new Set()}),
+  draw(g,st){g.strokeStyle='#5b6b7d';g.lineWidth=2;g.beginPath();g.moveTo(8,36);g.lineTo(342,36);g.stroke();
+   xs.forEach((v,i)=>{const on=st.sel.has(v);g.beginPath();g.arc(X(i),36,9,0,Math.PI*2);g.fillStyle=on?'#ff8f3a':'#fff';g.fill();g.lineWidth=2;g.strokeStyle=on?'#c45a10':'#8a98a8';g.stroke();
+    g.fillStyle=(v===lo||v===hi)?'#c4302a':'#2a3b52';g.font=(v===lo||v===hi?'bold ':'')+'13px sans-serif';g.textAlign='center';g.fillText(v,X(i),68);});},
+  tap(x,y,st){const i=Math.round((x-24)/25);if(i<0||i>12||Math.abs(x-X(i))>12)return false;const v=xs[i];st.sel.has(v)?st.sel.delete(v):st.sel.add(v);return true;},
+  ok:st=>xs.every(v=>inS(v)===st.sel.has(v)),solve:st=>{st.sel=new Set(xs.filter(inS));},why:'이상·이하는 '+lo+(b?'·'+hi:'')+'을(를) 포함하고, 초과·미만은 포함하지 않아요.',good:cond+' → '+xs.filter(inS).join(', ')+(b?'':' …')}};}
+/* 세로줄·가로줄을 골라 겹친 넓이 만들기 (분수 넓이·소수 모눈 같이 씀) */
+function mArea(B,D,a,c,o){const cs=B>6?22:40,P=24,w=P+B*cs+4,h=P+D*cs+4;
+ return {q:o.q,man:{w,h,init:()=>({c:new Set(),r:new Set()}),
+  draw(g,st){for(let y=0;y<D;y++)for(let x=0;x<B;x++){const ic=st.c.has(x),ir=st.r.has(y);g.fillStyle=ic&&ir?o.both:ic?o.col:ir?o.row:'#f8f1e0';g.fillRect(P+x*cs,P+y*cs,cs,cs);}
+   g.strokeStyle='#6b5034';g.lineWidth=B>6?1.2:2;for(let x=0;x<=B;x++){g.beginPath();g.moveTo(P+x*cs,P);g.lineTo(P+x*cs,P+D*cs);g.stroke();}for(let y=0;y<=D;y++){g.beginPath();g.moveTo(P,P+y*cs);g.lineTo(P+B*cs,P+y*cs);g.stroke();}
+   g.font='12px sans-serif';g.textAlign='center';
+   for(let x=0;x<B;x++){g.fillStyle=st.c.has(x)?o.colD:'#dfe6ee';g.fillRect(P+x*cs+2,2,cs-4,P-5);g.fillStyle=st.c.has(x)?'#fff':'#7a8898';g.fillText('▼',P+x*cs+cs/2,16);}
+   for(let y=0;y<D;y++){g.fillStyle=st.r.has(y)?o.rowD:'#dfe6ee';g.fillRect(2,P+y*cs+2,P-5,cs-4);g.fillStyle=st.r.has(y)?'#fff':'#7a8898';g.fillText('▶',P/2,P+y*cs+cs/2+4);}},
+  tap(x,y,st){if(y<P&&x>=P){const i=Math.floor((x-P)/cs);if(i>=0&&i<B){st.c.has(i)?st.c.delete(i):st.c.add(i);return true;}}
+   if(x<P&&y>=P){const i=Math.floor((y-P)/cs);if(i>=0&&i<D){st.r.has(i)?st.r.delete(i):st.r.add(i);return true;}}return false;},
+  ok:st=>st.c.size===a&&st.r.size===c,solve:st=>{st.c=new Set([...Array(a).keys()]);st.r=new Set([...Array(c).keys()]);},why:o.why,good:o.good}};}
+function mFrac(){const b=rnd(2,5),d=rnd(2,5),a=rnd(1,b-1),c=rnd(1,d-1);if(fgcd(a,b)>1||fgcd(c,d)>1)return mFrac();
+ return mArea(b,d,a,c,{q:'🌾 '+frH(a,b,false)+' 의 '+frH(c,d,false)+' 만들기',col:'#bde29b',row:'#f7e3a0',both:'#f2c230',colD:'#5aa64a',rowD:'#d9a520',
+  why:frH(a,b,false)+' → ▼ 세로줄 '+a+'개, '+frH(c,d,false)+' → ▶ 가로줄 '+c+'개',good:'겹친 칸 '+(a*c)+' / 전체 '+(b*d)+' → '+frH(a,b,false)+' × '+frH(c,d,false)+' = '+frH(a*c,b*d,false)});}
+function mDec(){const a=rnd(1,9),b=rnd(1,9);
+ return mArea(10,10,a,b,{q:'🏁 <b>0.'+a+' × 0.'+b+'</b>를 모눈에 만들기',col:'#ffd9cc',row:'#cfe6ff',both:'#e8453c',colD:'#e8453c',rowD:'#3a8fd8',
+  why:'0.'+a+' → ▼ 세로줄 '+a+'개, 0.'+b+' → ▶ 가로줄 '+b+'개 (한 줄이 0.1)',good:'겹친 칸 '+(a*b)+'개 = 0.01이 '+(a*b)+'개 → 0.'+a+' × 0.'+b+' = '+dec(a*b/100)});}
+/* 조각을 돌리고 뒤집어서 똑같이 포개기 */
+function mPiece(){const ks=Object.keys(PENTO),T=randTf(PENTO[pick(ks)]);let P0=randTf(T);for(let i=0;i<9&&JSON.stringify(norm(P0))===JSON.stringify(norm(T));i++)P0=randTf(T);
+ const cz=20,drawP=(g,cells,ox,col)=>cells.forEach(([x,y])=>{g.fillStyle=col;g.fillRect(ox+x*cz,20+y*cz,cz,cz);g.strokeStyle='#3b2a1a';g.lineWidth=2;g.strokeRect(ox+x*cz+1,20+y*cz+1,cz-2,cz-2);});
+ return {q:'🪞 주황 조각을 돌리고 뒤집어서 파란 조각과 <b>합동</b>이 되게!',man:{w:300,h:130,init:()=>({p:norm(P0)}),
+  draw(g,st){drawP(g,norm(T),24,'#8fd0ff');g.fillStyle='#9aa8b8';g.font='22px sans-serif';g.textAlign='center';g.fillText('↔',150,72);drawP(g,st.p,180,'#ffd36e');},
+  tap(x,y,st){if(x>150){st.p=rot(st.p);return true;}return false;},btns:[['⟳ 돌리기',st=>{st.p=rot(st.p);}],['⇋ 뒤집기',st=>{st.p=flipC(st.p);}]],
+  ok:st=>JSON.stringify(norm(st.p))===JSON.stringify(norm(T)),solve:st=>{st.p=norm(T);},why:'모양이 완전히 포개질 때까지 돌리고 뒤집어 봐요.',good:'완전히 포개져요 → 합동! 대응변·대응각의 크기가 같아요.'}};}
+/* 대칭 칠하기 */
+function mSym(){const N=6,point=Math.random()<.45,given=new Set();const k=rnd(5,8);while(given.size<k)given.add(rnd(0,N-1)+','+rnd(0,2));
+ const giv=[...given].map(s=>s.split(',').map(Number)),tg=new Set();giv.forEach(([x,y])=>tg.add(point?(N-1-x)+','+(N-1-y):x+','+(N-1-y)));const cz=36;
+ return {q:point?'🪞 점 <b>●</b>을 중심으로 <b>점대칭</b>이 되게 아래쪽을 칠해요':'🪞 빨간 선을 대칭축으로 <b>선대칭</b>이 되게 아래쪽을 칠해요',man:{w:N*cz,h:N*cz,init:()=>({cur:new Set()}),
+  draw(g,st){for(let y=0;y<N;y++)for(let x=0;x<N;x++){const kk=x+','+y,gv=given.has(kk);g.fillStyle=gv?'#5aa7f0':st.cur.has(kk)?'#ffb347':y<N/2?'#e9eef5':'#fffaf0';g.fillRect(x*cz,y*cz,cz,cz);g.strokeStyle='#9aa8b8';g.lineWidth=1;g.strokeRect(x*cz+.5,y*cz+.5,cz-1,cz-1);}
+   g.strokeStyle='#e23b3b';g.lineWidth=3;if(!point){g.beginPath();g.moveTo(0,N*cz/2);g.lineTo(N*cz,N*cz/2);g.stroke();}else{g.fillStyle='#e23b3b';g.beginPath();g.arc(N*cz/2,N*cz/2,6,0,Math.PI*2);g.fill();}},
+  tap(x,y,st){const cx=Math.floor(x/cz),cy=Math.floor(y/cz);if(cy<N/2||cx<0||cx>=N||cy>=N)return false;const kk=cx+','+cy;st.cur.has(kk)?st.cur.delete(kk):st.cur.add(kk);return true;},
+  ok:st=>st.cur.size===tg.size&&[...tg].every(kk=>st.cur.has(kk)),solve:st=>{st.cur=new Set(tg);},why:point?'대칭의 중심을 기준으로 반 바퀴(180°) 돌린 자리를 칠해요.':'대칭축에서 같은 거리만큼 떨어진 반대쪽 칸을 칠해요.',good:point?'반 바퀴 돌리면 완전히 겹쳐요 → 점대칭!':'접으면 완전히 겹쳐요 → 선대칭!'}};}
+/* 정육면체 전개도 만들기 */
+function mNet(){const W=5,H=4,cz=36;
+ return {q:'📦 6칸을 칠해서 <b>정육면체 전개도</b>를 만들어요',man:{w:W*cz,h:H*cz,init:()=>({s:new Set()}),
+  draw(g,st){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const on=st.s.has(x+','+y);g.fillStyle=on?'#a8e0a0':'#fffaf0';g.fillRect(x*cz,y*cz,cz,cz);g.strokeStyle=on?'#3b2a1a':'#c9d2dc';g.lineWidth=on?2:1;g.strokeRect(x*cz+1,y*cz+1,cz-2,cz-2);}
+   g.fillStyle='rgba(42,59,82,.7)';g.font='bold 12px sans-serif';g.textAlign='right';g.fillText(st.s.size+'/6',W*cz-4,H*cz-5);},
+  tap(x,y,st){const cx=Math.floor(x/cz),cy=Math.floor(y/cz);if(cx<0||cy<0||cx>=W||cy>=H)return false;const kk=cx+','+cy;if(st.s.has(kk))st.s.delete(kk);else if(st.s.size<6)st.s.add(kk);else return false;return true;},
+  ok:st=>isCubeNet([...st.s].map(k=>k.split(',').map(Number))),solve:st=>{st.s=new Set(netOf(true).map(([x,y])=>x+','+y));},why:'6면이 모두 이어져 있고, 접었을 때 겹치는 면이 없어야 해요.',good:'접으면 정육면체! 면 6개 · 모서리 12개 · 꼭짓점 8개'}};}
+/* 도토리 탑 고르게 하기 (평균) */
+function mLevel(){const n=rnd(4,5),m=rnd(3,6);let v;for(let t=0;t<50;t++){v=[];for(let i=0;i<n-1;i++)v.push(m+rnd(-3,3));const last=m*n-v.reduce((a,b)=>a+b,0);if(last>=1&&last<=9&&v.every(x=>x>=1)&&v.some(x=>x!==m)){v.push(last);break;}v=null;}
+ if(!v)return mLevel();const bw=300/n,bz=13;
+ return {q:'🎡 도토리 탑 '+n+'개를 모두 <b>같은 높이</b>로! (평균 구하기)',man:{w:300,h:170,init:()=>({v:v.slice(),hold:0}),
+  draw(g,st){st.v.forEach((h,i)=>{const cx=i*bw+bw/2;for(let k=0;k<h;k++){g.fillStyle=k%2?'#c98a3e':'#d99a4e';g.fillRect(cx-16,150-(k+1)*bz,32,bz-1);}g.fillStyle='#7a5a32';g.fillRect(cx-22,150,44,4);g.fillStyle='#2a3b52';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText(h,cx,166);});
+   if(st.hold){g.font='20px sans-serif';g.textAlign='center';g.fillText('🌰',st.hx||150,20);}},
+  tap(x,y,st){const i=Math.floor(x/bw);if(i<0||i>=n)return false;if(!st.hold){if(st.v[i]<=0)return false;st.v[i]--;st.hold=1;st.hx=i*bw+bw/2;return true;}st.v[i]++;st.hold=0;return true;},
+  ok:st=>!st.hold&&st.v.every(h=>h===st.v[0]),solve:st=>{st.v=v.map(()=>m);st.hold=0;},why:'높은 탑에서 하나 집어서 낮은 탑에 놓아요.',good:'평균 = ('+v.join('+')+') ÷ '+n+' = '+m+'개'}};}
+/* 뽑기 기계 만들기 (가능성) */
+function mBalls(){const W=['불가능하다','~아닐 것 같다','반반이다','~일 것 같다','확실하다'],k=rnd(0,4);
+ const chk=(r,b)=>r+b>0&&(k===0?r===0:k===4?b===0:k===2?r===b:k===1?(r>0&&r<b):(b>0&&r>b));
+ return {q:'🎰 빨간 공이 나올 가능성이 「<b>'+W[k]+'</b>」인 뽑기 기계 만들기',man:{w:220,h:140,init:()=>({r:0,b:0}),
+  draw(g,st){g.fillStyle='#eaf4ff';g.strokeStyle='#5b6b7d';g.lineWidth=3;g.beginPath();g.roundRect?g.roundRect(30,10,160,120,16):g.rect(30,10,160,120);g.fill();g.stroke();
+   const L=[];for(let i=0;i<st.r;i++)L.push('#e8453c');for(let i=0;i<st.b;i++)L.push('#3a8fd8');L.forEach((c,i)=>{const x=48+(i%7)*20,y=114-Math.floor(i/7)*20;g.fillStyle=c;g.beginPath();g.arc(x,y,8,0,Math.PI*2);g.fill();});
+   g.fillStyle='#2a3b52';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('🔴 '+st.r+'  🔵 '+st.b,110,30);},
+  tap(){return false;},btns:[['🔴 넣기',st=>{if(st.r+st.b<20)st.r++;}],['🔵 넣기',st=>{if(st.r+st.b<20)st.b++;}]],
+  ok:st=>chk(st.r,st.b),solve:st=>{Object.assign(st,[{r:0,b:2},{r:1,b:3},{r:2,b:2},{r:3,b:1},{r:2,b:0}][k]);},why:['빨간 공이 하나도 없어야 해요.','빨간 공이 파란 공보다 적어야 해요.','빨간 공과 파란 공이 같아야 해요.','빨간 공이 파란 공보다 많아야 해요.','빨간 공만 넣어요.'][k],good:'「'+W[k]+'」 → 수로 나타내면 '+(k===0?'0':k===2?'½':k===4?'1':'0과 1 사이')}};}
+
 const UNITS=[
- {n:1,name:'도토리 택배 대작전',sub:'수의 범위와 어림하기',cert:'round',certN:'#어림왕',boss:'어림 대마왕',m:[['택배 분류',u1Range],['어림 계산대',()=>u1Est(false)]],b:()=>u1Est(true)},
- {n:2,name:'분수 협동 농장',sub:'분수의 곱셈',cert:'frac',certN:'#분수장인',boss:'메뚜기 왕',m:[['황금 밭 넓이',u2Grid],['수확 계산',()=>u2Calc(false)]],b:()=>u2Calc(true)},
- {n:3,name:'거울 도트 공방',sub:'합동과 대칭',cert:'sym',certN:'#대칭장인',boss:'깨진 거울 골렘',m:[['합동 조각 찾기',u3Cong],['대칭 칠하기',u3Paint]],b:()=>Math.random()<.35?u3Paint():u3Fact()},
- {n:4,name:'소수점 레이싱',sub:'소수의 곱셈',cert:'dec',certN:'#소수점명사수',boss:'고스트 카트',m:[['모눈 정원',u4Grid],['소수점 부스터',u4Point]],b:()=>Math.random()<.4?u4Grid():u4Point()},
- {n:5,name:'주사위 공장',sub:'직육면체',cert:'box',certN:'#상자박사',boss:'찌그러진 상자 거인',m:[['상자 탐구',u5Fact],['전개도 접기',()=>Math.random()<.3?u5Dice():u5Net(false)]],b:()=>Math.random()<.5?u5Net(true):pick([u5Fact,u5Dice])()},
- {n:6,name:'도토리 카니발',sub:'평균과 가능성',cert:'avg',certN:'#평균탐정',boss:'운명의 룰렛',m:[['평균 탐정',u6Avg],['뽑기 기계',()=>u6Chance(false)]],b:()=>Math.random()<.5?u6Avg():u6Chance(true)},
+ {n:1,name:'도토리 택배 대작전',sub:'수의 범위와 어림하기',cert:'round',certN:'#어림왕',boss:'어림 대마왕',
+  c:'<b>이상·이하</b>: 그 수를 포함해요 ●<br><b>초과·미만</b>: 그 수를 포함하지 않아요 ○<br><b>올림</b> 구하려는 자리 아래 수를 올려요 · <b>버림</b> 아래 수를 버려요<br><b>반올림</b> 바로 아래 자리가 0~4면 버리고, 5~9면 올려요',
+  m:[['범위·어림 개념',()=>Math.random()<.5?u1Range():u1Est(false)],['수직선 칠하기',mNumLine]],b:()=>u1Est(true)},
+ {n:2,name:'분수 협동 농장',sub:'분수의 곱셈',cert:'frac',certN:'#분수장인',boss:'메뚜기 왕',
+  c:'(분수) × (분수)는 <b>분자는 분자끼리, 분모는 분모끼리</b> 곱해요<br>'+rawFrH(1,2)+' 의 '+rawFrH(1,3)+' = '+rawFrH(1,2)+' × '+rawFrH(1,3)+' = '+rawFrH(1,6)+'<br>(자연수) × (분수)는 자연수를 분자에 곱해요 · 대분수는 가분수로 바꿔서 곱해요',
+  m:[['분수 곱셈 개념',()=>Math.random()<.5?u2Grid():u2Calc(false)],['넓이로 만들기',mFrac]],b:()=>u2Calc(true)},
+ {n:3,name:'거울 도트 공방',sub:'합동과 대칭',cert:'sym',certN:'#대칭장인',boss:'깨진 거울 골렘',
+  c:'<b>합동</b>: 모양과 크기가 같아서 완전히 포개지는 두 도형<br>대응변의 길이와 대응각의 크기가 같아요<br><b>선대칭도형</b>: 대칭축으로 접으면 완전히 겹쳐요<br><b>점대칭도형</b>: 대칭의 중심으로 180° 돌리면 완전히 겹쳐요',
+  m:[['합동·대칭 개념',()=>Math.random()<.4?u3Cong():u3Fact()],['포개고 칠하기',()=>Math.random()<.5?mPiece():mSym()]],b:u3Fact},
+ {n:4,name:'소수점 레이싱',sub:'소수의 곱셈',cert:'dec',certN:'#소수점명사수',boss:'고스트 카트',
+  c:'0.1 × 0.1 = <b>0.01</b> (100칸 중 1칸)<br>곱의 소수점 아래 자리 수 = 두 수의 소수점 아래 자리 수의 합<br>예) 2.3 × 0.04 → 23 × 4 = 92 → <b>0.092</b>',
+  m:[['소수 곱셈 개념',()=>Math.random()<.5?u4Grid():u4Point()],['모눈에 만들기',mDec]],b:u4Point},
+ {n:5,name:'주사위 공장',sub:'직육면체',cert:'box',certN:'#상자박사',boss:'찌그러진 상자 거인',
+  c:'<b>직육면체</b>: 직사각형 6개로 둘러싸인 도형<br>면 6개 · 모서리 12개 · 꼭짓점 8개 · <b>정육면체</b>는 정사각형 6개<br>마주 보는 면은 평행, 만나는 면은 수직<br><b>전개도</b>: 모서리를 잘라 펼친 그림',
+  m:[['직육면체 개념',()=>Math.random()<.3?u5Dice():u5Fact()],['전개도 만들기',mNet]],b:()=>Math.random()<.5?u5Net(true):pick([u5Fact,u5Dice])()},
+ {n:6,name:'도토리 카니발',sub:'평균과 가능성',cert:'avg',certN:'#평균탐정',boss:'운명의 룰렛',
+  c:'<b>평균</b> = 자료 값을 모두 더한 수 ÷ 자료의 수<br><b>가능성</b>: 불가능하다(0) · ~아닐 것 같다 · 반반이다(½) · ~일 것 같다 · 확실하다(1)',
+  m:[['평균·가능성 개념',()=>Math.random()<.5?u6Avg():u6Chance(false)],['고르게·뽑기 만들기',()=>Math.random()<.55?mLevel():mBalls()]],b:()=>Math.random()<.5?u6Avg():u6Chance(true)},
 ];
-const MG_N=5,MG_BOSS_HP=100,MG_HIT=14,MG_SP=40,MG_TIME=20,MG_DAY_MAX=500;
+const MG_N=5,MG_NS=[4,3],MG_BOSS_HP=100,MG_HIT=14,MG_SP=40,MG_TIME=20,MG_DAY_MAX=500;
 
 /* ── 진행 상태 ── (U.mode: solo 혼자 / room 친구 방 / raid 반 레이드) */
 const U={u:null,mode:'solo',stage:0,i:0,p:null,ok:0,wrong:0,streak:0,gauge:0,hp:MG_BOSS_HP,hearts:3,lock:false,ready:false,ended:false,down:0,tq:0,fx:[],t0:0,T:MG_N,HPmax:MG_BOSS_HP,act:{pl:0,pf:0,bo:0,bf:0,shake:0,flash:0},stars:[0,0,0],stWrong:0,res:null,raf:0};
@@ -2679,26 +2774,28 @@ function renderUnits(){const M=mgState(),c=mgCfg();
 function openUnit(n,mode){const u=UNITS.find(x=>x.n===n);if(!u)return;mode=mode||'solo';
  if(mode==='solo'){if(!unitOpen(n)){SFX.fail();toast('아직 잠긴 단원이에요');return;}if(MP.my)mpLeave();}
  SFX.click();
- Object.assign(U,{u,mode,stage:mode==='raid'?2:0,i:0,p:null,ok:0,wrong:0,streak:0,gauge:0,hp:MG_BOSS_HP,hearts:3,lock:true,ready:false,ended:false,down:0,fx:[],stars:[0,0,0],stWrong:0,res:null,T:MG_N,HPmax:MG_BOSS_HP});
+ Object.assign(U,{u,mode,cShown:0,stage:mode==='raid'?2:0,i:0,p:null,ok:0,wrong:0,streak:0,gauge:0,hp:MG_BOSS_HP,hearts:3,lock:true,ready:false,ended:false,down:0,fx:[],stars:[0,0,0],stWrong:0,res:null,T:MG_N,HPmax:MG_BOSS_HP});
  G.view='unit';renderGame();$('#uTitle').textContent=mode==='raid'?'⚔️ 반 레이드 · '+u.boss:u.n+'단원 · '+u.name;
  $('#uReady').classList.remove('hide');$('#uReadyName').textContent=u.boss;$('#uPanel').classList.add('hide');$('#uCount').classList.add('hide');
  const room=mode==='room';$('#uGo').classList.toggle('hide',room);$('#uTogether').classList.toggle('hide',mode!=='solo'||!mpOK());$('#uRoom').classList.toggle('hide',!room);$('#uReady').classList.toggle('room',room);
  if(room)renderRoomPanel();uHud();uLoop();}
 function uStart(){if(U.ready)return;U.ready=true;SFX.click();$('#uReady').classList.add('hide');let c=3;const b=$('#uCount');b.classList.remove('hide');
  const tick=()=>{if(G.view!=='unit')return;if(c>0){b.textContent=c;SFX.count(c);c--;setTimeout(tick,650);}else{b.textContent='시작!';SFX.fanfare();setTimeout(()=>{b.classList.add('hide');uNext();},600);}};tick();}
-function uStageName(){return U.stage<2?U.u.m[U.stage][0]:(U.mode==='raid'?'반 레이드 · ':'보스 · ')+U.u.boss;}
+function uStageName(){return U.stage<2?U.u.m[U.stage][0]:(U.mode==='raid'?'반 레이드 · ':'문제 풀이 · ')+U.u.boss;}
 function uHud(){const u=U.u;if(!u)return;
- $('#uPips').innerHTML=U.mode==='raid'?'<span class="pip on">⚔️ 반 레이드</span>':[0,1,2].map(i=>'<span class="pip'+(i<U.stage?' done':i===U.stage?' on':'')+'">'+(i<2?'미션 '+(i+1):'보스')+'</span>').join('');
+ $('#uPips').innerHTML=U.mode==='raid'?'<span class="pip on">⚔️ 반 레이드</span>':[0,1,2].map(i=>'<span class="pip'+(i<U.stage?' done':i===U.stage?' on':'')+'">'+['① 개념 익히기','② 원리 파악','③ 문제 풀이'][i]+'</span>').join('');
  $('#uGauge').innerHTML='<span>필살기</span>'+[0,1,2].map(i=>'<i class="'+(i<U.gauge?'on':'')+'"></i>').join('');
  $('#uSp').classList.toggle('hide',!(U.stage===2&&U.gauge>=3&&!U.lock&&!U.down));}
 /* 보스 체력·보호막: 혼자는 내 기록, 친구 방·레이드는 모두의 기록을 더함 */
 function uBoss(){if(U.mode==='room'){const max=U.HPmax;return {hp:Math.max(0,max-teamVal(MP.k,'d')),max};}
  if(U.mode==='raid'&&MP.rd){const max=+MP.rd.hp||1;return {hp:Math.max(0,max-raidTotal(MP.rd.id).s),max};}
  return {hp:U.hp,max:MG_BOSS_HP};}
-function uShieldLeft(){if(U.mode==='room'&&U.stage<2)return 1-Math.min(1,teamVal(MP.k,'c'+U.stage)/U.T);return 1-U.i/MG_N;}
-function uStageDone(){return U.mode==='room'?teamVal(MP.k,'c'+U.stage)>=U.T:U.i>=MG_N;}
+function uTarget(st){return U.mode==='room'?MG_NS[st]+(st?2:3)*Math.max(0,(MP.m||1)-1):MG_NS[st];}
+function uShieldLeft(){if(U.stage>=2)return 0;if(U.mode==='room')return 1-Math.min(1,teamVal(MP.k,'c'+U.stage)/uTarget(U.stage));return 1-U.i/MG_NS[U.stage];}
+function uStageDone(){return U.mode==='room'?teamVal(MP.k,'c'+U.stage)>=uTarget(U.stage):U.i>=MG_NS[U.stage];}
 function uNext(){if(U.ended||G.view!=='unit')return;
- if(U.stage<2&&uStageDone()){U.stars[U.stage]=U.stWrong<=1?1:0;U.stage++;U.i=0;U.stWrong=0;U.lock=true;if(MP.my){MP.my.st=U.stage;mpPush();}uHud();uBanner(U.stage<2?'미션 '+(U.stage+1)+' · '+U.u.m[U.stage][0]:'보스 등장! '+U.u.boss,()=>uNext());return;}
+ if(U.stage<2&&uStageDone()){U.stars[U.stage]=U.stWrong<=1?1:0;U.stage++;U.i=0;U.stWrong=0;U.lock=true;if(MP.my){MP.my.st=U.stage;mpPush();}uHud();uBanner(U.stage<2?'② 원리 파악 · '+U.u.m[U.stage][0]:'③ 문제 풀이 · '+U.u.boss+' 등장!',()=>uNext());return;}
+ if(U.stage===0&&!U.cShown&&U.mode!=='raid'){U.cShown=1;uConcept();return;}
  if(U.stage===2&&uBoss().hp<=0){U.stars[2]=U.hearts>=2?1:0;uEnd(true);return;}
  if(U.stage===2&&U.hearts<=0){uKO();return;}
  const gen=U.stage<2?U.u.m[U.stage][1]:U.u.b;U.p=gen();U.lock=false;U.tq=performance.now();uShowQ();uHud();}
@@ -2709,31 +2806,36 @@ function uKO(){U.lock=true;$('#uPanel').classList.add('hide');
  if(U.mode==='room'){b.textContent='💫';if(MP.my){MP.my.s='x';mpPush(true);}roomSync();return;}
  let n=6;const tick=()=>{if(G.view!=='unit'||U.ended||U.mode!=='raid')return;if(n>0){b.textContent='💫 '+n;n--;setTimeout(tick,1000);}else{b.classList.add('hide');b.classList.remove('wide');U.down=0;U.hearts=3;SFX.sparkle();uNext();}};tick();}
 function uShowQ(){const p=U.p;$('#uPanel').classList.remove('hide');$('#uQ').innerHTML=p.q;
- $('#uStage').textContent=uStageName()+(U.stage<2?(U.mode==='room'?' '+Math.min(U.T,teamVal(MP.k,'c'+U.stage))+'/'+U.T:' '+(U.i+1)+'/'+MG_N):'');
+ $('#uStage').textContent=uStageName()+(U.stage<2?(U.mode==='room'?' '+Math.min(uTarget(U.stage),teamVal(MP.k,'c'+U.stage))+'/'+uTarget(U.stage):' '+(U.i+1)+'/'+MG_NS[U.stage]):'');
  const fig=$('#uFig');fig.classList.toggle('hide',!p.fig);fig.classList.toggle('big',!!p.figBig);if(p.fig)p.fig(fig);$('#uWhy2').classList.add('hide');
- const O=$('#uOpts'),PN=$('#uPaint');O.innerHTML='';PN.classList.toggle('hide',!p.paint);O.classList.toggle('hide',!!p.paint);
+ const O=$('#uOpts'),PN=$('#uMan');O.innerHTML='';PN.classList.toggle('hide',!p.man);O.classList.toggle('hide',!!p.man);$('#uConcept').classList.add('hide');$('#uQ').classList.remove('hide');
  O.classList.toggle('lanes',!!p.lane);O.classList.toggle('draws',!!(p.opts&&p.opts[0]&&p.opts[0].draw));
  requestAnimationFrame(()=>{const P=$('#uPanel');if(P.getBoundingClientRect().bottom>innerHeight)P.scrollIntoView({block:'end',behavior:'smooth'});});
- if(p.paint){uPaintInit(p.paint);return;}
+ if(p.man){uManInit(p.man);return;}
  p.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='btn uopt';b.dataset.i=i;
   if(o.draw){const c=document.createElement('canvas');c.width=120;c.height=96;b.appendChild(c);o.draw(c);}else b.innerHTML=o;O.appendChild(b);});}
-/* 칠하기 판 */
-function uPaintInit(P){const c=$('#uGrid'),N=P.N;P.cur=new Set();uPaintDraw();
- c.onclick=e=>{if(U.lock)return;const r=c.getBoundingClientRect(),sz=c.width/N,x=Math.floor((e.clientX-r.left)*c.width/r.width/sz),y=Math.floor((e.clientY-r.top)*c.height/r.height/sz);
-  if(y<N/2||x<0||x>=N||y>=N)return;const k=x+','+y;P.cur.has(k)?P.cur.delete(k):P.cur.add(k);SFX.pop();uPaintDraw();};}
-function uPaintDraw(){const P=U.p.paint,c=$('#uGrid'),g=c.getContext('2d'),N=P.N,sz=c.width/N;g.clearRect(0,0,c.width,c.height);
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=x+','+y,giv=P.given.some(([a,b])=>a===x&&b===y);g.fillStyle=giv?'#5aa7f0':P.cur.has(k)?'#ffb347':y<N/2?'#e9eef5':'#fffaf0';g.fillRect(x*sz,y*sz,sz,sz);g.strokeStyle='#9aa8b8';g.lineWidth=1;g.strokeRect(x*sz+.5,y*sz+.5,sz-1,sz-1);}
- g.strokeStyle='#e23b3b';g.lineWidth=3;if(!P.point){g.beginPath();g.moveTo(0,c.height/2);g.lineTo(c.width,c.height/2);g.stroke();}
- else{g.fillStyle='#e23b3b';g.beginPath();g.arc(c.width/2,c.height/2,5,0,Math.PI*2);g.fill();}}
-function uPaintDone(){if(U.lock)return;const P=U.p.paint;const ok=P.cur.size===P.target.size&&[...P.target].every(k=>P.cur.has(k));uAnswer(ok);}
+/* ① 개념 카드 */
+function uConcept(){U.lock=true;$('#uPanel').classList.remove('hide');$('#uStage').textContent='① 개념 익히기';$('#uQ').classList.add('hide');$('#uFig').classList.add('hide');$('#uOpts').classList.add('hide');$('#uMan').classList.add('hide');$('#uWhy2').classList.add('hide');
+ const C=$('#uConcept');C.innerHTML='<div class="uc-t">📘 '+esc(U.u.sub)+'</div><div class="uc-b">'+U.u.c+'</div><button class="btn primary big" id="uConceptGo">확인 문제!</button>';C.classList.remove('hide');
+ $('#uConceptGo').onclick=()=>{SFX.click();C.classList.add('hide');$('#uQ').classList.remove('hide');uNext();};}
+/* ② 조작 활동 */
+function uManInit(M){const c=$('#uManCv');c.width=M.w;c.height=M.h;c.style.width=Math.min(330,M.w)+'px';c.style.height=Math.round(Math.min(330,M.w)*M.h/M.w)+'px';M.st=M.init();uManDraw();
+ c.onclick=e=>{if(U.lock)return;const r=c.getBoundingClientRect();if(M.tap((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height,M.st)){SFX.pop();uManDraw();}};
+ const B=$('#uManBtns');B.innerHTML=(M.btns||[]).map((b,i)=>'<button class="btn" data-mb="'+i+'">'+b[0]+'</button>').join('')+'<button class="btn" data-mb="r">다시</button><button class="btn primary big" data-mb="ok">완성!</button>';
+ B.onclick=e=>{const b=e.target.closest('[data-mb]');if(!b||U.lock)return;const k=b.dataset.mb;
+  if(k==='ok'){uManDone();return;}if(k==='r'){M.st=M.init();SFX.click();uManDraw();return;}M.btns[+k][1](M.st);SFX.pop();uManDraw();};}
+function uManDraw(){const M=U.p&&U.p.man;if(!M)return;const c=$('#uManCv'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);M.draw(g,M.st);}
+function uManDone(){const M=U.p&&U.p.man;if(!M||U.lock)return;
+ if(M.ok(M.st)){uFloatWhy(M.good,true);uAnswer(true,null,1600);return;}
+ U.wrong++;U.stWrong++;U.streak=0;SFX.fail();shake($('#uManCv'));uFloatWhy(M.why);uHud();}
 function uPick(i){if(U.lock)return;uAnswer(i===U.p.a,i);}
 /* 내가 넣은 점수를 서버 칸에 기록 (친구 방: c0·c1·d, 레이드: rdd.d) */
 function uScore(f,n){if(U.mode==='room'&&MP.my){MP.my[f]=(+MP.my[f]||0)+n;mpPush();}
  else if(U.mode==='raid'&&MP.rd&&f==='d'){const M=mgState();if(!M.rdd||M.rdd.id!==MP.rd.id)M.rdd={id:MP.rd.id,d:0};M.rdd.d+=n;mpPush();}}
-function uAnswer(ok,i){U.lock=true;const btns=$$('#uOpts .uopt');
+function uAnswer(ok,i,wait){U.lock=true;const btns=$$('#uOpts .uopt');
  if(i!=null&&btns[U.p.a])btns[U.p.a].classList.add('right');if(!ok&&i!=null&&btns[i])btns[i].classList.add('wrong');
  if(ok){U.ok++;U.streak++;if(U.streak%3===0&&U.gauge<3){U.gauge++;SFX.sparkle();}SFX.coin();uAttack(false);
-  if(U.stage===2){U.hp=Math.max(0,U.hp-MG_HIT);uScore('d',MG_HIT);}else uScore('c'+U.stage,1);U.i++;setTimeout(()=>uNext(),900);}
+  if(U.stage===2){U.hp=Math.max(0,U.hp-MG_HIT);uScore('d',MG_HIT);}else uScore('c'+U.stage,1);U.i++;setTimeout(()=>uNext(),wait||900);}
  else{U.wrong++;U.stWrong++;U.streak=0;SFX.fail();uBossAttack();if(U.stage===2)U.hearts--;U.i+=U.stage<2&&U.mode!=='room'?1:0;
   uFloatWhy(U.p.why);setTimeout(()=>uNext(),2200);}
  uHud();}
@@ -2744,7 +2846,7 @@ function uAttack(sp,x0){const A=U.act,t=performance.now();if(x0==null)A.pl=t;A.b
  const n=sp?6:1;for(let k=0;k<n;k++)U.fx.push({t:'shot',t0:t+k*70,sp,dy:sp?rnd(-30,20):0,x0:x0==null?150:x0});if(sp){A.shake=t;U.fx.push({t:'txt',t0:t,s:'필살기!',x:256,y:90,c:'#ffde3b',big:1});}
  if(U.stage===2)U.fx.push({t:'dmg',t0:A.bo,s:'-'+(sp?MG_SP:MG_HIT),x:380+(x0==null?0:rnd(-24,24)),y:150});else U.fx.push({t:'txt',t0:A.bo,s:'보호막 -1',x:388,y:120,c:'#9fe0ff'});}
 function uBossAttack(){const A=U.act;A.bf=performance.now();A.ph=A.bf+350;U.fx.push({t:'bshot',t0:A.bf});}
-function uFloatWhy(s){const w=$('#uWhy2');w.textContent=s;w.classList.remove('hide');clearTimeout(uFloatWhy.t);uFloatWhy.t=setTimeout(()=>w.classList.add('hide'),2100);}
+function uFloatWhy(s,good){const w=$('#uWhy2');w.classList.toggle('good',!!good);w.textContent=s;w.classList.remove('hide');clearTimeout(uFloatWhy.t);uFloatWhy.t=setTimeout(()=>w.classList.add('hide'),2100);}
 function uBanner(s,cb){const b=$('#uCount');b.textContent=s;b.classList.remove('hide');b.classList.add('wide');$('#uPanel').classList.add('hide');SFX.open();setTimeout(()=>{b.classList.add('hide');b.classList.remove('wide');cb&&cb();},1500);}
 const MATE_POS=[{x:52,y:240},{x:190,y:252},{x:24,y:270}];
 function uDraw(){const c=$('#uCv');if(!c||G.view!=='unit'||!U.u)return;const g=c.getContext('2d'),now=performance.now(),A=U.act;g.imageSmoothingEnabled=false;
@@ -2802,7 +2904,7 @@ function uEnd(win){if(U.ended)return;U.ended=performance.now();U.lock=true;$('#u
 function uLeave(){cancelAnimationFrame(U.raf);if(MP.my)mpLeave();U.u=null;U.mode='solo';MP.mode='solo';MP.rd=null;G.view='lobby';renderGame();}
 function initUnitEvents(){
  $('#unitCards').onclick=e=>{const b=e.target.closest('[data-u]');if(b&&!b.disabled)openUnit(+b.dataset.u);};
- $('#uBack').onclick=()=>{SFX.click();uLeave();};$('#uGo').onclick=uStart;$('#uSp').onclick=uSpecial;$('#uPaintGo').onclick=uPaintDone;$('#uPaintClr').onclick=()=>{if(U.p&&U.p.paint&&!U.lock){U.p.paint.cur.clear();uPaintDraw();}};
+ $('#uBack').onclick=()=>{SFX.click();uLeave();};$('#uGo').onclick=uStart;$('#uSp').onclick=uSpecial;
  $('#uOpts').onclick=e=>{const b=e.target.closest('.uopt');if(b)uPick(+b.dataset.i);};
  $('#uTogether').onclick=()=>{if(U.u)roomCreate(U.u.n);};
  $('#uRoom').onclick=e=>{const b=e.target.closest('button[data-r]');if(b&&!b.disabled)roomAction(b.dataset.r);};
@@ -2874,7 +2976,7 @@ function roomSync(){if(U.mode!=='room'||!MP.my||U.ended)return;const k=MP.k,mem=
  if(!U.ready){
   if(MP.start)return;
   if(!host){SFX.fail();toast('방이 없어졌어요');uLeave();return;}
-  if(host.m.g){MP.start=+host.m.g;MP.m=Math.max(1,+host.m.m||mem.length);U.T=MG_N+3*(MP.m-1);U.HPmax=Math.round(MG_BOSS_HP*(1+.6*(MP.m-1)));
+  if(host.m.g){MP.start=+host.m.g;MP.m=Math.max(1,+host.m.m||mem.length);U.HPmax=Math.round(MG_BOSS_HP*(1+.6*(MP.m-1)));
    if(MP.my.s!=='p'){MP.my.s='p';mpPush(true);}
    setTimeout(()=>{if(G.view==='unit'&&U.mode==='room'&&!U.ready)uStart();},Math.max(0,MP.start-srvNow()));return;}
   renderRoomPanel();return;}
