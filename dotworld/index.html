@@ -689,7 +689,7 @@ canvas.px{image-rendering:pixelated}
        <span class="fin"><input id="qNum" type="number" inputmode="numeric" min="0" max="999"><span class="bar"></span><input id="qDen" type="number" inputmode="numeric" min="0" max="999"></span>
        <button class="btn primary big" id="qGo">수확!</button>
       </form>
-      <div class="fstat"><span>오늘 수확 <b id="qCount">0</b></span><span>연속 정답 <b id="qCombo">0</b></span><span class="lights" id="qLights">경고등<i></i><i></i></span><span class="tag" style="--c:#c99400">정답 🌰80 · 약분 🌰120</span></div>
+      <div class="fstat"><span>오늘 수확 <b id="qCount">0</b></span><span>연속 정답 <b id="qCombo">0</b></span><span class="lights" id="qLights">경고등<i></i><i></i></span><span class="tag" style="--c:#c99400">정답 🌰8 · 약분 🌰12 · 하루 300</span></div>
       <div class="fix hide" id="qFix"><button class="btn primary big" id="qFixBtn">🔧 밭에서 직접 고치기</button></div>
      </div>
     </section>
@@ -699,7 +699,7 @@ canvas.px{image-rendering:pixelated}
      <div class="sec"><div class="sec-h"><b>벽지 테마</b></div><div class="grid" id="shopThemes"></div></div>
      <div class="sec"><div class="sec-h"><b>가구</b></div><div class="grid" id="shopItems"></div></div>
      <div class="sec"><div class="sec-h"><b>펫</b></div><div class="grid" id="shopPets"></div></div>
-     <div class="sec"><div class="sec-h"><b>유튜브 BGM</b><span class="tag" style="--c:#c99400">등록 🌰 100</span></div>
+     <div class="sec"><div class="sec-h"><b>유튜브 BGM</b><span class="tag" style="--c:#c99400" id="ytCost">등록 🌰</span></div>
       <div class="yt-form"><input id="ytIn" placeholder="유튜브 링크 붙여 넣기" autocomplete="off"><button class="btn" id="ytTry">▶ 미리 듣기</button><button class="btn gold" id="ytAdd">등록하기</button></div>
       <div class="yt-list" id="ytList"></div></div>
      <div class="sec"><div class="sec-h"><b>기본 BGM</b></div><div class="grid" id="shopTracks"></div></div>
@@ -850,6 +850,11 @@ function saveNow(){
 function who(a){return a==='me'?S.me.nick:(FRIENDS[a]?FRIENDS[a].nick:a);}
 function hasCert(){return S.certs.includes('frac');}
 function addAcorn(n){S.acorn+=n;save();renderProfile();renderWallet();}
+/* ── 값 매기기: 데이터에 적힌 기본 가격을 비싸게 바꿈(정기 추가 아이템도 자동으로 따라감) ── */
+function cost(p){p=+p||0;if(p<=0)return 0;const v=p*(p<=100?10:p<=200?12:p<=300?15:20);return v>=10000?Math.round(v/1000)*1000:Math.round(v/100)*100;}
+/* 농장(출하·고속 수확)에서 하루에 벌 수 있는 도토리 */
+const FARM_DAY_MAX=300;
+function farmGain(n){const g=S.game.farm=S.game.farm&&S.game.farm.day===dayKey()?S.game.farm:{day:dayKey(),got:0};const v=Math.max(0,Math.min(n,FARM_DAY_MAX-g.got));g.got+=v;if(v)addAcorn(v);else save();return v;}
 
 /* ══════════ 알림·창 ══════════ */
 let toastT=0;
@@ -2501,9 +2506,8 @@ async function harvest(tk){
  F.box.target=0;await sleep(260);F.box.bounce=performance.now();SFX.close();
  for(let i=0;i<10;i++)F.coins.push({x:BX+BW/2,y:BY+6,vx:rnd(-110,70),vy:rnd(-230,-150),t:0,f:i%2});
  [0,140,280].forEach(d=>setTimeout(SFX.coin,d));
- const rep=F.mode==='repair',bn=$('#fBanner');
- bn.innerHTML=rep?'🔧 수리 완료!<small>고속 수확으로 돌아가요</small>':'📦 출하 완료!<small>+100 🌰</small>';bn.classList.remove('hide');
- if(!rep)addAcorn(100);
+ const rep=F.mode==='repair',bn=$('#fBanner'),got=rep?0:farmGain(20);
+ bn.innerHTML=rep?'🔧 수리 완료!<small>고속 수확으로 돌아가요</small>':'📦 출하 완료!<small>'+(got?'+'+got+' 🌰':'+0 (오늘 한도)')+'</small>';bn.classList.remove('hide');
  await sleep(1900);if(tk!==F.tk)return;bn.classList.add('hide');
  if(rep){Object.assign(S.game.fast,{broken:null,wrong:0,q:null});save();G.view='fast';renderGame();return;}
  if(S.game.stage<2){S.game.stage++;save();}
@@ -2630,11 +2634,11 @@ function fastSubmit(){
  const n=parseInt(ni.value,10),d=parseInt(di.value,10);
  if(isNaN(n)||isNaN(d)){if(isNaN(n)){ni.classList.add('bad');shake(ni);}if(isNaN(d)){di.classList.add('bad');shake(di);}SFX.fail();return;}
  const P=q.a*q.c,Q=q.b*q.d,ok=n>0&&d>0&&n*Q===d*P;
- if(ok){const g=gcd(P,Q),red=g>1&&n===P/g&&d===Q/g,pay=red?120:80;
-  st.combo++;st.count++;st.wrong=0;addAcorn(pay);SFX.coin();setTimeout(SFX.coin,120);
+ if(ok){const g=gcd(P,Q),red=g>1&&n===P/g&&d===Q/g,got=farmGain(red?12:8);
+  st.combo++;st.count++;st.wrong=0;SFX.coin();setTimeout(SFX.coin,120);
   for(let i=0;i<(red?2:1);i++)FA.items.push({t:-i*.18,s:pick(['carrot','cabbage','gold'])});FA.bump=.4;
-  FA.txt.push({v:'+'+pay,t:0});for(let i=0;i<8;i++)FA.coins.push({x:CRX+28,y:CRY+4,vx:rnd(-90,70),vy:rnd(-220,-140),t:0,f:i%2});
-  const bn=$('#qBanner');bn.innerHTML=red?'✨ 약분 정답!<small>+120 🌰</small>':'⭕ 정답!<small>+80 🌰</small>';bn.classList.remove('hide');setTimeout(()=>bn.classList.add('hide'),850);
+  FA.txt.push({v:'+'+got,t:0});for(let i=0;i<8;i++)FA.coins.push({x:CRX+28,y:CRY+4,vx:rnd(-90,70),vy:rnd(-220,-140),t:0,f:i%2});
+  const bn=$('#qBanner');bn.innerHTML=(red?'✨ 약분 정답!':'⭕ 정답!')+'<small>'+(got?'+'+got+' 🌰':'+0 (오늘 한도)')+'</small>';bn.classList.remove('hide');setTimeout(()=>bn.classList.add('hide'),850);
   ni.value='';di.value='';newFastQ();renderFast();ni.focus();}
  else{st.wrong++;st.combo=0;FA.shake=.35;FA.flash=.5;
   if(st.wrong>=2){st.broken=Object.assign({},q);ni.value='';di.value='';SFX.broken();toast('기계가 고장 났어요! 밭에서 직접 고쳐요');}
@@ -3422,29 +3426,29 @@ function renderShop(){
  renderWallet();
  $('#shopThemes').innerHTML=Object.keys(THEMES).filter(id=>!THEMES[id].pk||thReady(id)).map(id=>{const T=THEMES[id],own=S.owned.themes.includes(id),cur=S.room.theme===id;
   const b=own?(cur?'<button class="btn" disabled>적용 중</button>':'<button class="btn primary" data-act="apply" data-id="'+id+'">적용</button>'):'<button class="btn gold" data-act="buyT" data-id="'+id+'">구매</button>';
-  return shopCard('theme',id,T.n,T.price,b,own);}).join('');
+  return shopCard('theme',id,T.n,cost(T.price),b,own);}).join('');
  const itemCard=id=>{const I=ITEMS[id],own=S.owned.items.includes(id),pl=S.room.placed.some(p=>p.id===id);
   let b;if(own)b=pl?'<button class="btn" data-act="place" data-id="'+id+'">방에서 빼기</button>':'<button class="btn primary" data-act="place" data-id="'+id+'">배치</button>';
   else if(I.lock&&!hasCert())b='<button class="btn" disabled>🔒 #분수장인</button>';
   else b='<button class="btn gold" data-act="buyI" data-id="'+id+'">구매</button>';
-  return shopCard('item',id,I.n,I.price,b,own);};
+  return shopCard('item',id,I.n,cost(I.price),b,own);};
  const ids=Object.keys(ITEMS).filter(id=>!ITEMS[id].pk||itReady(id));
  $('#shopItems').innerHTML=ids.filter(id=>!ITEMS[id].pet).map(itemCard).join('');
  $('#shopPets').innerHTML=ids.filter(id=>ITEMS[id].pet).map(itemCard).join('');
  $('#shopTracks').innerHTML=TRACKS.map((T,i)=>{const own=S.owned.tracks.includes(T.id),cur=S.bgm===i&&AU.playing;
   const b=own?(cur?'<button class="btn" disabled>♪ 듣는 중</button>':'<button class="btn primary" data-act="play" data-id="'+T.id+'">▶ 듣기</button>'):'<button class="btn gold" data-act="buyM" data-id="'+T.id+'">구매</button>';
-  return shopCard('track',T.id,T.n,T.price,b,own);}).join('');
+  return shopCard('track',T.id,T.n,cost(T.price),b,own);}).join('');
  $$('#v-shop canvas[data-k]').forEach(c=>shopPreview(c,c.dataset.k,c.dataset.id));
  renderYtShop();
 }
 function pay(price){if(NET.teacher&&NET.no!=null){SFX.buy();return true;}if(S.acorn<price){SFX.fail();shake($('#wallet'));toast('도토리가 '+(price-S.acorn).toLocaleString()+'개 모자라요');return false;}S.acorn-=price;SFX.buy();return true;}
 function initShopEvents(){
  $('#v-shop').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id,a=b.dataset.act;
-  if(a==='buyT'){if(!pay(THEMES[id].price))return;S.owned.themes.push(id);S.room.theme=id;toast('벽지를 '+THEMES[id].n+'(으)로 바꿨어요!');}
+  if(a==='buyT'){if(!pay(cost(THEMES[id].price)))return;S.owned.themes.push(id);S.room.theme=id;toast('벽지를 '+THEMES[id].n+'(으)로 바꿨어요!');}
   else if(a==='apply'){S.room.theme=id;SFX.click();toast('벽지를 바꿨어요!');}
-  else if(a==='buyI'){if(ITEMS[id].lock&&!hasCert())return;if(!pay(ITEMS[id].price))return;S.owned.items.push(id);if(placeNew(id))toast(ITEMS[id].n+'을(를) 미니룸에 놓았어요!');else toast('방에 빈자리가 없어서 보관함에 넣었어요');}
+  else if(a==='buyI'){if(ITEMS[id].lock&&!hasCert())return;if(!pay(cost(ITEMS[id].price)))return;S.owned.items.push(id);if(placeNew(id))toast(ITEMS[id].n+'을(를) 미니룸에 놓았어요!');else toast('방에 빈자리가 없어서 보관함에 넣었어요');}
   else if(a==='place'){placeToggle(id);}
-  else if(a==='buyM'){const i=TRACKS.findIndex(t=>t.id===id);if(!pay(TRACKS[i].price))return;S.owned.tracks.push(id);S.bgm=i;bgmStart();toast('새 BGM을 틀었어요!');}
+  else if(a==='buyM'){const i=TRACKS.findIndex(t=>t.id===id);if(!pay(cost(TRACKS[i].price)))return;S.owned.tracks.push(id);S.bgm=i;bgmStart();toast('새 BGM을 틀었어요!');}
   else if(a==='play'){S.bgm=TRACKS.findIndex(t=>t.id===id);bgmStart();}
   save();renderShop();renderProfile();renderInv();
  });
@@ -3453,7 +3457,7 @@ function initShopEvents(){
 const AVS={cat:'hair',draft:null,pose:'stand',g:'all'};
 const AV_POSES={stand:{n:'서기',f:[0,0,0,0,0,0,0,0,0,0,0,3],d:.25},walk:{n:'걷기',f:[1,2],d:.2},punch:{n:'펀치',f:[4,4,5,5,5,0,0],d:.12},jump:{n:'점프',f:[0,6,6,6,0,0],d:.15}};
 function avOwned(id){if(id.startsWith('skin:'))return true;if(id.startsWith('dye:'))return S.owned.dye.includes(id.slice(4));return S.owned.av.includes(id);}
-function avPrice(id){if(id.startsWith('skin:'))return 0;if(id.startsWith('dye:'))return AV_DYES[id.slice(4)].p;return AV_ITEMS[id].p;}
+function avPrice(id){if(id.startsWith('skin:'))return 0;if(id.startsWith('dye:'))return cost(AV_DYES[id.slice(4)].p);return cost(AV_ITEMS[id].p);}
 function avName(id){if(id.startsWith('skin:'))return AV_SKINS[+id.slice(5)];if(id.startsWith('dye:'))return AV_DYES[id.slice(4)].n+' 염색';return AV_ITEMS[id].n;}
 function avCatIds(cat){
  if(cat==='dye')return Object.keys(AV_DYES).map(k=>'dye:'+k);
@@ -3518,7 +3522,7 @@ function initAvShopEvents(){
 }
 /* ══════════ 유튜브 BGM (링크 등록 · 미니홈피 BGM) ══════════ */
 const YT={api:null,player:null,cur:null,title:''};
-const YT_PRICE=100,YT_MAX=12;
+const YT_PRICE=200,YT_MAX=12;
 function ytId(s){s=String(s||'').trim();const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);if(m)return m[1];return /^[A-Za-z0-9_-]{11}$/.test(s)?s:null;}
 function ytLoadApi(){if(YT.api)return YT.api;YT.api=new Promise((res,rej)=>{if(window.YT&&window.YT.Player){res();return;}window.onYouTubeIframeAPIReady=()=>res();loadScript('https://www.youtube.com/iframe_api').catch(rej);setTimeout(()=>rej(new Error('timeout')),15000);});YT.api.catch(()=>{YT.api=null;});return YT.api;}
 async function ytTitle(v){try{const r=await withTimeout(fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+v)),5000);if(r.ok){const j=await r.json();if(j&&j.title)return String(j.title).slice(0,60);}}catch(e){}return '';}
@@ -3538,6 +3542,7 @@ function renderYtShop(){
  $('#ytList').innerHTML=L.length?L.map(y=>'<div class="yt-it'+(S.ytCur===y.v?' on':'')+'" data-v="'+y.v+'"><img alt="" src="https://i.ytimg.com/vi/'+y.v+'/mqdefault.jpg"><span class="nm">'+esc(y.title||'유튜브 음악')+'</span><button class="btn" data-yt="play">▶</button>'+(S.ytCur===y.v?'<button class="btn" disabled>내 BGM ✓</button>':'<button class="btn primary" data-yt="cur">내 BGM으로</button>')+'<button class="btn" data-yt="del" title="빼기">✕</button></div>').join(''):'';
 }
 function initYtEvents(){
+ $('#ytCost').textContent='등록 🌰 '+cost(YT_PRICE).toLocaleString();
  const play=$('#bgmPlay'),stop=$('#bgmStop'),next=$('#bgmNext');
  play.onclick=()=>{const y=homeYt();if(y)ytPlay(y.v,y.title);else{ytStop();bgmStart();}};
  stop.onclick=()=>{ytStop();bgmStop();};
@@ -3546,7 +3551,7 @@ function initYtEvents(){
  $('#ytTry').onclick=()=>{const v=ytId($('#ytIn').value);if(!v){shake($('#ytIn'));toast('유튜브 링크를 붙여 넣어요');return;}SFX.click();ytPlay(v,'미리 듣기');};
  $('#ytAdd').onclick=async()=>{const v=ytId($('#ytIn').value);if(!v){shake($('#ytIn'));toast('유튜브 링크를 붙여 넣어요');return;}
   S.yt=S.yt||[];if(S.yt.some(y=>y.v===v)){toast('이미 등록한 노래예요');return;}if(S.yt.length>=YT_MAX){toast('BGM은 '+YT_MAX+'곡까지 모을 수 있어요');return;}
-  if(!pay(YT_PRICE))return;const title=await ytTitle(v)||'유튜브 음악';S.yt.unshift({v,title});S.ytCur=v;$('#ytIn').value='';save();renderYtShop();renderWallet();renderProfile();toast('내 미니홈피 BGM이 됐어요!');ytPlay(v,title);};
+  if(!pay(cost(YT_PRICE)))return;const title=await ytTitle(v)||'유튜브 음악';S.yt.unshift({v,title});S.ytCur=v;$('#ytIn').value='';save();renderYtShop();renderWallet();renderProfile();toast('내 미니홈피 BGM이 됐어요!');ytPlay(v,title);};
  $('#ytList').onclick=e=>{const b=e.target.closest('[data-yt]');if(!b)return;const v=b.closest('.yt-it').dataset.v,y=S.yt.find(x=>x.v===v);if(!y)return;
   const a=b.dataset.yt;if(a==='play')ytPlay(v,y.title);else if(a==='cur'){S.ytCur=v;save();SFX.plant();renderYtShop();bgmUI();}
   else if(a==='del'){S.yt=S.yt.filter(x=>x.v!==v);if(S.ytCur===v)S.ytCur=S.yt[0]?S.yt[0].v:null;save();SFX.pop();renderYtShop();bgmUI();}};
