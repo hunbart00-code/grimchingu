@@ -895,6 +895,18 @@ body.gv-on{overflow:hidden}
 .card.flash{box-shadow:0 0 0 3px var(--org)!important;transition:box-shadow .3s}
 #cShare.on{background:#e8f7ee;border-color:#9fd8b4;color:#2f8f57}
 @media (max-width:640px){.gal-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -12px;gap:2px}.gt{border-radius:0}.gal-best{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -12px;gap:2px}.gal-top .btn{padding:5px 9px}}
+
+/* 게임 랭커 */
+#g-lobby>.rk-sec{margin-top:18px}
+.rk-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.rk-c{flex:0 0 calc((100% - 20px)/3);box-sizing:border-box;min-width:0}
+.rk-c{background:#fff;border:1px solid #e3edf4;border-radius:14px;padding:10px 12px;box-shadow:0 2px 6px rgba(20,60,90,.06)}
+.rk-h{display:flex;align-items:center;gap:6px;margin-bottom:6px}.rk-h img{width:28px;height:28px}.rk-h b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-h span{margin-left:auto;font-size:11px;color:#8a96a6;white-space:nowrap}
+.rk-r{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px}
+.rk-r.me .rk-n{color:var(--org);font-weight:700}
+.rk-m{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#b9c4cf}
+.rk-m.m0{background:linear-gradient(#ffd84d,#f0a800);box-shadow:0 0 0 2px #fff3c4}.rk-m.m1{background:linear-gradient(#e3e9ef,#9fadbb)}.rk-m.m2{background:linear-gradient(#f2c29b,#c77b44)}
+.rk-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-s{font-size:12.5px;color:#3c4b5c;white-space:nowrap}
+@media (max-width:640px){.rk-list{gap:8px}.rk-c{flex:0 0 calc((100% - 8px)/2);padding:8px 10px}.rk-h b{font-size:12.5px}.rk-h span{display:none}.rk-r{font-size:12px;gap:6px}.rk-s{font-size:11.5px}}
 </style>
 </head>
 <body data-tab="home">
@@ -976,6 +988,7 @@ body.gv-on{overflow:hidden}
       <div class="units"><div class="sec-h"><b>단원 미니게임</b><span class="tag" style="--c:#3a8fd8">5학년 2학기 수학</span><span class="tag hide" id="uX2" style="--c:#e8913a"><i class="pc"></i>×2</span><button class="btn stk-btn" id="stkBtn">📒 스티커 <b id="stkN">0</b>/18</button></div><div id="uRaidBox"></div><div class="ucards" id="unitCards"></div><div id="uRooms"></div></div>
       <div class="fast-sec"><div class="sec-h"><b>⚡ 솔방울 파밍</b></div><button class="btn gold big" id="fastBtn">⚡ 고속 수확</button></div>
       <div class="arc-sec"><div class="sec-h"><b>🕹 마을 오락실</b></div><div class="arc-list" id="arcList"></div></div>
+      <div class="rk-sec hide" id="rkSec"><div class="sec-h"><b>🏆 게임 랭커</b></div><div class="rk-list" id="rkList"></div></div>
       <div class="sec-h u-rh"><b>🌾 분수 농장 짝꿍 놀이</b><span class="tag" style="--c:#5aa64a">한 크롬북 2명</span></div>
       <div class="lob-top"><input id="lobQ" placeholder="방 제목 검색" autocomplete="off"><select id="lobF"><option value="all">전체</option><option value="wait">대기중</option></select><button class="btn" id="lobR">🔄 새로고침</button></div>
       <div class="lob-table"><div class="lob-head"><span>번호</span><span>방 제목</span><span>인원</span><span>상태</span><span>입장</span></div><div id="lobList"></div></div>
@@ -2137,7 +2150,7 @@ function setTab(t){
  const prevTab=TAB;TAB=t;document.body.dataset.tab=t;
  $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  ['home','news','gal','story','game','shop','avshop','admin'].forEach(k=>$('#v-'+k).classList.toggle('hide',k!==t));
- if(t==='news')renderNews2();if(t==='gal')openGal();
+ if(t==='news')renderNews2();if(t==='gal')openGal();if(t==='game'&&typeof openRankSec==='function')openRankSec();
  if(typeof appTabFx==='function')appTabFx(prevTab,t);
  if(t==='admin')renderAdmin();
  if(t!=='home'&&RV.edit)toggleEdit(false);
@@ -4301,6 +4314,66 @@ window.MATE_BRIDGE={v:1,
  newKey:mateGen,
  async setKey(g,k){S.gk=Object.assign({},S.gk||{},{[g]:String(k)});save();try{await withTimeout(netPushNow(),6000);}catch(e){}return true;},
  close(){arcClose(false);}};
+/* ══════════ 게임 랭커(12/15): 오락실 게임마다 우리 반 1~3등을 미니게임 탭에 ══════════
+   각 게임 서버(같은 반 기록)를 잠깐 읽고 바로 연결을 끊음. 10분 동안 이 기기에 기억(에그 마스터는 30분).
+   번호로 저장하는 게임은 메이트 별명으로, 조선 농장은 게임 닉네임으로 보여 줌. 선생님·시험 번호는 뺌 */
+const RK_CFG={
+ nb:{apiKey:'AIzaSyAQSESB53nGrSpBXh7NvX4v6HXcoSBKHw0',authDomain:'noraebang-4a720.firebaseapp.com',databaseURL:'https://noraebang-4a720-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'noraebang-4a720'},
+ d5:{apiKey:'AIzaSyCmFoCitZugL-fzMUGCUPhVOBQAEJGq9ps',authDomain:'dream5-escape.firebaseapp.com',databaseURL:'https://dream5-escape-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'dream5-escape'},
+ mg:{apiKey:'AIzaSyBdLs01-3_jPt_HStkrjdai8_qIUKUp8PQ',authDomain:'mungu-tycoon.firebaseapp.com',databaseURL:'https://mungu-tycoon-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'mungu-tycoon'},
+ egg:{apiKey:'AIzaSyDDIbjKk1v3QKTBw5BuqEnnVv7pBiW_1YU',authDomain:'egg-master-eb78e.firebaseapp.com',projectId:'egg-master-eb78e',appId:'1:1035474803547:web:f4745e909be6fcbd99187e'},
+ his:{apiKey:'AIzaSyDyaSShydL0urtPE77gSqA2gI1HmwMikhQ',authDomain:'history-builder.firebaseapp.com',projectId:'history-builder',appId:'1:383954644854:web:e1df21cefa3dd009389457'},
+ chef:{apiKey:'AIzaSyD3w34NI6eN7kPszciTghGC8s0h1M32DbY',authDomain:'chef-master-2c7c6.firebaseapp.com',projectId:'chef-master-2c7c6',appId:'1:343564777727:web:c609ca18ec61533bbc74ca'},
+ farm:{apiKey:'AIzaSyD3GCh0K37fISIE_Rg1hgI5MQCyHz3zKVM',authDomain:'joseon-galimgil.firebaseapp.com',databaseURL:'https://joseon-galimgil-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'joseon-galimgil'}};
+const RK_FORGE='https://script.google.com/macros/s/AKfycbwWGXLa0yZ6nY-bSfXEfKRCdcxNQp5nUEuGtRx-y_oJg4dKN7JygQlJFUm3kLCpLqWgOg/exec';
+const RK_ERA=['','고조선','삼국','통일신라','고려','조선 전기','조선 후기','근현대','현대','우주','외계'];
+const RK_KEY='mate.rk2',RK={busy:false,data:null,at:0};
+const rkCls=()=>{const m=/^c(\d)(\d+)$/.exec(CLASS_ID);return m?{g:+m[1],c:+m[2]}:{g:5,c:2};};
+const rkStu=no=>STUDENT_NOS.includes(+no)&&!(NET.hide&&NET.hide[no]);
+const rkNick=no=>{const p=NET.profs&&NET.profs[no];if(String(no)===myNo())return S.me.nick;return p&&p.nick?String(p.nick):no+'번';};
+const rkFmt=n=>(+n||0).toLocaleString();
+const rkTime=s=>{s=Math.round(+s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+/* 한 게임: [{n:별명, v:정렬값, s:보여 줄 값}] 1~3등 */
+const RK_GAMES=[
+ ['noraebang','노래방','매출',async()=>{const v=await rkRT('nb','nb/p',true),c=rkCls().c;return Object.entries(v).filter(([id])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])).map(([id,p])=>({no:+id.split('_')[1],v:+p.t||0,s:rkFmt(p.t)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
+ ['dream5','탈출왕','1부 기록',async()=>{const v=await rkRT('d5','d5/p',true),c=rkCls().c;return Object.entries(v).filter(([id,p])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])&&p&&p.b&&p.b.t).map(([id,p])=>({no:+id.split('_')[1],v:-(+p.b.t),s:rkTime(p.b.t)})).sort((a,b)=>b.v-a.v);}],
+ ['mungu','문방구','매출',async()=>{const v=await rkRT('mg','mg/r',true),c=rkCls().c;return Object.entries(v).filter(([id])=>+id.split('_')[0]===c&&rkStu(id.split('_')[1])).map(([id,p])=>({no:+id.split('_')[1],v:+p.t||0,s:rkFmt(p.t)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
+ ['egg','에그 마스터','푼 문제',async()=>{const k=rkCls(),fs=(await rkApp('egg',true)).firestore();
+   const s=await fs.collection('classes').doc(k.g+'-'+k.c).collection('students').orderBy('summary.solved','desc').limit(8).get();
+   return s.docs.filter(d=>rkStu(d.id)).map(d=>{const v=+((d.data().summary||{}).solved)||0;return {no:+d.id,v,s:rkFmt(v)+'문제'};}).filter(x=>x.v>0);}],
+ ['history','히스토리 빌더','시대',async()=>{const k=rkCls(),fs=(await rkApp('his',true)).firestore();
+   const s=await fs.collection('villages').where('classCode','==',k.g+'-'+k.c).get();
+   return s.docs.map(d=>d.data()).filter(v=>rkStu(v.studentNo)).map(v=>{const e=+v.era||1,q=+((v.stats||{}).solved)||0;return {no:+v.studentNo,v:e*1e6+q,s:(RK_ERA[e]||e+'단계')};}).sort((a,b)=>b.v-a.v);}],
+ ['forge','학용품 대장간','기증',async()=>{const r=await withTimeout(fetch(RK_FORGE+'?a=state'),9000);const j=await r.json();const sum={};
+   (j.don||[]).forEach(d=>{const no=+d[2],sc=+d[6]||0;if(rkStu(no))sum[no]=(sum[no]||0)+sc;});
+   return Object.keys(sum).map(no=>({no:+no,v:sum[no],s:rkFmt(sum[no])+'점'})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
+ ['farm','조선 농장','재산',async()=>{const v=await rkRT('farm','joseonFarm/players',false);
+   return Object.entries(v).filter(([k,p])=>p&&p.nick&&k!=='n_오승헌'&&!/^테스트/.test(p.nick)).map(([k,p])=>({nick:String(p.nick),v:+p.money||0,s:rkFmt(p.money)+'냥'})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}],
+ ['chef','셰프 마스터','가게 돈',async()=>{const c=rkCls().c,fs=(await rkApp('chef',true)).firestore();
+   const s=await fs.collection('shops').where('ban','==',c).get();
+   return s.docs.map(d=>d.data()).filter(v=>rkStu(v.studentNo||v.no)).map(v=>({no:+(v.studentNo||v.no),v:+v.money||0,s:rkFmt(v.money)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);}]];
+/* 서버 잠깐 연결 */
+async function rkSdk(fs){const b='https://www.gstatic.com/firebasejs/10.12.2/';if(!window.firebase)return false;
+ if(fs&&!firebase.firestore)await withTimeout(loadScript(b+'firebase-firestore-compat.js'),12000);return true;}
+async function rkApp(k,fs){await rkSdk(fs);const nm='rk_'+k;let app=firebase.apps.find(a=>a.name===nm);if(!app)app=firebase.initializeApp(RK_CFG[k],nm);
+ if(k!=='farm'){try{const au=app.auth();if(!au.currentUser){await withTimeout(new Promise(r=>{const un=au.onAuthStateChanged(u=>{un();r(u);});}),6000).catch(()=>{});if(!au.currentUser)await withTimeout(au.signInAnonymously(),8000);}}catch(e){}}
+ return app;}
+async function rkRT(k,path){const app=await rkApp(k,false),db=app.database();try{db.goOnline();}catch(e){}
+ try{return (await withTimeout(db.ref(path).once('value'),10000)).val()||{};}finally{try{db.goOffline();}catch(e){}}}
+/* 불러오기·그리기 */
+function rkLoadCache(){try{const c=JSON.parse(localStorage.getItem(RK_KEY)||'null');if(c&&c.data){RK.data=c.data;RK.at=c.at||0;}}catch(e){}}
+async function rkRefresh(force){if(RK.busy||!NET.on||!window.firebase)return;if(!force&&RK.data&&Date.now()-RK.at<600000)return;
+ RK.busy=true;const out=Object.assign({},RK.data||{});
+ await Promise.all(RK_GAMES.map(async([k,,,fn])=>{if(k==='egg'&&!force&&out.egg&&Date.now()-(out.egg.at||0)<1800000)return;
+  try{const L=await fn();out[k]={at:Date.now(),top:L.slice(0,3).map(x=>({no:x.no||null,nick:x.nick||null,s:x.s}))};}catch(e){console.warn('랭커',k,e);}}));
+ RK.data=out;RK.at=Date.now();RK.busy=false;try{localStorage.setItem(RK_KEY,JSON.stringify({at:RK.at,data:out}));}catch(e){}
+ renderRank();}
+function renderRank(){const box=$('#rkList');if(!box)return;if(!RK.data)rkLoadCache();const D=RK.data||{};
+ const cards=RK_GAMES.filter(([k])=>D[k]&&D[k].top&&D[k].top.length).map(([k,n,lab])=>{const T=D[k].top;
+  return '<div class="rk-c"><div class="rk-h"><img alt="" src="mg/games/'+k+'.webp"><b>'+esc(n)+'</b><span>'+esc(lab)+'</span></div>'+
+   T.map((x,i)=>'<div class="rk-r'+(x.no!=null&&String(x.no)===myNo()?' me':'')+'"><i class="rk-m m'+i+'">'+(i+1)+'</i><span class="rk-n">'+esc(x.nick||rkNick(x.no))+'</span><b class="rk-s">'+esc(x.s)+'</b></div>').join('')+'</div>';});
+ box.innerHTML=cards.join('');$('#rkSec').classList.toggle('hide',!cards.length);}
+function openRankSec(){renderRank();rkRefresh(false);}
 /* ══════════ 도토리 선물가게 ══════════ */
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
 function shopPreview(c,kind,id){
@@ -4545,7 +4618,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797338869';let VERN=0;
+const BUILD_VER='1797339449';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
