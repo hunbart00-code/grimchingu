@@ -628,13 +628,13 @@ canvas.px{image-rendering:pixelated}
     <section class="view hide" id="v-story">
      <div class="st-top">
       <div class="chips" id="chips">
-       <button class="fchip on" data-f="all">전체</button><button class="fchip" data-f="party">파티모집</button><button class="fchip" data-f="room">방자랑</button><button class="fchip" data-f="math">수학꿀팁</button>
+       <button class="fchip on" data-f="all">전체</button><button class="fchip" data-f="room">방자랑</button><button class="fchip" data-f="math">수학꿀팁</button>
       </div>
       <button class="btn primary" id="writeBtn">+ 글쓰기</button>
      </div>
      <form class="compose hide" id="compose" autocomplete="off">
       <div class="cmp-media hide" id="cmpMedia"><div class="cmp-stage" id="cmpStage"></div><div class="cmp-strip" id="cmpStrip"></div><div class="cmp-filters hide" id="cmpFilters"></div></div>
-      <div class="c-row"><select id="cTag"><option value="room">방자랑</option><option value="party">파티모집</option><option value="math">수학꿀팁</option></select><input id="cText" maxlength="150" placeholder="문구를 적어요"></div>
+      <div class="c-row"><select id="cTag"><option value="room">방자랑</option><option value="math">수학꿀팁</option></select><input id="cText" maxlength="150" placeholder="문구를 적어요"></div>
       <div class="c-row"><label class="chip" id="cMediaBtn">🖼 사진·영상<input type="file" id="cFile" accept="image/*,video/*" multiple hidden></label><button type="button" class="chip" id="cSnap">📸 미니룸</button><span class="grow"></span><button class="btn primary" id="cPost">공유하기</button></div>
       <div class="c-prev hide" id="cPrev"></div>
      </form>
@@ -770,6 +770,7 @@ function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)
 function fracHTML(n,d){return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>';}
 
 /* ══════════ 고정 데이터 ══════════ */
+const GAME_TAG={party:1,cert:1};/* 게임 소식은 스토리에 안 보임 */
 const TAGS={party:{n:'파티모집',c:'#ff7a1a'},room:{n:'방자랑',c:'#e0679a'},math:{n:'수학꿀팁',c:'#2f7fc9'},cert:{n:'축하',c:'#c99400'}};
 const MOODS={sun:'☀ 맑음',notes:'🎵 신남',fire:'🔥 열공',moon:'🌙 감성'};
 const THEMES={basic:{n:'기본 하늘방',price:0},sakura:{n:'벚꽃 카페',price:300},wood:{n:'원목 서재',price:300},space:{n:'우주 관측실',price:500}};
@@ -1767,7 +1768,7 @@ function renderProfile(){
  const ms=$('#moodSel');ms.innerHTML=Object.keys(MOODS).map(k=>'<option value="'+k+'"'+(P.mood===k?' selected':'')+'>'+MOODS[k]+'</option>').join('');ms.disabled=!me;
  $('#nickRow').innerHTML='<span class="nick">'+esc(P.nick)+'</span>'+(me?'<button class="pen" id="nickPen" title="별명 바꾸기">✏️</button>':'');
  $('#intro').innerHTML=esc(P.intro)+(me?' <button class="pen" id="introPen" title="소개 바꾸기">✏️</button>':'');
- const myStories=S.stories.filter(s=>s.a===(me?'me':VIEW)).length,gb=(S.guest[me?'me':VIEW]||[]).length;
+ const myStories=S.stories.filter(s=>s.a===(me?'me':VIEW)&&!GAME_TAG[s.tag]).length,gb=(S.guest[me?'me':VIEW]||[]).length;
  const certN=me?S.certs.length:P.cert;
  $('#genderRow').classList.toggle('hide',!me);
  const acTxt=(me&&NET.teacher&&NET.no!=null)||(!me&&P.no===TEACHER_NO)?'∞':(me?S.acorn:P.acorn).toLocaleString();
@@ -1790,7 +1791,7 @@ function drawProfile(t){
  shadowAt(g,36,67,12);drawChar(g,me?'me':P.ch,(t%3200)<150?'blink':'idle',36,68);
 }
 function renderNews(){
- let list=VIEW==='me'?S.stories.slice():S.stories.filter(s=>s.a===VIEW);
+ let list=(VIEW==='me'?S.stories.slice():S.stories.filter(s=>s.a===VIEW)).filter(s=>!GAME_TAG[s.tag]);
  list.sort((a,b)=>b.time-a.time);list=list.slice(0,3);
  $('#news').innerHTML=list.length?list.map(s=>'<li data-id="'+s.id+'"><span class="tag" style="--c:'+TAGS[s.tag].c+'">'+TAGS[s.tag].n+'</span><span class="tx">'+esc(s.text)+'</span><span class="tm">'+ago(s.time)+'</span></li>').join(''):'<li class="empty">아직 소식이 없어요</li>';
 }
@@ -1863,7 +1864,7 @@ function initAdminEvents(){
 const FEED={filter:'all',open:new Set(),draftSnap:null};
 function openCompose(tag,withSnap){
  setTab('story');$('#compose').classList.remove('hide');$('#writeBtn').classList.add('on');
- $('#cTag').value=tag||'party';setDraftSnap(!!withSnap);$('#cText').focus();
+ $('#cTag').value=tag==='math'?'math':'room';setDraftSnap(!!withSnap);$('#cText').focus();
 }
 function setDraftSnap(on){
  if(on&&MEDIA.items.length)clearDraftMedia();
@@ -1894,7 +1895,7 @@ function storyCard(s){
 }
 function renderFeed(){
  $$('#chips .fchip').forEach(b=>b.classList.toggle('on',b.dataset.f===FEED.filter));
- const L=S.stories.filter(s=>FEED.filter==='all'||s.tag===FEED.filter).sort((a,b)=>b.time-a.time);
+ const L=S.stories.filter(s=>!GAME_TAG[s.tag]&&(FEED.filter==='all'||s.tag===FEED.filter)).sort((a,b)=>b.time-a.time);
  const feed=$('#feed'),keep={};$$('.c-slide video',feed).forEach(v=>{const sl=v.closest('.c-slide');if(sl&&!v.paused)keep[sl.dataset.mid]=v;});
  feed.innerHTML=L.length?L.map(storyCard).join(''):'<div class="empty">아직 글이 없어요</div>';
  for(const id in keep){const sl=feed.querySelector('.c-slide[data-mid="'+id+'"]');if(sl){sl.innerHTML='';sl.appendChild(keep[id]);sl.dataset.done='1';}}
@@ -1917,7 +1918,6 @@ function initStoryEvents(){
   const tag=$('#cTag').value,o={tag,text:v};
   if(MEDIA.items.length){try{o.ms=await processAndStore();}catch(err){console.warn(err);setBusy(false);toast(err.message||'올리지 못했어요');return;}setBusy(false);clearDraftMedia();}
   else if(FEED.draftSnap)o.snap=FEED.draftSnap;
-  if(tag==='party'){const r=makeRoom(v);o.roomNo=r.no;}
   postStory(o);i.value='';setDraftSnap(false);$('#compose').classList.add('hide');$('#writeBtn').classList.remove('on');
   SFX.buy();if(FEED.filter!=='all'&&FEED.filter!==tag)FEED.filter='all';renderFeed();toast('스토리에 올렸어요!');};
  const feed=$('#feed');
@@ -2387,11 +2387,11 @@ function lobbyRefresh(){
  save();renderLobby();
 }
 function openMakeRoom(){
- openModal('<h3>+ 방 만들기</h3><form class="m-field" id="mkForm" autocomplete="off"><input id="mkTitle" maxlength="24" placeholder="방 제목" value="같이 밭 갈 사람!"><label class="check"><input type="checkbox" id="mkPost" checked> 스토리에 파티모집 자동 게시</label><div class="m-btns"><button type="button" class="btn" id="mkCancel">취소</button><button class="btn primary big">만들고 입장</button></div></form>');
+ openModal('<h3>+ 방 만들기</h3><form class="m-field" id="mkForm" autocomplete="off"><input id="mkTitle" maxlength="24" placeholder="방 제목" value="같이 밭 갈 사람!"><div class="m-btns"><button type="button" class="btn" id="mkCancel">취소</button><button class="btn primary big">만들고 입장</button></div></form>');
  const t=$('#mkTitle');t.focus();t.select();
  $('#mkCancel').onclick=closeModal;
  $('#mkForm').onsubmit=e=>{e.preventDefault();const v=t.value.trim();if(!v){shake(t);return;}
-  const r=makeRoom(v);if($('#mkPost').checked)postStory({tag:'party',text:v,roomNo:r.no});closeModal();joinRoom(r.no);};
+  const r=makeRoom(v);closeModal();joinRoom(r.no);};
 }
 
 /* ══════════ 교배 농장 (분수의 곱셈) ══════════ */
@@ -2603,7 +2603,7 @@ function openChest(){
   if(!(ok1&&ok2)){SFX.fail();shake($('#chLock'));return;}
   drawLock(true);SFX.fanfare();
   const first=!hasCert();
-  if(first){S.certs.push('frac');S.acorn+=300;save();postStory({tag:'cert',text:'🎉 공식 보물상자를 열고 #분수장인 자격증을 땄어요!'});renderProfile();renderWallet();}
+  if(first){S.certs.push('frac');S.acorn+=300;save();renderProfile();renderWallet();}
   setTimeout(()=>{openModal('<h3>'+(first?'🏅 #분수장인 자격증 획득!':'🔓 이미 연 보물상자예요')+'</h3>'+(first?'<ul class="stats"><li><span>🌰 도토리</span><b>+300</b></li><li><span>🏡 상점</span><b>황금 유리 온실</b></li><li><span>⚡ 미니게임</span><b>고속 수확</b></li><li><span>📝 스토리</span><b>축하 카드</b></li></ul>':'')+'<div class="m-btns"><button class="btn primary big" id="chOk">확인</button></div>');$('#chOk').onclick=()=>{closeModal();if(TAB==='game')renderGame();};},650);
  };
 }
@@ -3191,7 +3191,7 @@ function uEnd(win){if(U.ended)return;U.ended=performance.now();U.lock=true;$('#u
  const r=M.u[u.n]||(M.u[u.n]={stars:0,clears:0,best:0});
  const stars=win?U.stars.reduce((a,b)=>a+b,0):0,acc=Math.round(100*U.ok/Math.max(1,U.ok+U.wrong)),mult=mgMult(),cap=MG_DAY_MAX*mult,want=win?(100+30*stars)*mult:Math.min(90,20+10*U.ok)*mult;let get=0,cert=false;
  if(win){r.clears++;r.stars=Math.max(r.stars,stars);r.best=Math.max(r.best,acc);get=Math.min(want,Math.max(0,cap-M.got));M.got+=get;S.acorn+=get;
-  if(!S.certs.includes(u.cert)){S.certs.push(u.cert);cert=true;postStory({tag:'cert',text:'🎉 '+u.n+'단원 '+u.name+'을(를) 깨고 '+u.certN+' 훈장을 받았어요!'});}
+  if(!S.certs.includes(u.cert)){S.certs.push(u.cert);cert=true;}
   SFX.fanfare();}else{get=Math.min(want,Math.max(0,cap-M.got));M.got+=get;S.acorn+=get;SFX.broken();}
  const team=mode==='room'?uMates().map(m=>m.nick):[];
  if(mode==='room')mpLeave();
@@ -3306,7 +3306,7 @@ function uRaidBoard(g){const T=raidTotal(MP.rd.id);g.textAlign='left';g.font='bo
  const rows=['⚔️ '+T.n+'명'].concat(T.L.slice(0,3).map((x,i)=>['🥇','🥈','🥉'][i]+' '+whoNick(x.no)+' '+x.d));
  rows.forEach((s,i)=>{g.strokeText(s,16,64+i*15);g.fillStyle=i&&String(T.L[i-1].no)===myNo()?'#ffde3b':'#fff';g.fillText(s,16,64+i*15);});}
 function uRaidEnd(win){const M=mgState(),rd=MP.rd,T=raidTotal(rd.id),mine=(M.rdd&&M.rdd.d)||0,rank=T.L.findIndex(x=>String(x.no)===myNo())+1;let get=0;
- if(win&&mine>0&&M.rdw!==rd.id){M.rdw=rd.id;get=RAID_REWARD*mgMult();S.acorn+=get;postStory({tag:'cert',text:'⚔️ 반 레이드! 우리 반 '+T.n+'명이 함께 '+U.u.boss+'을(를) 쓰러뜨렸어요!'});}
+ if(win&&mine>0&&M.rdw!==rd.id){M.rdw=rd.id;get=RAID_REWARD*mgMult();S.acorn+=get;}
  if(win)SFX.fanfare();else SFX.broken();save();renderWallet();renderProfile();netSchedule();
  openModal('<h3>'+(win?'🏆 반 레이드 성공!':'💫 레이드 끝')+'</h3><div class="u-res"><ul class="stats"><li><span>⚔️ 함께</span><b>'+T.n+'명</b></li><li><span>내 공격</span><b>'+mine+(rank?' ('+rank+'등)':'')+'</b></li>'+(get?'<li><span>🌰 도토리'+(mgMult()>1?' ×2':'')+'</span><b>+'+get+'</b></li>':'')+'</ul></div><div class="m-btns"><button class="btn primary" id="uResBack">단원 고르기</button></div>');
  $('#uResBack').onclick=()=>{closeModal();uLeave();};}
@@ -3386,7 +3386,7 @@ const MGW={
 /* 장면 그리기: map(지도)·in(장소+보스+안개)·ok(되살아난 장소)·fin(축제) */
 function wKids(){return [S.me.look,Object.assign(defLook(true),{hair:'hair_long'}),Object.assign(defLook(false),{hair:'hair_short',dye:'black',skin:2}),Object.assign(defLook(true),{hair:'hair_twintail',dye:'red'})];}
 function wFog(g,a){g.fillStyle='rgba(96,52,150,'+(.28*a)+')';g.fillRect(0,0,512,288);const r=g.createRadialGradient(256,144,60,256,144,300);r.addColorStop(0,'rgba(120,70,180,0)');r.addColorStop(1,'rgba(120,70,180,'+(.55*a)+')');g.fillStyle=r;g.fillRect(0,0,512,288);}
-function wBoss(g,n,x,by,sc,t){const bi=IMG['mg_b'+n];if(!bi)return;const fw=bi.width/4,f=Math.floor(t/500)%2;g.drawImage(bi,f*fw,0,fw,bi.height,Math.round(x-fw*sc/2),Math.round(by-bi.height*sc),Math.round(fw*sc),Math.round(bi.height*sc));}
+function wBoss(g,n,x,by,sc,t){const bi=IMG['a_mgb'+n]||IMG['mg_b'+n];if(!bi)return;const fw=bi.width/4,f=Math.floor(t/500)%2;g.drawImage(bi,f*fw,0,fw,bi.height,Math.round(x-fw*sc/2),Math.round(by-bi.height*sc),Math.round(fw*sc),Math.round(bi.height*sc));}
 function wScene(g,d,t){g.imageSmoothingEnabled=false;g.clearRect(0,0,512,288);const bob=k=>Math.floor(t/400+k)%2;
  if(d.k==='map'||d.k==='fin'){const m=IMG.mgw_map;if(m)g.drawImage(m,0,0,512,288);else{g.fillStyle='#bfe3ff';g.fillRect(0,0,512,288);}
   if(d.fog)wFog(g,1);
@@ -3394,7 +3394,7 @@ function wScene(g,d,t){g.imageSmoothingEnabled=false;g.clearRect(0,0,512,288);co
   if(d.kids||d.k==='fin')wKids().forEach((L,i)=>drawAvatar(g,L,d.k==='fin'&&bob(i)?6:0,206+i*34,200-(d.k==='fin'&&bob(i)?6:0),i%2===0,1.3));
   if(d.k==='fin'){g.font='30px sans-serif';g.textAlign='center';['🎉','🎊','✨','🌰'].forEach((e,i)=>g.fillText(e,70+i*124,52+(bob(i)?-6:0)));}
   return;}
- const bg=IMG['mg_bg'+d.n];if(bg)g.drawImage(bg,0,0,512,288);else{g.fillStyle='#bfe3ff';g.fillRect(0,0,512,288);}
+ const bg=IMG['a_bg'+d.n]||IMG['mg_bg'+d.n];if(bg)g.drawImage(bg,0,0,512,288);else{g.fillStyle='#bfe3ff';g.fillRect(0,0,512,288);}
  if(d.k==='in'){wFog(g,.8);wBoss(g,d.n,380,256,1.6,t);drawAvatar(g,S.me.look,0,118,256,true,2);}
  else{wKids().forEach((L,i)=>{const up=bob(i);drawAvatar(g,L,up?6:0,140+i*78,256-(up?8:0),i%2===0,1.7);});g.font='26px sans-serif';g.textAlign='center';['✨','🌰','✨'].forEach((e,i)=>g.fillText(e,120+i*136,60+(bob(i)?-5:0)));}}
 function wSeen(){const M=mgState();if(!M.seen)M.seen={};return M.seen;}
@@ -3585,7 +3585,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797316876';let VERN=0;
+const BUILD_VER='1797318391';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
