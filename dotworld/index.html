@@ -3189,17 +3189,17 @@ function uEnd(win){if(U.ended)return;U.ended=performance.now();U.lock=true;$('#u
  const M=mgState(),u=U.u,mode=U.mode;
  if(mode==='raid'){uRaidEnd(win);return;}
  const r=M.u[u.n]||(M.u[u.n]={stars:0,clears:0,best:0});
- const stars=win?U.stars.reduce((a,b)=>a+b,0):0,acc=Math.round(100*U.ok/Math.max(1,U.ok+U.wrong)),mult=mgMult(),cap=MG_DAY_MAX*mult,want=(100+30*stars)*mult;let get=0,cert=false;
+ const stars=win?U.stars.reduce((a,b)=>a+b,0):0,acc=Math.round(100*U.ok/Math.max(1,U.ok+U.wrong)),mult=mgMult(),cap=MG_DAY_MAX*mult,want=win?(100+30*stars)*mult:Math.min(90,20+10*U.ok)*mult;let get=0,cert=false;
  if(win){r.clears++;r.stars=Math.max(r.stars,stars);r.best=Math.max(r.best,acc);get=Math.min(want,Math.max(0,cap-M.got));M.got+=get;S.acorn+=get;
   if(!S.certs.includes(u.cert)){S.certs.push(u.cert);cert=true;postStory({tag:'cert',text:'🎉 '+u.n+'단원 '+u.name+'을(를) 깨고 '+u.certN+' 훈장을 받았어요!'});}
-  SFX.fanfare();}else SFX.broken();
+  SFX.fanfare();}else{get=Math.min(want,Math.max(0,cap-M.got));M.got+=get;S.acorn+=get;SFX.broken();}
  const team=mode==='room'?uMates().map(m=>m.nick):[];
  if(mode==='room')mpLeave();
  save();renderWallet();renderProfile();netSchedule();
  const allOk=UNITS.every(x=>S.certs.includes(x.cert)),sn=wSeen(),fin=win&&allOk&&!sn.fin;if(fin){sn.fin=1;save();}
  openModal('<h3>'+(win?'🏆 '+u.boss+' 격파!':'💫 아쉬워요!')+'</h3>'+
   '<div class="u-res">'+(win&&cert&&MGW.clear[u.n]?'<canvas class="u-resimg" id="uResCv" width="512" height="288"></canvas><p class="u-resline">'+MGW.clear[u.n][1]+'</p>':'')+'<span class="u-star big">'+'★'.repeat(stars)+'<i>'+'★'.repeat(3-stars)+'</i></span>'+
-  '<ul class="stats">'+(team.length?'<li><span>👥 함께</span><b>'+esc(team.join(', '))+'</b></li>':'')+'<li><span>정답</span><b>'+U.ok+' / '+(U.ok+U.wrong)+' ('+acc+'%)</b></li>'+(win?'<li><span>🌰 도토리'+(mult>1?' ×2':'')+'</span><b>+'+get+(get<want?' (오늘 한도)':'')+'</b></li>':'')+(cert?'<li><span>🏅 마을 훈장</span><b>'+u.certN+'</b></li>':'')+'</ul></div>'+
+  '<ul class="stats">'+(team.length?'<li><span>👥 함께</span><b>'+esc(team.join(', '))+'</b></li>':'')+'<li><span>정답</span><b>'+U.ok+' / '+(U.ok+U.wrong)+' ('+acc+'%)</b></li>'+'<li><span>🌰 도토리'+(mult>1?' ×2':'')+'</span><b>+'+get+(get<want?' (오늘 한도)':'')+'</b></li>'+(cert?'<li><span>🏅 마을 훈장</span><b>'+u.certN+'</b></li>':'')+'</ul></div>'+
   '<div class="m-btns"><button class="btn" id="uResBack">단원 고르기</button>'+(mode==='solo'?'<button class="btn primary" id="uResAgain">다시 하기</button>':'')+'</div>');
  $('#uResBack').onclick=()=>{closeModal();uLeave();if(fin)wStory([MGW.fin]);};
  const rc=$('#uResCv');if(rc){const g=rc.getContext('2d'),d=MGW.clear[u.n][0];const lp=()=>{if(!document.body.contains(rc))return;wScene(g,d,performance.now());requestAnimationFrame(lp);};lp();}const ag=$('#uResAgain');if(ag)ag.onclick=()=>{closeModal();openUnit(u.n);};}
@@ -3585,7 +3585,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797313974';let VERN=0;
+const BUILD_VER='1797316876';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
