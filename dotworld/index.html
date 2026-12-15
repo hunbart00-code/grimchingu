@@ -636,7 +636,7 @@ canvas.px{image-rendering:pixelated}
  /* 홈: 인스타 프로필처럼 */
  .prof{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px 8px;align-items:center}
  .prof>*{grid-column:1/-1}
- #profCv{grid-row:1}.prof>.stats{grid-row:1}.nick-row{grid-row:2}.intro{grid-row:3}.mood{grid-row:4}.prof>.gender,.prof>.surf{grid-row:5}.cert{grid-row:6}.lg-out{grid-row:7}
+ #profCv{grid-row:1}.prof>.stats{grid-row:1}.nick-row{grid-row:2}.intro{grid-row:3}.mood{grid-row:4}.bgpick{grid-row:5}.prof>.gender,.prof>.surf{grid-row:6}.cert{grid-row:7}.lg-out{grid-row:8}
  #profCv{grid-column:1/4;width:84px;height:84px;border-radius:24px;border:3px solid #fff;box-shadow:0 0 0 2px #ffb27a,0 4px 10px rgba(30,60,90,.12)}
  .prof>.stats{grid-column:4/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;margin:0}
  .stats li{display:flex;flex-direction:column-reverse;align-items:center;gap:0;padding:0;border:0;font-size:11px;color:#6a7787;text-align:center}
@@ -644,6 +644,7 @@ canvas.px{image-rendering:pixelated}
  .nick-row{justify-content:flex-start;font-size:15px}
  .intro{text-align:left;border:0;padding:0;min-height:0;color:#3c4a59}
  .prof>.gender{grid-column:1/7;display:block}.gender button{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 6px;border-radius:10px;font-size:13px}
+ .bgpick{justify-content:flex-start;gap:7px}.bgpick button{width:24px;height:24px}
  .prof>.surf{grid-column:7/-1;margin:0;padding:0;border:0;gap:0}.surf .lbl{display:none}.surf select{width:100%;padding:8px 6px;border-radius:10px;border:1px solid #d6e3ec;background:#f5f8fb;font-size:13px}
  .roomwrap{margin:0 -12px}.roomwrap canvas{border-radius:0}
  /* 스토리: 인스타 피드처럼 */
@@ -676,6 +677,32 @@ canvas.px{image-rendering:pixelated}
 @media (max-width:640px){.tabs .tab[data-tab=shop]{--ic:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAE+klEQVR4Xu2auatkRRSHvxl1FDdUXFFwBXEdFddANBAxEwRDQUQQJjI1UkHxLzATZhBDx0AQTFwzURDFHVxxC8R9HXWU71K/pvq+u/TtdnzT8H7Q9O1Xp06dvU7VfdsYxzbgn0J2eAf5H+MseiHvHR2jfwN/rcB3hu3AocDRwNPAV8AX5fvz8n1XoT5swoLyFBe2eH5Wfj9UxlVOJVfG6cULeqL9eW4F7k/08P0VOGkFvo3WWv844CngQ2AfsB/4s3z87fM3wAfAPcAhMOgJvSSNtM75qcVLfq6hkT4C9hYZlGWSJ5wgLh+wfNsTb0ywmLRd3szfooS/lUFEpjkkFvtgIplQMooFjM9ngftKbuili4AzgF3A68BrZZ6CZHEtfxVwWaE1+d8CfgCeLPMeAa4vwrq2ay6VzNH20iK8TFTCxdq4pWVNk7wPJn5t+Zs7CF1DmqypDEt7QEbxgNAiJwA/llh2/E3gGeA84GzgN2gWdd67xZrnA1cDRwG/Ax+X2FfI5IXPx1aelnc8OBnxwBUtiyl4V90WClhbV9rA53pM2hikhryljdGcs3MZDzhRJT4p8X4JcGqxjlb+pTxr7e/LszX8eeAC4JRStc4qi6eCfQ28Bw2tltfqx5dcck33m1TAL4sizl0ZZ7YsGIH2dFjy3IrWEKgrimNtWKalkWcs/zJwTNlEB8vnWBXSC36+BV4AriyWs6WQsaGgUO4F0imAVgzaiztmnLuuNd/qdWsh1iN6VmVcyz3Cv6WNWQidtbaKQQW4vzDVYjI3Ka0cxq6fnwdqvGOh81uB5RFeDxQDaP0+zMnY9oDa97lMWgWoY1J6vdFu8vqsZhUagnuDa7hWnxxzlSlEauWA1r27hIIbT410pYaAn2xuEdb58rFE3tAj5Uul1IZWhK/f8U7dAQeGpzI9BjxY1mqUiaC3T2gbutqAJOD7AyZ2rN5bhtqJoTFlbWSvXeUGlWZtqDXWOkOVIWWwC2MNWYTug4mvbMraeK/OAQdTdYaSeREsu4OOGSfyKWuDWtAx6xxMmMm6qqU3HXUItXfNulIsgsSvydyHuseZtEEVpMGbhWitwJElpNKstcvoGELv+aAPjun+qbyDyKasDVQg2rwITZlzERdwO79xpOLUSJ1+vMqv+kDjs2NeAoR2CmJ9m0dlFfvbiavgaukC7rhjvVIXxk5QU3lmUzNflS9NX4Nagfbud8SSxzkX6bsrsuUYypE+KNusdFa795wCqUj28La4pxXCRctrkt7bhGt6JHkFOKeE7aIVMMXB88FtwKcJn+RAIEPd7y1ATkHLwGasDycDJy7DFJq515Zey914gwKB7ndQV0+J13hg6ASVtnlKiU7yfldOc0ZEZxkN0ssMtdZdSBsw1ictQldDOTSkF2Fe2ZhjszxaNA4PBnQaZh0UyFH1YuC6Ej6zjXAdFKgPUt6M1LeEa6FAoOD1XtBgHTxQF5cNebBOCnRiS4HNxpYHNhtbHvgf0XlntE4ecA/Y8HJlHRSwG7X3eQea9wbpjXp34pXeTR0ApPfxHYXvIeaOvl0HFs+taunhY8r1x4G6Fwpfr1IGW4mckl4F3obmUF8fPsaeVVYa33n1wbHcC43xy3guoPOKdg7tmzkn+QLuJuBe4I4JB/vc9eS9Wd45pGnUQLuBOyfcC4Xnw8Cj7dOY6Drl1At3/XvNGMb+/eY/5fkvd/uMDFrXPZgAAAAASUVORK5CYII=)}}
 @media (max-width:640px){.tabs .tab[data-tab=avshop]{--ic:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADJ0lEQVR4Xu2ay6tNcRTHP9xLuslAGXiUkSIjQ6UkA2XCP2CgFEOMZGRkoJSZqZGxlCElRfKOYiAZiDxCHuVN320trbPv3uf89tlnn31O9rd299zbb631Xc/f77fPhQ7tYkEN85JdGOR/VtQ1E9b/An5XlP9/4VFfCVwArgCHLBwxI2XwNZKRrHRIl5AiXxmz0FNqXnanLe1K/StgEWRrB0EktVYyktUjXUIsaX3O266MxSZxFHgMPLKf+izD34AfwMPKmv/KSFY6pEs6ow3ZrJUVea9GOwjcCtHyqKnxvPleA0eAPRZdOa4ox8f/ttHWSka6oh7XrZ+yeRhYPkwmvBS2BOKaMvGJxtyR2wmZuBSIRx1l+g/0y0RRzSrqUnYM2A18t9rsV98ionJYYfWs+s2PRf/bBtMpO7Hm8w0sfdKxF1gLnAA+GLdSOEml/qMpkDMxUm193mWslwzK8nHgnjWXol+FsEpJMv0eL7dUvcrEV+AOZNzmwcfVMmAn8NRIewpTDTW5zqtA3MRRXP+NWN/STwbik1I2+Sb3oIqrMKPGmQP2AdutEWvN3gbhTS4nxFWc51Q+q4FnZlge1zngjQOR4xp5pYb7HByYdPh4Fmdxz5phK3A3HA2abMg6uv3oIa7iPKsMqGQuAxdt62/kRDgi+EFQXMU5K3cfo0uB/cB7y0Sc15pKSlfVGT5stBXpOMZ9f3kHnIGMqzbbnn71X67mDlnjIl3krNv2E+t1y2ThoPFMrANOAZ/CLnwfOAu8KDmIDRvpMrlzwLWcrZvADot8vI6W4oGVktK22Vadb3iX9oivsvJ4DnyB7Oi93jevyLjohKlG0bPN7gOqxTc2rVJuXKOArpgiv8kcUQm9NV49Lw+KCPkFQ147dBnxOhwHFDSV9MtgTEEVtx70i2hslHmCY4D6Q+Xitgs5DLqktA1v8lJM8qaVhM6BttFloG10GWgbXQbaRpeBttFloG1MfQaq3rB0JvcvIpqAv3XLf7dQiqoO6HWGLhlJl+oaSOaVutAjcsPuxsrCqJ1QdnULfGJf9qm8kzMxtaj6JtpfRTaN7l8PpgZ/AKZ+54kkLmmBAAAAAElFTkSuQmCC)}}
 @media (max-width:640px){.tabs .tab[data-tab=admin]{--ic:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFg0lEQVR4Xs2aS+imUxzHv+PObIhM7peMa41LLmVDxmJKEWJGyoYsbZWFnbKQbBRCSZJi4VKi2BgWs2BkgSKZxnVcmsGYcRn6vP2+b6fznvOc8zz/9x/fepp5nvc8v9vzu57zX6PVweEFsvvj2RpJ/yyL7SFLIoRQXMdJel7SeSHkQZIOSLN/t0u6QdJfwXNpSiwDCAgsOMKVrttj3cHLYArMuAXWwRQrl+DnF4fFsXKqwB+S/pa0JWjU6JhPr1xdLmQ3MPJ7gEA8vzP+xW1SIS3YT6FYTQHeG+KzgJamxAhEz5C0UdLxce/YQRC+jNchYAmsgc51kk6IODg0UZL3WXOSpGsknRLrV+RqFvISST+G5T6TdHJIeFgmKYx3hasgbB4DuBDP7sjeQxHjuVjzjaTz4+GkRJMK78++L4h/mQjBus2SXpb0S/xeEt7KWIl3JT0aVgd3S3ozrP5n0PlO0gVTlLBbYfkfgpiD0sR3Rrrclll6SPhcCe7fCzoIy70VNL9vEyVa7j4Di/Dry8MdIJpnFDNJBWJNj/B+h/U53dr915IuCtmaSjhoPgiL2OIlf+a3nGm+rnXP+9CpKU/6hcbWcKWFoK4FCEE7BCzRtEYHWlnGPH7uoDUHRI+S9EBobyu0rLns3/117w15WsrOYa2PlbQjC64eIe0WuEZ65bHTouX1Z4Zko764F/Pyx5EdxgpQEnBMoPP+ZZKOGHLXWgzAiAJDuiSVnRtK1OBsBT1S6xfBlOdkNeidLc1SM1+FdbV2AriDpbul/nS7j2HFnmxko9zKKFxjRuW+r9MlUYAvjrKnJr1WV2bB8lxYjOo6lOZgwrVb0luSbgkODDQYwRduAK6Mdb8NtBxpreD/N4dRkKma/UquxIulQlby7acT07RabnBXx5ew4V4rmL3ogudExdsQfQpWxbqlwPMzWo0PY5DBddLGrAR3nVRW3mPMxCA1HvCnEj8i6cKQb31OGKaPJX1IK73xuyv0C0FsbMfoLHfbiK9suVD6cUlHWxH89feEENZo9TZW4InwyykKoATWTJu4Wuq1PA5s1t2DArYEruB7DylDac4CPxSfP52kesE7azsWp/J4GrRCcwXGWtAYUrIHUxSH51zeUeW5gF97pFxNWIH5J+mELXdtY5ehhSkGdGqfyWAClGz7VxpUNRBM4PoIwikuCD8KWgupwG4x4EfHPCPCgmckvZ/s/QztAaXvsUtxZOTzsfGAMJeG9MhQg33eVZgMSPr+KH+BXoUC01PI0uLzuaRbI7CWXcjg85WkVyTdGLJRcBcwtZXwsMMug1Hz6/QL9bYSuGqtlVjg4921Mc2cu0Z2FVazmcPAg81cjpW00wu9SmBMO+1E8mm00467BQwFnrf+3pB0dfRKtV7fDPmdlPxSMrBMGWgMtiEZqEr7sYP4v4yUV0VmHFUvvJM8dagnLvKBnvuxM7Vb+SvC1N1K2E3+620Vd7yvRtHqKpYW/sGRs3DPDDFljbdoUAIsxGDts6wbDpH5zOCWYirSkbUE3BHLH9PLwJu7Jw5s7pY2e1sDUGp9D0x5TCxlczfNt6XtdTNZyfZ6qgx7PpxqkirTUXXy9rphX0MJH3BAFKu9Xjng2NM44MDyXEx/9DY3STorGPqAI1Vi8gGHUTpi+iTxxbxxowK/UzmlTH19U+bPKZ37wwjfr/SIKVeCQz7OwAhuH+oBz6veuHqxkr1S658WfQ0GchKBpr86fE6vZZ0p6CkgFoaGLnUD+7tz+rMhQC2np7x6+HYt8hQ0NOR4PngqXAjkmYf4mU1RA4AXfLp7n67qlghVgycqjqZK+5c+km2d/IBRtaVXgRZQAMER8O3sjz3A3hhZHw5CU7ZTihg7x/Yi/3MbN3jdrtGLfwEgz2+wVtGWJwAAAABJRU5ErkJggg==)}}
+
+/* 미니홈피 배경색(파스텔, 12/15) */
+.bgpick{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}.bgpick .lbl{font-size:11px;color:var(--org);font-weight:bold;margin-right:2px}
+.bgpick button{width:17px;height:17px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cfdbe5;padding:0;cursor:pointer;background:var(--sw)}
+.bgpick button.on{box-shadow:0 0 0 2px var(--org)}
+body[data-bg=pink]{--bg-a:#ffd9e8;--bg-b:#ffc6dc;--bg-s:#f3a3c2;--bg-body:#fff0f6;--bg-tab:#ffe6f0}
+body[data-bg=mint]{--bg-a:#cdf3e4;--bg-b:#b5ead5;--bg-s:#84d1b4;--bg-body:#ecfbf5;--bg-tab:#dcf6ec}
+body[data-bg=lav]{--bg-a:#e2d9ff;--bg-b:#d2c6fc;--bg-s:#a998ec;--bg-body:#f4f0ff;--bg-tab:#ebe5ff}
+body[data-bg=lemon]{--bg-a:#fff4bd;--bg-b:#ffea96;--bg-s:#e6c65e;--bg-body:#fffbe8;--bg-tab:#fff6cc}
+body[data-bg=peach]{--bg-a:#ffe0cc;--bg-b:#ffcfb3;--bg-s:#f2a580;--bg-body:#fff3ea;--bg-tab:#ffe8da}
+body[data-bg=lime]{--bg-a:#e0f6c8;--bg-b:#cfeeae;--bg-s:#a2d277;--bg-body:#f4fbec;--bg-tab:#e9f7da}
+body[data-bg=lilac]{--bg-a:#e4e7f2;--bg-b:#d6dbea;--bg-s:#aab3cb;--bg-body:#f5f6fb;--bg-tab:#eceef6}
+body[data-bg]:not([data-bg=sky]){background-color:var(--bg-body)!important;background-image:radial-gradient(rgba(255,255,255,.95) 1.4px,transparent 1.8px)!important;background-size:16px 16px!important;background-attachment:scroll!important}
+body[data-bg]:not([data-bg=sky]) .book{background:linear-gradient(var(--bg-a),var(--bg-b))!important;box-shadow:0 6px 0 var(--bg-s),0 16px 34px rgba(60,60,90,.18)!important}
+body[data-bg]:not([data-bg=sky]) .tab:not(.on){background:var(--bg-tab)}
+body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{border-color:var(--bg-s)}
+@media (max-width:640px){body[data-bg]:not([data-bg=sky]){background-image:none!important}body[data-bg]:not([data-bg=sky]) .book{background:none!important;box-shadow:none!important}body[data-bg]:not([data-bg=sky]) .head{background:var(--bg-a);border-bottom-color:var(--bg-s)}body[data-bg]:not([data-bg=sky]) .tab:not(.on){background:none}body[data-bg]:not([data-bg=sky]) .sec{border-bottom-color:var(--bg-body)}body[data-bg]:not([data-bg=sky]) .card{border-bottom-color:var(--bg-body)}}
+/* 사진 넘기기 화살표 */
+.c-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1d2b3a;font-size:22px;line-height:28px;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;opacity:0;transition:opacity .15s}
+.c-arr.l{left:8px}.c-arr.r{right:8px}.c-car:hover .c-arr{opacity:1}.c-car.first .c-arr.l,.c-car.last .c-arr.r{display:none}
+@media (hover:none){.c-arr{display:none}}
+.c-track{cursor:grab}
+/* 선생님 글 고치기·지우기 */
+.tch-btns{display:inline-flex;gap:2px;margin-left:auto;flex:none;font-style:normal}.tch-btns .mini{padding:1px 5px;font-size:11px}
+.gb.tch li{grid-template-columns:auto minmax(0,1fr) auto auto}
+.tch-q{margin:0 0 10px;padding:8px 10px;background:#f5f8fb;border-radius:8px;font-size:13px;word-break:break-all}
 </style>
 </head>
 <body data-tab="home">
@@ -699,6 +726,7 @@ canvas.px{image-rendering:pixelated}
    <aside class="page left" id="leftPage">
     <div class="prof">
      <div class="mood"><span class="lbl">TODAY IS..</span><select id="moodSel"></select></div>
+     <div class="bgpick hide" id="bgPick"></div>
      <canvas class="avatar px" id="profCv" width="72" height="72"></canvas>
      <div class="gender hide" id="genderRow"><button id="goDress">👕 미니미 꾸미기</button></div>
      <div class="nick-row" id="nickRow"></div>
@@ -1848,6 +1876,7 @@ AV_A_LIST.forEach(([id,sl,n,p,g])=>{if(sl==='hair')HAIR_A[id]=[n,g,p];});
 for(const id in HAIR_A)AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:'hair',n:HAIR_A[id][0],g:HAIR_A[id][1],p:HAIR_A[id][2],A:1});
 AV_A_LIST.forEach(([id,sl,n,p,g,clip])=>{if(sl==='hair')return;AV_ITEMS[id]=Object.assign({},AV_ITEMS[id]||{},{s:sl,n,p,A:1,clip:clip,pk:1});});
 if(!(AV_ITEMS.bot_black&&AV_ITEMS.bot_black.A))delete AV_ITEMS.bot_black;/* 예전 검은 바지는 그림이 깨져서 뺌(시안 몸용은 남김) */
+const BGS=[['sky','하늘','#a9dcf7'],['pink','벚꽃','#ffc6dc'],['mint','민트','#b5ead5'],['lav','라벤더','#d2c6fc'],['lemon','레몬','#ffea96'],['peach','복숭아','#ffcfb3'],['lime','연두','#cfeeae'],['lilac','구름','#d6dbea']];
 /* ══════════ 헤더 · 프로필 · 홈 ══════════ */
 let TAB='home';
 function setTab(t){
@@ -1867,6 +1896,8 @@ function renderHeader(){
 }
 function renderProfile(){
  const me=VIEW==='me',P=me?S.me:FRIENDS[VIEW];
+ document.body.dataset.bg=BGS.some(b=>b[0]===P.bg)?P.bg:'sky';const bp=$('#bgPick');bp.classList.toggle('hide',!me);
+ if(me)bp.innerHTML='<span class="lbl">배경</span>'+BGS.map(([k,n,c])=>'<button type="button" class="'+((P.bg||'sky')===k?'on':'')+'" data-bg="'+k+'" title="'+n+'" aria-label="'+n+'" style="--sw:'+c+'"></button>').join('');
  const ms=$('#moodSel');ms.innerHTML=Object.keys(MOODS).map(k=>'<option value="'+k+'"'+(P.mood===k?' selected':'')+'>'+MOODS[k]+'</option>').join('');ms.disabled=!me;
  $('#nickRow').innerHTML='<span class="nick">'+esc(P.nick)+'</span>'+(me?'<button class="pen" id="nickPen" title="별명 바꾸기">✏️</button>':'');
  $('#intro').innerHTML=esc(P.intro)+(me?' <button class="pen" id="introPen" title="소개 바꾸기">✏️</button>':'');
@@ -1900,7 +1931,8 @@ function renderNews(){
 function renderGuest(){
  const k=VIEW==='me'?'me':VIEW,L=(S.guest[k]||[]).slice().sort((a,b)=>b.time-a.time);
  $('#gbIn').placeholder=VIEW==='me'?'일촌평 한마디':FRIENDS[VIEW].nick+'님께 일촌평 한마디';
- $('#gbList').innerHTML=L.length?L.map(x=>'<li><span class="who">'+esc(who(x.a))+'</span><span class="tx">'+esc(x.t)+'</span><span class="tm">'+ago(x.time)+'</span></li>').join(''):'<li class="empty">첫 일촌평을 남겨 보세요</li>';
+ const T=NET.teacher&&NET.on;$('#gbList').classList.toggle('tch',!!T);
+ $('#gbList').innerHTML=L.length?L.map(x=>'<li'+(x.id?' data-gid="'+esc(x.id)+'"':'')+'><span class="who">'+esc(who(x.a))+'</span><span class="tx">'+esc(x.t)+'</span><span class="tm">'+ago(x.time)+'</span>'+(T&&x.id?'<span class="tch-btns"><button class="mini" data-gb="edit" title="고치기">✏️</button><button class="mini del" data-gb="del" title="지우기">🗑</button></span>':'')+'</li>').join(''):'<li class="empty">첫 일촌평을 남겨 보세요</li>';
 }
 function visit(id){
  VIEW=id;RV.sel=null;if(RV.edit)toggleEdit(false);
@@ -1912,9 +1944,12 @@ function renderAllHome(){bgmUI();renderHeader();renderProfile();renderNews();ren
 function initHomeEvents(){
  $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;SFX.click();setTab(b.dataset.tab);};
  $('#moodSel').onchange=e=>{S.me.mood=e.target.value;save();SFX.click();};
+ $('#bgPick').onclick=e=>{const b=e.target.closest('[data-bg]');if(!b||VIEW!=='me')return;S.me.bg=b.dataset.bg;save();SFX.click();renderProfile();if(typeof netSchedule==='function')netSchedule();};
  $('#goDress').onclick=()=>{SFX.click();setTab('avshop');};
  $('#surfSel').onchange=e=>visit(e.target.value);
  $('#news').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;SFX.click();FEED.filter='all';setTab('story');focusStory(li.dataset.id);};
+ $('#gbList').onclick=e=>{const b=e.target.closest('[data-gb]');if(!b)return;const li=b.closest('li[data-gid]'),k=VIEW==='me'?'me':VIEW,x=(S.guest[k]||[]).find(y=>y.id===li.dataset.gid);if(!x)return;
+  const host=VIEW==='me'?NET.no:FRIENDS[VIEW].no;tchEdit('gb/'+host+'/'+x.id,x.t,60,b.dataset.gb==='del');};
  $('#gbForm').onsubmit=e=>{e.preventDefault();const i=$('#gbIn'),v=i.value.trim();if(!v){shake(i);return;}
   if(NET.teacher&&NET.no==null)return;if(NET.on){const host=VIEW==='me'?NET.no:FRIENDS[VIEW].no;netGuest(host,v).catch(()=>toast('남기지 못했어요'));i.value='';SFX.plant();return;}
   const k=VIEW==='me'?'me':VIEW;(S.guest[k]=S.guest[k]||[]).push({a:'me',t:v,time:now()});i.value='';save();SFX.plant();renderGuest();renderProfile();};
@@ -1962,6 +1997,14 @@ function initAdminEvents(){
   toast(ok===nos.length?ok+'명에게 🌰 '+n.toLocaleString()+'개를 '+(n>0?'보냈어요':'뺐어요'):'못 보낸 학생이 있어요 ('+ok+'/'+nos.length+')');
   ADM.sel.clear();$('#admN').value='';renderAdmin();};
 }
+
+/* 선생님: 댓글·일촌평 고치기·지우기 (선생님은 dw 칸 전체를 쓸 수 있는 규칙) */
+function tchEdit(path,t,max,del){if(!NET.teacher||!NET.on)return;SFX.click();
+ if(del){openModal('<h3>이 글을 지울까요?</h3><p class="tch-q">'+esc(t)+'</p><div class="m-btns"><button class="btn" id="teNo">아니요</button><button class="btn primary" id="teYes">지우기</button></div>');
+  $('#teNo').onclick=closeModal;$('#teYes').onclick=async()=>{closeModal();try{await dref(path).remove();SFX.pop();toast('지웠어요');}catch(e){console.warn(e);toast('지우지 못했어요');}};return;}
+ openModal('<h3>글 고치기</h3><form class="m-field" id="teForm" autocomplete="off"><input id="teIn" maxlength="'+max+'"><div class="m-btns"><button type="button" class="btn" id="teNo">취소</button><button class="btn primary">고치기</button></div></form>');
+ const i=$('#teIn');i.value=t;i.focus();$('#teNo').onclick=closeModal;
+ $('#teForm').onsubmit=async e=>{e.preventDefault();const v=i.value.trim();if(!v){shake(i);return;}closeModal();try{await dref(path).update({t:v.slice(0,max)});SFX.pop();toast('고쳤어요');}catch(err){console.warn(err);toast('고치지 못했어요');}};}
 /* ══════════ 스토리 ══════════ */
 const FEED={filter:'all',open:new Set(),draftSnap:null};
 function openCompose(tag,withSnap){
@@ -1992,7 +2035,7 @@ function storyCard(s){
  if(s.tag==='party'&&s.roomNo){const r=S.rooms.find(x=>x.no===s.roomNo);
   h+='<div class="c-party"><span class="pt">🌾 '+(r?'#'+s.roomNo+' '+esc(r.title):'끝난 방')+'</span>'+(r?'<span class="stb '+(r.st==='wait'?'st-wait':'st-play')+'">'+r.n+'/2 '+(r.st==='wait'?'대기중':'게임중')+'</span>':'')+'<button class="btn primary" data-act="join"'+(r?'':' disabled')+'>방 입장</button></div>';}
  h+='<div class="c-foot"><button data-act="like" class="'+(s.liked?'liked':'')+'">'+(s.liked?'♥':'♡')+' 좋아요 '+lk+'</button><button data-act="cm" class="'+(open?'on':'')+'">💬 댓글 '+s.cm.length+'</button></div>';
- if(open)h+='<div class="c-cm">'+(s.cm.length?'<ul>'+s.cm.map(c=>'<li><img alt="" src="'+avatarURL(c.a)+'"><b>'+esc(who(c.a))+'</b><span>'+esc(c.t)+'</span></li>').join('')+'</ul>':'')+'<form data-act="cmform"><input maxlength="60" placeholder="댓글 달기" autocomplete="off"><button class="btn">등록</button></form></div>';
+ if(open)h+='<div class="c-cm">'+(s.cm.length?'<ul>'+s.cm.map(c=>'<li'+(c.id?' data-cid="'+esc(c.id)+'"':'')+'><img alt="" src="'+avatarURL(c.a)+'"><b>'+esc(who(c.a))+'</b><span>'+esc(c.t)+'</span>'+(NET.teacher&&NET.on&&c.id&&s.net?'<i class="tch-btns"><button type="button" class="mini" data-act="cmedit" title="고치기">✏️</button><button type="button" class="mini del" data-act="cmdel" title="지우기">🗑</button></i>':'')+'</li>').join('')+'</ul>':'')+'<form data-act="cmform"><input maxlength="60" placeholder="댓글 달기" autocomplete="off"><button class="btn">등록</button></form></div>';
  return h+'</article>';
 }
 function renderFeed(){
@@ -2028,6 +2071,7 @@ function initStoryEvents(){
   if(a==='like'){toggleLike(s);renderFeed();}
   else if(a==='play'){playSlide(b.closest('.c-slide'));}
   else if(a==='cm'){SFX.click();FEED.open.has(s.id)?FEED.open.delete(s.id):FEED.open.add(s.id);renderFeed();const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();}
+  else if(a==='cmedit'||a==='cmdel'){const li=b.closest('li[data-cid]');if(!li)return;const c=s.cm.find(x=>x.id===li.dataset.cid);if(c)tchEdit('cm/'+s.id+'/'+c.id,c.t,80,a==='cmdel');}
   else if(a==='visit')visit(s.a);
   else if(a==='join')joinRoom(s.roomNo);
   else if(a==='del'){openModal('<h3>이 글을 지울까요?</h3><div class="m-btns"><button class="btn" id="dNo">아니요</button><button class="btn primary" id="dYes">지우기</button></div>');
@@ -2043,7 +2087,7 @@ function initStoryEvents(){
 }
 /* ══════════ 스토리 사진·영상 (고화질) ══════════ */
 const MEDIA={db:null,url:{},items:[],cur:0,busy:false};
-const MAX_ITEMS=5,VID_MAX_SEC=15,IMG_LONG=1440,VID_LONG=1280,VID_KEEP_BYTES=6*1024*1024;
+const MAX_ITEMS=10,VID_MAX_SEC=15,IMG_LONG=1080,VID_LONG=960,VID_KEEP_BYTES=3*1024*1024;/* 12/15 무료 서버 한도(저장 1GB·한 달 받기 10GB) 아끼려고 줄임 */
 const FILTERS=[{k:'none',n:'원본',f:'none'},{k:'clear',n:'선명',f:'contrast(1.1) saturate(1.18) brightness(1.02)'},{k:'warm',n:'따뜻',f:'sepia(.16) saturate(1.22) brightness(1.04)'},
  {k:'cool',n:'청량',f:'saturate(1.1) hue-rotate(-8deg) brightness(1.05) contrast(1.04)'},{k:'calm',n:'차분',f:'saturate(.78) contrast(.94) brightness(1.06)'},{k:'mono',n:'흑백',f:'grayscale(1) contrast(1.12)'},{k:'film',n:'필름',f:'sepia(.32) contrast(.92) brightness(1.06) saturate(.9)'}];
 const fltOf=k=>(FILTERS.find(x=>x.k===k)||FILTERS[0]).f;
@@ -2064,7 +2108,7 @@ async function renderPhoto(it){
  const im=await loadImg(it.src);const k=Math.min(1,IMG_LONG/Math.max(im.naturalWidth,im.naturalHeight));
  const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=cv(w,h),g=c.getContext('2d');
  g.fillStyle='#fff';g.fillRect(0,0,w,h);g.imageSmoothingQuality='high';g.filter=fltOf(it.filter);g.drawImage(im,0,0,w,h);g.filter='none';
- let blob=null;for(const q of [.9,.84,.76,.68]){blob=await canvasBlob(c,'image/webp',q);if(!blob||blob.type!=='image/webp')blob=await canvasBlob(c,'image/jpeg',q);if(blob.size<=1100*1024)break;}
+ let blob=null;for(const q of [.86,.8,.72,.64,.56]){blob=await canvasBlob(c,'image/webp',q);if(!blob||blob.type!=='image/webp')blob=await canvasBlob(c,'image/jpeg',q);if(blob.size<=450*1024)break;}
  return {type:'img',blob,w,h};
 }
 function pickVideoMime(){for(const m of ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return '';}
@@ -2087,7 +2131,7 @@ async function renderVideo(it,onProg){
  const w=Math.max(2,Math.round(v.videoWidth*k/2)*2),h=Math.max(2,Math.round(v.videoHeight*k/2)*2);
  const c=cv(w,h),g=c.getContext('2d'),stream=c.captureStream(30);v.currentTime=0;
  let ac=null;try{ac=new AudioContext();const src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t));v.muted=false;}catch(e){v.muted=true;}
- const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2600000,audioBitsPerSecond:128000}),chunks=[];
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:1600000,audioBitsPerSecond:96000}),chunks=[];
  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};const stopped=new Promise(r=>rec.onstop=r);
  g.imageSmoothingQuality='high';g.drawImage(v,0,0,w,h);rec.start(500);
  try{await v.play();}catch(e){v.muted=true;await v.play();}
@@ -2143,14 +2187,21 @@ async function processAndStore(){
 function carouselHTML(ms){
  const f=ms[0],ar=clamp((f.w||4)/(f.h||5),.8,1.91);
  return '<div class="c-car" style="aspect-ratio:'+ar.toFixed(3)+'"><div class="c-track">'+ms.map(m=>'<div class="c-slide" data-mid="'+m.id+'" data-type="'+m.type+'"><span class="c-load"></span></div>').join('')+'</div>'+
-  (ms.length>1?'<span class="c-cnt">1/'+ms.length+'</span><div class="c-dots">'+ms.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'<div class="c-heart">♥</div></div>';
+  (ms.length>1?'<button type="button" class="c-arr l" data-car="-1" aria-label="이전">‹</button><button type="button" class="c-arr r" data-car="1" aria-label="다음">›</button><span class="c-cnt">1/'+ms.length+'</span><div class="c-dots">'+ms.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'<div class="c-heart">♥</div></div>';
 }
 let mediaIO=null;
 function hydrateMedia(root){
  if(!mediaIO&&'IntersectionObserver' in window)mediaIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mediaIO.unobserve(e.target);loadSlide(e.target);}}),{rootMargin:'300px'});
  for(const el of $$('.c-slide[data-mid]',root)){if(el.dataset.done)continue;el.dataset.done='1';if(mediaIO)mediaIO.observe(el);else loadSlide(el);}
  for(const car of $$('.c-car',root)){const tr=car.querySelector('.c-track');if(tr.dataset.on)continue;tr.dataset.on='1';
-  tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)),n=tr.children.length;const c=car.querySelector('.c-cnt');if(c)c.textContent=(i+1)+'/'+n;$$('.c-dots i',car).forEach((d,j)=>d.classList.toggle('on',j===i));},{passive:true});}
+  const upd=()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)),n=tr.children.length;const c=car.querySelector('.c-cnt');if(c)c.textContent=(i+1)+'/'+n;$$('.c-dots i',car).forEach((d,j)=>d.classList.toggle('on',j===i));car.classList.toggle('first',i<=0);car.classList.toggle('last',i>=n-1);};
+  tr.addEventListener('scroll',upd,{passive:true});upd();
+  $$('.c-arr',car).forEach(b=>b.onclick=e=>{e.stopPropagation();const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth))+(+b.dataset.car);tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});});
+  /* 마우스로 끌어서 넘기기(크롬북) */
+  let dx=null,sl=0,moved=false;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('video,button'))return;dx=e.clientX;sl=tr.scrollLeft;moved=false;tr.style.scrollSnapType='none';});
+  addEventListener('pointermove',e=>{if(dx==null)return;const d=e.clientX-dx;if(Math.abs(d)>4)moved=true;tr.scrollLeft=sl-d;});
+  addEventListener('pointerup',e=>{if(dx==null)return;const d=e.clientX-dx;dx=null;const w=tr.clientWidth,i0=Math.round(sl/w),i=Math.max(0,Math.min(tr.children.length-1,i0+(d<-40?1:d>40?-1:0)));tr.style.scrollSnapType='';tr.scrollTo({left:i*w,behavior:'smooth'});});
+  tr.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);}
 }
 async function loadSlide(el){
  const id=el.dataset.mid;
@@ -2358,7 +2409,7 @@ function syncFriends(){
  const seen=new Set();
  for(const no in NET.profs){if(String(no)===myNo())continue;const p=NET.profs[no];if(!p||NET.hide[no])continue;const k=nid(no);seen.add(k);
   const room=Object.assign({theme:'basic',placed:[]},p.room||{});room.placed=(room.placed||[]).filter(x=>x&&ITEMS[x.id]);fixRoom(room);
-  FRIENDS[k]={no:+no,nick:String(p.nick||no+'번'),ch:Object.assign(defLook(false),p.look||{}),intro:String(p.intro||''),mood:MOODS[p.mood]?p.mood:'sun',acorn:p.acorn||0,cert:p.cert?1:0,room,today:p.today||0,total:p.total||0,likes:0,bgm:p.bgm||null};}
+  FRIENDS[k]={no:+no,nick:String(p.nick||no+'번'),ch:Object.assign(defLook(false),p.look||{}),intro:String(p.intro||''),mood:MOODS[p.mood]?p.mood:'sun',acorn:p.acorn||0,cert:p.cert?1:0,room,today:p.today||0,total:p.total||0,likes:0,bgm:p.bgm||null,bg:String(p.bg||'sky')};}
  for(const k in FRIENDS)if(!seen.has(k))delete FRIENDS[k];
  for(const k in avCache)if(k[0]==='n')delete avCache[k];
  if(VIEW!=='me'&&!FRIENDS[VIEW])VIEW='me';
@@ -2401,7 +2452,7 @@ async function claimGifts(){
 }
 /* ── 올리기 ── */
 function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
-function netProf(){const o={nick:String(S.me.nick).slice(0,12),intro:String(S.me.intro||'').slice(0,40),mood:S.me.mood,look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed},
+function netProf(){const o={nick:String(S.me.nick).slice(0,12),intro:String(S.me.intro||'').slice(0,40),mood:S.me.mood,bg:String(S.me.bg||'sky').slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,acorn:S.acorn,cert:hasCert()?1:0,today:S.visits.today,total:S.visits.total,t:Date.now()};
  if(NET.lid&&!NET.teacher)o.lid=NET.lid;
  return netProfMg(o);}
@@ -3877,7 +3928,7 @@ async function init(){
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797322227';let VERN=0;
+const BUILD_VER='1797323240';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
