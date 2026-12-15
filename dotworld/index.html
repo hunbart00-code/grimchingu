@@ -1885,7 +1885,7 @@ function bubLines(g,s,maxW){const out=[];let cur='';for(const ch of String(s)){i
 /* (x,y)=꼬리 끝(말하는 머리 위) */
 function drawBubble(g,skin,x,y,text,o){if(!text)return;o=o||{};const W0=o.W||RW;skin=BUB_META[skin]?skin:'b1';const im=art('bub',skin);
  g.save();g.font=(o.fs||11)+'px '+CVH;const L=bubLines(g,text,o.maxW||118);if(!L.length){g.restore();return;}
- const tw=Math.max(...L.map(l=>g.measureText(l).width)),lh=(o.fs||11)+3,[iw,ih,bb,tx]=BUB_META[skin],bodyH=L.length*lh+12,k=bodyH/bb,H=ih*k,cap=70,capW=cap*k,mid=Math.max(4,tw+18-2*capW),W=2*capW+mid;
+ const tw=Math.max(...L.map(l=>g.measureText(l).width)),lh=(o.fs||11)+3,[iw,ih,bb,tx]=BUB_META[skin],bodyH=L.length*lh+12,k=bodyH/bb,H=ih*k,cap=70,capW=cap*k,pad=10+30*k,mid=Math.max(4,tw+2*pad-2*capW),W=2*capW+mid;
  let left=Math.round(x-tx*k),top=Math.round(y-H);left=Math.max(2,Math.min(W0-W-2,left));
  if(im){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,cap,ih,left,top,capW,H);g.drawImage(im,cap,0,iw-2*cap,ih,left+capW,top,mid,H);g.drawImage(im,iw-cap,0,cap,ih,left+capW+mid,top,capW,H);}
  else{rrect(g,left,top,W,bodyH,6,'#fff','#3b2a1a',1.5);}
@@ -4193,7 +4193,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797334364';let VERN=0;
+const BUILD_VER='1797334714';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
