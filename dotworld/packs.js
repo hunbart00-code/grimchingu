@@ -95,3 +95,12 @@ avAddA([["hair_mullet", "hair", "멀릿", 120, "m", 0], ["hair_samurai", "hair",
 furnAdd('8e42970d-f814-4a69-bc9a-ea84b9835c68.png',{
  emperor:{x:0,y:0,w:144,h:34,pet:1,sp:16,n:'아기 황제펭귄',price:500},
  octopus:{x:145,y:0,w:128,h:30,pet:1,sp:18,n:'아기 문어',price:400}});
+
+/* 2026-12-15 23시 추가 (웃긴 것 모음) */
+if(typeof avAddA==='function'){
+packAv('4b4ba90b-c3ec-4318-ab8f-a9f89b40cfd5.png',["hair_electric", "hair_ahoge", "hair_apple", "hair_tower", "hat_poop", "hat_plunger", "face_swirl", "top_kimjang", "bot_mombbae", "one_ducktube", "shoe_fish", "back_fart"]);
+avAddA([["hair_electric", "hair", "감전된 머리", 120, "m", 0], ["hair_ahoge", "hair", "더듬이 머리", 100, "m", 0], ["hair_apple", "hair", "사과머리", 120, "f", 0], ["hair_tower", "hair", "하늘 찌르는 머리", 150, "f", 0], ["hat_poop", "hat", "황금똥 모자", 200, "", 0], ["hat_plunger", "hat", "뚫어뻥 모자", 180, "", 0], ["face_swirl", "face", "뱅글뱅글 안경", 120, "", 0], ["top_kimjang", "top", "김장 조끼", 180, "", 0], ["bot_mombbae", "bot", "할머니 몸빼 바지", 130, "", 0], ["one_ducktube", "one", "오리 튜브", 260, "", 0], ["shoe_fish", "shoe", "생선 슬리퍼", 120, "", 0], ["back_fart", "back", "방귀 구름", 200, "", 0]]);
+}
+furnAdd('d22d78e5-dac4-4751-b88c-fecbfe9140c6.png',{
+ capybara:{x:0,y:0,w:156,h:38,pet:1,sp:14,n:'귤 얹은 카피바라',price:500},
+ bungeo:{x:157,y:0,w:160,h:34,pet:1,sp:24,n:'걷는 붕어빵',price:450}});
