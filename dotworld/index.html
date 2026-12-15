@@ -873,7 +873,7 @@ body.arc-on .modal{z-index:950}body.arc-on #toast{z-index:960}
 @media (max-width:640px){.ndot{top:4px;right:calc(50% - 18px)}.mwin .news-in{min-height:140px}}
 
 /* 12/15 단원 미니게임·분수 농장 짝꿍 놀이 뺌(코드는 남겨 둠) → 미니게임 탭은 오락실만 */
-#g-lobby>.u-rh,#g-lobby>.lob-top,#g-lobby>.lob-table,#g-lobby>.lob-foot,#g-lobby>.fast-sec,#certBox{display:none!important}
+#g-lobby .units>.sec-h:first-child,#unitCards .u-daily,#g-lobby>.u-rh,#g-lobby>.lob-top,#g-lobby>.lob-table,#g-lobby>.lob-foot,#g-lobby>.fast-sec,#certBox{display:none!important}
 #g-lobby>.arc-sec{margin-top:18px}
 .fast-sec{text-align:center}.fast-sec .sec-h{text-align:left}.fast-sec #fastBtn{min-width:220px;font-size:16px;padding:12px 22px}
 
@@ -4356,7 +4356,9 @@ function classRec(n){const P=NET.profs||{},L=[],me=myNo();
 function mgrStr(){const M=S.mg||{};return UNITS.map(u=>{const r=M.u&&M.u[u.n]||{};return (+r.bt||0)+'.'+(+r.bc||0);}).join(',');}
 
 /* ── 오늘의 도전 ── */
-function daily(){const op=UNITS.filter(u=>unitOpen(u.n));if(!op.length)return null;const h=strHash('dw'+dayKey()),c=DAILY[(h>>>5)%DAILY.length];return {n:op[h%op.length].n,k:c[0],s:c[1]};}
+/* 12/15 오늘의 도전 뺌(회장님 지시) */
+function daily(){return null;}
+function dailyOld(){const op=UNITS.filter(u=>unitOpen(u.n));if(!op.length)return null;const h=strHash('dw'+dayKey()),c=DAILY[(h>>>5)%DAILY.length];return {n:op[h%op.length].n,k:c[0],s:c[1]};}
 function dailyMet(D,sec){return D.k==='h3'?U.hearts>=3:D.k==='c5'?(U.cmax||0)>=5:sec<=300;}
 
 /* ── 스티커북 ── */
@@ -4760,7 +4762,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797342755';let VERN=0;
+const BUILD_VER='1797342843';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
