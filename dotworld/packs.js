@@ -86,3 +86,12 @@ avAddA([["hair_hero", "hair", "만화 주인공 머리", 150, "m", 0], ["hair_iv
 furnAdd('3366b45a-9d5e-40bd-8dd6-9df90cf14d03.png',{
  meerkat:{x:0,y:0,w:140,h:34,pet:1,sp:24,n:'아기 미어캣',price:400},
  deer:{x:141,y:0,w:132,h:38,pet:1,sp:28,n:'아기 사슴',price:450}});
+
+/* 2026-12-15 21시 추가 (정기) */
+if(typeof avAddA==='function'){
+packAv('65ff39c3-d0d4-49f1-8a6d-1cc0b00c45fc.png',["hair_mullet", "hair_samurai", "hair_sidebob", "hair_shortwave", "hat_wizard", "top_raincoat", "top_tux", "bot_leggings", "one_ninja", "shoe_runner", "face_starsun", "back_devil"]);
+avAddA([["hair_mullet", "hair", "멀릿", 120, "m", 0], ["hair_samurai", "hair", "사무라이 머리", 150, "m", 0], ["hair_sidebob", "hair", "옆가르마 단발", 120, "f", 0], ["hair_shortwave", "hair", "숏컷 웨이브", 120, "f", 0], ["hat_wizard", "hat", "마법사 모자", 220, "", 1], ["top_raincoat", "top", "노랑 우비", 150, "", 0], ["top_tux", "top", "턱시도", 220, "", 0], ["bot_leggings", "bot", "별 레깅스", 110, "", 0], ["one_ninja", "one", "닌자 옷", 250, "", 0], ["shoe_runner", "shoe", "형광 러닝화", 130, "", 0], ["face_starsun", "face", "별 선글라스", 100, "", 0], ["back_devil", "back", "악마 날개", 300, "", 0]]);
+}
+furnAdd('8e42970d-f814-4a69-bc9a-ea84b9835c68.png',{
+ emperor:{x:0,y:0,w:144,h:34,pet:1,sp:16,n:'아기 황제펭귄',price:500},
+ octopus:{x:145,y:0,w:128,h:30,pet:1,sp:18,n:'아기 문어',price:400}});
