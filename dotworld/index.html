@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -417,6 +418,11 @@ canvas.px{image-rendering:pixelated}
 .lg-form input::placeholder{color:#9aabba}
 .lg-go{height:48px;border-radius:12px;font-size:17px;margin-top:2px}
 .lg-out{align-self:center;background:none;border:0;color:var(--sub);font-size:12px;text-decoration:underline;cursor:pointer;padding:2px 6px}
+.adm-peek{display:flex;justify-content:center}
+#peekBar{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:99px;background:#2a1f2d;color:#fff;font:600 13px var(--fb);box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap}
+#peekBar.hide{display:none}
+@media(max-width:640px){#peekBar{top:auto;bottom:calc(78px + env(safe-area-inset-bottom))}}
+#peekBar button{border:0;border-radius:99px;padding:6px 12px;background:#ff9a5a;color:#fff;font:700 12px var(--fb);cursor:pointer}
 .adm-on{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;align-items:center}
 .on-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#e9f9ef;border:1px solid #bfe8cd;font-size:12px;color:#1e5b36;white-space:nowrap}
 .on-chip i,.adm-row .tm.live i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.2);display:inline-block;flex:none}
@@ -740,6 +746,7 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 /* ══ 앱 느낌(12/15): 시작 화면·화면 넘김·누름·진동·위 바 숨김·당겨서 새로고침·시트 끌어 닫기 ══ */
 #loading{background:linear-gradient(160deg,#ffe3ef,#dff1ff 60%,#e9f9ef);z-index:200}
 /* 12/15 폰 브라우저: 앱 설치 화면 */
+:root{color-scheme:only light}
 #instGate{position:fixed;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#ffe3ef,#dff1ff 60%,#e9f9ef)}
 #instGate.hide{display:none}
 .ig-box{width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -946,6 +953,7 @@ body.gv-on{overflow:hidden}
 <body data-tab="home">
 <div id="instGate" class="hide"><div class="ig-box"><img class="ig-logo" src="m-logo.png?v=m1" alt=""><b class="ig-t" id="igT">앱으로 설치하세요!</b><button class="ig-btn" id="igBtn">📲 설치하기</button><div class="ig-how hide" id="igHow"></div><button class="ig-skip" id="igSkip">웹으로 볼게요</button></div></div>
 <i id="igShare" class="hide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></i>
+<div id="peekBar" class="hide"><span>👀 <b id="peekNo">21번</b> 학생 화면</span><button id="peekOut">선생님으로 돌아가기</button></div>
 <div id="loading"><div class="spl"><i class="spl-w0"><i class="spl-ic"><i class="spl-sh"></i></i></i><b class="spl-w"><span>M</span><span>a</span><span>t</span><span>e</span></b></div></div>
 <div class="wrap">
  <div class="book" id="book">
@@ -1107,6 +1115,7 @@ body.gv-on{overflow:hidden}
     <section class="view hide" id="v-admin">
      <div class="shop-top"><b style="color:var(--org)">우리 반 관리</b><span class="wallet"><i class="pc"></i>∞</span></div>
      <div class="sec"><div class="sec-h"><b>🟢 지금 접속</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
+     <div class="sec"><div class="sec-h"><b>🧪 시험용 학생 계정</b></div><div class="adm-peek"><button class="btn" id="peekBtn">👀 21번 학생 화면으로 보기</button></div></div>
      <div class="sec"><div class="sec-h"><b>솔방울 보내기</b></div>
       <div class="adm-give">
        <div class="adm-amts" id="admAmts"><button class="btn" data-n="10"><i class="pc"></i>10</button><button class="btn" data-n="50"><i class="pc"></i>50</button><button class="btn on" data-n="100"><i class="pc"></i>100</button><button class="btn" data-n="300"><i class="pc"></i>300</button><button class="btn" data-n="500"><i class="pc"></i>500</button></div>
@@ -2292,6 +2301,7 @@ function renderAdmin(){
  if(typeof presRender==='function'){NET.presSig=presList().join(',');presRender();}
 }
 function initAdminEvents(){
+ $('#peekBtn').onclick=()=>{SFX.click();peekStudent(TEST_NOS[0]);};$('#peekOut').onclick=peekExit;
  $$('.adm-head [data-sk]').forEach(h=>h.onclick=()=>{const k=h.dataset.sk;if(ADM.sk===k)ADM.sd=-ADM.sd;else{ADM.sk=k;ADM.sd=k==='no'?1:-1;}SFX.click();renderAdmin();});
  initMgAdminEvents();
  $('#admAmts').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;SFX.click();ADM.n=+b.dataset.n;$('#admN').value='';renderAdmin();};
@@ -2954,8 +2964,8 @@ async function netBoot(){
 }
 /* ── 로그인 뒤 ── */
 function clearFakeWorld(){for(const k in FRIENDS)delete FRIENDS[k];S.stories=[];S.guest={};S.rooms=S.rooms.filter(r=>r.host==='me');}
-async function afterLogin(no,isT){
- NET.no=no;NET.on=true;NET.teacher=!!isT;if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
+async function afterLogin(no,isT,peek){
+ NET.no=no;NET.on=true;NET.teacher=!!isT;if(peek){}else if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=null;try{sv=(await dref('save/'+no).get()).val();}catch(e){}
  const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;
  if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
@@ -2967,7 +2977,7 @@ async function afterLogin(no,isT){
  if(S.visits.day!==dayKey()){S.visits.day=dayKey();S.visits.today=0;}S.visits.today++;S.visits.total++;
  if(!isT&&!NET.lid){try{NET.lid=(await dref('prof/'+no+'/lid').get()).val()||null;}catch(e){}}
  $('#logoutBtn').classList.remove('hide');
- hideLogin();netSubscribe();netPushNow();VIEW='me';renderAllHome();renderWallet();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
+ hideLogin();if(peek){presInit();syncFriends();syncStories();}else netSubscribe();netPushNow();VIEW='me';renderAllHome();renderWallet();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
  if(!isT)setTimeout(openNickGate,400);
 }
 /* 선생님 홈피: 선생님 비밀번호로 TEACHER_NO 번 홈피를 엶(도토리 무제한, 학생 관리) */
@@ -2990,6 +3000,13 @@ function presRender(){const b=$('#admOn');if(!b)return;const L=presList(),sig=L.
  if(sig!==NET.presSig){NET.presSig=sig;if(typeof TAB!=='undefined'&&TAB==='admin')renderAdmin();}
  const P=NET.profs||{};$('#admOnN').textContent=L.length+'명';
  b.innerHTML=L.length?L.map(n=>'<span class="on-chip"><i></i><b>'+n+'</b>'+esc(String((P[n]&&P[n].nick)||n+'번'))+'</span>').join(''):'<span class="on-none">지금 접속한 친구가 없어요</span>';}
+/* 12/15 선생님 계정에서 시험용 학생(21번) 화면으로 들어가 보기: 선생님 로그인 그대로, 21번 저장·프로필을 씀. 새로고침하면 선생님으로 돌아옴 */
+async function peekStudent(no){if(!NET.teacher||!TEST_NOS.includes(no))return;
+ try{await netPushNow();}catch(e){}clearTimeout(NET.pushT);NET.lastSave=null;NET.lastProf=null;NET.peek=no;
+ await afterLogin(no,false,true);
+ document.body.classList.add('peek');$('#peekBar').classList.remove('hide');$('#peekNo').textContent=no+'번';}
+function peekExit(){SFX.click();try{if(NET.peek!=null){const r=dref('prof/'+NET.peek+'/on');r.onDisconnect().cancel();r.remove();}}catch(e){}
+ setTimeout(()=>{if(location.hash!=='#teacher')history.replaceState(null,'','#teacher');location.reload();},250);}
 async function afterTeacher(){NET.teacher=true;NET.on=true;clearFakeWorld();hideLogin();netSubscribe();renderAllHome();setTab('story');toast('선생님 화면');}
 function netSubscribe(){
  gref('hide').on('value',s=>{NET.hide=s.val()||{};syncFriends();});
@@ -4646,28 +4663,37 @@ function igShould(){try{
  if(sessionStorage.getItem('mate.igskip'))return false;
  return !!igPlat();}catch(e){return false;}}
 function igHow(html){const h=$('#igHow');h.innerHTML=html;h.classList.remove('hide');}
-function igDone(){$('#igT').textContent='설치됐어요!';$('#igBtn').classList.add('hide');igHow('홈 화면의 <b>Mate</b>를 눌러 열어 주세요');}
+function igDone(){IG.done=1;$('#igT').textContent='설치됐어요!';$('#igBtn').classList.add('hide');igHow('홈 화면의 <b>Mate</b>를 눌러 열어 주세요');}
 function igClose(){$('#instGate').classList.add('hide');document.body.classList.remove('ig-on');}
 function initInstGate(){
  if(!igShould())return;igPlat();
- const g=$('#instGate'),b=$('#igBtn'),sh=$('#igShare').innerHTML,url=location.href.split('#')[0];
+ const g=$('#instGate'),b=$('#igBtn'),sh=$('#igShare').innerHTML,UA=navigator.userAgent||'',
+  url=location.href.split('#')[0].replace(/([?&])inst=1(&|$)/,(m,a,c)=>c?a:'').replace(/[?&]$/,''),
+  viaIntent=/[?&]inst=1\b/.test(location.search),
+  /* 크롬 앱으로 열기(앱 안 브라우저·사용자 지정 탭은 설치가 안 됨). 크롬이 없으면 이 주소 그대로 */
+  chromeUrl=()=>{const t=url+(url.includes('?')?'&':'?')+'inst=1';return 'intent://'+t.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(t)+';end';};
  g.classList.remove('hide');document.body.classList.add('ig-on');
- $('#igSkip').onclick=()=>{try{sessionStorage.setItem('mate.igskip','1');}catch(e){}igClose();};
- if(IG.inapp==='kakao'){b.textContent=IG.plat==='ios'?'🧭 사파리로 열기':'🧭 크롬으로 열기';
-  b.onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);};return;}
- if(IG.inapp&&IG.plat==='and'){b.textContent='🧭 크롬으로 열기';
-  b.onclick=()=>{location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';};return;}
- if(IG.plat==='ios'){b.classList.add('hide');
-  igHow(IG.inapp?'오른쪽 아래 ⋯ → <b>Safari로 열기</b>':'아래 '+sh+' <b>공유</b> → <b>홈 화면에 추가</b>');return;}
- /* 안드로이드 크롬·삼성 인터넷 */
- const fallback=()=>{b.classList.add('hide');igHow(/SamsungBrowser/i.test(navigator.userAgent)?'아래 ☰ 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b>':'오른쪽 위 ⋮ 메뉴 → <b>홈 화면에 추가</b> → <b>설치</b>');};
- try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(l=>{if(l&&l.length&&!APPX.prompt){$('#igT').textContent='이미 설치돼 있어요';b.classList.add('hide');igHow('홈 화면의 <b>Mate</b>를 눌러 열어 주세요');}}).catch(()=>{});}catch(e){}
- b.onclick=async()=>{SFX.click();
-  if(!APPX.prompt){b.disabled=true;b.textContent='⏳';for(let i=0;i<15&&!APPX.prompt;i++)await new Promise(r=>setTimeout(r,200));b.disabled=false;b.textContent='📲 설치하기';}
-  const p=APPX.prompt;if(!p){fallback();return;}
-  p.prompt();let ok=false;try{ok=(await p.userChoice).outcome==='accepted';}catch(e){}
-  APPX.prompt=null;const ib=$('#installBtn');if(ib)ib.classList.add('hide');
-  if(ok)igDone();else fallback();};
+ $('#igSkip').onclick=e=>{e.stopPropagation();try{sessionStorage.setItem('mate.igskip','1');}catch(x){}igClose();};
+ if(IG.plat==='ios'){
+  if(IG.inapp==='kakao'){b.textContent='🧭 사파리로 열기';b.onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);};return;}
+  b.classList.add('hide');igHow(IG.inapp?'오른쪽 아래 ⋯ → <b>Safari로 열기</b>':'아래 '+sh+' <b>공유</b> → <b>홈 화면에 추가</b>');return;}
+ /* 안드로이드: 설치 창을 띄울 수 있으면 화면 아무 데나 한 번 누르면 바로 설치 창 */
+ const install=async()=>{const p=APPX.prompt;if(!p)return;SFX.click();APPX.prompt=null;
+  try{p.prompt();}catch(e){wait();return;}let ok=false;try{ok=(await p.userChoice).outcome==='accepted';}catch(e){}
+  const ib=$('#installBtn');if(ib)ib.classList.add('hide');
+  if(ok)igDone();else{b.classList.remove('hide');b.textContent='📲 다시 설치하기';b.onclick=()=>location.reload();}};
+ const ready=()=>{if(IG.done)return;$('#igT').textContent='앱으로 설치하세요!';$('#igHow').classList.add('hide');b.classList.remove('hide');b.textContent='📲 설치하기';b.onclick=null;};
+ g.addEventListener('click',e=>{if(APPX.prompt&&!e.target.closest('#igSkip'))install();});
+ /* 설치 창을 못 띄우는 곳: 크롬으로 열기(이미 크롬에서 열었으면 메뉴 안내) */
+ const wait=()=>{if(APPX.prompt){ready();return;}
+  if(viaIntent&&!IG.inapp){b.classList.add('hide');igHow(/SamsungBrowser/i.test(UA)?'아래 ☰ 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b>':'오른쪽 위 ⋮ 메뉴 → <b>앱 설치</b>');return;}
+  b.classList.remove('hide');b.textContent='🧭 크롬으로 열기';b.onclick=e=>{e.stopPropagation();SFX.click();location.href=chromeUrl();};};
+ IG.onPrompt=ready;
+ b.classList.add('hide');
+ const decide=()=>{if(IG.done)return;if(APPX.prompt)ready();else wait();};
+ if(document.body.classList.contains('ready'))setTimeout(decide,1200);else{const t0=Date.now(),iv=setInterval(()=>{if(document.body.classList.contains('ready')||Date.now()-t0>8000){clearInterval(iv);setTimeout(decide,APPX.prompt?0:800);}},150);}
+ try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(l=>{if(l&&l.length&&!APPX.prompt){IG.done=1;$('#igT').textContent='이미 설치돼 있어요';$('#igHow').classList.add('hide');b.classList.remove('hide');b.textContent='📱 앱으로 열기';
+   b.onclick=e=>{e.stopPropagation();location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(url)+';end';};}}).catch(()=>{});}catch(e){}
 }
 function initApp(){
  if('serviceWorker' in navigator&&location.protocol==='https:'&&!navigator.webdriver)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4676,7 +4702,7 @@ function initApp(){
  initInstGate();
  /* 앱 설치 단추(크롬북·안드로이드) */
  const ib=$('#installBtn');
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();APPX.prompt=e;if(ib&&!appStandalone())ib.classList.remove('hide');});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();APPX.prompt=e;if(ib&&!appStandalone())ib.classList.remove('hide');if(IG.onPrompt)IG.onPrompt();});
  addEventListener('appinstalled',()=>{APPX.prompt=null;if(ib)ib.classList.add('hide');if(document.body.classList.contains('ig-on'))igDone();else toast('앱으로 설치됐어요');});
  if(ib)ib.onclick=async()=>{const p=APPX.prompt;if(!p)return;SFX.click();p.prompt();try{await p.userChoice;}catch(e){}APPX.prompt=null;ib.classList.add('hide');};
  /* 내리면 위 바 숨기고, 올리면 다시 */
@@ -4734,7 +4760,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797341786';let VERN=0;
+const BUILD_VER='1797342755';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
