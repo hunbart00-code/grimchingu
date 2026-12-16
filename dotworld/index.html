@@ -831,7 +831,7 @@ html body[data-bg=skin][data-skin]{background-color:var(--bg-body)!important;bac
 .bp-it.on{border-color:var(--org);background:#fff8f0}
 
 /* ══ 앱 느낌(12/15): 시작 화면·화면 넘김·누름·진동·위 바 숨김·당겨서 새로고침·시트 끌어 닫기 ══ */
-#loading{background:linear-gradient(180deg,#fff0e2 0%,#fdf1e8 40%,#e3eef9 78%,#d8ebf8 100%);z-index:200}
+#loading{background:#fff;z-index:200}
 #genderRow{display:none!important}/* 12/15 캐릭터 꾸미기 단추 뺌(코디 탭에서) */
 .title .t{display:flex;align-items:center;justify-content:center;gap:4px}.title .t .hp-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hp-pen{flex:none;border:0;background:none;padding:0 2px;font-size:12px;cursor:pointer;opacity:.6}.hp-pen:hover{opacity:1}
@@ -839,7 +839,7 @@ html body[data-bg=skin][data-skin]{background-color:var(--bg-body)!important;bac
 @media (max-width:640px){.title .t{justify-content:flex-start}}
 
 /* 12/16 로그인 화면 다듬기(밤에 파스텔 주황으로): M 로고, 유리 같은 흰 카드, 넓은 입력칸, 분홍·주황 단추 */
-.login{background:linear-gradient(180deg,#fff0e2 0%,#fdf1e8 40%,#e3eef9 78%,#d8ebf8 100%);overflow:hidden}
+.login{background:#fff;overflow:hidden}
 .login::before,.login::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
 .login::before{width:420px;height:420px;left:-120px;top:-140px;background:rgba(255,190,135,.45)}
 .login::after{width:460px;height:460px;right:-160px;bottom:-180px;background:rgba(140,200,250,.45)}
@@ -1016,7 +1016,7 @@ body.thv-on{overflow:hidden}
 }
 /* 12/15 폰 브라우저: 앱 설치 화면 */
 :root{color-scheme:only light}
-#instGate{position:fixed;inset:0;z-index:190;display:block;background:linear-gradient(180deg,#fff0e2 0%,#fdf1e8 40%,#e3eef9 78%,#d8ebf8 100%)}
+#instGate{position:fixed;inset:0;z-index:190;display:block;background:#fff}
 /* 12/16 시작 화면에서 이어지게: M을 시작 화면의 M과 같은 자리·크기(화면 정가운데 120px)에 두고, 글·단추는 시작 화면이 사라진 뒤 나타남 */
 #instGate.hide{display:none}
 .ig-box{position:absolute;left:50%;top:50%;width:min(320px,calc(100% - 48px));transform:translate(-50%,-60px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -1246,6 +1246,12 @@ body.gv-on{overflow:hidden}
 
 .adm-head .sk{cursor:pointer;user-select:none;border-radius:6px;padding:2px 0}.adm-head .sk:hover{background:#e3eef6}
 .adm-head .sk.on{color:var(--org);font-weight:700}.adm-head .sk::after{content:attr(data-ar);font-size:9px;margin-left:2px}
+
+/* 12/16 밤: 시작 화면·로그인·설치 화면은 번짐(빛·그림자·흐림·반짝임) 없이 */
+.spl-sh,.spl::before,.ig-box::before,.login::before,.login::after{display:none!important}
+#loading *,#instGate *,.login *{text-shadow:none!important}
+#loading .spl *,#instGate .ig-logo,.login .lg-ic{filter:none!important;box-shadow:none!important}
+.login .lg-box{background:#fff!important;border:1.5px solid #f1e7dd!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body data-tab="home">
@@ -5596,7 +5602,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797429879';let VERN=0;
+const BUILD_VER='1797429946';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
