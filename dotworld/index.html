@@ -4432,7 +4432,7 @@ const UNITS=[
   c:'<b>평균</b> = 자료 값을 모두 더한 수 ÷ 자료의 수<br><b>가능성</b>: 불가능하다(0) · ~아닐 것 같다 · 반반이다(½) · ~일 것 같다 · 확실하다(1)',
   m:[['평균 고르게',mLevel],['뽑기·회전판',()=>Math.random()<.5?mBalls():mSpin()]],b:()=>Math.random()<.5?u6Avg():u6Chance(true)},
 ];
-const MG_N=5,MG_NS=[3,3],MG_BOSS_HP=100,MG_HIT=14,MG_SP=40,MG_TIME=30,MG_DAY_MAX=500;
+const MG_N=5,MG_NS=[3,3],MG_BOSS_HP=100,MG_HIT=14,MG_SP=40,MG_TIME=30,MG_DAY_MAX=1500;
 
 /* ── 진행 상태 ── (U.mode: solo 혼자 / room 친구 방 / raid 반 레이드) */
 const U={u:null,mode:'solo',stage:0,i:0,p:null,ok:0,wrong:0,streak:0,gauge:0,hp:MG_BOSS_HP,hearts:3,lock:false,ready:false,ended:false,down:0,tq:0,fx:[],t0:0,T:MG_N,HPmax:MG_BOSS_HP,act:{pl:0,pf:0,bo:0,bf:0,shake:0,flash:0},stars:[0,0,0],stWrong:0,res:null,raf:0};
@@ -4575,7 +4575,7 @@ function uEnd(win){if(U.ended)return;U.ended=performance.now();U.lock=true;$('#u
  const M=mgState(),u=U.u,mode=U.mode;
  if(mode==='raid'){uRaidEnd(win);return;}
  const rk=u.key||u.n,r=M.u[rk]||(M.u[rk]={stars:0,clears:0,best:0});
- const stars=win?U.stars.reduce((a,b)=>a+b,0):0,acc=Math.round(100*U.ok/Math.max(1,U.ok+U.wrong)),mult=mgMult(),cap=MG_DAY_MAX*mult,want=win?(100+30*stars)*mult:Math.min(90,20+10*U.ok)*mult;let get=0,cert=false;
+ const stars=win?U.stars.reduce((a,b)=>a+b,0):0,acc=Math.round(100*U.ok/Math.max(1,U.ok+U.wrong)),mult=mgMult(),cap=MG_DAY_MAX*mult,want=win?(200+50*stars)*mult:Math.min(150,30+15*U.ok)*mult;let get=0,cert=false;
  const sec=Math.round((U.ended-(U.t0||U.ended))/1000);let newRec=false,newStk=[],dly=0;
  if(win){if(!r.bt||sec<r.bt){newRec=!!r.bt;r.bt=sec;}r.bc=Math.max(r.bc||0,U.cmax||0);const st=r.stk||'';
   if(!st.includes('b'))newStk.push('b');if(stars>=3&&!st.includes('s'))newStk.push('s');if(stars>=3&&U.wrong===0&&!st.includes('g'))newStk.push('g');r.stk=st+newStk.join('');
@@ -4610,7 +4610,7 @@ function initUnitEvents(){
    - mgc : 선생님 프로필에만 있음. 단원 잠금 lk('111111'), 보상 2배 x2, 레이드 rd{id,u,hp,on}
    모든 크롬북이 반 전체 프로필을 받아서 방 인원·팀 진행·보스 체력을 계산함. */
 const MP={my:null,mode:'solo',k:null,rd:null,m:1,start:0,seen:{},prev:{},atk:{},pushT:0,lastPush:0,lobbySig:'',disc:0,hb:0,prevOther:null};
-const MP_FRESH=20000,MP_MAX=3,RAID_REWARD=150;
+const MP_FRESH=20000,MP_MAX=3,RAID_REWARD=400;
 function srvNow(){return Date.now()+(+NET.off||0);}
 function mpOK(){return !!(NET.on&&NET.no!=null&&!NET.teacher);}
 function mgCfg(){const P=NET.on&&NET.profs?NET.profs[TEACHER_NO]:null,c=(P&&P.mgc)||(NET.teacher&&S.mgc)||{};
@@ -5187,7 +5187,8 @@ function initQzHub(){const box=$('#qzHub');if(!box)return;
    - 친구: {k, h, s, t, a 내 행동(JSON, i 순번)}
    방장이 판을 정하고(문제·점수·시간), 친구 행동을 받아 처리함. 빈자리는 컴퓨터가 채워 혼자서도 함 */
 const VS={my:null,st:null,r:-1,seen:{},bot:{},loop:0,pushT:0,lastPush:0,hb:0,sub:'math',u:'all',g:null,aI:0,disc:0,res:0,fxT:0};
-const VS_FRESH=20000,VS_WIN=60,VS_PLAY=20;
+/* 12/16 물가에 맞춤: 1등 250, 셋이 할 때 2등 120, 나머지 80 (하루 한도 1,500은 문제 풀고 솔방울과 같이 씀) */
+const VS_FRESH=20000,VS_WIN=250,VS_SECOND=120,VS_PLAY=80;
 const VS_G={
  speed:{n:'스피드 퀴즈 대결',min:2,max:3,ic:'⚡'},
  hp:{n:'퀴즈 체력 배틀',min:2,max:2,ic:'🥊'}};
@@ -5329,7 +5330,7 @@ function vsGameHtml(st){const g=st.g;
  if(VS_HTML[g])return VS_HTML[g](st);return '';}
 /* 끝: 순위 + 솔방울(하루 한도는 문제 풀고 솔방울과 같이 씀) */
 function vsEnd(st){if(VS.res===VS.my.k)return;VS.res=VS.my.k;const rk=st.rank||st.P,me=vsMe(),win=rk[0]===me&&!(st.g==='speed'&&st.sc[rk[0]]===st.sc[rk[1]]);
- const M=mgState(),cap=MG_DAY_MAX*mgMult(),want=(win?VS_WIN:VS_PLAY)*mgMult(),get=Math.min(want,Math.max(0,cap-(M.got||0)));M.got=(M.got||0)+get;S.acorn+=get;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
+ const place=rk.indexOf(me),M=mgState(),cap=MG_DAY_MAX*mgMult(),want=(win?VS_WIN:place===1&&rk.length>=3?VS_SECOND:VS_PLAY)*mgMult(),get=Math.min(want,Math.max(0,cap-(M.got||0)));M.got=(M.got||0)+get;S.acorn+=get;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
  win?SFX.fanfare():SFX.pop();
  const val=p=>VS_VAL[st.g]?VS_VAL[st.g](st,p):st.g==='hp'?st.hp[p]+' HP':st.sc[p]+'점';
  setTimeout(()=>{openModal('<h3>'+(win?'🏆 이겼어요!':'수고했어요!')+'</h3><ol class="vs-rank">'+rk.map((p,i)=>'<li class="'+(p===me?'me':'')+'"><span>'+(i+1)+'</span><b>'+esc(vsNick(p))+'</b><em>'+val(p)+'</em></li>').join('')+'</ol>'+
@@ -5850,7 +5851,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797412020';let VERN=0;
+const BUILD_VER='1797412456';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
