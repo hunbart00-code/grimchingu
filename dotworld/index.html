@@ -1264,6 +1264,9 @@ body.gv-on{overflow:hidden}
 .gp-s{font-size:12px;color:#8a7a6c}
 @keyframes gpBob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-6px) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.gp-ic{animation:none}.gp-box{transition:none}}
+
+/* 로고는 매끄럽게(몸에 걸린 도트 표시를 끔) */
+.lg-ic,.spl-ic,.spl-w0,.ig-logo,.title::before,.lg-logo,#loading,#instGate{image-rendering:auto!important}
 </style>
 </head>
 <body data-tab="home">
@@ -5634,7 +5637,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797430583';let VERN=0;
+const BUILD_VER='1797430798';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
