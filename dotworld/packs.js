@@ -104,3 +104,12 @@ avAddA([["hair_electric", "hair", "감전된 머리", 120, "m", 0], ["hair_ahoge
 furnAdd('d22d78e5-dac4-4751-b88c-fecbfe9140c6.png',{
  capybara:{x:0,y:0,w:156,h:38,pet:1,sp:14,n:'귤 얹은 카피바라',price:500},
  bungeo:{x:157,y:0,w:160,h:34,pet:1,sp:24,n:'걷는 붕어빵',price:450}});
+
+/* 2026-12-16 09시 추가 (정기) */
+if(typeof avAddA==='function'){
+packAv('5402b330-3772-4dd2-b740-88d8afb5da51.png',["hair_rooster", "hair_shaggy", "hair_heart", "hair_braidcrown", "hat_friedegg", "hat_shark", "face_googly", "top_santahood", "bot_soccer", "one_watermelon", "shoe_duckfeet", "back_daepa"]);
+avAddA([["hair_rooster", "hair", "닭볏 머리", 120, "m", 0], ["hair_shaggy", "hair", "덮은 머리", 100, "m", 0], ["hair_heart", "hair", "하트 머리", 150, "f", 0], ["hair_braidcrown", "hair", "왕관 땋은 머리", 150, "f", 0], ["hat_friedegg", "hat", "계란프라이 모자", 180, "", 0], ["hat_shark", "hat", "머리를 앙 문 상어", 220, "", 1], ["face_googly", "face", "왕눈이 안경", 120, "", 0], ["top_santahood", "top", "산타 후드티", 180, "", 0], ["bot_soccer", "bot", "축구 반바지", 100, "", 0], ["one_watermelon", "one", "수박 옷", 260, "", 0], ["shoe_duckfeet", "shoe", "오리발", 120, "", 0], ["back_daepa", "back", "등에 멘 대파", 180, "", 0]]);
+}
+furnAdd('6b78ad10-7ab5-4d20-a8f6-f8273ca2dada.png',{
+ gimbap:{x:0,y:0,w:124,h:34,pet:1,sp:22,n:'다리 달린 김밥',price:450},
+ coolchick:{x:125,y:0,w:124,h:30,pet:1,sp:20,n:'선글라스 낀 병아리',price:450}});
