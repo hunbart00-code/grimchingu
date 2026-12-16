@@ -210,7 +210,7 @@ input.bad{border-color:var(--red)!important;background:#fff3f3}
 .qz-s .chip{flex:none;font-size:14px;padding:6px 16px}.qz-s .chip.on{background:var(--qc);border-color:var(--qc);color:#fff}
 .qz-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}.qz-grid>.qz-c{flex:0 1 calc(25% - 6px);min-width:140px}
 .qz-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:8px 6px;border:2px solid color-mix(in srgb,var(--qc) 35%,#fff);border-radius:12px;background:color-mix(in srgb,var(--qc) 8%,#fff);color:var(--ink);font:inherit;cursor:pointer;text-align:center;transition:transform .1s,box-shadow .15s}
-.qz-c b{font-size:13.5px;line-height:1.3;word-break:keep-all}
+.qz-c b{font-size:13.5px;line-height:1.3;word-break:keep-all}.qz-c .qz-ct{font-size:11px;line-height:1.2;color:color-mix(in srgb,var(--ink) 55%,#fff);white-space:nowrap}
 .qz-c:hover{box-shadow:0 3px 0 color-mix(in srgb,var(--qc) 45%,#fff);transform:translateY(-1px)}.qz-c:active{transform:scale(.97)}
 .qz-c.lock{opacity:.5;cursor:default}
 @media (max-width:640px){.qz-grid>.qz-c{flex-basis:calc(50% - 4px);min-width:0}}
@@ -5128,14 +5128,14 @@ function openRankSec(){renderRank();rkRefresh(false);}
 /* ══════════ 문제 풀고 솔방울(12/16 밤 다시): 교과서·익힘책처럼 한 장에 10문제 → 채점 ══════════
    수학은 2학기 여섯 단원(단원 문제 만들기에서 고르기 문제만), 영어·사회·과학은 문제 묶음(qb-지문.js, 처음 열 때 받음).
    솔방울: 10문제 중 6개 이상 맞혀야 정답 수 × 25, 다 맞히면 +100(최대 350). 하루 한도(MG_DAY_MAX)는 그대로 */
-const QB_FILE='qb-0496685cdb.js';
+const QB_FILE='qb-1b343b3cb8.js';
 const QZ_SUBJ=[['math','수학','#3a8fd8'],['eng','영어','#e8913a'],['soc','사회','#5aa64a'],['sci','과학','#9b6bd8']];
 /* 수학은 비상 수학 5-2(방정숙, 2022 개정) 단원 이름·수학 익힘 차시 유형대로(qb/gen_math.py) */
 const QZ_U={
  math:[[1,'수의 범위와 올림, 버림, 반올림'],[2,'분수의 곱셈'],[3,'합동과 대칭'],[4,'소수의 곱셈'],[5,'직육면체와 정육면체'],[6,'평균과 가능성']],
  eng:[[1,'Where Are You From?'],[2,'What Are These?'],[3,'Can I Take Pictures?'],[4,'Whose Pen Is This?'],[5,"Let's Go Shopping"],[6,'기초 표현'],[7,'생활 표현·대화'],[8,'낱말'],[9,'문장 빈칸']],
- soc:[[1,'국토와 우리 생활'],[2,'인권과 법'],[3,'선사 시대~삼국·가야'],[4,'통일 신라·발해·고려'],[5,'조선'],[6,'개항~6·25 전쟁']],
- sci:[[1,'온도와 열'],[2,'태양계와 별'],[3,'용해와 용액'],[4,'다양한 생물과 우리 생활'],[5,'생물과 환경'],[6,'날씨와 우리 생활'],[7,'물체의 운동'],[8,'산과 염기']]};
+ soc:[[11,'우리나라 국토 여행','1학기 1단원'],[12,'우리나라 지리 탐구','1학기 2단원'],[13,'법과 인권의 보장','1학기 3단원'],[14,'유적과 유물로 살펴본 옛사람들의 생활','2학기 1단원'],[15,'달라지는 시대, 변화하는 생활 모습','2학기 2단원'],[16,'식민 통치와 저항, 전쟁이 바꾼 사회와 생활','2학기 3단원']],
+ sci:[[11,'지층과 화석','1학기 1단원'],[12,'빛의 성질','1학기 2단원'],[13,'용해와 용액','1학기 3단원'],[14,'우리 몸의 구조와 기능','1학기 4단원'],[15,'혼합물의 분리','2학기 1단원'],[16,'열과 우리 생활','2학기 2단원'],[17,'날씨와 우리 생활','2학기 3단원'],[18,'자원과 에너지','2학기 4단원']]};
 const QZ_N=10,QZ_PASS=6,QZ_PER=25,QZ_FULL=100;
 const QZ={s:null,deck:{},ld:null,sh:null};
 function qzLoad(){if(window.__QB)return Promise.resolve(window.__QB);if(QZ.ld)return QZ.ld;
@@ -5152,20 +5152,20 @@ function qzMathQ(n){const u=UNITS.find(x=>x.n===+n);for(let t=0;t<80;t++){let p;
   if(!p||p.man||p.fig||p.lane||p.role||!Array.isArray(p.opts)||p.opts.length<2||p.opts.some(o=>typeof o!=='string'))continue;return {q:p.q,opts:p.opts.slice(),a:+p.a,why:p.why||''};}
  const a=rnd(2,9),b=rnd(2,9),c=choices(String(a*b),[String(a*b+1),String(a*b-1),String(a*(b+1))]);return {q:a+' × '+b+' = ?',opts:c.opts,a:c.a,why:''};}
 function qzStars(key){const r=mgState().u[key];return r?r.stars||0:0;}
-function qzCard(key,name,lock){const st=qzStars(key);
- return '<button type="button" class="qz-c'+(lock?' lock':'')+'" data-qz="'+esc(key)+'"'+(lock?' disabled':'')+'><b>'+(lock?'🔒 ':'')+esc(name)+'</b><span class="u-star">'+'★'.repeat(st)+'<i>'+'★'.repeat(3-st)+'</i></span></button>';}
+function qzCard(key,name,lock,tag){const st=qzStars(key);
+ return '<button type="button" class="qz-c'+(lock?' lock':'')+'" data-qz="'+esc(key)+'"'+(lock?' disabled':'')+'>'+(tag?'<small class="qz-ct">'+esc(tag)+'</small>':'')+'<b>'+(lock?'🔒 ':'')+esc(name)+'</b><span class="u-star">'+'★'.repeat(st)+'<i>'+'★'.repeat(3-st)+'</i></span></button>';}
 function renderQzHub(){const box=$('#qzHub');if(!box)return;let s=QZ.s;if(!s){try{s=sessionStorage.getItem('mate.qz');}catch(e){}if(!QZ_SUBJ.some(x=>x[0]===s))s='math';QZ.s=s;}
  const M=mgState(),cap=MG_DAY_MAX*mgMult(),left=Math.max(0,cap-(M.got||0)),col=QZ_SUBJ.find(x=>x[0]===s)[2];
  let cards='';
  if(s==='math')cards=QZ_U.math.map(([k,n])=>qzCard('math'+k,k+'단원 '+n,!unitOpen(k))).join('');
- else cards=QZ_U[s].map(([k,n])=>qzCard(s+k,n,false)).join('')+qzCard(s+'all','🔀 전체 섞기',false);
+ else cards=QZ_U[s].map(([k,n,t])=>qzCard(s+k,n,false,t)).join('')+qzCard(s+'all','🔀 전체 섞기',false);
  box.innerHTML='<div class="sec-h"><b>📝 문제 풀고 솔방울</b><span class="tag qz-left" style="--c:#c99400"><i class="pc"></i>오늘 '+left.toLocaleString()+' 남음</span></div>'+
   '<div class="chips qz-s">'+QZ_SUBJ.map(([k,n,c])=>'<button type="button" class="chip'+(k===s?' on':'')+'" data-qs="'+k+'" style="--qc:'+c+'">'+n+'</button>').join('')+'</div>'+
   '<div class="qz-grid" style="--qc:'+col+'">'+cards+'</div>';}
 /* ── 익힘책 한 장 ── */
 function qzSheetInfo(key){if(/^\d+$/.test(key))key='math'+key;
  const m=/^([a-z]+)(\d+|all)$/.exec(key);if(!m)return null;const s=m[1],k=m[2],it=k==='all'?null:(QZ_U[s]||[]).find(x=>String(x[0])===k);
- return {key,s,k,sn:QZ_SUBJ.find(x=>x[0]===s)[1],un:k==='all'?'전체':s==='math'?k+'단원':'',name:k==='all'?'전체 섞기':(it?it[1]:'')};}
+ return {key,s,k,sn:QZ_SUBJ.find(x=>x[0]===s)[1],un:k==='all'?'전체':s==='math'?k+'단원':(it&&it[2]||''),name:k==='all'?'전체 섞기':(it?it[1]:'')};}
 function qzMake(I){const L=[];for(let i=0;i<QZ_N;i++)L.push(qzQ(I.s,I.k));return L;}
 function qzOpen(key){const I=qzSheetInfo(key);if(!I)return;key=I.key;
  const go=()=>{QZ.sh={key,I,L:qzMake(I),pick:Array(QZ_N).fill(-1),done:false,got:0};SFX.open();qzRender();};
@@ -5513,7 +5513,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797427919';let VERN=0;
+const BUILD_VER='1797428339';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
