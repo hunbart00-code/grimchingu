@@ -990,6 +990,8 @@ body.ready #loading{opacity:.995;visibility:visible;transition:none;pointer-even
 @keyframes ptrSpin{to{rotate:360deg}}
 @media (max-width:640px){
  .view.vin-r{animation:vinR .28s cubic-bezier(.2,.8,.2,1)}.view.vin-l{animation:vinL .28s cubic-bezier(.2,.8,.2,1)}
+ /* 12/16 폰: 탭이 옆에서 밀려 들어올 때 화면 밖으로 삐져나온 26px 때문에 폰 크롬이 화면 폭을 잠깐 넓혀 위·아래 고정 칸과 시작 화면 로고가 덜컥 움직였음 → 잘라 냄 */
+ .wrap,.book,.pages,.page{overflow-x:clip}
  @keyframes tabPop{0%{transform:scale(1)}40%{transform:scale(1.28) translateY(-2px)}100%{transform:scale(1)}}
  .tab.on::before{animation:tabPop .38s cubic-bezier(.2,1.4,.4,1)}
  .head{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
@@ -5278,7 +5280,7 @@ function fsTry(){if(APPX.fs||document.body.classList.contains('ig-on'))return;AP
  const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)return;
  try{const p=f.call(el,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 /* 화면 넘김: 오른쪽 탭으로 가면 오른쪽에서, 왼쪽 탭이면 왼쪽에서 */
-function appTabFx(prev,t){if(!prev||prev===t)return;const v=$('#v-'+t);if(!v)return;
+function appTabFx(prev,t){if(!prev||prev===t)return;if(!document.body.classList.contains('ready'))return;/* 시작 화면 동안은 넘김 효과 없음 */const v=$('#v-'+t);if(!v)return;
  const d=TAB_ORDER.indexOf(t)>TAB_ORDER.indexOf(prev)?'r':'l';v.classList.remove('vin-l','vin-r');void v.offsetWidth;v.classList.add('vin-'+d);
  clearTimeout(v._vt);v._vt=setTimeout(()=>v.classList.remove('vin-'+d),420);
  if(MOB()){document.body.classList.remove('hdr-hide');scrollTo(0,0);}}
@@ -5394,7 +5396,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797406734';let VERN=0;
+const BUILD_VER='1797407410';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
