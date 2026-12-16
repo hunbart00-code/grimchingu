@@ -1,7 +1,7 @@
 {
-  "name": "Mate",
-  "short_name": "Mate",
-  "description": "Mate",
+  "name": "MATE",
+  "short_name": "MATE",
+  "description": "MATE",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
