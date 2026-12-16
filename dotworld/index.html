@@ -864,7 +864,7 @@ html body[data-bg=skin][data-skin]{background-color:var(--bg-body)!important;bac
 .login #lgBack,.login #lgSolo{color:#7b8898!important;font-weight:600!important}
 .login #lgRetry{padding:10px 20px;border-radius:999px}
 .login .lg-nos{gap:8px}
-/* 흰 카드 안은 번짐 없이 */.login .lg-box *{box-shadow:none!important;text-shadow:none!important;filter:none!important}
+/* 흰 카드 안은 번짐 없이 */.login .lg-box *:not(input){box-shadow:none!important;text-shadow:none!important;filter:none!important}
 .login .lg-nos button{width:calc((100% - 32px)/5);height:50px;border-radius:14px;border:1.5px solid #e6ebf1;background:#fff;font-size:17px;font-weight:700;color:#33475b}
 .login .lg-nos button:hover{border-color:#ffb47a;color:#e8762c;background:#fff7f0}
 .login .lg-wait i{background:#ffad6e}
@@ -5596,7 +5596,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797429871';let VERN=0;
+const BUILD_VER='1797429879';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
