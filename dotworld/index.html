@@ -1511,8 +1511,16 @@ const SKINS=[
  {id:'sk6',n:'우주 여행',price:500,c:['#d9c9f5','#bfa8ec','#8d72cc','#f2ecfd','#e6dcfa']},
  {id:'sk7',n:'숲속 오두막',price:500,c:['#d4efc0','#b9e39d','#86bf63','#f0f9e8','#e2f3d4']},
  {id:'sk8',n:'사탕 나라',price:500,c:['#ffe0f3','#d9d2ff','#c09be6','#fff3fb','#f6e8ff']},
+ {id:'sk9',n:'여름 바닷가',price:500,c:['#d6ecf7','#bfe3f2','#7fc3d9','#f2fafd','#e2f3fa']},
+ {id:'sk10',n:'가을 단풍길',price:500,c:['#ffe1cc','#ffcca8','#e8946a','#fff4ec','#ffe8d9']},
+ {id:'sk11',n:'비 갠 무지개',price:500,c:['#e2f2d6','#cde9bb','#94c97a','#f4fbef','#e8f5de']},
+ {id:'sk12',n:'불꽃놀이 밤',price:500,c:['#d3cdf0','#b7aee6','#7f74c2','#eeebfb','#e1ddf7']},
+ {id:'sk13',n:'하늘 구름섬',price:500,c:['#d4ebf8','#bde0f5','#86bde0','#f0f8fd','#e0f0fa']},
+ {id:'sk14',n:'해바라기 밭',price:500,c:['#fff2bf','#ffe796','#e2bd4f','#fffbe8','#fff4cc']},
+ {id:'sk15',n:'크리스마스 마을',price:500,c:['#eee2f2','#ddcbe8','#a993c2','#f9f4fb','#f0e7f5']},
+ {id:'sk16',n:'제주 유채꽃',price:500,c:['#fff4c2','#ffeb99','#d8c25a','#fffbe6','#fff3c9']},
 ];
-const SKIN_READY=['sk1','sk2','sk3','sk4','sk5','sk6','sk7','sk8'];const SKIN_V=1;
+const SKIN_READY=['sk1','sk2','sk3','sk4','sk5','sk6','sk7','sk8','sk9','sk10','sk11','sk12','sk13','sk14','sk15','sk16'];const SKIN_V=1;
 function skinOf(id){return SKIN_READY.includes(id)?SKINS.find(k=>k.id===id)||null:null;}
 function skinUrl(id){return 'skins/'+id+'.webp?v='+SKIN_V;}
 const TRACKS=[{id:'t1',n:'메이트 테마',price:0},{id:'t2',n:'도토리 산책',price:0},{id:'t3',n:'벚꽃 왈츠',price:150},{id:'t4',n:'우주 정거장',price:150},{id:'t5',n:'농장 아침',price:150}];
@@ -5602,7 +5610,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797429946';let VERN=0;
+const BUILD_VER='1797430338';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
