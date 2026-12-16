@@ -750,6 +750,29 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 .hp-pen{flex:none;border:0;background:none;padding:0 2px;font-size:12px;cursor:pointer;opacity:.6}.hp-pen:hover{opacity:1}
 .title .t.editing .edit-in{display:flex;gap:4px;justify-content:center}.title .t.editing input{width:150px;font-size:13px;padding:3px 6px}.title .t.editing .btn{font-size:12px;padding:3px 8px}
 @media (max-width:640px){.title .t{justify-content:flex-start}}
+/* 12/16 쪽지 */
+.dm-btn{position:relative;flex:none}
+.bgm .dm-btn{font-size:14px;line-height:1}
+.dm-n{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff4d5e;color:#fff;font:700 10.5px/17px var(--fb);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}.dm-n.hide{display:none}
+.dm-btn.new .dm-n{animation:dmPulse 1.6s ease-out infinite}@keyframes dmPulse{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(255,77,94,.55)}100%{box-shadow:0 0 0 2px #fff,0 0 0 10px rgba(255,77,94,0)}}
+.mwin.dm-win{width:min(460px,100%)}
+.dm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.dm-h b{font-family:var(--fh);font-size:19px;color:#14466a}
+.dm-tabs{display:flex;gap:6px;margin-bottom:8px}.dm-tabs .btn{flex:1;font-size:13px}.dm-tabs .btn.on{background:#14466a;border-color:#14466a;color:#fff}
+.dm-c{display:inline-block;min-width:17px;padding:0 4px;margin-left:3px;border-radius:9px;background:#ff4d5e;color:#fff;font-style:normal;font-size:11px;line-height:17px}
+.dm-list{list-style:none;margin:0;padding:0;max-height:min(52vh,420px);overflow-y:auto;border:1px solid #e3edf4;border-radius:12px}
+.dm-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #eef3f7;cursor:pointer;font-size:13.5px}
+.dm-list li:last-child{border-bottom:0}.dm-list li:hover{background:#f6fafd}
+.dm-list li.un{background:#fff7f0}.dm-list li.un .w::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff7a3d;margin-right:5px;vertical-align:1px}
+.dm-list .w{color:#14466a;white-space:nowrap}.dm-list .p{color:#4a5a6b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm-list .p.full{white-space:normal;word-break:break-all}
+.dm-list small{color:#8a96a6;font-size:11.5px;white-space:nowrap}.dm-list .rd{font-style:normal;color:#2e9d5b}
+.dm-list li.dm-none{display:block;text-align:center;color:#a0acb9;cursor:default;padding:24px 0;font-size:22px}
+#dmAll li{grid-template-columns:minmax(0,1fr);gap:3px;cursor:default}.dm-x{border:0;background:none;color:#e0435a;font-size:11.5px;cursor:pointer;padding:0 0 0 6px}
+.dm-v{border:1px solid #e3edf4;border-radius:12px;padding:12px 14px;margin-bottom:4px}.dm-vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.dm-vh b{color:#14466a;font-size:15px}.dm-vh small{color:#8a96a6;font-size:12px}.dm-vh em{font-style:normal;color:#2e9d5b}
+.dm-vt{white-space:pre-wrap;word-break:break-all;font-size:15px;line-height:1.6;color:#24384c;min-height:60px}
+.dm-f{display:flex;flex-direction:column;gap:8px}.dm-f select,.dm-f textarea{width:100%;padding:10px 12px;border:1px solid #d7e2ec;border-radius:10px;font:15px var(--fb);background:#fff}.dm-f textarea{resize:vertical;min-height:110px}.dm-f select:focus,.dm-f textarea:focus{outline:none;border-color:#ff9a5a}
+.dm-cnt{text-align:right;font-size:11.5px;color:#8a96a6;margin-top:-4px}
+.nick-row .dm-to{font-size:13px}
+@media (max-width:640px){.bgm .dm-btn{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#f1f5f9;font-size:16px!important;margin-right:6px}}
 /* 12/15 극장 */
 .th-top{display:flex;align-items:center;gap:8px;margin:0 0 12px}.th-ttl{font-family:var(--fh);font-size:20px;color:#14466a}
 .th-hero{display:flex;flex-direction:column;justify-content:flex-start;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;margin-bottom:16px;font:inherit;color:inherit}
@@ -1030,7 +1053,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
   <header class="head">
    <div class="counter">오늘<b class="td" id="cToday">0</b><i>|</i>전체<b id="cTotal">0</b></div>
    <div class="title"><div class="t" id="hpTitle"></div><div class="dm" id="hpDomain"></div></div>
-   <span class="wallet hwal" id="hWal"></span><div class="bgm"><div class="marq stop" id="marq"><span id="bgmName"></span></div><button id="bgmPlay">▶ 재생</button><button id="bgmStop">■ 정지</button><button id="bgmNext">🎵 노래</button></div>
+   <span class="wallet hwal" id="hWal"></span><div class="bgm"><button type="button" id="dmBtn" class="dm-btn" aria-label="쪽지">✉️<i class="dm-n hide" id="dmN"></i></button><div class="marq stop" id="marq"><span id="bgmName"></span></div><button id="bgmPlay">▶ 재생</button><button id="bgmStop">■ 정지</button><button id="bgmNext">🎵 노래</button></div>
   </header>
   <nav class="tabs" id="tabs">
    <button class="tab on" data-tab="home">홈</button>
@@ -1187,6 +1210,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
     <section class="view hide" id="v-admin">
      <div class="shop-top"><b style="color:var(--org)">우리 반 관리</b><span class="wallet"><i class="pc"></i>∞</span></div>
      <div class="sec"><div class="sec-h"><b>🟢 지금 접속</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
+     <div class="sec"><div class="sec-h"><b>✉️ 쪽지</b></div><div class="adm-peek"><button class="btn" id="dmAdminBtn">반 쪽지 살펴보기</button></div></div>
      <div class="sec"><div class="sec-h"><b>🧪 시험용 학생 계정</b></div><div class="adm-peek"><button class="btn" id="peekBtn">👀 21번 학생 화면으로 보기</button></div></div>
      <div class="sec"><div class="sec-h"><b>솔방울 보내기</b></div>
       <div class="adm-give">
@@ -2309,7 +2333,7 @@ function renderProfile(){
  document.body.dataset.bg=BGS.some(b=>b[0]===P.bg)?P.bg:'sky';const bp=$('#bgPick');bp.classList.toggle('hide',!me);
  if(me)bp.innerHTML='<span class="lbl">배경</span>'+BGS.map(([k,n,c])=>'<button type="button" class="'+((P.bg||'sky')===k?'on':'')+'" data-bg="'+k+'" title="'+n+'" aria-label="'+n+'" style="--sw:'+c+'"></button>').join('');
  const ms=$('#moodSel');ms.innerHTML=Object.keys(MOODS).map(k=>'<option value="'+k+'"'+(P.mood===k?' selected':'')+'>'+MOODS[k]+'</option>').join('');ms.disabled=!me;
- $('#nickRow').innerHTML='<span class="nick">'+esc(P.nick)+'</span>'+(me?'<button class="pen" id="nickPen" title="별명 바꾸기">✏️</button>':'');
+ $('#nickRow').innerHTML='<span class="nick">'+esc(P.nick)+'</span>'+(me?'<button class="pen" id="nickPen" title="별명 바꾸기">✏️</button>':(NET.on&&P.no!=null&&String(P.no)!==dmMe()?'<button class="pen dm-to" id="dmToBtn" title="쪽지 보내기">✉️</button>':''));
  $('#intro').innerHTML=esc(P.intro)+(me?' <button class="pen" id="introPen" title="소개 바꾸기">✏️</button>':'');
  const myStories=S.stories.filter(s=>s.a===(me?'me':VIEW)&&!GAME_TAG[s.tag]).length,gb=(S.guest[me?'me':VIEW]||[]).length;
  const certN=me?S.certs.length:P.cert;
@@ -2318,6 +2342,7 @@ function renderProfile(){
  $('#stats').innerHTML=[['<i class="pc"></i>솔방울',acTxt],['🏅 마을 훈장',certN+' / 12'],['📝 스토리',myStories],['📮 우체통',gb]].map(([a,b])=>'<li><span>'+a+'</span><b>'+b+'</b></li>').join('');
  const got=me?hasCert():!!P.cert;const cb=$('#certBox');cb.className='cert'+(got?' got':'');cb.textContent=got?'🏅 #분수장인':'🔒 #분수장인';
  const ss=$('#surfSel');ss.innerHTML='<option value="me">🏠 우리 집</option>'+Object.keys(FRIENDS).map(k=>'<option value="'+k+'"'+(VIEW===k?' selected':'')+'>🏡 '+FRIENDS[k].nick+'네 집</option>').join('');ss.value=VIEW;
+ const dt=$('#dmToBtn');if(dt)dt.onclick=()=>{if(!NET.on||NET.no==null){toast('로그인하면 쪽지를 쓸 수 있어요');return;}DM.box='in';dmCompose(String(P.no));};
  const np=$('#nickPen');if(np)np.onclick=()=>inlineEdit($('#nickRow'),S.me.nick,12,v=>{S.me.nick=v;save();renderHeader();renderProfile();renderNews();renderGuest();});
  const ip=$('#introPen');if(ip)ip.onclick=()=>inlineEdit($('#intro'),S.me.intro,30,v=>{S.me.intro=v;save();renderProfile();});
 }
@@ -2739,6 +2764,72 @@ function initTh(){const x=$('#thX');if(x)x.onclick=()=>{SFX.click();thClose(fals
   if(!await askBox('이 댓글을 지울까요?','지우기'))return;try{await dref('cm/'+thSid(TH.cur)+'/'+c.cid).remove();SFX.pop();}catch(err){toast('지우지 못했어요');}};
  window.addEventListener('popstate',()=>{if(TH.cur){TH.hist=false;thClose(true);}});
  addEventListener('keydown',e=>{if(TH.cur&&e.key==='Escape'&&!document.querySelector('#modal.on'))thClose(false);});}
+/* ══════════ 쪽지(12/16, 싸이월드 쪽지처럼 둘이서만 주고받음) ══════════
+   받은 쪽지: dw/c52/dm/받는번호/id {a:보낸번호,t,time,r:읽은 때}  ← 받는 사람만 읽음(읽음 표시·지우기도 받는 사람만)
+   보낸 쪽지: dw/c52/dms/보낸번호/id {to,t,time}                   ← 보낸 사람만 읽음
+   선생님은 학급 칸 전체를 볼 수 있어 관리 탭에서 살펴봄 */
+const DM={inb:{},sent:null,box:'in',open:false,first:true,sub:null,ref:null,rd:{}};
+const DM_MAX=200;
+function dmMe(){return NET.no!=null?String(NET.no):null;}
+function dmName(a){a=String(a);if(+a===TEACHER_NO)return '선생님';if(a===dmMe())return S.me.nick;const p=NET.profs&&NET.profs[a];return p&&p.nick?String(p.nick):a+'번';}
+function dmList(o){return Object.entries(o||{}).filter(([,m])=>m&&m.t).map(([id,m])=>Object.assign({id},m)).sort((a,b)=>(b.time||0)-(a.time||0));}
+function dmShowing(){return DM.open&&$('#modal').classList.contains('on')&&$('#mwin').classList.contains('dm-win');}
+function dmUnread(){return dmList(DM.inb).filter(m=>!m.r).length;}
+function dmBadge(){const n=dmUnread(),b=$('#dmN'),x=$('#dmBtn');if(!b||!x)return;b.textContent=n>9?'9+':String(n);b.classList.toggle('hide',!n);x.classList.toggle('new',!!n);}
+function dmOff(){try{if(DM.ref)DM.ref.off();}catch(e){}DM.ref=null;DM.sub=null;DM.inb={};DM.sent=null;DM.first=true;dmBadge();}
+function dmSub(){if(!NET.on||!NET.db||NET.no==null)return;const me=dmMe();if(DM.sub===me)return;dmOff();DM.sub=me;
+ DM.ref=dref('dm/'+me);DM.ref.on('value',s=>{const v=s.val()||{},prev=DM.inb;DM.inb=v;
+  if(!DM.first){for(const id in v){const m=v[id];if(m&&!prev[id]&&!m.r){toast('✉️ '+dmName(m.a)+'님이 쪽지를 보냈어요');try{SFX.pop();}catch(e){}}}}
+  DM.first=false;dmBadge();if(dmShowing()&&DM.box==='in'&&$('#dmList'))dmRender();},e=>console.warn('쪽지',e));}
+async function dmLoadSent(){try{DM.sent=(await withTimeout(dref('dms/'+dmMe()).get(),9000)).val()||{};}catch(e){console.warn(e);DM.sent=DM.sent||{};}}
+/* 보낸 쪽지를 친구가 읽었는지(받은 쪽지의 r) */
+async function dmReadOf(m){if(DM.rd[m.id])return DM.rd[m.id];try{const r=(await dref('dm/'+m.to+'/'+m.id+'/r').get()).val();if(r)DM.rd[m.id]=r;return r||0;}catch(e){return -1;}}
+function dmOpen(box){if(!NET.on||NET.no==null){toast('로그인하면 쪽지를 쓸 수 있어요');return;}try{SFX.click();}catch(e){}
+ DM.open=true;DM.box=box||'in';dmRender();if(DM.box==='sent')dmLoadSent().then(()=>{if(dmShowing()&&DM.box==='sent'&&$('#dmList'))dmRender();});}
+function dmRender(){if(!DM.open)return;const inb=DM.box==='in',L=inb?dmList(DM.inb):(DM.sent?dmList(DM.sent):null),n=dmUnread();
+ openModal('<div class="dm-h"><b>✉️ 쪽지함</b><button type="button" class="btn primary" id="dmNew">쪽지 쓰기</button></div>'+
+  '<div class="dm-tabs"><button type="button" class="btn'+(inb?' on':'')+'" data-box="in">받은 쪽지'+(n?' <i class="dm-c">'+n+'</i>':'')+'</button><button type="button" class="btn'+(!inb?' on':'')+'" data-box="sent">보낸 쪽지</button></div>'+
+  '<ul class="dm-list" id="dmList">'+(L==null?'<li class="dm-none">…</li>':L.length?L.map(m=>'<li data-id="'+esc(m.id)+'" class="'+(inb&&!m.r?'un':'')+'"><b class="w">'+(inb?'':'→ ')+esc(dmName(inb?m.a:m.to))+'</b><span class="p">'+esc(m.t)+'</span><small>'+ago(m.time||0)+(inb?'':'<em class="rd" data-rd="'+esc(m.id)+'"></em>')+'</small></li>').join(''):'<li class="dm-none">✉️</li>')+'</ul>'+
+  '<div class="m-btns"><button type="button" class="btn" id="dmClose">닫기</button></div>');
+ $('#mwin').classList.add('dm-win');
+ $('#dmClose').onclick=()=>{DM.open=false;closeModal();};
+ $('#dmNew').onclick=()=>dmCompose(null);
+ $$('#mwin [data-box]').forEach(b=>b.onclick=()=>{if(DM.box===b.dataset.box)return;DM.box=b.dataset.box;dmRender();if(DM.box==='sent')dmLoadSent().then(()=>{if(dmShowing()&&DM.box==='sent'&&$('#dmList'))dmRender();});});
+ $('#dmList').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;const m=(inb?dmList(DM.inb):dmList(DM.sent)).find(x=>x.id===li.dataset.id);if(m)dmView(m,inb);};
+ if(!inb&&L)L.slice(0,30).forEach(m=>dmReadOf(m).then(r=>{const e=document.querySelector('#dmList [data-rd="'+CSS.escape(m.id)+'"]');if(e&&r>0)e.textContent=' · 읽음';}));}
+function dmView(m,inb){try{SFX.click();}catch(e){}const me=dmMe();
+ openModal('<div class="dm-v"><div class="dm-vh"><b>'+(inb?esc(dmName(m.a)):'→ '+esc(dmName(m.to)))+'</b><small>'+new Date(m.time||0).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'<em id="dmVr"></em></small></div><div class="dm-vt">'+esc(m.t)+'</div></div>'+
+  '<div class="m-btns"><button type="button" class="btn" id="dmBack">목록</button><button type="button" class="btn" id="dmDel">지우기</button>'+(inb&&+m.a!==+me?'<button type="button" class="btn primary" id="dmRe">답장</button>':'')+'</div>');
+ $('#mwin').classList.add('dm-win');
+ if(inb&&!m.r){m.r=Date.now();dref('dm/'+me+'/'+m.id).update({r:m.r}).catch(e=>console.warn(e));dmBadge();}
+ if(!inb)dmReadOf(m).then(r=>{const e=$('#dmVr');if(e&&r>0)e.textContent=' · 읽음';});
+ $('#dmBack').onclick=()=>dmRender();
+ const re=$('#dmRe');if(re)re.onclick=()=>dmCompose(String(m.a));
+ $('#dmDel').onclick=async()=>{if(!await askBox('이 쪽지를 지울까요?','지우기')){dmView(m,inb);return;}
+  try{await dref((inb?'dm/':'dms/')+me+'/'+m.id).remove();if(!inb&&DM.sent)delete DM.sent[m.id];try{SFX.pop();}catch(e){}}catch(e){console.warn(e);toast('지우지 못했어요');}DM.open=true;dmRender();};}
+function dmTargets(){const me=dmMe(),out=[];if(+me!==TEACHER_NO)out.push([String(TEACHER_NO),'선생님']);
+ STUDENT_NOS.forEach(n=>{if(String(n)===me||(NET.hide&&NET.hide[n]))return;const p=NET.profs&&NET.profs[n];if(!p)return;out.push([String(n),dmName(n)]);});return out;}
+function dmCompose(to){try{SFX.click();}catch(e){}DM.open=true;const T=dmTargets();
+ openModal('<div class="dm-h"><b>✉️ 쪽지 쓰기</b></div><form class="dm-f" id="dmF" autocomplete="off"><select id="dmTo"><option value="">받는 친구</option>'+T.map(([n,nm])=>'<option value="'+n+'"'+(String(to)===n?' selected':'')+'>'+esc(nm)+'</option>').join('')+'</select>'+
+  '<textarea id="dmT" maxlength="'+DM_MAX+'" rows="5"></textarea><div class="dm-cnt"><span id="dmCn">0</span>/'+DM_MAX+'</div>'+
+  '<div class="m-btns"><button type="button" class="btn" id="dmCancel">취소</button><button class="btn primary">보내기</button></div></form>');
+ $('#mwin').classList.add('dm-win');
+ const ta=$('#dmT');ta.oninput=()=>{$('#dmCn').textContent=ta.value.length;};setTimeout(()=>{try{(to?ta:$('#dmTo')).focus();}catch(e){}},60);
+ $('#dmCancel').onclick=()=>dmRender();
+ $('#dmF').onsubmit=async e=>{e.preventDefault();const t=ta.value.trim().slice(0,DM_MAX),r=$('#dmTo').value;if(!r){shake($('#dmTo'));return;}if(!t){shake(ta);return;}
+  const me=dmMe(),now=Date.now(),btn=e.submitter||$('#dmF .primary');btn.disabled=true;
+  try{const id=dref('dm/'+r).push().key;await dref('dm/'+r+'/'+id).set({a:me,t,time:now});await dref('dms/'+me+'/'+id).set({to:r,t,time:now}).catch(err=>console.warn(err));
+   if(DM.sent)DM.sent[id]={to:r,t,time:now};try{SFX.pop();}catch(x){}toast('✉️ '+dmName(r)+'에게 보냈어요');DM.box='sent';dmRender();dmLoadSent().then(()=>{if(dmShowing()&&DM.box==='sent'&&$('#dmList'))dmRender();});}
+  catch(err){console.warn(err);btn.disabled=false;toast('보내지 못했어요');}};}
+/* 선생님: 반 쪽지 살펴보기(최근 150개) */
+async function dmAdmin(){if(!NET.teacher)return;try{SFX.click();}catch(e){}openModal('<div class="dm-h"><b>✉️ 반 쪽지 살펴보기</b></div><ul class="dm-list" id="dmAll"><li class="dm-none">…</li></ul><div class="m-btns"><button type="button" class="btn" id="dmAClose">닫기</button></div>');
+ $('#mwin').classList.add('dm-win');$('#dmAClose').onclick=closeModal;
+ let all=[];try{const v=(await withTimeout(dref('dm').get(),10000)).val()||{};for(const to in v)for(const id in v[to]){const m=v[to][id];if(m&&m.t)all.push(Object.assign({id,to},m));}}catch(e){console.warn(e);}
+ all.sort((a,b)=>(b.time||0)-(a.time||0));all=all.slice(0,150);const box=$('#dmAll');if(!box)return;
+ box.innerHTML=all.length?all.map(m=>'<li data-to="'+esc(m.to)+'" data-id="'+esc(m.id)+'"><b class="w">'+esc(dmName(m.a))+' → '+esc(dmName(m.to))+'</b><span class="p full">'+esc(m.t)+'</span><small>'+ago(m.time||0)+(m.r?' · 읽음':'')+' <button type="button" class="dm-x" data-del="1">지우기</button></small></li>').join(''):'<li class="dm-none">✉️</li>';
+ box.onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;const li=b.closest('li');if(!await askBox('이 쪽지를 지울까요?','지우기')){dmAdmin();return;}
+  try{await dref('dm/'+li.dataset.to+'/'+li.dataset.id).remove();}catch(err){toast('지우지 못했어요');}dmAdmin();};}
+function initDm(){const b=$('#dmBtn');if(b)b.onclick=()=>dmOpen('in');const a=$('#dmAdminBtn');if(a)a.onclick=dmAdmin;}
 /* ══════════ 스토리 ══════════ */
 const FEED={filter:'all',open:new Set(),draftSnap:null,seen:new Set(),first:true};
 function openCompose(tag,withSnap){
@@ -3104,6 +3195,7 @@ function initLoginEvents(){
  $('#logoutBtn').onclick=async()=>{if(!await askBox('로그아웃할까요?','로그아웃'))return;
   try{await netPushNow();}catch(e){}
   S.gk=null;try{saveNow();}catch(e){}
+  try{if(typeof dmOff==='function')dmOff();}catch(e){}
   try{if(NET.no!=null&&!NET.teacher){const r=dref('prof/'+NET.no+'/on');r.onDisconnect().cancel();await r.remove();}}catch(e){}
   try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
   try{if(NET.teacher)await gref('tch/'+NET.uid).remove();}catch(e){}
@@ -3138,7 +3230,7 @@ async function afterLogin(no,isT,peek){
  visitSelf();
  if(!isT&&!NET.lid){try{NET.lid=(await dref('prof/'+no+'/lid').get()).val()||null;}catch(e){}}
  $('#logoutBtn').classList.remove('hide');
- hideLogin();if(peek){presInit();visitSub();syncFriends();syncStories();}else netSubscribe();netPushNow();VIEW='me';renderAllHome();renderWallet();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
+ hideLogin();if(peek){presInit();visitSub();dmSub();syncFriends();syncStories();}else netSubscribe();netPushNow();VIEW='me';renderAllHome();renderWallet();$('#adminTab').classList.toggle('hide',!isT);setTab(isT?'admin':'home');toast(S.me.nick+' 어서 와요!');
  if(!isT)setTimeout(openNickGate,400);
 }
 /* 선생님 홈피: 선생님 비밀번호로 TEACHER_NO 번 홈피를 엶(도토리 무제한, 학생 관리) */
@@ -3181,7 +3273,7 @@ async function afterTeacher(){NET.teacher=true;NET.on=true;clearFakeWorld();hide
 function netSubscribe(){
  gref('hide').on('value',s=>{NET.hide=s.val()||{};syncFriends();});
  dref('prof').on('value',s=>{const v=s.val()||{},sig=profSig(v);NET.profs=v;{const m=NET.no!=null&&!NET.teacher&&v[NET.no];if(m&&m.lid&&ID_RE.test(String(m.lid)))NET.lid=String(m.lid);}if(sig!==NET.profSig){NET.profSig=sig;syncFriends();}else mpSync();if(NET.teacher)presRender();});
- presInit();visitSub();
+ presInit();visitSub();dmSub();
  try{NET.db.ref('.info/serverTimeOffset').on('value',s=>{NET.off=+s.val()||0;});}catch(e){}
  dref('story').orderByChild('t').limitToLast(80).on('value',s=>{NET.story=s.val()||{};syncStories();});
  if(typeof newsSub==='function')newsSub();
@@ -4964,7 +5056,7 @@ async function init(){
  await loadPackDefs();
  load();await loadArt();
  if(ART.sky)document.body.style.backgroundImage='url('+ART.sky+')';
- initHomeEvents();initAdminEvents();initRoomEvents();initStoryEvents();initGameEvents();initUnitEvents();initShopEvents();initAvShopEvents();initLoginEvents();initYtEvents();initApp();initHomeBoard();initArcade();initNews();initGal();initTh();
+ initHomeEvents();initAdminEvents();initRoomEvents();initStoryEvents();initGameEvents();initUnitEvents();initShopEvents();initAvShopEvents();initLoginEvents();initYtEvents();initApp();initHomeBoard();initArcade();initNews();initGal();initTh();initDm();
 try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if(b&&b.offsetParent)renderBubShop();});}catch(e){}
  $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();});
@@ -4986,7 +5078,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797348850';let VERN=0;
+const BUILD_VER='1797387398';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
