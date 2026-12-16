@@ -750,6 +750,10 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 .hp-pen{flex:none;border:0;background:none;padding:0 2px;font-size:12px;cursor:pointer;opacity:.6}.hp-pen:hover{opacity:1}
 .title .t.editing .edit-in{display:flex;gap:4px;justify-content:center}.title .t.editing input{width:150px;font-size:13px;padding:3px 6px}.title .t.editing .btn{font-size:12px;padding:3px 8px}
 @media (max-width:640px){.title .t{justify-content:flex-start}}
+/* 12/16 지급 기록 */
+.adm-lf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.adm-lf .btn{font-size:12.5px;padding:4px 10px}.adm-lf .btn.on{background:#14466a;border-color:#14466a;color:#fff}
+.adm-lsum{margin-left:auto;font-size:12.5px;color:#4a5a6b}.adm-lsum b{color:#c4501a}
+.adm-log .lk{font-style:normal;font-size:12px;color:#5b6b7d;margin-right:2px}.adm-log li.lg-post .lk{color:#2e7d4f}.adm-log li.lg-cm .lk{color:#2453b8}.adm-log li.more{display:block;text-align:center;border:0}
 /* 12/16 쪽지(세이클럽 받은 쪽지 창) */
 .dm-btn.fr-btn.hide{display:none}.dm-btn.fr-btn{border-color:#a9cdf0;background:#eef6ff;color:#1d5fa8;padding:0 12px 0 6px;box-shadow:0 2px 0 rgba(29,95,168,.12)}.dm-btn.fr-btn:hover{background:#e0efff}
 .fr-me{width:20px;height:20px;border-radius:4px;background:#fff;image-rendering:pixelated}
@@ -1302,7 +1306,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      </div>
      <div class="sec"><div class="sec-h"><b>학생</b><span class="adm-cnt" id="admCnt"></span></div>
       <div class="adm-table"><div class="adm-head"><span>✓</span><span class="sk" data-sk="no">번호</span><span>별명</span><span class="sk" data-sk="ac">솔방울</span><span class="sk" data-sk="tm">접속</span><span>관리</span></div><div id="admList"></div></div></div>
-     <div class="sec"><div class="sec-h"><b>보낸 기록</b></div><ul class="gb" id="admLog"></ul></div>
+     <div class="sec"><div class="sec-h"><b>지급 기록</b><span class="adm-lsum" id="admLsum"></span></div><div class="adm-lf" id="admLf"><button type="button" class="btn on" data-lf="all">전체</button><button type="button" class="btn" data-lf="gift">선생님이 보냄</button><button type="button" class="btn" data-lf="post">글 보상</button><button type="button" class="btn" data-lf="cm">댓글 보상</button></div><ul class="gb adm-log" id="admLog"></ul></div>
     </section>
 
    </main>
@@ -2477,10 +2481,16 @@ function renderAdmin(){
  const sb=$('#admSend');sb.disabled=!k;sb.textContent=k?k+'명에게 보내기':'학생을 골라요';
  $('#admAll').textContent=k===STUDENT_NOS.length?'선택 풀기':'전체 선택';
  const typed=parseInt($('#admN').value,10);$$('#admAmts .btn').forEach(b=>b.classList.toggle('on',!typed&&+b.dataset.n===ADM.n));
- const log=[];for(const host in NET.gb){const o=NET.gb[host]||{};for(const id in o)if(isGift(o[id]))log.push({host,t:o[id].t,time:o[id].time||0});}
+ const log=[];for(const host in NET.gb){const o=NET.gb[host]||{};for(const id in o)if(isGift(o[id])){const m=String(o[id].t).match(GIFT_RE);log.push({host,k:'gift',n:parseInt(m[1],10),memo:m[2]||'',time:o[id].time||0});}}
+ const R=NET.rwl||{};for(const host in R){const o=R[host]||{};for(const id in o){const e=o[id];if(e&&(e.k==='post'||e.k==='cm'))log.push({host,k:e.k,n:+e.n||0,time:+e.t||0});}}
  log.sort((a,b)=>b.time-a.time);
- $('#admLog').innerHTML=log.length?log.slice(0,20).map(x=>{const m=String(x.t).match(GIFT_RE),n=parseInt(m[1],10),p=NET.profs[x.host];
-  return '<li><span class="who">'+esc(x.host+'번'+(p&&p.nick&&p.nick!==x.host+'번'?' '+p.nick:''))+'</span><span class="tx"><i class="pc"></i>'+(n>0?'+':'')+n.toLocaleString()+(m[2]?' · '+esc(m[2]):'')+'</span><span class="tm">'+ago(x.time)+'</span></li>';}).join(''):'<li class="empty">아직 보낸 솔방울이 없어요</li>';
+ const F=ADM.lf||'all',L=log.filter(x=>F==='all'||x.k===F),d=dayKey(),td=log.filter(x=>x.k!=='gift'&&dayKeyOf(x.time)===d);
+ $$('#admLf [data-lf]').forEach(b=>b.classList.toggle('on',b.dataset.lf===F));
+ $('#admLsum').innerHTML=td.length?'오늘 자동 지급 <b>'+td.reduce((a,x)=>a+x.n,0).toLocaleString()+'</b> (글 '+td.filter(x=>x.k==='post').length+' · 댓글 '+td.filter(x=>x.k==='cm').length+')':'';
+ const KN={post:'📝 글 보상',cm:'💬 댓글 보상'},lim=ADM.lmore?300:40;
+ $('#admLog').innerHTML=L.length?L.slice(0,lim).map(x=>{const p=NET.profs[x.host];
+  return '<li class="lg-'+x.k+'"><span class="who">'+esc(x.host+'번'+(p&&p.nick&&p.nick!==x.host+'번'?' '+p.nick:''))+'</span><span class="tx">'+(x.k==='gift'?'':'<em class="lk">'+KN[x.k]+'</em> ')+'<i class="pc"></i>'+(x.n>0?'+':'')+x.n.toLocaleString()+(x.memo?' · '+esc(x.memo):'')+'</span><span class="tm">'+ago(x.time)+'</span></li>';}).join('')+(L.length>lim?'<li class="more"><button type="button" class="btn" id="admLmore">더 보기</button></li>':''):'<li class="empty">아직 기록이 없어요</li>';
+ const lm=$('#admLmore');if(lm)lm.onclick=()=>{ADM.lmore=1;renderAdmin();};
  renderMgAdmin();
  if(typeof presRender==='function'){NET.presSig=presList().join(',');presRender();}
 }
@@ -2509,6 +2519,7 @@ function initAdminEvents(){
   if(ok)SFX.coin();else SFX.fail();
   toast(ok===nos.length?ok+'명에게 솔방울 '+n.toLocaleString()+'개를 '+(n>0?'보냈어요':'뺐어요'):'못 보낸 학생이 있어요 ('+ok+'/'+nos.length+')');
   ADM.sel.clear();$('#admN').value='';renderAdmin();};
+ $('#admLf').onclick=e=>{const b=e.target.closest('[data-lf]');if(!b)return;SFX.click();ADM.lf=b.dataset.lf;ADM.lmore=0;renderAdmin();};
 }
 
 /* 선생님: 댓글·일촌평 고치기·지우기 (선생님은 dw 칸 전체를 쓸 수 있는 규칙) */
@@ -3068,9 +3079,11 @@ function setDraftSnap(on){
 }
 /* 12/15 글·댓글 보상: 스토리 글은 하루 처음 한 번만 1000(여러 개 올려도 1000), 댓글은 하나에 50. 선생님은 없음 */
 function rwDay(){const d=dayKey();if(!S.rw||S.rw.day!==d)S.rw={day:d,post:0,cm:0};return S.rw;}
-function rewardPost(){if(NET.teacher)return;const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');}
+function rewardPost(sid){if(NET.teacher)return;const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');rwLog('post',1000,sid);}
+/* 12/16 자동 지급 기록: 선생님 관리 탭 '지급 기록'에 보임(dw/c52/rwl/번호/id, 선생님만 읽음) */
+function rwLog(k,n,sid){if(!NET.on||NET.teacher||NET.no==null)return;try{dref('rwl/'+NET.no).push({k,n,t:Date.now(),s:sid?String(sid).slice(0,40):null}).catch(e=>console.warn('지급 기록',e));}catch(e){}}
 /* 댓글: 글 하나에 처음 단 댓글만 50(한 글에 10개 달아도 50) */
-function rewardCm(id){if(NET.teacher||!id)return;S.cmr=Array.isArray(S.cmr)?S.cmr:[];id=String(id);if(S.cmr.includes(id))return;S.cmr.push(id);if(S.cmr.length>300)S.cmr.splice(0,S.cmr.length-300);addAcorn(50);toast('💬 댓글 솔방울 +50');}
+function rewardCm(id){if(NET.teacher||!id)return;S.cmr=Array.isArray(S.cmr)?S.cmr:[];id=String(id);if(S.cmr.includes(id))return;S.cmr.push(id);if(S.cmr.length>300)S.cmr.splice(0,S.cmr.length-300);addAcorn(50);toast('💬 댓글 솔방울 +50');rwLog('cm',50,id);}
 function postStory(o){
  const s=Object.assign({id:'s'+now()+rnd(0,99),a:'me',time:now(),likes:0,liked:false,cm:[]},o);
  if(NET.on){netPostStory(o).then(rewardPost).catch(e=>{console.warn(e);toast('올리지 못했어요');});return s;}
@@ -3524,6 +3537,7 @@ function netSubscribe(){
  try{NET.db.ref('.info/serverTimeOffset').on('value',s=>{NET.off=+s.val()||0;});}catch(e){}
  dref('story').orderByChild('t').limitToLast(80).on('value',s=>{NET.story=s.val()||{};syncStories();});
  if(typeof newsSub==='function')newsSub();
+ if(NET.teacher){try{dref('rwl').on('value',s=>{NET.rwl=s.val()||{};if($('#v-admin')&&!$('#v-admin').classList.contains('hide'))renderAdmin();},()=>{});}catch(e){}}
  dref('like').on('value',s=>{NET.like=s.val()||{};syncStories();});
  dref('cm').on('value',s=>{NET.cm=s.val()||{};syncStories();if(typeof thCmRender==='function')thCmRender();});
  dref('gb').on('value',s=>{NET.gb=s.val()||{};syncGuest();});
@@ -5327,7 +5341,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797393522';let VERN=0;
+const BUILD_VER='1797397228';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
