@@ -1252,6 +1252,18 @@ body.gv-on{overflow:hidden}
 #loading *,#instGate *,.login *{text-shadow:none!important}
 #loading .spl *,#instGate .ig-logo,.login .lg-ic{filter:none!important;box-shadow:none!important}
 .login .lg-box{background:#fff!important;border:1.5px solid #f1e7dd!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* 솔방울 획득 글상자(번짐 없이) */
+.gain-pop{position:fixed;inset:0;z-index:2000;background:rgba(30,20,10,.28);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.gain-pop.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .12s}
+.gp-box{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:240px;max-width:calc(100vw - 48px);padding:22px 30px 20px;background:#fff;border:2.5px solid #ffb47a;border-radius:20px;text-align:center;transform:scale(.7);transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
+.gain-pop.on .gp-box{transform:scale(1)}
+.gp-ic{width:56px!important;height:56px!important;margin:0!important;vertical-align:0!important;animation:gpBob .9s ease-in-out infinite alternate}
+.gp-n{font-family:var(--fh);font-size:34px;line-height:1;color:#ff8a3d}
+.gp-t{margin:2px 0 0;font-size:16px;font-weight:700;color:#3b2a1d;white-space:nowrap}.gp-t em{font-style:normal;color:#ff8a3d}
+.gp-s{font-size:12px;color:#8a7a6c}
+@keyframes gpBob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-6px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.gp-ic{animation:none}.gp-box{transition:none}}
 </style>
 </head>
 <body data-tab="home">
@@ -1595,6 +1607,16 @@ function saveNow(){
 function who(a){return a==='me'?S.me.nick:(FRIENDS[a]?FRIENDS[a].nick:a);}
 function hasCert(){return S.certs.includes('frac');}
 function addAcorn(n){S.acorn+=n;save();renderProfile();renderWallet();}
+/* 12/16 솔방울을 얻으면 바로 가운데 글상자: '솔방울 n개를 획득!' (누르거나 2.6초 뒤 닫힘) */
+let GP=null;
+function gainPop(n,sub){n=Math.max(0,Math.round(+n||0));let el=$('#gainPop');if(!el){el=document.createElement('div');el.id='gainPop';el.className='gain-pop';document.body.appendChild(el);el.addEventListener('pointerdown',()=>gainPopClose());}
+ clearTimeout(GP&&GP.t);cancelAnimationFrame(GP&&GP.r);
+ el.innerHTML='<div class="gp-box"><i class="pc gp-ic"></i><b class="gp-n">+0</b><p class="gp-t">'+(n?'솔방울 <em>'+n.toLocaleString()+'</em>개를 획득!':'오늘 받을 수 있는 솔방울을 다 받았어요')+'</p>'+(sub?'<small class="gp-s">'+esc(sub)+'</small>':'')+'</div>';
+ el.classList.remove('on');void el.offsetWidth;el.classList.add('on');try{n?SFX.coin():SFX.pop();}catch(e){}
+ const N=el.querySelector('.gp-n'),t0=performance.now(),D=Math.min(700,250+n/2);
+ const f=now=>{const k=Math.min(1,(now-t0)/D);N.textContent='+'+Math.round(n*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)GP.r=requestAnimationFrame(f);};
+ GP={t:setTimeout(gainPopClose,2600),r:requestAnimationFrame(f)};if(!n)N.textContent='+0';}
+function gainPopClose(){const el=$('#gainPop');if(el)el.classList.remove('on');if(GP){clearTimeout(GP.t);cancelAnimationFrame(GP.r);}}
 /* ── 값 매기기: 데이터에 적힌 기본 가격을 비싸게 바꿈(정기 추가 아이템도 자동으로 따라감) ── */
 /* 12/15 밤: 단원 미니게임이 빠져 하루 벌이가 약 800 → 300(고속 수확)으로 줄어 물가도 약 3/8로 내림 */
 function cost(p){p=+p||0;if(p<=0)return 0;const v=p*(p<=100?4:p<=200?4.5:p<=300?5.5:7.5);return v>=10000?Math.round(v/500)*500:v>=1000?Math.round(v/50)*50:Math.round(v/10)*10;}
@@ -3228,7 +3250,7 @@ function rwDay(){const d=dayKey();if(!S.rw||S.rw.day!==d)S.rw={day:d,post:0,cm:0
 function rwText(t){return String(t||'').replace(/\s+/g,'');}
 function rwOkPost(o){return !!o&&(rwText(o.text).length>=10||(o.ms&&o.ms.length)||o.snap);}
 function rwOkCm(v){const t=rwText(v);return t.length>=4&&new Set([...t]).size>=3;}
-async function rewardPost(sid,o){if(NET.teacher)return;if(o&&!rwOkPost(o))return;await srvSync();const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');rwLog('post',1000,sid);}
+async function rewardPost(sid,o){if(NET.teacher)return;if(o&&!rwOkPost(o))return;await srvSync();const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);gainPop(1000,'오늘의 글 보상');rwLog('post',1000,sid);}
 /* 12/16 자동 지급 기록: 선생님 관리 탭 '지급 기록'에 보임(dw/c52/rwl/번호/id, 선생님만 읽음) */
 function rwLog(k,n,sid){if(!NET.on||NET.teacher||NET.no==null)return;try{dref('rwl/'+NET.no).push({k,n,t:Date.now(),s:sid?String(sid).slice(0,40):null}).catch(e=>console.warn('지급 기록',e));}catch(e){}}
 /* 댓글: 글 하나에 처음 단 댓글만 50(한 글에 10개 달아도 50)
@@ -4060,7 +4082,7 @@ function openChest(){
   if(!(ok1&&ok2)){SFX.fail();shake($('#chLock'));return;}
   drawLock(true);SFX.fanfare();
   const first=!hasCert();
-  if(first){S.certs.push('frac');S.acorn+=300;save();renderProfile();renderWallet();}
+  if(first){S.certs.push('frac');S.acorn+=300;save();renderProfile();renderWallet();setTimeout(()=>gainPop(300),900);}
   setTimeout(()=>{openModal('<h3>'+(first?'🏅 #분수장인 자격증 획득!':'🔓 이미 연 보물상자예요')+'</h3>'+(first?'<ul class="stats"><li><span><i class="pc"></i>솔방울</span><b>+300</b></li><li><span>🏡 상점</span><b>황금 유리 온실</b></li><li><span>⚡ 미니게임</span><b>고속 수확</b></li><li><span>📝 스토리</span><b>축하 카드</b></li></ul>':'')+'<div class="m-btns"><button class="btn primary big" id="chOk">확인</button></div>');$('#chOk').onclick=()=>{closeModal();if(TAB==='game')renderGame();};},650);
  };
 }
@@ -4671,6 +4693,7 @@ function uEnd(win){if(U.ended)return;U.ended=performance.now();U.lock=true;$('#u
   '<div class="u-res">'+(win&&cert&&MGW.clear[u.n]?'<canvas class="u-resimg" id="uResCv" width="512" height="288"></canvas><p class="u-resline">'+MGW.clear[u.n][1]+'</p>':'')+'<span class="u-star big">'+'★'.repeat(stars)+'<i>'+'★'.repeat(3-stars)+'</i></span>'+
   '<ul class="stats">'+(team.length?'<li><span>👥 함께</span><b>'+esc(team.join(', '))+'</b></li>':'')+'<li><span>정답</span><b>'+U.ok+' / '+(U.ok+U.wrong)+' ('+acc+'%)</b></li>'+'<li><span><i class="pc"></i>솔방울'+(mult>1?' ×2':'')+'</span><b>+'+get+(get<want?' (오늘 한도)':'')+'</b></li>'+(win?'<li><span>⏱ 기록</span><b>'+fmtT(sec)+(newRec?' 🎉 신기록':'')+'</b></li><li><span>🔥 최고 콤보</span><b>'+(U.cmax||0)+'</b></li>':'')+(dly?'<li><span>🔥 오늘의 도전</span><b>+'+dly+'</b></li>':'')+(cert?'<li><span>🏅 마을 훈장</span><b>'+u.certN+'</b></li>':'')+'</ul>'+(newStk.length?'<div class="u-stk">'+newStk.map(t=>'<canvas class="on" width="72" height="72" data-stk="'+u.n+t+'"></canvas>').join('')+'</div>':'')+(u.qb?"":uRankHtml(u.n))+'</div>'+
   '<div class="m-btns"><button class="btn" id="uResBack">나가기</button>'+'<button class="btn primary" id="uResAgain">다시 하기</button></div>');
+ if(get+dly>0)setTimeout(()=>gainPop(get+dly,dly?'오늘의 도전 +'+dly+' 포함':''),350);else if(want>0)setTimeout(()=>gainPop(0),350);
  $('#uResBack').onclick=()=>{closeModal();uLeave();if(fin)wStory([MGW.fin]);};
  const rc=$('#uResCv');if(rc){const g=rc.getContext('2d'),d=MGW.clear[u.n][0];const lp=()=>{if(!document.body.contains(rc))return;wScene(g,d,performance.now());requestAnimationFrame(lp);};lp();}const ag=$('#uResAgain');if(ag)ag.onclick=()=>{closeModal();if(mode==='room'&&mpOK()){uLeave();roomCreate(u.n);}else if(u.qb)openUnit(null,'solo',qzUnit(u.qb,u.key.slice(u.qb.length)));else openUnit(u.n);};drawStk('#mwin');renderStkBtn();}
 function uLeave(){cancelAnimationFrame(U.raf);if(MP.my)mpLeave();U.u=null;U.mode='solo';MP.mode='solo';MP.rd=null;G.view='lobby';renderGame();try{renderQzHub();}catch(e){}}
@@ -4778,6 +4801,7 @@ function uRaidEnd(win){const M=mgState(),rd=MP.rd,T=raidTotal(rd.id),mine=(M.rdd
  if(win&&mine>0&&M.rdw!==rd.id){M.rdw=rd.id;get=RAID_REWARD*mgMult();S.acorn+=get;}
  if(win)SFX.fanfare();else SFX.broken();save();renderWallet();renderProfile();netSchedule();
  openModal('<h3>'+(win?'🏆 반 레이드 성공!':'💫 레이드 끝')+'</h3><div class="u-res"><ul class="stats"><li><span>⚔️ 함께</span><b>'+T.n+'명</b></li><li><span>내 공격</span><b>'+mine+(rank?' ('+rank+'등)':'')+'</b></li>'+(get?'<li><span><i class="pc"></i>솔방울'+(mgMult()>1?' ×2':'')+'</span><b>+'+get+'</b></li>':'')+'</ul></div><div class="m-btns"><button class="btn primary" id="uResBack">단원 고르기</button></div>');
+ if(get>0)setTimeout(()=>gainPop(get,'반 레이드 성공'),350);
  $('#uResBack').onclick=()=>{closeModal();uLeave();};}
 /* ── 로비(단원 고르기) ── */
 function renderRaidBox(){const box=$('#uRaidBox');if(!box)return;const rd=mpOK()?mgCfg().rd:null;if(!rd){box.innerHTML='';return;}
@@ -5300,7 +5324,7 @@ async function qzGrade(){const H=QZ.sh;if(!H||H.done||H.busy)return;H.busy=1;try
  qzRender();const P=$('#qzL .qz-paper');if(P)P.scrollTop=0;
  /* 선생님이 채점하듯 하나씩 표시 */
  $$('#qzL .qz-it').forEach((li,i)=>{li.style.setProperty('--d',(i*.12)+'s');});
- setTimeout(()=>{stars>=3?SFX.fanfare():stars?SFX.coin():SFX.pop();},QZ_N*120);}
+ setTimeout(()=>{stars>=3?SFX.fanfare():stars?SFX.coin():SFX.pop();if(get>0)setTimeout(()=>gainPop(get,stars>=3?'만점 보너스 포함':''),500);else if(want>0)setTimeout(()=>gainPop(0),500);},QZ_N*120);}
 function initQzHub(){const box=$('#qzHub');if(!box)return;
  box.addEventListener('click',e=>{const sb=e.target.closest('[data-qs]');if(sb){if(sb.dataset.qs===QZ.s)return;QZ.s=sb.dataset.qs;try{sessionStorage.setItem('mate.qz',QZ.s);}catch(x){}SFX.click();renderQzHub();if(QZ.s!=='math')qzLoad().catch(()=>{});return;}
   const c=e.target.closest('[data-qz]');if(c&&!c.disabled)qzOpen(c.dataset.qz);});}
@@ -5610,7 +5634,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797430443';let VERN=0;
+const BUILD_VER='1797430583';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
