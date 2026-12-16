@@ -752,7 +752,8 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 @media (max-width:640px){.title .t{justify-content:flex-start}}
 /* 12/16 쪽지 */
 .dm-btn{position:relative;flex:none}
-.bgm .dm-btn{font-size:14px;line-height:1}
+.hd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.dm-btn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px 0 9px;border:1.5px solid #ffb98f;border-radius:14px;background:#fff1e6;color:#c4501a;font:700 13px/1 var(--fh);cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 rgba(196,80,26,.12)}.dm-btn .dm-ic{font-size:15px}.dm-btn:hover{background:#ffe4d0}.dm-btn.new{background:#ff7a3d;border-color:#ff7a3d;color:#fff}
 .dm-n{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff4d5e;color:#fff;font:700 10.5px/17px var(--fb);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}.dm-n.hide{display:none}
 .dm-btn.new .dm-n{animation:dmPulse 1.6s ease-out infinite}@keyframes dmPulse{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(255,77,94,.55)}100%{box-shadow:0 0 0 2px #fff,0 0 0 10px rgba(255,77,94,0)}}
 .mwin.dm-win{width:min(460px,100%)}
@@ -790,7 +791,7 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 .dm-pf{display:flex;justify-content:flex-end;gap:6px;padding:8px 12px 12px}.dm-pf .btn{font-size:13px;padding:6px 14px}
 .nick-row .dm-to{font-size:13px}
 @media (max-width:640px){.dm-pop{left:10px;right:10px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom))}body.arc-on .dm-pop,body.thv-on .dm-pop{bottom:calc(12px + env(safe-area-inset-bottom))}}
-@media (max-width:640px){.bgm .dm-btn{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#f1f5f9;font-size:16px!important;margin-right:6px}}
+@media (max-width:640px){.hd-l{display:contents}.head .title{order:0}.head .hwal{order:1}.head .dm-btn{order:2}.head .bgm{order:3}.dm-btn .dm-lb{display:none}.dm-btn{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#f1f5f9;box-shadow:none;justify-content:center;flex:none;margin-right:-2px}.dm-btn .dm-ic{font-size:17px}.dm-btn.new{background:#fff0e4}}
 /* 12/15 극장 */
 .th-top{display:flex;align-items:center;gap:8px;margin:0 0 12px}.th-ttl{font-family:var(--fh);font-size:20px;color:#14466a}
 .th-hero{display:flex;flex-direction:column;justify-content:flex-start;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;margin-bottom:16px;font:inherit;color:inherit}
@@ -1069,9 +1070,9 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
 <div class="wrap">
  <div class="book" id="book">
   <header class="head">
-   <div class="counter">오늘<b class="td" id="cToday">0</b><i>|</i>전체<b id="cTotal">0</b></div>
+   <div class="hd-l"><div class="counter">오늘<b class="td" id="cToday">0</b><i>|</i>전체<b id="cTotal">0</b></div><button type="button" id="dmBtn" class="dm-btn" aria-label="쪽지"><span class="dm-ic">💌</span><span class="dm-lb">쪽지</span><i class="dm-n hide" id="dmN"></i></button></div>
    <div class="title"><div class="t" id="hpTitle"></div><div class="dm" id="hpDomain"></div></div>
-   <span class="wallet hwal" id="hWal"></span><div class="bgm"><button type="button" id="dmBtn" class="dm-btn" aria-label="쪽지">✉️<i class="dm-n hide" id="dmN"></i></button><div class="marq stop" id="marq"><span id="bgmName"></span></div><button id="bgmPlay">▶ 재생</button><button id="bgmStop">■ 정지</button><button id="bgmNext">🎵 노래</button></div>
+   <span class="wallet hwal" id="hWal"></span><div class="bgm"><div class="marq stop" id="marq"><span id="bgmName"></span></div><button id="bgmPlay">▶ 재생</button><button id="bgmStop">■ 정지</button><button id="bgmNext">🎵 노래</button></div>
   </header>
   <nav class="tabs" id="tabs">
    <button class="tab on" data-tab="home">홈</button>
@@ -1228,7 +1229,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
     <section class="view hide" id="v-admin">
      <div class="shop-top"><b style="color:var(--org)">우리 반 관리</b><span class="wallet"><i class="pc"></i>∞</span></div>
      <div class="sec"><div class="sec-h"><b>🟢 지금 접속</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
-     <div class="sec"><div class="sec-h"><b>✉️ 쪽지</b></div><div class="adm-peek"><button class="btn" id="dmAdminBtn">반 쪽지 살펴보기</button></div></div>
+     <div class="sec"><div class="sec-h"><b>💌 쪽지</b></div><div class="adm-peek"><button class="btn" id="dmAdminBtn">반 쪽지 살펴보기</button></div></div>
      <div class="sec"><div class="sec-h"><b>🧪 시험용 학생 계정</b></div><div class="adm-peek"><button class="btn" id="peekBtn">👀 21번 학생 화면으로 보기</button></div></div>
      <div class="sec"><div class="sec-h"><b>솔방울 보내기</b></div>
       <div class="adm-give">
@@ -2352,7 +2353,7 @@ function renderProfile(){
  document.body.dataset.bg=BGS.some(b=>b[0]===P.bg)?P.bg:'sky';const bp=$('#bgPick');bp.classList.toggle('hide',!me);
  if(me)bp.innerHTML='<span class="lbl">배경</span>'+BGS.map(([k,n,c])=>'<button type="button" class="'+((P.bg||'sky')===k?'on':'')+'" data-bg="'+k+'" title="'+n+'" aria-label="'+n+'" style="--sw:'+c+'"></button>').join('');
  const ms=$('#moodSel');ms.innerHTML=Object.keys(MOODS).map(k=>'<option value="'+k+'"'+(P.mood===k?' selected':'')+'>'+MOODS[k]+'</option>').join('');ms.disabled=!me;
- $('#nickRow').innerHTML='<span class="nick">'+esc(P.nick)+'</span>'+(me?'<button class="pen" id="nickPen" title="별명 바꾸기">✏️</button>':(NET.on&&P.no!=null&&String(P.no)!==dmMe()?'<button class="pen dm-to" id="dmToBtn" title="쪽지 보내기">✉️</button>':''));
+ $('#nickRow').innerHTML='<span class="nick">'+esc(P.nick)+'</span>'+(me?'<button class="pen" id="nickPen" title="별명 바꾸기">✏️</button>':(NET.on&&P.no!=null&&String(P.no)!==dmMe()?'<button class="pen dm-to" id="dmToBtn" title="쪽지 보내기">💌</button>':''));
  $('#intro').innerHTML=esc(P.intro)+(me?' <button class="pen" id="introPen" title="소개 바꾸기">✏️</button>':'');
  const myStories=S.stories.filter(s=>s.a===(me?'me':VIEW)&&!GAME_TAG[s.tag]).length,gb=(S.guest[me?'me':VIEW]||[]).length;
  const certN=me?S.certs.length:P.cert;
@@ -2802,7 +2803,7 @@ function dmBody(L){const k=lookKey(L);if(dmBodyC[k])return dmBodyC[k];
  return dmBodyC[k]={u:o.toDataURL(),w,h};}
 function dmAv(a,sc){a=String(a);sc=sc||1;let B=null;try{const L=dmLook(a);if(L)B=dmBody(L);}catch(e){}
  if(B)return '<span class="dm-st"><img class="dm-bd" alt="" src="'+B.u+'" width="'+B.w*sc+'" height="'+B.h*sc+'"></span>';
- return '<span class="dm-st e" style="--h:'+Math.round(52*sc)+'px">'+(+a===TEACHER_NO?'🍎':'✉️')+'</span>';}
+ return '<span class="dm-st e" style="--h:'+Math.round(52*sc)+'px">'+(+a===TEACHER_NO?'🍎':'💌')+'</span>';}
 function dmOn(a){const p=NET.profs&&NET.profs[a];return !!(p&&p.on&&!(NET.hide&&NET.hide[a]));}
 function dmWhen(t){return new Date(t||0).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function dmList(o){return Object.entries(o||{}).filter(([,m])=>m&&m.t).map(([id,m])=>Object.assign({id},m)).sort((a,b)=>(b.time||0)-(a.time||0));}
@@ -2823,7 +2824,7 @@ function dmPopClose(){const el=$('#dmPop');DM.pop=null;if(!el)return;el.classLis
 function dmPop(m){dmMarkPopped(m.id);try{SFX.ding();}catch(e){}
  let el=$('#dmPop');if(!el){el=document.createElement('div');el.id='dmPop';el.className='dm-pop';document.body.appendChild(el);}
  DM.pop={id:m.id,re:false};const more=Math.max(0,dmUnread()-1),mine=+m.a===+dmMe();
- el.innerHTML='<div class="dm-pt"><b>✉️ 쪽지</b><button type="button" class="dm-px" aria-label="닫기">×</button></div>'+
+ el.innerHTML='<div class="dm-pt"><b>💌 쪽지</b><button type="button" class="dm-px" aria-label="닫기">×</button></div>'+
   '<div class="dm-pb">'+dmAv(m.a,2)+'<div class="dm-pm"><div class="dm-pw"><b>'+esc(dmName(m.a))+'</b><small>'+dmWhen(m.time)+'</small></div><div class="dm-ptx">'+esc(m.t)+'</div></div></div>'+
   '<form class="dm-pr hide" autocomplete="off"><textarea maxlength="'+DM_MAX+'" rows="3"></textarea></form>'+
   '<div class="dm-pf"><button type="button" class="btn" data-p="box">쪽지함'+(more?' <i class="dm-c">+'+more+'</i>':'')+'</button>'+(mine?'':'<button type="button" class="btn primary" data-p="re">답장</button>')+'</div>';
@@ -2834,7 +2835,7 @@ function dmPop(m){dmMarkPopped(m.id);try{SFX.ding();}catch(e){}
  const re=el.querySelector('[data-p=re]'),f=el.querySelector('.dm-pr'),ta=f.querySelector('textarea');
  if(re)re.onclick=async()=>{if(!DM.pop.re){DM.pop.re=true;dmRead(msg);f.classList.remove('hide');re.textContent='보내기';setTimeout(()=>{try{ta.focus();}catch(e){}},30);return;}
   const t=ta.value.trim().slice(0,DM_MAX);if(!t){shake(ta);return;}re.disabled=true;
-  if(await dmSend(String(msg.a),t)){toast('✉️ '+dmName(msg.a)+'에게 보냈어요');dmPopClose();}else re.disabled=false;};
+  if(await dmSend(String(msg.a),t)){toast('💌 '+dmName(msg.a)+'에게 보냈어요');dmPopClose();}else re.disabled=false;};
  f.onsubmit=e=>{e.preventDefault();if(re)re.click();};
  ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(re)re.click();}};}
 async function dmSend(r,t){const me=dmMe(),now=Date.now();
@@ -2847,9 +2848,9 @@ async function dmReadOf(m){if(DM.rd[m.id])return DM.rd[m.id];try{const r=(await 
 function dmOpen(box){if(!NET.on||NET.no==null){toast('로그인하면 쪽지를 쓸 수 있어요');return;}try{SFX.click();}catch(e){}
  DM.open=true;DM.box=box||'in';dmRender();if(DM.box==='sent')dmLoadSent().then(()=>{if(dmShowing()&&DM.box==='sent'&&$('#dmList'))dmRender();});}
 function dmRender(){if(!DM.open)return;const inb=DM.box==='in',L=inb?dmList(DM.inb):(DM.sent?dmList(DM.sent):null),n=dmUnread();
- openModal('<div class="dm-h"><b>✉️ 쪽지함</b><button type="button" class="btn primary" id="dmNew">쪽지 쓰기</button></div>'+
+ openModal('<div class="dm-h"><b>💌 쪽지함</b><button type="button" class="btn primary" id="dmNew">쪽지 쓰기</button></div>'+
   '<div class="dm-tabs"><button type="button" class="btn'+(inb?' on':'')+'" data-box="in">받은 쪽지'+(n?' <i class="dm-c">'+n+'</i>':'')+'</button><button type="button" class="btn'+(!inb?' on':'')+'" data-box="sent">보낸 쪽지</button></div>'+
-  '<ul class="dm-list" id="dmList">'+(L==null?'<li class="dm-none">…</li>':L.length?L.map(m=>'<li data-id="'+esc(m.id)+'" class="'+(inb&&!m.r?'un':'')+'">'+dmAv(inb?m.a:m.to)+'<b class="w">'+(inb?'':'→ ')+esc(dmName(inb?m.a:m.to))+'</b><span class="p">'+esc(m.t)+'</span><small>'+ago(m.time||0)+(inb?'':'<em class="rd" data-rd="'+esc(m.id)+'"></em>')+'</small></li>').join(''):'<li class="dm-none">✉️</li>')+'</ul>'+
+  '<ul class="dm-list" id="dmList">'+(L==null?'<li class="dm-none">…</li>':L.length?L.map(m=>'<li data-id="'+esc(m.id)+'" class="'+(inb&&!m.r?'un':'')+'">'+dmAv(inb?m.a:m.to)+'<b class="w">'+(inb?'':'→ ')+esc(dmName(inb?m.a:m.to))+'</b><span class="p">'+esc(m.t)+'</span><small>'+ago(m.time||0)+(inb?'':'<em class="rd" data-rd="'+esc(m.id)+'"></em>')+'</small></li>').join(''):'<li class="dm-none">💌</li>')+'</ul>'+
   '<div class="m-btns"><button type="button" class="btn" id="dmClose">닫기</button></div>');
  $('#mwin').classList.add('dm-win');
  $('#dmClose').onclick=()=>{DM.open=false;closeModal();};
@@ -2871,7 +2872,7 @@ function dmTargets(){const me=dmMe(),out=[];if(+me!==TEACHER_NO)out.push(String(
  STUDENT_NOS.forEach(n=>{if(String(n)===me||(NET.hide&&NET.hide[n])||(typeof TEST_NOS!=='undefined'&&TEST_NOS.includes(n)&&!NET.teacher&&+me!==n))return;const p=NET.profs&&NET.profs[n];if(!p)return;out.push(String(n));});
  return out.map((n,i)=>({n,on:dmOn(n),i})).sort((a,b)=>(b.on-a.on)||(a.i-b.i));}
 function dmCompose(to){try{SFX.click();}catch(e){}DM.open=true;const T=dmTargets();to=to==null?'':String(to);
- openModal('<div class="dm-h"><b>✉️ 쪽지 쓰기</b></div><form class="dm-f" id="dmF" autocomplete="off"><div class="dm-to" id="dmTo">'+T.map(x=>'<button type="button" data-n="'+x.n+'" class="'+(x.n===to?'on ':'')+(x.on?'live':'')+'">'+dmAv(x.n)+'<span>'+esc(dmName(x.n))+'</span></button>').join('')+'</div>'+
+ openModal('<div class="dm-h"><b>💌 쪽지 쓰기</b></div><form class="dm-f" id="dmF" autocomplete="off"><div class="dm-to" id="dmTo">'+T.map(x=>'<button type="button" data-n="'+x.n+'" class="'+(x.n===to?'on ':'')+(x.on?'live':'')+'">'+dmAv(x.n)+'<span>'+esc(dmName(x.n))+'</span></button>').join('')+'</div>'+
   '<textarea id="dmT" maxlength="'+DM_MAX+'" rows="4"></textarea><div class="dm-cnt"><span id="dmCn">0</span>/'+DM_MAX+'</div>'+
   '<div class="m-btns"><button type="button" class="btn" id="dmCancel">취소</button><button class="btn primary">보내기</button></div></form>');
  $('#mwin').classList.add('dm-win');
@@ -2881,13 +2882,13 @@ function dmCompose(to){try{SFX.click();}catch(e){}DM.open=true;const T=dmTargets
  $('#dmCancel').onclick=()=>dmRender();
  $('#dmF').onsubmit=async e=>{e.preventDefault();const t=ta.value.trim().slice(0,DM_MAX),r=sel;if(!r){shake(box);return;}if(!t){shake(ta);return;}
   const btn=e.submitter||$('#dmF .primary');btn.disabled=true;
-  if(await dmSend(r,t)){toast('✉️ '+dmName(r)+'에게 보냈어요');DM.box='sent';dmRender();dmLoadSent().then(()=>{if(dmShowing()&&DM.box==='sent'&&$('#dmList'))dmRender();});}else btn.disabled=false;};}
+  if(await dmSend(r,t)){toast('💌 '+dmName(r)+'에게 보냈어요');DM.box='sent';dmRender();dmLoadSent().then(()=>{if(dmShowing()&&DM.box==='sent'&&$('#dmList'))dmRender();});}else btn.disabled=false;};}
 /* 선생님: 반 쪽지 살펴보기(최근 150개) */
-async function dmAdmin(){if(!NET.teacher)return;try{SFX.click();}catch(e){}openModal('<div class="dm-h"><b>✉️ 반 쪽지 살펴보기</b></div><ul class="dm-list" id="dmAll"><li class="dm-none">…</li></ul><div class="m-btns"><button type="button" class="btn" id="dmAClose">닫기</button></div>');
+async function dmAdmin(){if(!NET.teacher)return;try{SFX.click();}catch(e){}openModal('<div class="dm-h"><b>💌 반 쪽지 살펴보기</b></div><ul class="dm-list" id="dmAll"><li class="dm-none">…</li></ul><div class="m-btns"><button type="button" class="btn" id="dmAClose">닫기</button></div>');
  $('#mwin').classList.add('dm-win');$('#dmAClose').onclick=closeModal;
  let all=[];try{const v=(await withTimeout(dref('dm').get(),10000)).val()||{};for(const to in v)for(const id in v[to]){const m=v[to][id];if(m&&m.t)all.push(Object.assign({id,to},m));}}catch(e){console.warn(e);}
  all.sort((a,b)=>(b.time||0)-(a.time||0));all=all.slice(0,150);const box=$('#dmAll');if(!box)return;
- box.innerHTML=all.length?all.map(m=>'<li data-to="'+esc(m.to)+'" data-id="'+esc(m.id)+'"><b class="w">'+esc(dmName(m.a))+' → '+esc(dmName(m.to))+'</b><span class="p full">'+esc(m.t)+'</span><small>'+ago(m.time||0)+(m.r?' · 읽음':'')+' <button type="button" class="dm-x" data-del="1">지우기</button></small></li>').join(''):'<li class="dm-none">✉️</li>';
+ box.innerHTML=all.length?all.map(m=>'<li data-to="'+esc(m.to)+'" data-id="'+esc(m.id)+'"><b class="w">'+esc(dmName(m.a))+' → '+esc(dmName(m.to))+'</b><span class="p full">'+esc(m.t)+'</span><small>'+ago(m.time||0)+(m.r?' · 읽음':'')+' <button type="button" class="dm-x" data-del="1">지우기</button></small></li>').join(''):'<li class="dm-none">💌</li>';
  box.onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;const li=b.closest('li');if(!await askBox('이 쪽지를 지울까요?','지우기')){dmAdmin();return;}
   try{await dref('dm/'+li.dataset.to+'/'+li.dataset.id).remove();}catch(err){toast('지우지 못했어요');}dmAdmin();};}
 function initDm(){const b=$('#dmBtn');if(b)b.onclick=()=>dmOpen('in');const a=$('#dmAdminBtn');if(a)a.onclick=dmAdmin;}
@@ -5139,7 +5140,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797387786';let VERN=0;
+const BUILD_VER='1797390050';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
