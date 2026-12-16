@@ -3355,9 +3355,9 @@ async function lgOwn(no,pw){
  const h=await pinHash(no,pw);
  try{await gref('own/'+no+'/'+NET.uid).set(h);LG.bad='';return 'ok';}
  catch(err){if(!denied(err))return 'net';
-  const k=no+'|'+pw;
-  if(LG.bad===k){try{await gref('pin/'+no).set(h);await gref('own/'+no+'/'+NET.uid).set(h);LG.bad='';return 'reset';}catch(e2){}}
-  LG.bad=k;return 'bad';}
+  /* 비밀번호가 없는 번호(선생님이 초기화했거나 처음 만드는 번호)는 지금 넣은 비밀번호가 새 비밀번호가 됨. 비밀번호가 있는 번호는 서버가 막아서 덮어쓸 수 없음 */
+  try{await gref('pin/'+no).set(h);await gref('own/'+no+'/'+NET.uid).set(h);LG.bad='';return 'reset';}catch(e2){if(!denied(e2))return 'net';}
+  LG.bad=no+'|'+pw;return 'bad';}
 }
 async function lgIn(id,pw){
  const profs=ID_RE.test(id)?((await dref('prof').get()).val()||{}):{},no=lidNo(profs,id);
@@ -3420,6 +3420,7 @@ function initLoginEvents(){
   try{await netPushNow();}catch(e){}
   S.gk=null;try{saveNow();}catch(e){}
   try{if(typeof dmOff==='function')dmOff();}catch(e){}
+  try{if(NET.saveRef)NET.saveRef.off();}catch(e){}NET.saveRef=null;
   try{if(NET.no!=null&&!NET.teacher){const r=dref('prof/'+NET.no+'/on');r.onDisconnect().cancel();await r.remove();}}catch(e){}
   try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
   try{if(NET.teacher)await gref('tch/'+NET.uid).remove();}catch(e){}
@@ -3441,16 +3442,38 @@ async function netBoot(){
 }
 /* ── 로그인 뒤 ── */
 function clearFakeWorld(){for(const k in FRIENDS)delete FRIENDS[k];S.stories=[];S.guest={};S.rooms=S.rooms.filter(r=>r.host==='me');}
+/* 12/16 저장 불러오기: 연결이 덜 됐을 때 읽기가 실패하면 예전에는 '새 계정'으로 보고 빈 상태를 서버에 덮어써서 초기화됐음
+   → 연결될 때까지 기다리며 여러 번 다시 읽고, 끝내 못 읽으면 아무것도 저장하지 않고 '연결이 안 돼요'로 멈춤 */
+const DEV_ID=(()=>{try{let d=sessionStorage.getItem('mate.dev');if(!d){d=Math.random().toString(36).slice(2,10);sessionStorage.setItem('mate.dev',d);}return d;}catch(e){return Math.random().toString(36).slice(2,10);}})();
+function waitConn(ms){return new Promise(res=>{let done=false;let r=null;const f=s=>{if(s.val()&&!done){done=true;try{r.off('value',f);}catch(e){}res(true);}};
+ try{r=NET.db.ref('.info/connected');r.on('value',f);}catch(e){res(false);return;}setTimeout(()=>{if(!done){done=true;try{r.off('value',f);}catch(e){}res(false);}},ms);});}
+async function loadSave(no){
+ for(let i=0;i<5;i++){
+  try{if(i)await new Promise(r=>setTimeout(r,600*i));await waitConn(6000);const s=await withTimeout(dref('save/'+no).get(),9000);const v=s.val();
+   if(v!=null){JSON.parse(v);}return {ok:true,v};}catch(e){console.warn('저장 불러오기 다시',i,e);}
+ }
+ return {ok:false};}
+function saveFix(){S.gift=S.gift&&typeof S.gift==='object'?S.gift:{};
+ S.me=Object.assign(defState().me,S.me);if(S.me.intro==='5-2 도트월드에 놀러 와요!')S.me.intro=defState().me.intro;S.me.look=Object.assign(defLook(false),S.me.look||{});
+ S.owned=Object.assign(defState().owned,S.owned);fixRoom(S.room);}
+/* 다른 기기(폰·다른 크롬북)에서 더 새로 저장하면 이 기기도 그걸로 바꿈 → 예전 화면이 새 기록을 덮어쓰지 않음 */
+function saveSub(){if(NET.peek!=null||NET.no==null)return;try{if(NET.saveRef)NET.saveRef.off();}catch(e){}
+ NET.saveRef=dref('save/'+NET.no);NET.saveRef.on('value',s=>{const v=s.val();if(!v||v===NET.lastSave)return;let o;try{o=JSON.parse(v);}catch(e){return;}
+  if(o._d===DEV_ID||(+o._r||0)<=(NET.rev||0))return;
+  SAVE_KEYS.concat(['mgc']).forEach(k=>{if(o[k]!=null)S[k]=o[k];});saveFix();visitSelf();
+  NET.rev=+o._r||0;NET.lastCore=JSON.stringify(netSaveCore());NET.lastSave=v;
+  try{renderAllHome();renderWallet();}catch(e){}},()=>{});}
 async function afterLogin(no,isT,peek){
- NET.no=no;NET.on=true;NET.teacher=!!isT;if(peek){}else if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
- let sv=null;try{sv=(await dref('save/'+no).get()).val();}catch(e){}
+ NET.on=false;NET.no=no;NET.teacher=!!isT;
+ const L=await loadSave(no);
+ if(!L.ok){NET.no=null;NET.on=false;showLogin('off');return;}
+ NET.on=true;if(peek){}else if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
+ let sv=L.v;NET.rev=0;NET.lastCore=null;
  const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;S.gpt=null;S.gp=null;
- if(sv){try{const o=JSON.parse(sv);['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
+ if(sv){try{const o=JSON.parse(sv);NET.rev=+o._r||0;['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
  else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;S.gift={};
   if(isT)S.me.nick='선생님';else{try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}}
- S.gift=S.gift&&typeof S.gift==='object'?S.gift:{};
- S.me=Object.assign(defState().me,S.me);if(S.me.intro==='5-2 도트월드에 놀러 와요!')S.me.intro=defState().me.intro;S.me.look=Object.assign(defLook(false),S.me.look||{});
- S.owned=Object.assign(defState().owned,S.owned);fixRoom(S.room);
+ saveFix();
  visitSelf();
  if(!isT&&!NET.lid){try{NET.lid=(await dref('prof/'+no+'/lid').get()).val()||null;}catch(e){}}
  $('#logoutBtn').classList.remove('hide');
@@ -3488,7 +3511,7 @@ function presRender(){const b=$('#admOn');if(!b)return;const L=presList(),sig=L.
  b.innerHTML=L.length?L.map(n=>'<span class="on-chip"><i></i><b>'+n+'</b>'+esc(String((P[n]&&P[n].nick)||n+'번'))+'</span>').join(''):'<span class="on-none">지금 접속한 친구가 없어요</span>';}
 /* 12/15 선생님 계정에서 시험용 학생(21번) 화면으로 들어가 보기: 선생님 로그인 그대로, 21번 저장·프로필을 씀. 새로고침하면 선생님으로 돌아옴 */
 async function peekStudent(no){if(!NET.teacher||!TEST_NOS.includes(no))return;
- try{await netPushNow();}catch(e){}clearTimeout(NET.pushT);NET.lastSave=null;NET.lastProf=null;NET.peek=no;
+ try{await netPushNow();}catch(e){}clearTimeout(NET.pushT);NET.lastSave=null;NET.lastCore=null;NET.lastProf=null;NET.peek=no;try{if(NET.saveRef)NET.saveRef.off();}catch(e){}NET.saveRef=null;
  await afterLogin(no,false,true);
  document.body.classList.add('peek');$('#peekBar').classList.remove('hide');$('#peekNo').textContent=no+'번';}
 function peekExit(){SFX.click();try{if(NET.peek!=null){const r=dref('prof/'+NET.peek+'/on');r.onDisconnect().cancel();r.remove();}}catch(e){}
@@ -3497,7 +3520,7 @@ async function afterTeacher(){NET.teacher=true;NET.on=true;clearFakeWorld();hide
 function netSubscribe(){
  gref('hide').on('value',s=>{NET.hide=s.val()||{};syncFriends();});
  dref('prof').on('value',s=>{const v=s.val()||{},sig=profSig(v);NET.profs=v;{const m=NET.no!=null&&!NET.teacher&&v[NET.no];if(m&&m.lid&&ID_RE.test(String(m.lid)))NET.lid=String(m.lid);}if(sig!==NET.profSig){NET.profSig=sig;syncFriends();}else mpSync();if(NET.teacher)presRender();if(typeof dmProfTick==='function')dmProfTick(v);});
- presInit();visitSub();dmSub();
+ presInit();visitSub();dmSub();saveSub();
  try{NET.db.ref('.info/serverTimeOffset').on('value',s=>{NET.off=+s.val()||0;});}catch(e){}
  dref('story').orderByChild('t').limitToLast(80).on('value',s=>{NET.story=s.val()||{};syncStories();});
  if(typeof newsSub==='function')newsSub();
@@ -3554,7 +3577,9 @@ async function claimGifts(){
  }finally{giftBusy=false;}
 }
 /* ── 올리기 ── */
-function netSaveBody(){const o={};['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp'].forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return JSON.stringify(o);}
+function netSaveCore(){const o={};SAVE_KEYS.forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return o;}
+const SAVE_KEYS=['me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp'];
+function netSaveBody(){return JSON.stringify(Object.assign(netSaveCore(),{_r:NET.rev||0,_d:DEV_ID}));}
 function netProf(){const o={nick:String(S.me.nick).slice(0,12),hpn:String(S.me.hpn||'').slice(0,16)||null,intro:String(S.me.intro||'').slice(0,40),sm:String(S.me.sm||'').slice(0,30)||null,mood:S.me.mood,bg:String(S.me.bg||'sky').slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed,say:S.room.say||null,sayT:+S.room.sayT||0,bub:S.room.bub||'b1'},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,bgmT:(TRACKS[S.bgm]||TRACKS[0]).id,acorn:S.acorn,cert:hasCert()?1:0,today:S.visits.today,total:S.visits.total,tday:S.visits.day,t:Date.now()};
  if(NET.lid&&!NET.teacher)o.lid=NET.lid;
@@ -3567,7 +3592,7 @@ function netProfMg(o){const M=S.mg||{};o.mgs=UNITS.map(u=>Math.min(9,(M.u&&M.u[u
 function netSchedule(){if(!NET.on||NET.no==null)return;clearTimeout(NET.pushT);NET.pushT=setTimeout(netPushNow,2500);}
 async function netPushNow(){
  if(!NET.on||NET.no==null)return;
- try{const b=netSaveBody();if(b!==NET.lastSave){await dref('save/'+NET.no).set(b);NET.lastSave=b;}
+ try{const core=JSON.stringify(netSaveCore());if(core!==NET.lastCore){NET.rev=(NET.rev||0)+1;const b=netSaveBody();await dref('save/'+NET.no).set(b);NET.lastCore=core;NET.lastSave=b;}
   const p=netProf(),ps=JSON.stringify(Object.assign({},p,{t:0,mp:0}));if(ps!==NET.lastProf){await dref('prof/'+NET.no).set(p);NET.lastProf=ps;
    if(NET.presOn&&!NET.peek)dref('prof/'+NET.no+'/on').set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{});}}
  catch(e){console.warn('저장 안 됨',e);if(denied(e)){toast('다시 로그인해요');NET.on=false;showLogin();}}
@@ -5302,7 +5327,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797391988';let VERN=0;
+const BUILD_VER='1797393522';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
