@@ -765,6 +765,8 @@ body[data-bg]:not([data-bg=sky]) .counter,body[data-bg]:not([data-bg=sky]) .bgm{
 .login .lg-form input{height:52px;border:1.5px solid #e6ebf1;border-radius:14px;padding:0 16px;font-size:16px;color:#1f2d3a;background:#f6f8fb;transition:border-color .15s,background .15s,box-shadow .15s}
 .login .lg-form input:focus{border-color:#ff92c0;background:#fff;box-shadow:0 0 0 4px rgba(255,122,178,.14)}
 .login .lg-form input::placeholder{color:#a3afbc}
+.login .lg-form input:-webkit-autofill,.login .lg-form input:-webkit-autofill:hover{-webkit-text-fill-color:#1f2d3a;-webkit-box-shadow:0 0 0 100px #f6f8fb inset;transition:background-color 9999s}
+.login .lg-form input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px #fff inset,0 0 0 4px rgba(255,122,178,.14)}
 .login .btn.primary{border:0;color:#fff;background:linear-gradient(135deg,#ff9a5a,#ff6f91);box-shadow:0 8px 18px rgba(255,111,145,.3)}
 .login .btn.primary:hover{filter:brightness(1.03)}.login .btn.primary:active{transform:scale(.98)}
 .login .lg-go{height:52px;border-radius:14px;font-size:17px;font-weight:700;margin-top:4px}
@@ -5369,7 +5371,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797402995';let VERN=0;
+const BUILD_VER='1797403175';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
@@ -5380,7 +5382,7 @@ async function verCheck(){
  let t='';try{const r=await fetch('ver.txt?t='+Date.now(),{cache:'no-store'});if(r.ok)t=(await r.text()).trim();}catch(e){return;}
  if(!/^\d+$/.test(t)||+t<=+BUILD_VER)return;
  let n=0;try{n=+sessionStorage.getItem('dw.vtry.'+t)||0;}catch(e){}if(n>=3)return;
- if(TEACHER_MODE){if(!VERN){VERN=1;toast('새 버전이 올라왔어요 · 새로고침하면 바뀌어요');}return;}
+ if(TEACHER_MODE&&NET.on){if(!VERN){VERN=1;toast('새 버전이 올라왔어요 · 새로고침하면 바뀌어요');}return;}
  if(verBusy())return;
  try{sessionStorage.setItem('dw.vtry.'+t,String(n+1));}catch(e){}
  try{await withTimeout(netPushNow(),3000);}catch(e){}
