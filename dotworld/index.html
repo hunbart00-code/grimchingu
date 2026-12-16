@@ -3161,7 +3161,11 @@ function setDraftSnap(on){
 }
 /* 12/15 글·댓글 보상: 스토리 글은 하루 처음 한 번만 1000(여러 개 올려도 1000), 댓글은 하나에 50. 선생님은 없음 */
 function rwDay(){const d=dayKey();if(!S.rw||S.rw.day!==d)S.rw={day:d,post:0,cm:0};return S.rw;}
-async function rewardPost(sid){if(NET.teacher)return;await srvSync();const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');rwLog('post',1000,sid);}
+/* 12/16 'ㅋ' 한 글자 글로 1,000 받는 것 막기 */
+function rwText(t){return String(t||'').replace(/\s+/g,'');}
+function rwOkPost(o){return !!o&&(rwText(o.text).length>=10||(o.ms&&o.ms.length)||o.snap);}
+function rwOkCm(v){const t=rwText(v);return t.length>=4&&new Set([...t]).size>=3;}
+async function rewardPost(sid,o){if(NET.teacher)return;if(o&&!rwOkPost(o))return;await srvSync();const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');rwLog('post',1000,sid);}
 /* 12/16 자동 지급 기록: 선생님 관리 탭 '지급 기록'에 보임(dw/c52/rwl/번호/id, 선생님만 읽음) */
 function rwLog(k,n,sid){if(!NET.on||NET.teacher||NET.no==null)return;try{dref('rwl/'+NET.no).push({k,n,t:Date.now(),s:sid?String(sid).slice(0,40):null}).catch(e=>console.warn('지급 기록',e));}catch(e){}}
 /* 댓글: 글 하나에 처음 단 댓글만 50(한 글에 10개 달아도 50)
@@ -3171,8 +3175,8 @@ const CM_DAY_MAX=10;
 async function rewardCm(st){if(NET.teacher||!st||!st.id)return;await srvSync();if(st.a==='me'||dayKeyOf(+st.time||0)!==dayKey())return;const rd=rwDay();if((+rd.cm||0)>=CM_DAY_MAX)return;const id=String(st.id);S.cmr=Array.isArray(S.cmr)?S.cmr:[];if(S.cmr.includes(id))return;S.cmr.push(id);if(S.cmr.length>300)S.cmr.splice(0,S.cmr.length-300);rd.cm=(+rd.cm||0)+1;addAcorn(50);toast('💬 댓글 솔방울 +50');rwLog('cm',50,id);}
 function postStory(o){
  const s=Object.assign({id:'s'+now()+rnd(0,99),a:'me',time:now(),likes:0,liked:false,cm:[]},o);
- if(NET.on){netPostStory(o).then(rewardPost).catch(e=>{console.warn(e);toast('올리지 못했어요');});return s;}
- S.stories.unshift(s);if(S.stories.length>60)S.stories.splice(60).forEach(x=>(x.ms||[]).forEach(m=>mediaDel(m.id)));save();renderNews();renderProfile();rewardPost();return s;
+ if(NET.on){netPostStory(o).then(sid=>rewardPost(sid,o)).catch(e=>{console.warn(e);toast('올리지 못했어요');});return s;}
+ S.stories.unshift(s);if(S.stories.length>60)S.stories.splice(60).forEach(x=>(x.ms||[]).forEach(m=>mediaDel(m.id)));save();renderNews();renderProfile();rewardPost(null,o);return s;
 }
 function storyMs(s){return s.ms||(s.media?[s.media]:null);}
 function canDel(s){return s.a==='me'||NET.teacher;}
@@ -3235,8 +3239,8 @@ function initStoryEvents(){
  feed.addEventListener('dblclick',e=>{const car=e.target.closest('.c-car');if(!car||e.target.closest('video'))return;const card=car.closest('.card'),s=S.stories.find(x=>x.id===card.dataset.id);if(!s)return;
   heartPop(car);if(!s.liked){toggleLike(s,true);const lb=card.querySelector('[data-act="like"]');if(lb){lb.classList.add('liked');lb.textContent='♥ 좋아요 '+(s.likes+1);}}});
  feed.onsubmit=e=>{e.preventDefault();const f=e.target,card=f.closest('.card'),s=S.stories.find(x=>x.id===card.dataset.id),i=f.querySelector('input'),v=i.value.trim();if(!v){shake(i);return;}
-  if(NET.on&&s.net){netComment(s.id,v).then(()=>rewardCm(s)).catch(()=>toast('댓글을 못 달았어요'));i.value='';SFX.plant();return;}
-  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();renderFeed();rewardCm(s);const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
+  if(NET.on&&s.net){netComment(s.id,v).then(()=>{if(rwOkCm(v))rewardCm(s);}).catch(()=>toast('댓글을 못 달았어요'));i.value='';SFX.plant();return;}
+  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();renderFeed();if(rwOkCm(v))rewardCm(s);const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
 }
 
 /* 펌 가능 / 불펌 (사진·영상을 붙였을 때만 보임, 기본 불펌) */
@@ -4587,7 +4591,7 @@ function uEnd(win){if(U.ended)return;U.ended=performance.now();U.lock=true;$('#u
  const M=mgState(),u=U.u,mode=U.mode;
  if(mode==='raid'){uRaidEnd(win);return;}
  const rk=u.key||u.n,r=M.u[rk]||(M.u[rk]={stars:0,clears:0,best:0});
- const stars=win?U.stars.reduce((a,b)=>a+b,0):0,acc=Math.round(100*U.ok/Math.max(1,U.ok+U.wrong)),mult=mgMult(),cap=MG_DAY_MAX*mult,want=win?(200+50*stars)*mult:Math.min(150,30+15*U.ok)*mult;let get=0,cert=false;
+ const stars=win?U.stars.reduce((a,b)=>a+b,0):0,acc=Math.round(100*U.ok/Math.max(1,U.ok+U.wrong)),mult=mgMult(),cap=MG_DAY_MAX*mult,want=win?(200+50*stars)*mult:Math.min(150,15*U.ok)*mult;let get=0,cert=false;
  const sec=Math.round((U.ended-(U.t0||U.ended))/1000);let newRec=false,newStk=[],dly=0;
  if(win){if(!r.bt||sec<r.bt){newRec=!!r.bt;r.bt=sec;}r.bc=Math.max(r.bc||0,U.cmax||0);const st=r.stk||'';
   if(!st.includes('b'))newStk.push('b');if(stars>=3&&!st.includes('s'))newStk.push('s');if(stars>=3&&U.wrong===0&&!st.includes('g'))newStk.push('g');r.stk=st+newStk.join('');
@@ -5236,7 +5240,7 @@ function vsSubName(sub,u){const s=QZ_SUBJ.find(x=>x[0]===sub);let n=s?s[1]:'';if
  if(sub==='math'){const un=UNITS.find(x=>String(x.n)===String(u));return n+' '+(un?un.n+'단원':'');}
  const it=(QZ_U[sub]||[]).find(x=>sub+x[0]===String(u));return n+' · '+(it?it[1]:'');}
 /* ── 게임 규칙(방장만 돌림) ── */
-const VS_RULE={},VS_HTML={},VS_VAL={},VS_QN={},VS_FOOT={};
+const VS_RULE={},VS_HTML={},VS_VAL={},VS_QN={},VS_FOOT={},VS_PART={};
 function vsFoot(el,st){if(!el)return;const f=st&&st.ph!=='e'&&VS_FOOT[st.g];if(!f){el.innerHTML='';el.dataset.g='';return;}f(el,st);}
 /* 공통: 같은 문제를 모두에게, 먼저 맞힌 사람이 이김 */
 function vsRoundInit(st,now){st.q=vsQ(st.sub,st.u);st.qi=(st.qi||0)+1;st.ans={};st.fa=0;st.ph='q';st.dl=now+15000;st.w=null;}
@@ -5258,9 +5262,11 @@ VS_RULE.hp={
  act(st,pid,a,now){const r=vsRoundAct(st,pid,a,now);if(r&&!st.ans[pid].ok){st.hp[pid]=Math.max(0,st.hp[pid]-5);st.cb[pid]=0;}return r;},
  bot:(st,pid,now)=>vsBotRound(st,pid,now,.62),
  tick(st,now){if(vsRoundDue(st,now)){const w=vsRoundWinner(st);st.w=w;st.dmg=0;
-   if(w){st.cb[w]=(st.cb[w]||0)+1;st.P.forEach(p=>{if(p!==w)st.cb[p]=0;});const c=st.cb[w],sp=c>=3;st.dmg=sp?40:15+5*(c-1);st.sp=sp?1:0;if(sp)st.cb[w]=0;st.P.forEach(p=>{if(p!==w)st.hp[p]=Math.max(0,st.hp[p]-st.dmg);});}
+   if(w){st.dd=st.dd||{};st.dd[w]=(st.dd[w]||0)+1;st.cb[w]=(st.cb[w]||0)+1;st.P.forEach(p=>{if(p!==w)st.cb[p]=0;});const c=st.cb[w],sp=c>=3;st.dmg=sp?40:15+5*(c-1);st.sp=sp?1:0;if(sp)st.cb[w]=0;st.P.forEach(p=>{if(p!==w)st.hp[p]=Math.max(0,st.hp[p]-st.dmg);});}
    st.ph='r';st.until=now+2000;return true;}
   if(st.ph==='r'&&now>st.until){const dead=st.P.some(p=>st.hp[p]<=0);if(dead||st.qi>=st.N){st.ph='e';st.rank=st.P.slice().sort((a,b)=>st.hp[b]-st.hp[a]);return true;}vsRoundInit(st,now);return true;}return false;}};
+/* 진 사람도 솔방울을 받으려면: 한 판 동안 뭔가 해냈어야 함(가만히 있다 지면 0) */
+VS_PART.speed=(st,p)=>st.sc[p]>0;VS_PART.hp=(st,p)=>!!(st.dd&&st.dd[p]);VS_PART.cho=(st,p)=>st.sc[p]>0;
 /* ── 방장 루프 ── */
 function vsHostLoop(){clearInterval(VS.loop);VS.loop=setInterval(()=>{if(!VS.my||!vsHost()||!VS.st||VS.st.ph==='e'&&VS.res){return;}
  const st=VS.st,R=VS_RULE[st.g],now=srvNow();let ch=false;if(!R)return;
@@ -5342,7 +5348,7 @@ function vsGameHtml(st){const g=st.g;
  if(VS_HTML[g])return VS_HTML[g](st);return '';}
 /* 끝: 순위 + 솔방울(하루 한도는 문제 풀고 솔방울과 같이 씀) */
 function vsEnd(st){if(VS.res===VS.my.k)return;VS.res=VS.my.k;const rk=st.rank||st.P,me=vsMe(),win=rk[0]===me&&!(st.g==='speed'&&st.sc[rk[0]]===st.sc[rk[1]]);
- const place=rk.indexOf(me),M=mgState(),cap=MG_DAY_MAX*mgMult(),solo=st.P.filter(p=>p[0]!=='b').length<2,want=(solo?(win?VS_BOT_WIN:VS_BOT_PLAY):win?VS_WIN:place===1&&rk.length>=3?VS_SECOND:VS_PLAY)*mgMult(),get=Math.min(want,Math.max(0,cap-(M.got||0)));M.got=(M.got||0)+get;S.acorn+=get;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
+ const place=rk.indexOf(me),M=mgState(),cap=MG_DAY_MAX*mgMult(),solo=st.P.filter(p=>p[0]!=='b').length<2,did=win||!VS_PART[st.g]||VS_PART[st.g](st,me),want=(!did?0:solo?(win?VS_BOT_WIN:VS_BOT_PLAY):win?VS_WIN:place===1&&rk.length>=3?VS_SECOND:VS_PLAY)*mgMult(),get=Math.min(want,Math.max(0,cap-(M.got||0)));M.got=(M.got||0)+get;S.acorn+=get;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
  win?SFX.fanfare():SFX.pop();
  const val=p=>VS_VAL[st.g]?VS_VAL[st.g](st,p):st.g==='hp'?st.hp[p]+' HP':st.sc[p]+'점';
  setTimeout(()=>{openModal('<h3>'+(win?'🏆 이겼어요!':'수고했어요!')+'</h3><ol class="vs-rank">'+rk.map((p,i)=>'<li class="'+(p===me?'me':'')+'"><span>'+(i+1)+'</span><b>'+esc(vsNick(p))+'</b><em>'+val(p)+'</em></li>').join('')+'</ol>'+
@@ -5415,6 +5421,7 @@ VS_RULE.land={
   if(st.ph==='r'&&now>st.until){st.ti++;this.turn(st,now);return true;}return false;},
  score(st,p){return st.B.filter(x=>x===p).length+(st.out.includes(p)?0:st.tw[p]-1);},
  end(st){st.ph='e';st.sc={};st.P.forEach(p=>st.sc[p]=this.score(st,p));st.rank=st.P.slice().sort((a,b)=>st.sc[b]-st.sc[a]);return true;}};
+VS_PART.land=(st,p)=>st.B.filter(x=>x===p).length>1;
 VS_QN.land=st=>(st.stage==='exp'?'확장 ':'전투 ')+(Math.min(st.ti+1,st.N))+' / '+st.N;
 VS_VAL.land=(st,p)=>st.sc[p]+'점';
 VS_HTML.land=st=>{const me=vsMe(),my=st.cur===me,R=VS_RULE.land,T=st.ph==='pick'&&my?R.targets(st,me):[];
@@ -5434,12 +5441,13 @@ VS_RULE.bomb={
  next(st,p){let i=st.P.indexOf(p);for(let k=1;k<=st.P.length;k++){const n=st.P[(i+k)%st.P.length];if(st.lv[n]>0)return n;}return p;},
  q(st){st.cur=st.L[st.li%Math.max(1,st.L.length)]||{t:'온도',m:'물체의 차갑고 따뜻한 정도'};st.li++;st.qi++;},
  act(st,pid,a,now){if(st.ph!=='q'||pid!==st.h||a.qi!==st.qi)return false;const ok=vsNorm(a.ans)===vsNorm(st.cur.t);st.last={p:pid,ok:ok?1:0,t:now};
-  if(ok){st.passT=now;st.from=pid;st.h=this.next(st,pid);this.q(st);}return true;},
+  if(ok){st.ps=st.ps||{};st.ps[pid]=(st.ps[pid]||0)+1;st.passT=now;st.from=pid;st.h=this.next(st,pid);this.q(st);}return true;},
  bot(st,pid,now){if(st.ph!=='q'||pid!==st.h)return null;const b=VS.bot[pid]||(VS.bot[pid]={});if(b.qi!==st.qi){b.qi=st.qi;b.at=now+rnd(2600,6500);b.ok=Math.random()<.72;}if(now<b.at)return null;
   if(!b.ok){b.at=now+rnd(2500,4500);b.ok=Math.random()<.6;return null;}return {qi:st.qi,ans:st.cur.t};},
  tick(st,now){if(st.ph==='q'&&now>st.fz){st.lv[st.h]--;st.boom=st.h;if(st.lv[st.h]<=0)st.out.push(st.h);st.ph='x';st.until=now+2400;return true;}
   if(st.ph==='x'&&now>st.until){const A=this.alive(st);if(A.length<=1){st.ph='e';st.rank=A.concat(st.out.slice().reverse());st.P.forEach(p=>{if(!st.rank.includes(p))st.rank.push(p);});return true;}
    st.h=st.lv[st.boom]>0?st.boom:this.next(st,st.boom);st.rd++;st.fz=now+Math.max(9000,rnd(18000,28000)-st.rd*1500);st.f0=now;this.q(st);st.ph='q';return true;}return false;}};
+VS_PART.bomb=(st,p)=>!!(st.ps&&st.ps[p]);
 VS_QN.bomb=st=>st.ph==='e'?'':st.rd+'번째 폭탄';
 VS_VAL.bomb=(st,p)=>st.lv[p]>0?'♥'.repeat(st.lv[p]):'탈락';
 VS_HTML.bomb=st=>{const me=vsMe(),my=st.h===me,left=st.fz-srvNow(),hot=left<5000?' hot':left<10000?' warm':'';
@@ -5489,6 +5497,7 @@ VS_RULE.cross={
   const own=L.filter(([zi])=>st.Z[zi].pr===pid),[zi,wi]=own.length&&now<st.prT?pick(own):pick(L);return {z:zi,wi,ans:st.Z[zi].w[wi].t};},
  tick(st,now){if(st.ph==='q'&&now>st.dl)return this.end(st);return false;},
  end(st){st.ph='e';st.rank=st.P.slice().sort((a,b)=>st.sc[b]-st.sc[a]);return true;}};
+VS_PART.cross=(st,p)=>st.sc[p]>0;
 VS_QN.cross=st=>{let a=0,b=0;st.Z.forEach(z=>z.w.forEach(w=>{b++;if(w.o)a++;}));return a+' / '+b;};
 VS_VAL.cross=(st,p)=>st.sc[p]+'점';
 function vsZoneHtml(st,z,zi,sel){const cells={},me=vsMe(),hs=st.hs[me]||[],lock=srvNow()<st.prT&&z.pr&&z.pr!==me;
@@ -5550,6 +5559,7 @@ VS_RULE.bingo={
   return {ci:st.ci,cell:st.bd[pid].indexOf(st.ord[st.ci])};},
  tick(st,now){if(st.ph!=='q')return false;const all=st.P.every(p=>st.mk[p][st.bd[p].indexOf(st.ord[st.ci])]);if(all&&!st.allAt)st.allAt=now;
   if(now>st.dl||st.allAt&&now-st.allAt>700){st.allAt=0;st.ci++;st.qi=st.ci+1;if(st.ci>=16){st.ph='e';st.rank=this.rank(st);return true;}st.dl=now+8000;st.T=8000;return true;}return false;}};
+VS_PART.bingo=(st,p)=>st.mk[p].some(x=>x);
 VS_VAL.bingo=(st,p)=>VS_RULE.bingo.lines(st,p)+'줄';
 VS_HTML.bingo=st=>{const me=vsMe(),R=VS_RULE.bingo,mine=st.bd[me];
  const sb='<div class="vs-score">'+st.P.map(p=>vsSeat(p,'<span class="vs-pt">'+R.lines(st,p)+'줄</span><span class="vs-mini">'+st.mk[p].map(x=>'<i class="'+(x?'on':'')+'"></i>').join('')+'</span>')).join('')+'</div>';
@@ -5863,7 +5873,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797412801';let VERN=0;
+const BUILD_VER='1797413965';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
