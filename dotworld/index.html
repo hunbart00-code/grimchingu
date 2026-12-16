@@ -5252,12 +5252,12 @@ function openRankSec(){renderRank();rkRefresh(false);}
 /* ══════════ 문제 풀고 솔방울(12/16 밤 다시): 교과서·익힘책처럼 한 장에 10문제 → 채점 ══════════
    수학은 2학기 여섯 단원(단원 문제 만들기에서 고르기 문제만), 영어·사회·과학은 문제 묶음(qb-지문.js, 처음 열 때 받음).
    솔방울: 10문제 중 6개 이상 맞혀야 정답 수 × 25, 다 맞히면 +100(최대 350). 하루 한도(MG_DAY_MAX)는 그대로 */
-const QB_FILE='qb-1a7429533f.js';
+const QB_FILE='qb-4eb551f8f8.js';
 const QZ_SUBJ=[['math','수학','#3a8fd8'],['eng','영어','#e8913a'],['soc','사회','#5aa64a'],['sci','과학','#9b6bd8']];
 /* 수학은 비상 수학 5-2(방정숙, 2022 개정) 단원 이름·수학 익힘 차시 유형대로(qb/gen_math.py) */
 const QZ_U={
  math:[[1,'수의 범위와 올림, 버림, 반올림'],[2,'분수의 곱셈'],[3,'합동과 대칭'],[4,'소수의 곱셈'],[5,'직육면체와 정육면체'],[6,'평균과 가능성']],
- eng:[[1,'Where Are You From?'],[2,'What Are These?'],[3,'Can I Take Pictures?'],[4,'Whose Pen Is This?'],[5,"Let's Go Shopping"],[6,'기초 표현'],[7,'생활 표현·대화'],[8,'낱말'],[9,'문장 빈칸']],
+ eng:[[11,'Where Are You From?','Lesson 1'],[12,'What Are These?','Lesson 2'],[13,'Can I Take Pictures?','Lesson 3'],[14,'Whose Pen Is This?','Lesson 4'],[15,"Let's Go Shopping",'Lesson 5'],[16,'What Will You Do This Summer?','Lesson 6'],[17,'I Went to a Watermelon Festival','Lesson 7'],[18,'What Would You Like?','Lesson 8'],[19,'They Are Twenty Thousand Won','Lesson 9'],[20,'What Time Do You Get Up?','Lesson 10'],[21,'My Favorite Subject Is Math','Lesson 11'],[22,'What Do You Want to Be?','Lesson 12']],
  soc:[[11,'우리나라 국토 여행','1학기 1단원'],[12,'우리나라 지리 탐구','1학기 2단원'],[13,'법과 인권의 보장','1학기 3단원'],[14,'유적과 유물로 살펴본 옛사람들의 생활','2학기 1단원'],[15,'달라지는 시대, 변화하는 생활 모습','2학기 2단원'],[16,'식민 통치와 저항, 전쟁이 바꾼 사회와 생활','2학기 3단원']],
  sci:[[11,'지층과 화석','1학기 1단원'],[12,'빛의 성질','1학기 2단원'],[13,'용해와 용액','1학기 3단원'],[14,'우리 몸의 구조와 기능','1학기 4단원'],[15,'혼합물의 분리','2학기 1단원'],[16,'열과 우리 생활','2학기 2단원'],[17,'날씨와 우리 생활','2학기 3단원'],[18,'자원과 에너지','2학기 4단원']]};
 const QZ_N=10,QZ_PASS=6,QZ_PER=25,QZ_FULL=100;
@@ -5637,7 +5637,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797430867';let VERN=0;
+const BUILD_VER='1797431349';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
