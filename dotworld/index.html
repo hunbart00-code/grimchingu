@@ -1482,8 +1482,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ago(t){const d=(now()-t)/1000;if(d<60)return '방금';if(d<3600)return Math.floor(d/60)+'분 전';if(d<86400)return Math.floor(d/3600)+'시간 전';if(d<172800)return '어제';return Math.floor(d/86400)+'일 전';}
-function dayKeyOf(t){const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function dayKey(){return dayKeyOf(Date.now());}
+/* 12/16 날짜는 기기 시계가 아니라 서버 시각(한국 시간)으로: 기기 날짜·시간대를 바꿔도 하루 보상이 다시 안 생김.
+   서버 시각을 받은 뒤로는 기기 시계 대신 흐른 시간(performance.now)으로 셈 → 켜 둔 채 시계를 바꿔도 그대로 */
+const SRV={pf:0,dt:0,off:0};
+function srvNowSafe(){if(SRV.pf)return SRV.dt+SRV.off+(performance.now()-SRV.pf);let off=0;try{off=+NET.off||0;}catch(e){}return Date.now()+off;}
+function dayKeyOf(t){const d=new Date(t+9*3600000);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate();}
+function dayKey(){return dayKeyOf(srvNowSafe());}
 /* 12/15 투데이: 계정마다 하루 1 — 나는 그날 처음 들어올 때 한 번, 친구는 놀러 온 계정마다 하루 한 번(grim/visit) */
 function visitSelf(){const d=dayKey();const V=S.visits=S.visits||{day:'',today:0,total:0};
  if(V.v!==2){V.v=2;if(V.day===d&&V.today>1){const over=V.today-1;V.today=1;V.total=Math.max(1,(V.total||0)-over);V.me=d;}}
@@ -3157,12 +3161,14 @@ function setDraftSnap(on){
 }
 /* 12/15 글·댓글 보상: 스토리 글은 하루 처음 한 번만 1000(여러 개 올려도 1000), 댓글은 하나에 50. 선생님은 없음 */
 function rwDay(){const d=dayKey();if(!S.rw||S.rw.day!==d)S.rw={day:d,post:0,cm:0};return S.rw;}
-function rewardPost(sid){if(NET.teacher)return;const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');rwLog('post',1000,sid);}
+async function rewardPost(sid){if(NET.teacher)return;await srvSync();const r=rwDay();if(r.post)return;r.post=1;addAcorn(1000);toast('📝 오늘의 글 솔방울 +1,000');rwLog('post',1000,sid);}
 /* 12/16 자동 지급 기록: 선생님 관리 탭 '지급 기록'에 보임(dw/c52/rwl/번호/id, 선생님만 읽음) */
 function rwLog(k,n,sid){if(!NET.on||NET.teacher||NET.no==null)return;try{dref('rwl/'+NET.no).push({k,n,t:Date.now(),s:sid?String(sid).slice(0,40):null}).catch(e=>console.warn('지급 기록',e));}catch(e){}}
 /* 댓글: 글 하나에 처음 단 댓글만 50(한 글에 10개 달아도 50)
    12/16 오늘 올라온 글에 단 댓글만(어제·그제 글은 없음), 내 글에 단 댓글은 없음 */
-function rewardCm(st){if(NET.teacher||!st||!st.id)return;if(st.a==='me'||dayKeyOf(+st.time||0)!==dayKey())return;const id=String(st.id);S.cmr=Array.isArray(S.cmr)?S.cmr:[];if(S.cmr.includes(id))return;S.cmr.push(id);if(S.cmr.length>300)S.cmr.splice(0,S.cmr.length-300);addAcorn(50);toast('💬 댓글 솔방울 +50');rwLog('cm',50,id);}
+/* 12/16 댓글 솔방울은 하루 10개까지(500): 친구끼리 짧은 글을 잔뜩 올리고 서로 댓글 달아 끝없이 버는 것 막음 */
+const CM_DAY_MAX=10;
+async function rewardCm(st){if(NET.teacher||!st||!st.id)return;await srvSync();if(st.a==='me'||dayKeyOf(+st.time||0)!==dayKey())return;const rd=rwDay();if((+rd.cm||0)>=CM_DAY_MAX)return;const id=String(st.id);S.cmr=Array.isArray(S.cmr)?S.cmr:[];if(S.cmr.includes(id))return;S.cmr.push(id);if(S.cmr.length>300)S.cmr.splice(0,S.cmr.length-300);rd.cm=(+rd.cm||0)+1;addAcorn(50);toast('💬 댓글 솔방울 +50');rwLog('cm',50,id);}
 function postStory(o){
  const s=Object.assign({id:'s'+now()+rnd(0,99),a:'me',time:now(),likes:0,liked:false,cm:[]},o);
  if(NET.on){netPostStory(o).then(rewardPost).catch(e=>{console.warn(e);toast('올리지 못했어요');});return s;}
@@ -3613,7 +3619,7 @@ function netSubscribe(){
  gref('hide').on('value',s=>{NET.hide=s.val()||{};syncFriends();});
  dref('prof').on('value',s=>{const v=s.val()||{},sig=profSig(v);NET.profs=v;{const m=NET.no!=null&&!NET.teacher&&v[NET.no];if(m&&m.lid&&ID_RE.test(String(m.lid)))NET.lid=String(m.lid);}if(sig!==NET.profSig){NET.profSig=sig;syncFriends();}else mpSync();if(NET.teacher)presRender();if(typeof dmProfTick==='function')dmProfTick(v);if(typeof vsSync==='function')vsSync();});
  presInit();visitSub();dmSub();saveSub();if(typeof arcLockSub==='function')arcLockSub();
- try{NET.db.ref('.info/serverTimeOffset').on('value',s=>{NET.off=+s.val()||0;});}catch(e){}
+ try{NET.db.ref('.info/serverTimeOffset').on('value',s=>{NET.off=+s.val()||0;SRV.off=NET.off;SRV.pf=performance.now();SRV.dt=Date.now();});}catch(e){}
  dref('story').orderByChild('t').limitToLast(80).on('value',s=>{NET.story=s.val()||{};syncStories();});
  if(typeof newsSub==='function')newsSub();
  if(NET.teacher){try{dref('rwl').on('value',s=>{NET.rwl=s.val()||{};if($('#v-admin')&&!$('#v-admin').classList.contains('hide'))renderAdmin();},()=>{});}catch(e){}}
@@ -3650,6 +3656,12 @@ function syncGuest(){
   S.guest[k]=Object.keys(o).filter(id=>o[id]&&!isGift(o[id])).map(id=>({id,a:aid(o[id].a),t:String(o[id].t||''),time:o[id].time||0}));}
  renderGuest();renderProfile();if(TAB==='admin')renderAdmin();claimGifts();
 }
+/* 서버 시각 다시 받기: 보상 주기 전·게임 시작할 때. 1분 안에 받았고 기기 시계가 튀지 않았으면 건너뜀 */
+async function srvSync(force){if(!NET.on||NET.no==null)return;const jump=SRV.pf&&Math.abs((Date.now()-SRV.dt)-(performance.now()-SRV.pf))>30000;
+ if(!force&&!jump&&SRV.at&&performance.now()-SRV.at<60000)return;
+ try{const r=dref('prof/'+NET.no+'/ts');await withTimeout(r.set(firebase.database.ServerValue.TIMESTAMP),5000);const v=+(await withTimeout(r.get(),5000)).val();
+  if(v>1e12){SRV.off=NET.off=v-Date.now();SRV.pf=SRV.at=performance.now();SRV.dt=Date.now();}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')srvSync();});
 /* 선생님 도토리 선물: 선생님 번호가 남긴 '🌰+숫자 이유' 일촌평을 한 번만 받음 */
 const GIFT_RE=/^🌰([+-]\d{1,5})(?: (.*))?$/;
 function isGift(x){return !!x&&String(x.a)===String(TEACHER_NO)&&GIFT_RE.test(String(x.t||''));}
@@ -4442,7 +4454,7 @@ function renderUnits(){const M=mgState(),c=mgCfg();artLoad();renderStkBtn();
  const box=$('#unitCards');box.className='';box.innerHTML=wDailyHtml();
  renderRaidBox();renderRoomList();renderQzHub();try{renderVsHub();}catch(e){}}
 /* 12/16 혼자 하기는 원리·조작 단계 없이 바로 ③ 문제 풀이(보스전). uo: 영어·사회·과학 문제 묶음 단원 */
-function openUnit(n,mode,uo){const u=uo||UNITS.find(x=>x.n===n);if(!u)return;n=u.n;mode=mode||'solo';
+function openUnit(n,mode,uo){const u=uo||UNITS.find(x=>x.n===n);if(!u)return;try{srvSync();}catch(e){}n=u.n;mode=mode||'solo';
  if(mode==='solo'){if(!uo&&!unitOpen(n)){SFX.fail();toast('아직 잠긴 단원이에요');return;}if(MP.my)mpLeave();}
  SFX.click();
  Object.assign(U,{u,mode,cShown:0,stage:mode==='room'?0:2,i:0,p:null,ok:0,wrong:0,streak:0,gauge:0,hp:MG_BOSS_HP,hearts:3,lock:true,ready:false,ended:false,down:0,fx:[],stars:mode==='solo'?[1,1,0]:[0,0,0],stWrong:0,res:null,T:MG_N,HPmax:MG_BOSS_HP});
@@ -5188,7 +5200,7 @@ function initQzHub(){const box=$('#qzHub');if(!box)return;
    방장이 판을 정하고(문제·점수·시간), 친구 행동을 받아 처리함. 빈자리는 컴퓨터가 채워 혼자서도 함 */
 const VS={my:null,st:null,r:-1,seen:{},bot:{},loop:0,pushT:0,lastPush:0,hb:0,sub:'math',u:'all',g:null,aI:0,disc:0,res:0,fxT:0};
 /* 12/16 물가에 맞춤: 1등 250, 셋이 할 때 2등 120, 나머지 80 (하루 한도 1,500은 문제 풀고 솔방울과 같이 씀) */
-const VS_FRESH=20000,VS_WIN=250,VS_SECOND=120,VS_PLAY=80;
+const VS_FRESH=20000,VS_WIN=250,VS_SECOND=120,VS_PLAY=80,VS_BOT_WIN=100,VS_BOT_PLAY=30;
 const VS_G={
  speed:{n:'스피드 퀴즈 대결',min:2,max:3,ic:'⚡'},
  hp:{n:'퀴즈 체력 배틀',min:2,max:2,ic:'🥊'}};
@@ -5270,10 +5282,10 @@ function vsCreate(g){if(!vsOK()){toast('로그인하면 할 수 있어요');retu
 function vsJoin(k){if(!vsOK())return;const A=vsProfs();let h=null;for(const no in A)if(A[no].k===k&&String(no)===String(A[no].h))h=A[no];
  if(!h||!h.o||h.s!=='w'||!vsFresh(h)){SFX.fail();toast('방이 닫혔어요');renderVsHub();return;}
  if(vsMembers(k).length+(+h.b||0)>=(+h.n||2)){SFX.fail();toast('방이 꽉 찼어요');return;}
- VS.st=null;VS.r=-1;VS.res=0;VS.aI=0;VS.mine=null;VS.my={k,h:+h.h,g:h.g,s:'w',j:srvNow(),t:srvNow()};SFX.click();vsPush(true);vsOpen();}
+ try{srvSync();}catch(e){}VS.st=null;VS.r=-1;VS.res=0;VS.aI=0;VS.mine=null;VS.my={k,h:+h.h,g:h.g,s:'w',j:srvNow(),t:srvNow()};SFX.click();vsPush(true);vsOpen();}
 function vsLeave(){clearInterval(VS.loop);VS.loop=0;VS.my=null;VS.st=null;VS.r=-1;try{if(NET.on&&NET.no!=null)dref('prof/'+NET.no+'/vs').remove();}catch(e){}
  const L=$('#vsL');if(L)L.classList.add('hide');document.body.classList.remove('vs-on');renderVsHub();}
-function vsStart(){if(!vsHost())return;const k=VS.my.k,mem=vsMembers(k).map(x=>x.no),G=VS_G[VS.my.g];
+function vsStart(){if(!vsHost())return;try{srvSync();}catch(e){}const k=VS.my.k,mem=vsMembers(k).map(x=>x.no),G=VS_G[VS.my.g];
  const P=mem.slice(0,G.max);for(let i=1;P.length<Math.max(G.min,Math.min(G.max,mem.length+(+VS.my.b||0)));i++)P.push('b'+i);
  const go=()=>{const st={g:VS.my.g,sub:VS.my.sub,u:VS.my.u,P,ph:'q',gk:Date.now().toString(36)};VS_RULE[st.g].init(st,srvNow());VS.st=st;VS.seen={};VS.bot={};
   Object.assign(VS.my,{o:0,s:'p',st:JSON.stringify(st),r:1});VS.r=1;SFX.open();vsPush(true);vsHostLoop();vsRender();};
@@ -5330,7 +5342,7 @@ function vsGameHtml(st){const g=st.g;
  if(VS_HTML[g])return VS_HTML[g](st);return '';}
 /* 끝: 순위 + 솔방울(하루 한도는 문제 풀고 솔방울과 같이 씀) */
 function vsEnd(st){if(VS.res===VS.my.k)return;VS.res=VS.my.k;const rk=st.rank||st.P,me=vsMe(),win=rk[0]===me&&!(st.g==='speed'&&st.sc[rk[0]]===st.sc[rk[1]]);
- const place=rk.indexOf(me),M=mgState(),cap=MG_DAY_MAX*mgMult(),want=(win?VS_WIN:place===1&&rk.length>=3?VS_SECOND:VS_PLAY)*mgMult(),get=Math.min(want,Math.max(0,cap-(M.got||0)));M.got=(M.got||0)+get;S.acorn+=get;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
+ const place=rk.indexOf(me),M=mgState(),cap=MG_DAY_MAX*mgMult(),solo=st.P.filter(p=>p[0]!=='b').length<2,want=(solo?(win?VS_BOT_WIN:VS_BOT_PLAY):win?VS_WIN:place===1&&rk.length>=3?VS_SECOND:VS_PLAY)*mgMult(),get=Math.min(want,Math.max(0,cap-(M.got||0)));M.got=(M.got||0)+get;S.acorn+=get;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
  win?SFX.fanfare():SFX.pop();
  const val=p=>VS_VAL[st.g]?VS_VAL[st.g](st,p):st.g==='hp'?st.hp[p]+' HP':st.sc[p]+'점';
  setTimeout(()=>{openModal('<h3>'+(win?'🏆 이겼어요!':'수고했어요!')+'</h3><ol class="vs-rank">'+rk.map((p,i)=>'<li class="'+(p===me?'me':'')+'"><span>'+(i+1)+'</span><b>'+esc(vsNick(p))+'</b><em>'+val(p)+'</em></li>').join('')+'</ol>'+
@@ -5851,7 +5863,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797412456';let VERN=0;
+const BUILD_VER='1797412801';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
