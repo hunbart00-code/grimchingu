@@ -32,3 +32,8 @@ self.addEventListener('fetch',e=>{
   if(e.request.mode!=='navigate')return;
   e.respondWith(fetch(u.href,{cache:'no-cache',credentials:'same-origin'}).then(r=>r.redirected?Response.redirect(r.url,302):r).catch(()=>fetch(e.request)).catch(()=>new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATE</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif;background:#fff0e2;color:#14466a;font-size:18px">인터넷 연결이 필요해요</body>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));
 });
+
+/* 12/17 알림을 누르면 MATE 를 앞으로 가져오고 그 글로 감 */
+self.addEventListener('notificationclick',e=>{e.notification.close();const sid=(e.notification.data||{}).sid||'';
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>x.url.startsWith(self.registration.scope))||cs[0];
+    if(c){if(sid)c.postMessage({t:'openStory',sid});return c.focus();}return self.clients.openWindow(self.registration.scope);}));});
