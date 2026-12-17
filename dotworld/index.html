@@ -5504,7 +5504,7 @@ function initEvAdmin(){const box=$('#evAdm');if(!box)return;
   if(a==='csv'){evCsv(ev);return;}
   if(a==='tog'&&cur){const on=!cur.on;if(!await askBox(on?'평가를 다시 열까요?':'평가를 닫을까요?',on?'열기':'닫기'))return;mgcNow().ev.on=on?1:0;await mgcSave();if(!on)evLoad(cur.id);renderEvAdmin();return;}
   if(a==='sh2'&&cur){mgcNow().ev.sh=cur.sh?0:1;await mgcSave();renderEvAdmin();return;}});
- box.addEventListener('change',e=>{const t=e.target;if(t.id==='evU'){EV.a.k=t.value;EV.d=null;renderEvAdmin();}else if(t.id==='evV'){EV.v=t.value;renderEvAdmin();}});
+ box.addEventListener('change',e=>{const t=e.target;if(t.id==='evU'){EV.a.k=t.value;EV.d=null;renderEvAdmin();}else if(t.id==='evV'){EV.v=t.value;evLoad(EV.v);renderEvAdmin();}});
  setInterval(()=>{if(!NET.teacher||TAB!=='admin'||document.hidden)return;const e=evCur();if(e&&e.on&&EV.v===e.id&&EV.mode!=='new')evLoad(e.id);},30000);}
 
 /* ── 학생: 놀이터 맨 위 평가 ──
@@ -5874,7 +5874,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797475151';let VERN=0;
+const BUILD_VER='1797475830';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
