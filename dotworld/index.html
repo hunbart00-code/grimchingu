@@ -1564,6 +1564,16 @@ body.gv-on{overflow:hidden}
 .alb-seg{display:flex;gap:2px;padding:3px;border-radius:99px;background:#f1f2f4}
 .alb-seg button{border:0;background:none;height:28px;padding:0 12px;border-radius:99px;font:inherit;font-size:12.5px;color:#6b7280;cursor:pointer;white-space:nowrap}
 .alb-seg button.on{background:#fff;color:var(--org);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* 12/17 알림 켜기 */
+.nt-ask{text-align:center;padding:4px 0 0}.nt-bell{font-size:40px;line-height:1;margin:2px 0 8px;animation:ntRing 1.2s ease .2s 2}
+.nt-ask h3{margin:0 0 4px}.nt-ask p{margin:0 0 14px;color:#8a8d94;font-size:13.5px}.nt-ask .m-btns{justify-content:center}
+@keyframes ntRing{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}
+
+.cal-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin:0 0 2px}.cal-tabs::-webkit-scrollbar{display:none}
+.cal-tb{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;color:#4a5563;cursor:pointer;white-space:nowrap}
+.cal-tb em{font-style:normal;font-size:11px;color:#9aa3ad}.cal-tb.on{background:var(--org);border-color:var(--org);color:#fff;font-weight:700}.cal-tb.on em{color:rgba(255,255,255,.85)}
+.cal-tb.cal-add{border-style:dashed;color:var(--org)}
 </style>
 </head>
 <body data-tab="home">
@@ -3253,13 +3263,15 @@ function galSeg(k){CAL.seg=k==='me'?'me':'cls';const v=$('#v-gal');if(v)v.classL
  if(CAL.seg==='cls')renderCal();else{if(!galT()&&NET.no!=null&&!CAL.meSet){CAL.meSet=1;GAL.who=String(NET.no);}renderGal();}}
 function renderCal(){const box=$('#galCls');if(!box)return;const T=galT();
  if(CAL.cv&&!(GAL.cal||{})[CAL.cv])CAL.cv=null;
+ /* 앨범 탭: 전체 · 앨범들 · (선생님) + 새 앨범 */
+ const tabs='<div class="cal-tabs" data-noswipe><button type="button" class="cal-tb'+(CAL.cv?'':' on')+'" data-ctab="">전체</button>'+calList().map(id=>'<button type="button" class="cal-tb'+(CAL.cv===id?' on':'')+'" data-ctab="'+esc(id)+'">'+esc(GAL.cal[id].name||'앨범')+'<em>'+Object.keys(GAL.cal[id].items||{}).length+'</em></button>').join('')+(T?'<button type="button" class="cal-tb cal-add" id="calNewAl">+ 새 앨범</button>':'')+'</div>';
  if(!CAL.cv){const ids=calList();GAL.list=ids.reduce((a,id)=>a.concat(calItems(id)),[]).sort((a,b)=>b.t-a.t);
-  box.innerHTML=(T?'<div class="cal-bar"><button type="button" class="btn primary" id="calUp">+ 사진 올리기</button></div>':'')+
+  box.innerHTML=tabs+(T?'<div class="cal-bar"><button type="button" class="btn primary" id="calUp">+ 사진 올리기</button></div>':'')+
    (ids.length?'<div class="cal-grid">'+ids.map(id=>{const al=GAL.cal[id],L=calItems(id),cv=al.cover&&(al.items||{})[al.cover]?al.cover:(L[0]&&L[0].mid)||'';
     return '<button type="button" class="cal-c" data-cal="'+esc(id)+'"><i class="cal-cv'+(cv?' ld':'')+'" data-mid="'+esc(cv)+'" data-type="img"></i><b>'+esc(al.name||'앨범')+'</b><span>'+L.length+'장 · '+galDate(al.t||Date.now())+'</span></button>';}).join('')+'</div>'
     :'<p class="empty">아직 사진이 없어요</p>');}
  else{const al=GAL.cal[CAL.cv],L=calItems(CAL.cv);GAL.list=L;
-  box.innerHTML='<div class="gal-alhead cal-head"><button type="button" class="btn" id="calBack">‹ 반 사진첩</button><b>'+esc(al.name||'')+'</b><span class="cal-n">'+L.length+'장</span>'+
+  box.innerHTML=tabs+'<div class="gal-alhead cal-head"><b>'+esc(al.name||'')+'</b><span class="cal-n">'+L.length+'장</span>'+
    (T?'<span class="grow"></span><button type="button" class="btn primary" id="calUpHere">+ 사진</button><button type="button" class="btn" id="calSv">'+(al.sv?'저장 허용 ✓':'저장 막음')+'</button><button type="button" class="btn" id="calRen">이름</button><button type="button" class="btn" id="calDel">지우기</button>':'')+'</div>'+
    (L.length?'<div class="gal-grid">'+L.map(x=>'<button type="button" class="gt ld" data-ck="'+esc(x.mid)+'" data-mid="'+esc(x.mid)+'" data-type="img"></button>').join('')+'</div>':'<p class="empty">아직 사진이 없어요</p>');}
  $$('#galCls .ld').forEach(el=>{if(el.dataset.mid)galObserve(el);else el.classList.remove('ld');});}
@@ -3300,6 +3312,8 @@ function initCal(){const v=$('#v-gal');if(!v||$('#galSeg'))return;
   if(e.target.closest('#calUpHere')){SFX.click();calPick(CAL.cv);return;}
   const c=e.target.closest('[data-cal]');if(c){SFX.click();CAL.cv=c.dataset.cal;renderCal();const rp=$('#rightPage');if(rp)rp.scrollTop=0;return;}
   if(e.target.closest('#calBack')){SFX.click();CAL.cv=null;renderCal();return;}
+  const tb=e.target.closest('[data-ctab]');if(tb){SFX.click();CAL.cv=tb.dataset.ctab||null;renderCal();tb.scrollIntoView&&tb.scrollIntoView({block:'nearest',inline:'center'});return;}
+  if(e.target.closest('#calNewAl')){SFX.click();galNameBox('새 앨범','',async v=>{const nid='c'+Date.now().toString(36);const al={name:v,t:Date.now(),items:{}};try{await calW(nid,{name:v,t:al.t});}catch(e){return;}GAL.cal=GAL.cal||{};GAL.cal[nid]=al;CAL.cv=nid;SFX.plant();renderCal();});return;}
   const al=CAL.cv&&GAL.cal[CAL.cv];
   if(al&&e.target.closest('#calRen')){galNameBox('앨범 이름',al.name,async v=>{await calW(CAL.cv+'/name',v);al.name=v;renderCal();});return;}
   if(al&&e.target.closest('#calSv')){const on=!al.sv;await calW(CAL.cv+'/sv',on?1:null);if(on)al.sv=1;else delete al.sv;SFX.click();toast(on?'학생도 저장할 수 있어요':'학생은 저장할 수 없어요');renderCal();return;}
@@ -4176,7 +4190,7 @@ function netSubscribe(){
  if(NET.teacher&&typeof dmaSub==='function')dmaSub();
  if(NET.teacher){try{dref('rwl').on('value',s=>{NET.rwl=s.val()||{};if($('#v-admin')&&!$('#v-admin').classList.contains('hide'))renderAdmin();},()=>{});}catch(e){}}
  dref('like').on('value',s=>{NET.like=s.val()||{};syncStories();});
- dref('cm').on('value',s=>{NET.cm=s.val()||{};syncStories();if(typeof thCmRender==='function')thCmRender();});
+ dref('cm').on('value',s=>{NET.cm=s.val()||{};syncStories();if(typeof thCmRender==='function')thCmRender();if(typeof ntCheck==='function')ntCheck();});
  dref('gb').on('value',s=>{NET.gb=s.val()||{};syncGuest();});
 }
 /* 친구 방·레이드 진행만 바뀐 경우에는 홈 화면을 다시 그리지 않음 */
@@ -6557,12 +6571,12 @@ function phMore(){/* …: 배경·놀러 가기·캐릭터·설치·로그아웃
  const cb=$('#certBox');if(cb&&cb.textContent)h+='<div class="pmo-t">자격증</div><div class="pmo-ce"><span class="'+cb.className+'">'+esc(cb.textContent)+'</span></div>';
  if(me&&$('#bgPick'))h+='<div class="pmo-t">배경</div><div class="pmo-bg">'+[...$('#bgPick').querySelectorAll('[data-bg]')].map(b=>'<button type="button" class="'+(b.classList.contains('on')?'on':'')+'" data-mbg="'+b.dataset.bg+'" style="--sw:'+b.style.getPropertyValue('--sw')+'" aria-label="'+esc(b.title)+'"></button>').join('')+'</div>';
  const ss=$('#surfSel');if(ss)h+='<div class="pmo-t">놀러 가기</div><div class="pmo-sf">'+[...ss.options].map(o=>'<button type="button" class="'+(o.value===VIEW?'on':'')+'" data-msf="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join('')+'</div>';
- const acts=[];if(me&&vis('#goDress'))acts.push(['goDress','👕 캐릭터 꾸미기']);if(vis('#installBtn'))acts.push(['installBtn','📲 앱으로 설치']);if(vis('#logoutBtn'))acts.push(['logoutBtn','로그아웃']);
+ const acts=[];if(me&&vis('#goDress'))acts.push(['goDress','👕 캐릭터 꾸미기']);if(vis('#installBtn'))acts.push(['installBtn','📲 앱으로 설치']);if(me&&typeof ntOk==='function'&&ntOk()&&Notification.permission!=='granted'&&!NET.teacher)acts.unshift(['__nt','🔔 알림 켜기']);if(vis('#logoutBtn'))acts.push(['logoutBtn','로그아웃']);
  if(acts.length)h+='<div class="pmo-a">'+acts.map(([id,n])=>'<button type="button" class="btn" data-mact="'+id+'">'+n+'</button>').join('')+'</div>';
  openModal(h);const w=$('#mwin');
  w.querySelectorAll('[data-mbg]').forEach(b=>b.onclick=()=>{const r=$('#bgPick [data-bg="'+b.dataset.mbg+'"]');if(r)r.click();closeModal();});
  w.querySelectorAll('[data-msf]').forEach(b=>b.onclick=()=>{const s=$('#surfSel');s.value=b.dataset.msf;closeModal();s.dispatchEvent(new Event('change',{bubbles:true}));scrollTo(0,0);});
- w.querySelectorAll('[data-mact]').forEach(b=>b.onclick=()=>{closeModal();const e=$('#'+b.dataset.mact);if(e)e.click();});}
+ w.querySelectorAll('[data-mact]').forEach(b=>b.onclick=()=>{closeModal();if(b.dataset.mact==='__nt'){setTimeout(()=>ntAsk(true),80);return;}const e=$('#'+b.dataset.mact);if(e)e.click();});}
 function phPen(){SFX.click();if(TAB!=='story')setTab('story');const c=$('#compose');if(c&&c.classList.contains('hide'))$('#writeBtn').click();scrollTo(0,0);}
 function phInit(){
  /* 머리줄 왼쪽 … */
@@ -6593,6 +6607,43 @@ function phInit(){
  matchMedia('(max-width:640px)').addEventListener('change',()=>setTimeout(phIcons,50));
  phNav();phProf();phDots();setTimeout(phIcons,300);setTimeout(()=>{const b=$('#pnBar');if(b)b.classList.add('rd');},400);
 }
+/* ══ 12/17 알림: 내 글에 친구가 댓글을 달면 폰 알림 ══
+   · 처음 앱을 열면 '알림을 켤까요?' → 켜기 → 폰의 알림 허용 창
+   · 앱이 켜져 있거나 뒤에 열려 있을 때 알림이 옴(앱을 완전히 닫으면 안 옴: 보내 주는 서버가 없음)
+   · 본 댓글 시각은 이 기기에 저장(mate.cmSeen.번호), 처음엔 지금 시각부터 */
+const NT={seen:0,ready:false};
+function ntOk(){return 'Notification' in window&&typeof Notification.requestPermission==='function';}
+function ntKey(){return 'mate.cmSeen.'+(NET.no==null?'x':NET.no);}
+function ntInit(){if(NT.ready||!NET.on||NET.no==null)return;NT.ready=true;
+ try{NT.seen=+localStorage.getItem(ntKey())||0;}catch(e){}if(!NT.seen){NT.seen=Date.now();try{localStorage.setItem(ntKey(),NT.seen);}catch(e){}}
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.t==='openStory'&&d.sid)ntOpen(d.sid);});
+ setTimeout(ntAsk,2500);}
+function ntAsk(force){if(!ntOk()||NET.peek)return;if(Notification.permission!=='default'&&!force)return;
+ let last=0;try{last=+localStorage.getItem('mate.ntAsk')||0;}catch(e){}if(!force&&Date.now()-last<3*86400000)return;
+ if(!force&&((typeof modalLock!=='undefined'&&modalLock)||($('#modal')&&$('#modal').classList.contains('on'))||!$('#login')||!$('#login').classList.contains('hide')&&getComputedStyle($('#login')).display!=='none'))return setTimeout(ntAsk,4000);
+ try{localStorage.setItem('mate.ntAsk',Date.now());}catch(e){}
+ openModal('<div class="nt-ask"><div class="nt-bell">🔔</div><h3>알림을 켤까요?</h3><p>내 글에 댓글이 달리면 알려 줘요</p><div class="m-btns"><button type="button" class="btn" id="ntNo">나중에</button><button type="button" class="btn primary" id="ntYes">켜기</button></div></div>');
+ $('#ntNo').onclick=()=>{SFX.click();closeModal();};
+ $('#ntYes').onclick=async()=>{SFX.click();closeModal();let r='default';try{r=await Notification.requestPermission();}catch(e){}
+  if(r==='granted'){toast('🔔 알림을 켰어요');ntShow('MATE','알림이 이렇게 와요',null,'mate-hello');}
+  else if(r==='denied')toast('폰 설정 → 앱 → 알림에서 허용할 수 있어요');};}
+async function ntShow(title,body,sid,tag){if(!ntOk()||Notification.permission!=='granted')return false;
+ const o={body,tag:tag||('cm-'+(sid||'')),renotify:true,icon:'icon-192.png?v=o2',badge:'icon-192.png?v=o2',data:{sid:sid||''},vibrate:[60,40,60]};
+ try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(title,o);return true;}}catch(e){}
+ try{const n=new Notification(title,o);n.onclick=()=>{window.focus();if(sid)ntOpen(sid);n.close();};return true;}catch(e){}return false;}
+function ntOpen(sid){try{if(typeof closeModal==='function')closeModal();setTab('story');setTimeout(()=>{const c=$('#feed .card[data-id="'+sid+'"]');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600);}},300);}catch(e){}}
+/* 댓글이 바뀔 때마다: 내 글 + 남이 단 + 아직 안 본 것 */
+function ntCheck(){if(!NT.ready){if(NET.on&&NET.no!=null&&!NET.teacher)ntInit();if(!NT.ready)return;}if(NET.peek)return;const me=myNo(),ST=NET.story||{},CM=NET.cm||{};let mx=NT.seen;const fresh=[];
+ for(const sid in CM){const st=ST[sid];if(!st||String(st.a)!==me)continue;const o=CM[sid]||{};
+  for(const cid in o){const c=o[cid];if(!c||!c.time||String(c.a)===me)continue;if(+c.time>NT.seen){fresh.push({sid,c});if(+c.time>mx)mx=+c.time;}}}
+ if(!fresh.length)return;NT.seen=mx;try{localStorage.setItem(ntKey(),mx);}catch(e){}
+ fresh.sort((a,b)=>a.c.time-b.c.time);const last=fresh[fresh.length-1],pa=(NET.profs||{})[last.c.a],nm=(pa&&pa.nick)||'친구',tx=String(last.c.t||'').slice(0,60);
+ const title='💬 '+nm+'님이 댓글을 달았어요',body=(fresh.length>1?'외 '+(fresh.length-1)+'개 · ':'')+tx;
+ if(document.visibilityState==='visible'){toast(title+(tx?' · '+tx.slice(0,20):''));}
+ else ntShow(title,body,last.sid);}
+
+/* 로그인되면 한 번 준비 */
+setTimeout(function ntWait(){if(typeof NET!=='undefined'&&NET.on&&NET.no!=null&&!NET.teacher&&!NET.peek)ntInit();else if(!NT.ready)setTimeout(ntWait,1500);},1500);
 /* ══════════ 시작 ══════════ */
 async function init(){
  /* 자동 새로고침 때 붙는 ?v=숫자를 주소창에서 지움(주소는 늘 같게) */
@@ -6622,7 +6673,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797516817';let VERN=0;
+const BUILD_VER='1797517260';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
