@@ -3111,6 +3111,9 @@ async function galFetch(force){
  GAL.loading=true;
  try{const [st,g]=await Promise.all([dref('story').orderByChild('t').limitToLast(600).get(),dref('gal').get()]);
   const v=st.val()||{},gv=g.val()||{};
+  /* 12/17 예전 글(클래스벗에서 옮긴 글 등)이 최근 600개 밖이어도 '나의 사진첩'·친구별 보기에 나오게: 그 사람 글을 따로 받아 합침 */
+  const who=!galT()&&NET.no!=null?String(NET.no):(GAL.who!=='all'?String(GAL.who):null);
+  if(who){try{const o=(await dref('story').orderByChild('a').equalTo(who).limitToLast(400).get()).val()||{};for(const k in o)if(!v[k])v[k]=o[k];}catch(e){}}
   GAL.posts=Object.keys(v).map(id=>mapStory(id,v[id])).filter(s=>s.ms&&!GAME_TAG[s.tag]&&!(typeof GAME_TAG!=='undefined'&&GAME_TAG[s.tag]));
   GAL.posts.forEach(s=>{s.sh=!!(v[s.id]&&v[s.id].sh);});
   GAL.al=gv.al||{};GAL.hide=gv.hide||{};GAL.cal=gv.cal||{};GAL.at=Date.now();}
@@ -3241,7 +3244,7 @@ async function gsShow(){clearTimeout(GS.tm);if(!GS.on)return;const x=GS.list[GS.
  st.appendChild(el);requestAnimationFrame(()=>el.classList.add('in'));if(old){old.classList.remove('in');setTimeout(()=>old.remove(),900);}}
 /* ── 이벤트 ── */
 function initGal(){if(!$('#v-gal'))return;
- $('#galWho').onchange=e=>{GAL.who=e.target.value;SFX.click();renderGalBody();};
+ $('#galWho').onchange=e=>{GAL.who=e.target.value;SFX.click();renderGalBody();if(galT()&&GAL.who!=='all')galFetch(true).then(()=>renderGal());};
  $('#galPlay').onclick=()=>{SFX.click();gsOpen();};
  $('#galNew').onclick=()=>galNewAlbum();
  $('#galSel').onclick=()=>{GAL.sel?galSelEnd():galSelStart();};
@@ -6693,7 +6696,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797518476';let VERN=0;
+const BUILD_VER='1797518938';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
