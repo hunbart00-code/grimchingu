@@ -5468,7 +5468,7 @@ function evNow(){const c=evCfg(),L=evArr(c.evs).map(evFix).filter(Boolean);if(L.
 function evCur(){return evNow()[0]||null;}
 function evAll(){const seen=new Set();return evNow().concat(evHist()).filter(x=>!seen.has(x.id)&&seen.add(x.id));}
 function evShort(s,k){k=String(k);if(k==='all')return '전체';if(s==='math')return k+'단원';if(s==='eng')return (k-10)+'과';const u=(QZ_U[s]||[]).find(x=>String(x[0])===k);return u?(u[2]||u[1]):k;}
-function evNext(){if(NET.teacher||!NET.on)return null;for(const e of evNow()){if(e.on&&!evDone(e,evMine(e.id)))return e;}return null;}
+function evNext(){if((NET.teacher&&!NET.peek)||!NET.on)return null;for(const e of evNow()){if(e.on&&!evDone(e,evMine(e.id)))return e;}return null;}
 function evHist(){return evArr(evCfg().evh).map(evFix).filter(Boolean);}
 function evMine(id){return S.ev&&typeof S.ev==='object'&&S.ev[id]||null;}
 /* 선생님 화면: 듣기 문제는 무슨 말을 들려주는지 함께 보이게 */
@@ -5632,7 +5632,7 @@ function initEvAdmin(){const box=$('#evAdm');if(!box)return;
 /* ── 학생: 놀이터 맨 위 평가 ──
    12/17 다시 풀기(re): 다 풀고 '채점하기' → 1차 답(p)을 바로 저장 → 틀린 문제만 보여 주고 개념 힌트 상자, 한 번 더 풀어 '제출하기'(r)
    정답은 끝까지 보여 주지 않음. r: 문항마다 다시 고른 보기('-'는 다시 풀지 않은 문항). 다시 풀어 맞힌 문제는 솔방울 절반 */
-function evHubHtml(){if(NET.teacher||!NET.on)return '';const L=evNow();if(!L.length)return '';let gate=0,h='',k=0;
+function evHubHtml(){if((NET.teacher&&!NET.peek)||!NET.on)return '';const L=evNow();if(!L.length)return '';let gate=0,h='',k=0;
  L.forEach(e=>{const m=evMine(e.id);if(!e.on&&!(m&&e.sh))return;k++;
   const re=e.on&&evNeedRe(e,m),done=!!m&&!re,lock=e.on&&!done&&gate,sc=m&&e.sh&&!re?evSc(e,m).f+' / '+e.n:'';if(e.on&&!done)gate=1;
   const learn=!lock&&!m&&typeof elNeed==='function'&&elNeed(e);
@@ -5640,8 +5640,8 @@ function evHubHtml(){if(NET.teacher||!NET.on)return '';const L=evNow();if(!L.len
   h+='<button type="button" class="ev-card'+(done?' done':'')+(re?' re':'')+(lock?' lock':'')+'" data-ev="'+esc(e.id)+'" style="--qc:'+evCol(e.s)+'"'+(done||lock?' disabled':'')+'><span class="ev-tag">'+(lock?'🔒':learn?'📘':'평가')+'</span><b>'+esc(e.ti)+'</b><span class="ev-n">'+lab+'</span></button>';});
  return h?'<div class="ev-list'+(k>2?' many':'')+'">'+h+'</div>':'';}
 function evPending(){return !!evNext();}
-function evTick(){evPay();const sig=evNow().map(e=>e.id+':'+e.on+':'+e.sh+':'+e.re).join('|');if(sig===EV.sig)return;EV.sig=sig;if(!NET.teacher&&TAB==='game')try{renderQzHub();}catch(x){}}
-function evPay(){if(NET.teacher||!NET.on||NET.no==null||!S.ev||typeof S.ev!=='object')return;let paid=0;
+function evTick(){evPay();const sig=evNow().map(e=>e.id+':'+e.on+':'+e.sh+':'+e.re).join('|');if(sig===EV.sig)return;EV.sig=sig;if((!NET.teacher||NET.peek)&&TAB==='game')try{renderQzHub();}catch(x){}}
+function evPay(){if((NET.teacher&&!NET.peek)||!NET.on||NET.no==null||!S.ev||typeof S.ev!=='object')return;let paid=0;
  evAll().forEach(e=>{const m=S.ev[e.id];if(!m||m.g!=null||!(+e.bo>0))return;if(e.on&&!(e.sh&&evDone(e,m)))return;
   const s=evSc(e,m),n=Math.round(+e.bo*(s.a+s.b/2)/e.n);m.g=n;paid=1;if(n>0){S.acorn+=n;setTimeout(()=>gainPop(n,e.sh?'평가 '+s.f+' / '+e.n:'평가'),350);}});
  if(paid){save();renderWallet();renderProfile();try{netPushNow();}catch(x){}}}
@@ -6154,7 +6154,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797507838';let VERN=0;
+const BUILD_VER='1797507853';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
