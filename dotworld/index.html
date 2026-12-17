@@ -1713,13 +1713,13 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
     <section class="view hide" id="v-story">
      <div class="st-top">
       <div class="chips" id="chips">
-       <button class="fchip on" data-f="all">전체</button><button class="fchip" data-f="daily">일상</button><button class="fchip" data-f="room">놀러 와</button><button class="fchip" data-f="math">수학꿀팁</button>
+       <button class="fchip on" data-f="all">전체</button><button class="fchip" data-f="daily">일상</button><button class="fchip" data-f="room">놀러 와</button>
       </div>
       <button class="btn primary" id="writeBtn">+ 글쓰기</button>
      </div>
      <form class="compose hide" id="compose" autocomplete="off">
       <div class="cmp-media hide" id="cmpMedia"><div class="cmp-stage" id="cmpStage"></div><div class="cmp-strip" id="cmpStrip"></div><div class="cmp-filters hide" id="cmpFilters"></div></div>
-      <div class="c-row"><select id="cTag"><option value="daily">일상</option><option value="room">놀러 와</option><option value="math">수학꿀팁</option></select><input id="cText" maxlength="150" placeholder="문구를 적어요"></div>
+      <div class="c-row"><select id="cTag"><option value="daily">일상</option><option value="room">놀러 와</option></select><input id="cText" maxlength="150" placeholder="문구를 적어요"></div>
       <div class="c-row"><label class="chip" id="cMediaBtn">🖼 사진·영상<input type="file" id="cFile" accept="image/*,video/*" multiple hidden></label><button type="button" class="chip" id="cSnap">📸 내 방</button><button type="button" class="chip hide" id="cShare" aria-pressed="false">🔒 불펌</button><span class="grow"></span><button class="btn primary" id="cPost">공유하기</button></div>
       <div class="c-prev hide" id="cPrev"></div>
      </form>
@@ -1885,7 +1885,7 @@ function fracHTML(n,d){return '<span class="frac"><span>'+n+'</span><span>'+d+'<
 /* ══════════ 고정 데이터 ══════════ */
 const CVF='"Pretendard Variable",Pretendard,sans-serif',CVH='Jua,'+CVF;
 const GAME_TAG={party:1,cert:1};/* 게임 소식은 스토리에 안 보임 */
-const TAGS={daily:{n:'일상',c:'#2fa36b'},party:{n:'파티모집',c:'#ff7a1a'},room:{n:'놀러 와',c:'#e0679a'},math:{n:'수학꿀팁',c:'#2f7fc9'},cert:{n:'축하',c:'#c99400'}};
+const TAGS={daily:{n:'일상',c:'#2fa36b'},party:{n:'파티모집',c:'#ff7a1a'},room:{n:'놀러 와',c:'#e0679a'},math:{n:'일상',c:'#2fa36b'},cert:{n:'축하',c:'#c99400'}};
 const MOODS={sun:'☀ 맑음',notes:'🎵 신남',fire:'🔥 열공',moon:'🌙 감성'};
 const THEMES={basic:{n:'기본 하늘방',price:0},sakura:{n:'벚꽃 카페',price:300},wood:{n:'원목 서재',price:300},space:{n:'우주 관측실',price:500}};
 const ITEMS={
@@ -3072,7 +3072,7 @@ function tchEdit(path,t,max,del){if(!NET.teacher||!NET.on)return;SFX.click();
 const HP={},HOME={boardAll:false,albumAll:false};
 const BOARD_N=4,ALBUM_N=6;
 function homeOwnerNo(){if(VIEW==='me')return NET.no!=null?String(NET.no):null;const f=FRIENDS[VIEW];return f?String(f.no):null;}
-function mapStory(id,x){return {id,a:aid(x.a),tag:TAGS[x.tag]?x.tag:'room',text:String(x.text||''),time:x.t||0,snap:x.snap||null,ms:Array.isArray(x.ms)?x.ms:null,net:1};}
+function mapStory(id,x){return {id,a:aid(x.a),tag:x.tag==='math'?'daily':TAGS[x.tag]?x.tag:'room',text:String(x.text||''),time:x.t||0,snap:x.snap||null,ms:Array.isArray(x.ms)?x.ms:null,net:1};}
 async function homeFetch(force){const no=homeOwnerNo();if(!NET.on||!NET.db||no==null)return;const c=HP[no];if(!force&&c&&Date.now()-c.at<90000)return;
  HP[no]={at:Date.now(),list:c?c.list:[]};
  try{const v=(await dref('story').orderByChild('a').equalTo(no).limitToLast(400).get()).val()||{};HP[no].list=Object.keys(v).map(id=>mapStory(id,v[id]));if(homeOwnerNo()===no)renderNews();}
@@ -3778,7 +3778,7 @@ function initDmAdmin(){const b=$('#dmaBox');if(!b)return;
 const FEED={filter:'all',open:new Set(),draftSnap:null,seen:new Set(),first:true};
 function openCompose(tag,withSnap){
  setTab('story');$('#compose').classList.remove('hide');$('#writeBtn').classList.add('on');
- $('#cTag').value=tag==='math'||tag==='room'?tag:'daily';setDraftSnap(!!withSnap);$('#cText').focus();
+ $('#cTag').value=tag==='room'?tag:'daily';setDraftSnap(!!withSnap);$('#cText').focus();
 }
 function setDraftSnap(on){
  if(on&&MEDIA.items.length)clearDraftMedia();
@@ -3823,7 +3823,7 @@ function storyCard(s){
 }
 function renderFeed(){
  $$('#chips .fchip').forEach(b=>b.classList.toggle('on',b.dataset.f===FEED.filter));
- const L=S.stories.filter(s=>!GAME_TAG[s.tag]&&(FEED.filter==='all'||s.tag===FEED.filter)).sort((a,b)=>b.time-a.time);
+ const L=S.stories.filter(s=>!GAME_TAG[s.tag]&&(FEED.filter==='all'||s.tag===FEED.filter||(FEED.filter==='daily'&&s.tag==='math'))).sort((a,b)=>b.time-a.time);
  const feed=$('#feed'),html=L.length?L.map(storyCard).join(''):'<div class="empty">아직 글이 없어요</div>';
  if(html===FEED.h&&feed.firstElementChild)return;
  const keep={},pos={};let foc=null;$$('.c-slide video',feed).forEach(v=>{const sl=v.closest('.c-slide');if(sl&&!v.paused)keep[sl.dataset.mid]=v;});
@@ -4288,7 +4288,7 @@ function syncStories(){
  const me=myNo(),L=[];
  for(const sid in NET.story){const x=NET.story[sid];if(!x||NET.hide[x.a])continue;
   const lk=NET.like[sid]||{},cm=NET.cm[sid]||{};
-  L.push({id:sid,a:aid(x.a),tag:TAGS[x.tag]?x.tag:'room',text:String(x.text||''),time:x.t||0,snap:x.snap||null,ms:Array.isArray(x.ms)?x.ms:null,roomNo:x.roomNo||0,
+  L.push({id:sid,a:aid(x.a),tag:x.tag==='math'?'daily':TAGS[x.tag]?x.tag:'room',text:String(x.text||''),time:x.t||0,snap:x.snap||null,ms:Array.isArray(x.ms)?x.ms:null,roomNo:x.roomNo||0,
    likes:Object.keys(lk).filter(n=>n!==me).length,liked:!!lk[me],cm:Object.keys(cm).map(c=>({id:c,a:aid(cm[c].a),t:String(cm[c].t||''),time:cm[c].time||0})).sort((a,b)=>a.time-b.time),net:1});}
  S.stories=L.sort((a,b)=>b.time-a.time);
  if(TAB==='story')renderFeed();renderNews();renderProfile();
@@ -6656,7 +6656,7 @@ function phMore(){/* …: 배경·놀러 가기·캐릭터·설치·로그아웃
 /* 12/17 펜: 스토리 화면 대신 글쓰기 전용 창(전체 화면)을 띄움. 글을 올리거나 ✕ 하면 원래 자리로 돌려놓음 */
 const PW={home:null,next:null,mo:null,inp:null};
 const PW_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-const PW_TAGS=[['daily','일상'],['room','놀러 와'],['math','수학꿀팁']];
+const PW_TAGS=[['daily','일상'],['room','놀러 와']];
 /* 12/18 인스타그램 새 게시물 화면처럼: 위 큰 사진 칸(사진·영상 | 내 방) → 문구 → 주제 칩 → 저장 허용 → 아래 공유 */
 function pwBuild(c){
  if(!c.querySelector('.pw-pick')){const pk=document.createElement('div');pk.className='pw-pick';
@@ -6809,7 +6809,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797523467';let VERN=0;
+const BUILD_VER='1797523675';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
