@@ -6751,11 +6751,20 @@ function phInit(){
 }
 
 /* 12/18 잔 탭·칩·단추도 누르는 순간 뽀잉(크롬북·폰 모두). 원래 움직임과 안 겹치게 scale 만 따로 움직임 */
-(function(){const SEL='.tab,.chip,.fchip,.btn,.gal-seg button,.alb-seg button,.cal-tb,.cal-add,.cal-c,.adm-tabs button,.rk-tabs button,.dm-tabs button,.dmw-tb,.pw-tags button,.pw-pick>*,.pm-b,.pmo-bg button,.pmo-sf button,.pmo-bgm,.bp-it,.bp-ctl button,.flt,.cmp-th,.arc-c,.pw-x';
+(function(){const BOS={el:null,par:null,on:false,t:0};const SEL='.tab,.chip,.fchip,.btn,.gal-seg button,.alb-seg button,.cal-tb,.cal-add,.cal-c,.adm-tabs button,.rk-tabs button,.dm-tabs button,.dmw-tb,.pw-tags button,.pw-pick>*,.pm-b,.pmo-bg button,.pmo-sf button,.pmo-bgm,.bp-it,.bp-ctl button,.flt,.cmp-th,.arc-c,.pw-x';
  const KF=[{scale:1},{scale:.92,offset:.28},{scale:1.05,offset:.62},{scale:1}];
  document.addEventListener('pointerdown',e=>{const el=e.target&&e.target.closest&&e.target.closest(SEL);if(!el||el.disabled||el.closest('#pnav,#phQuick,[data-nobo]'))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
-  try{el.animate(KF,{duration:300,easing:'ease-out'});}catch(x){}},{passive:true,capture:true});})();
+  try{el.getAnimations().forEach(x=>{if(x.id==='bo'||x.id==='bo2')x.cancel();});const a=el.animate(KF,{duration:300,easing:'ease-out'});a.id='bo';}catch(x){}
+  BOS.el=el;BOS.par=el.parentElement;BOS.on=el.classList.contains('on');BOS.t=Date.now();},{passive:true,capture:true});
+ /* 12/18 탭이 새로 골라지면(.on 이 붙으면) 아래 메뉴 동그라미처럼 크게 출렁(눌렀다 퍼졌다) */
+ const KF2=[{scale:'1'},{scale:'1.16 .84',offset:.22},{scale:'.93 1.09',offset:.46},{scale:'1.04 .97',offset:.7},{scale:'1'}];
+ document.addEventListener('click',()=>{const el=BOS.el,par=BOS.par,was=BOS.on;BOS.el=null;if(!el||Date.now()-BOS.t>1500||was)return;
+  requestAnimationFrame(()=>{let t=el.isConnected?el:null;if(!t&&par&&par.isConnected){t=par.querySelector(':scope>.on');}
+   if(!t||!t.classList.contains('on')||!t.animate)return;try{t.getAnimations().forEach(x=>{if(x.id==='bo'||x.id==='bo2')x.cancel();});const a=t.animate(KF2,{duration:460,easing:'ease-out'});a.id='bo2';}catch(x){}});});
+ /* 12/18 설치한 앱에서는 두 손가락 확대를 막음(확대된 채로 화면이 밀리고 아래 메뉴가 안 보이던 것). 브라우저에서는 그대로 */
+ try{if(typeof appStandalone==='function'&&appStandalone()){const m=document.querySelector('meta[name=viewport]');if(m&&!/user-scalable/.test(m.content))m.content+=',maximum-scale=1,user-scalable=no';}}catch(x){}
+})();
 /* ══ 12/17 알림: 내 글에 친구가 댓글을 달면 폰 알림 ══
    · 처음 앱을 열면 '알림을 켤까요?' → 켜기 → 폰의 알림 허용 창
    · 앱이 켜져 있거나 뒤에 열려 있을 때 알림이 옴(앱을 완전히 닫으면 안 옴: 보내 주는 서버가 없음)
@@ -6842,7 +6851,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797524508';let VERN=0;
+const BUILD_VER='1797524922';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
