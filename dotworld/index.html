@@ -591,6 +591,10 @@ canvas.px{image-rendering:pixelated}
 .el-b i{font-style:normal;font-size:12.5px;color:#7a8ea3;font-weight:600}.el-sv{display:flex;flex-direction:column;gap:4px}
 .el-hint{font-size:26px;font-weight:800;letter-spacing:4px;color:#c76a12;font-family:"Roboto",sans-serif}
 .el-hb{padding:6px 12px;font-size:16px;margin-left:auto}
+.qz-ch:has(img.qimg){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qz-o:has(img.qimg){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px!important;min-width:0}
+@media (max-width:560px){.qz-ch:has(img.qimg){grid-template-columns:repeat(2,minmax(0,1fr))}}
+img.qimg{width:76px;height:76px;object-fit:contain;display:block;border-radius:10px;background:#fff}.qz-o .sr,.ev-qo .sr,.ev-qt .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ev-qo img.qimg{width:44px;height:44px;display:inline-block;vertical-align:middle}
 .el-paper{display:flex;flex-direction:column}.el-body{flex:1;padding:18px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .el-steps{display:flex;justify-content:center;gap:6px;padding:10px 12px 0;flex-wrap:wrap}.el-steps span{font-size:12px;padding:4px 10px;border-radius:99px;background:#f2efe8;color:#8b8577;white-space:nowrap}
 .el-steps span.on{background:#e8913a;color:#fff;font-weight:700}.el-steps span.ok{background:#e4f5e8;color:#2e9b55}
@@ -5371,7 +5375,7 @@ function openRankSec(){renderRank();rkRefresh(false);}
 /* ══════════ 문제 풀고 솔방울(12/16 밤 다시): 교과서·익힘책처럼 한 장에 10문제 → 채점 ══════════
    수학은 2학기 여섯 단원(단원 문제 만들기에서 고르기 문제만), 영어·사회·과학은 문제 묶음(qb-지문.js, 처음 열 때 받음).
    솔방울: 10문제 중 6개 이상 맞혀야 정답 수 × 25, 다 맞히면 +100(최대 350). 12/17부터 게임과 따로 하루 QZ_DAY_MAX */
-const QB_FILE='qb-1e5c6d72bd.js';
+const QB_FILE='qb-e0e957f296.js';
 const QZ_SUBJ=[['math','수학','#3a8fd8'],['eng','영어','#e8913a'],['soc','사회','#5aa64a'],['sci','과학','#9b6bd8']];
 /* 수학은 비상 수학 5-2(방정숙, 2022 개정) 단원 이름·수학 익힘 차시 유형대로(qb/gen_math.py) */
 const QZ_U={
@@ -6166,7 +6170,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797508568';let VERN=0;
+const BUILD_VER='1797508813';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
