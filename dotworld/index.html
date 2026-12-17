@@ -1457,13 +1457,13 @@ body.gv-on{overflow:hidden}
  #pnav .n2{position:relative;flex:1;min-width:0;height:calc(50 * var(--u));border-radius:99px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 calc(5 * var(--u))}
  /* 강조 동그라미: 누른 칸으로 미끄러지며 뽀잉 */
  #pnav .pn-ind{position:absolute;left:calc(5 * var(--u));top:0;bottom:0;width:calc((100% - 10 * var(--u)) / 5);display:flex;align-items:center;justify-content:center;transform:translateX(calc(var(--i,2) * 100%));pointer-events:none;z-index:1}
- #pnav .n2.rd .pn-ind{transition:transform .46s cubic-bezier(.34,1.5,.6,1)}
+ #pnav .n2.rd .pn-ind{transition:transform .3s cubic-bezier(.3,1.35,.55,1)}#pnav .pn-ind,#pnav .pn-ind i{will-change:transform}
  #pnav .pn-ind i{flex:none;width:calc(41 * var(--u));height:calc(41 * var(--u));border-radius:50%;background:var(--ac-d);border:calc(3 * var(--u)) solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.16);margin:0;box-sizing:border-box}
- #pnav .pn-ind i.bo{animation:phBoing .56s ease .1s}
+ #pnav .pn-ind i.bo{animation:phBoing .4s ease .03s}
  #pnav .ni{position:relative;z-index:2;border:0;background:none;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;min-width:0}
  #pnav .ni::before{content:"";width:calc(21 * var(--u));height:calc(21 * var(--u));background:#3a3d44;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:transform .3s ease,background-color .2s}
  #pnav .ni.on::before{background:#fff;transform:scale(1.06)}
- #pnav .ni.on.bo::before{animation:phIco .5s ease}
+ #pnav .ni.on.bo::before{animation:phIco .34s ease}
  #pnav .ph-nd{top:calc(50% - 14 * var(--u));right:auto;left:calc(50% + 6 * var(--u))}
  
  #pnav .n1.bo,#pnav .n4.bo{animation:phPop .38s ease}
@@ -6627,6 +6627,10 @@ function phIsPhone(){return matchMedia('(max-width:640px)').matches;}
 function phIcons(){/* 탭 그림(폰에서만 정해짐)을 새 단추에 옮겨 씀 */
  $$('[data-pt]').forEach(b=>{const v=phIc(b.dataset.pt);if(v&&b.style.getPropertyValue('--ic')!==v)b.style.setProperty('--ic',v);});}
 function phBo(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.classList.remove('bo');void el.offsetWidth;el.classList.add('bo');}
+/* 12/18 누르자마자 동그라미부터 옮기고(한 장면 그린 뒤) 화면을 바꿈: 화면 그리기가 무거워도 동그라미는 바로 움직임 */
+function phPre(sl){const bar=$('#pnBar');if(!bar||bar.dataset.sl===String(sl))return;bar.style.setProperty('--i',String(sl));bar.dataset.sl=sl;
+ $$('#pnBar .ni').forEach(x=>x.classList.toggle('on',+x.dataset.slot===sl));phBo($('#pnBar .pn-ind i'));phBo($('#pnBar .ni.on'));}
+function phGo(sl,t){SFX.click();phPre(sl);requestAnimationFrame(()=>setTimeout(()=>{setTab(t);scrollTo(0,0);},0));}
 function phNav(){/* 강조 동그라미가 누른 칸(소식 0 · 가운데 1 · 놀이터 2)으로 옮겨 감 */
  const t=TAB||'home',SL={news:0,gal:1,th:3,game:4},sl=t in SL?SL[t]:2,mid=sl===2?t:'home';
  const c=$('#pnMid'),pm=c?c.dataset.pt:'';if(c)c.dataset.pt=mid;
@@ -6721,8 +6725,8 @@ function phInit(){
   $('#pnM').onclick=phMenu;$('#pnPen').onclick=phPen;
   ['#pnM','#pnPen'].forEach(q=>{const b=$(q);b.addEventListener('pointerdown',()=>phBo(b));b.addEventListener('click',e=>{if(!e.detail)phBo(b);});});
   n.querySelectorAll('.bo-x,.n1,.n4,.ni,.pn-ind i').forEach(x=>x.addEventListener('animationend',()=>x.classList.remove('bo')));
-  $('#pnMid').onclick=()=>{SFX.click();if(TAB!=='home')setTab('home');scrollTo({top:0,behavior:'smooth'});};
-  n.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{SFX.click();setTab(b.dataset.go);scrollTo(0,0);});}
+  $('#pnMid').onclick=()=>{if(TAB!=='home'){phGo(2,'home');return;}SFX.click();scrollTo({top:0,behavior:'smooth'});};
+  n.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>phGo(+b.dataset.slot,b.dataset.go));}
  /* 원래 함수 뒤에 붙여서 같이 고침 */
  const _st=setTab;setTab=function(t){_st.apply(this,arguments);phNav();};
  if(typeof openCompose==='function'){const _oc=openCompose;openCompose=function(tag,withSnap){_oc.apply(this,arguments);if(phIsPhone())phWriteOpen();};}
@@ -6820,7 +6824,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797523993';let VERN=0;
+const BUILD_VER='1797524185';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
