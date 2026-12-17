@@ -1587,6 +1587,13 @@ button,a,label,select,[role=button]{-webkit-tap-highlight-color:transparent}
 #pnav button:focus,#phQuick button:focus,.adm-tabs button:focus,.gal-seg button:focus,.cal-tb:focus,.alb-seg button:focus{outline:none}
 #pnav button:focus-visible{outline:2px solid var(--ac-d);outline-offset:2px}
 /* 12/17 폰 글쓰기 전용 창 */
+/* 12/18 … 메뉴 BGM 줄 */
+.pmo-bgm{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 4px;padding:10px 14px 10px 10px;border:0;border-radius:16px;background:#f4f5f7;font:inherit;color:#22252b;cursor:pointer;text-align:left}
+.pmo-bgm i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--ac-d,#2f8fd8);color:#fff;display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal;font-size:18px}
+.pmo-bgm i b{width:3px;height:14px;border-radius:2px;background:#fff;animation:pmoEq .9s ease-in-out infinite}.pmo-bgm i b:nth-child(2){animation-delay:-.3s}.pmo-bgm i b:nth-child(3){animation-delay:-.6s}
+@keyframes pmoEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.pmo-bgm span{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmo-bgm em{flex:none;font-style:normal;font-size:22px;line-height:1;color:#a3a8ae}
 #phWrite{display:none}
 #phWrite.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:300;background:#fff;animation:pwIn .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes pwIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
@@ -6645,12 +6652,15 @@ function phMenu(){/* M: 모든 화면 */
 function phMore(){/* …: 배경·놀러 가기·캐릭터·설치·로그아웃 */
  SFX.click();const me=VIEW==='me',vis=s=>{const e=$(s);return e&&!e.classList.contains('hide')&&!(e.closest('.hide'));};
  let h='';
+ /* 12/18 BGM: 지금 노래 + 누르면 노래 고르기(우리 집 BGM 창) */
+ if(me&&typeof openBgmPick==='function'){const on=AU.playing||(typeof YTB!=='undefined'&&!!YTB.cur);h+='<div class="pmo-t">BGM</div><button type="button" class="pmo-bgm'+(on?' on':'')+'" data-mbgm="1"><i>'+(on?'<b></b><b></b><b></b>':'♪')+'</i><span>'+esc(typeof bgmCurName==='function'?bgmCurName():'')+'</span><em>›</em></button>';}
  const cb=$('#certBox');if(cb&&cb.textContent)h+='<div class="pmo-t">자격증</div><div class="pmo-ce"><span class="'+cb.className+'">'+esc(cb.textContent)+'</span></div>';
  if(me&&$('#bgPick'))h+='<div class="pmo-t">배경</div><div class="pmo-bg">'+[...$('#bgPick').querySelectorAll('[data-bg]')].map(b=>'<button type="button" class="'+(b.classList.contains('on')?'on':'')+'" data-mbg="'+b.dataset.bg+'" style="--sw:'+b.style.getPropertyValue('--sw')+'" aria-label="'+esc(b.title)+'"></button>').join('')+'</div>';
  const ss=$('#surfSel');if(ss)h+='<div class="pmo-t">놀러 가기</div><div class="pmo-sf">'+[...ss.options].map(o=>'<button type="button" class="'+(o.value===VIEW?'on':'')+'" data-msf="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join('')+'</div>';
  const acts=[];if(me&&vis('#goDress'))acts.push(['goDress','👕 캐릭터 꾸미기']);if(vis('#installBtn'))acts.push(['installBtn','📲 앱으로 설치']);if(me&&typeof ntOk==='function'&&ntOk()&&Notification.permission!=='granted'&&!NET.teacher)acts.unshift(['__nt','🔔 알림 켜기']);if(vis('#logoutBtn'))acts.push(['logoutBtn','로그아웃']);
  if(acts.length)h+='<div class="pmo-a">'+acts.map(([id,n])=>'<button type="button" class="btn" data-mact="'+id+'">'+n+'</button>').join('')+'</div>';
  openModal(h);const w=$('#mwin');
+ const mb=w.querySelector('[data-mbgm]');if(mb)mb.onclick=()=>{closeModal();setTimeout(openBgmPick,60);};
  w.querySelectorAll('[data-mbg]').forEach(b=>b.onclick=()=>{const r=$('#bgPick [data-bg="'+b.dataset.mbg+'"]');if(r)r.click();closeModal();});
  w.querySelectorAll('[data-msf]').forEach(b=>b.onclick=()=>{const s=$('#surfSel');s.value=b.dataset.msf;closeModal();s.dispatchEvent(new Event('change',{bubbles:true}));scrollTo(0,0);});
  w.querySelectorAll('[data-mact]').forEach(b=>b.onclick=()=>{closeModal();if(b.dataset.mact==='__nt'){setTimeout(()=>ntAsk(true),80);return;}const e=$('#'+b.dataset.mact);if(e)e.click();});}
@@ -6810,7 +6820,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797523910';let VERN=0;
+const BUILD_VER='1797523993';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
