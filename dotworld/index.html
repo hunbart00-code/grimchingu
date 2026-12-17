@@ -215,6 +215,19 @@ input.bad{border-color:var(--red)!important;background:#fff3f3}
 .qz-c:hover{box-shadow:0 3px 0 color-mix(in srgb,var(--qc) 45%,#fff);transform:translateY(-1px)}.qz-c:active{transform:scale(.97)}
 .qz-c.lock{opacity:.5;cursor:default}
 @media (max-width:640px){.qz-grid>.qz-c{flex-basis:calc(50% - 4px);min-width:0}}
+/* ═══ 수학 그림(12/17): 길이·눈금이 문제와 맞아야 해서 코드(SVG)로 그림 ═══ */
+.mf{display:block;max-width:100%;height:auto;margin:10px 0 2px;overflow:visible}
+.mf text{font-family:var(--fb,sans-serif);font-size:13px;font-weight:700;fill:#2b2b33}
+.mf text.sm{font-size:11px;font-weight:600}.mf text.v{font-size:15px}.mf text.xs{font-size:10px;fill:#333}.mf text.an{font-size:11px;fill:#d2502a}
+.mf .l{stroke:#2b2b33;stroke-width:2;fill:none;stroke-linejoin:round}.mf .t{stroke:#2b2b33;stroke-width:1.4;fill:none}
+.mf .h{stroke:#2b2b33;stroke-width:1.6;stroke-dasharray:5 4;fill:none}.mf .ax{stroke:#e0533a;stroke-width:1.6;stroke-dasharray:7 4;fill:none}
+.mf .g{stroke:#9aa3ad;stroke-width:.8}.mf .s1{fill:#ffe2c6}.mf .s2{fill:#ffa45e}
+.mf .sg{stroke:#2f7de1;stroke-width:4;fill:none}.mf .sga{fill:#2f7de1}.mf .arc{stroke:#2f7de1;stroke-width:2;fill:none}
+.mf .k{fill:#2b2b33}.mf .w{fill:#fff;stroke:#2b2b33;stroke-width:2}
+.mf .sh{fill:#fff1e3;stroke:#2b2b33;stroke-width:2;stroke-linejoin:round}
+.mf .nt{fill:#fff;stroke:#2b2b33;stroke-width:1.6}.mf .bar{fill:#7fb2ee;stroke:#3a73b8;stroke-width:1}
+.mf .cr{fill:#f47c7c}.mf .cb{fill:#7fb2ee}.mf .cy{fill:#f7d86a}.mf .cg{fill:#8fd18f}
+.qz-o .mf{margin:2px 0}.ev-qt .mf{max-width:260px}.ev-qo .mf{max-width:150px;margin:2px 0}
 /* ═══ 평가(12/17) ═══ */
 .ev-card{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border:2px solid var(--qc);border-radius:12px;background:color-mix(in srgb,var(--qc) 10%,#fff);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .ev-card:active{transform:scale(.99)}
@@ -5291,7 +5304,7 @@ function openRankSec(){renderRank();rkRefresh(false);}
 /* ══════════ 문제 풀고 솔방울(12/16 밤 다시): 교과서·익힘책처럼 한 장에 10문제 → 채점 ══════════
    수학은 2학기 여섯 단원(단원 문제 만들기에서 고르기 문제만), 영어·사회·과학은 문제 묶음(qb-지문.js, 처음 열 때 받음).
    솔방울: 10문제 중 6개 이상 맞혀야 정답 수 × 25, 다 맞히면 +100(최대 350). 하루 한도(MG_DAY_MAX)는 그대로 */
-const QB_FILE='qb-516cc5e91f.js';
+const QB_FILE='qb-86d9005831.js';
 const QZ_SUBJ=[['math','수학','#3a8fd8'],['eng','영어','#e8913a'],['soc','사회','#5aa64a'],['sci','과학','#9b6bd8']];
 /* 수학은 비상 수학 5-2(방정숙, 2022 개정) 단원 이름·수학 익힘 차시 유형대로(qb/gen_math.py) */
 const QZ_U={
@@ -5391,19 +5404,19 @@ function evOptNo(e,i,oi){return QZ_NUM[e.m[i].indexOf(+oi)];}
 function evCur(){return evFix(evCfg().ev);}
 function evHist(){return evArr(evCfg().evh).map(evFix).filter(Boolean);}
 function evMine(id){return S.ev&&typeof S.ev==='object'&&S.ev[id]||null;}
-function evPlain(s){return String(s==null?'':s).replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,' $1/$2 ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();}
+function evPlain(s){return String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,' [그림] ').replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,' $1/$2 ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();}
 function evCol(s){return (QZ_SUBJ.find(x=>x[0]===s)||[0,'','#e8913a'])[2];}
 function evScore(e,p){let ok=0;for(let i=0;i<e.n;i++)if(String(p||'')[i]==='0')ok++;return ok;}
 function evWhen(t){const d=new Date(+t||0);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 
 /* ── 문제 고르기 ── */
 function evRow(r){const [q,a,...w]=r;w.pop();const o=[String(a)];w.forEach(x=>{x=String(x==null?'':x);if(x&&!o.includes(x)&&o.length<4)o.push(x);});return [String(q)].concat(o);}
-function evPool(s,k){const seen=new Set(),L=[];qzRows(s,k).forEach(r=>{const x=evRow(r),t=evPlain(x[0])+'|'+evPlain(x[1]);if(x.length<3||seen.has(t))return;seen.add(t);L.push(x);});return L;}
+function evPool(s,k){const seen=new Set(),L=[];qzRows(s,k).forEach(r=>{const x=evRow(r),t=x[0]+'|'+x[1];if(x.length<3||seen.has(t))return;seen.add(t);L.push(x);});return L;}
 function evTitle(s,k){const I=qzSheetInfo(s+k);if(!I)return '';return k==='all'?I.sn+' 전체 단원':I.sn+' '+(I.un?I.un+' ':'')+I.name;}
 function evUnits(s){const L=(QZ_U[s]||[]).map(([k,n,t])=>[String(k),s==='math'?k+'단원 '+n:(t?t+' ':'')+n]);L.push(['all','전체 섞기']);return L;}
 function evDraw(){const A=EV.a,P=shuf(evPool(A.s,A.k)),d=[],used=new Set(),rest=[];
- for(const x of P){const t=evPlain(x[0]);if(d.length<A.n&&!used.has(t)){used.add(t);d.push(x);}else rest.push(x);}EV.d=d;EV.pool=rest;}
-function evSwap(i){const d=EV.d;if(!d||!d[i])return;const used=new Set(d.map(x=>evPlain(x[0]))),j=(EV.pool||[]).findIndex(x=>!used.has(evPlain(x[0])));
+ for(const x of P){const t=x[0];if(d.length<A.n&&!used.has(t)){used.add(t);d.push(x);}else rest.push(x);}EV.d=d;EV.pool=rest;}
+function evSwap(i){const d=EV.d;if(!d||!d[i])return;const used=new Set(d.map(x=>x[0])),j=(EV.pool||[]).findIndex(x=>!used.has(x[0]));
  if(j<0){toast('바꿀 문제가 더 없어요');return;}const nx=EV.pool.splice(j,1)[0];EV.pool.push(d[i]);d[i]=nx;}
 
 /* ── 선생님: 관리 탭 ── */
@@ -5823,7 +5836,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797470382';let VERN=0;
+const BUILD_VER='1797474583';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
