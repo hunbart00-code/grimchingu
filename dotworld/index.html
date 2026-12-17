@@ -1594,8 +1594,16 @@ button,a,label,select,[role=button]{-webkit-tap-highlight-color:transparent}
 @keyframes pmoEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .pmo-bgm span{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pmo-bgm em{flex:none;font-style:normal;font-size:22px;line-height:1;color:#a3a8ae}
+/* 12/18 새 창이 뽀잉하며 나옴: 크롬북은 가운데에서 통통, 폰은 아래에서 올라오며 통통. transform 대신 scale·translate 를 써서 끌어 닫기 등 원래 움직임과 안 겹침 */
+@keyframes boIn{0%{scale:.86;opacity:0}55%{scale:1.035;opacity:1}78%{scale:.99}100%{scale:1}}
+@keyframes boUp{0%{translate:0 70px;opacity:.3}58%{translate:0 -8px;opacity:1}80%{translate:0 2px}100%{translate:0 0}}
+@keyframes boBg{from{background-color:transparent}}
+.modal.on{animation:boBg .2s ease-out}
+.modal.on>.mwin,.qz-layer:not(.hide)>*,.dm-layer>*,.ws-box{animation:boIn .34s ease-out}
+@media (max-width:640px){.modal.on>.mwin{animation:boUp .42s ease-out}}
+@media (prefers-reduced-motion:reduce){.modal.on,.modal.on>.mwin,.qz-layer>*,.dm-layer>*,.ws-box,#phWrite.on{animation:none!important}}
 #phWrite{display:none}
-#phWrite.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:300;background:#fff;animation:pwIn .26s cubic-bezier(.2,.8,.2,1)}
+#phWrite.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:300;background:#fff;animation:boUp .42s ease-out}
 @keyframes pwIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 /* 12/18 인스타그램 새 게시물 화면 참고: 큰 미리보기 → 문구 → 주제 칩 → 저장 허용 줄 → 아래 공유 */
 #phWrite .pw-h{flex:none;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 4px 0}
@@ -6741,6 +6749,13 @@ function phInit(){
  matchMedia('(max-width:640px)').addEventListener('change',()=>setTimeout(phIcons,50));
  phNav();phProf();phDots();setTimeout(phIcons,300);setTimeout(()=>{const b=$('#pnBar');if(b)b.classList.add('rd');},400);
 }
+
+/* 12/18 잔 탭·칩·단추도 누르는 순간 뽀잉(크롬북·폰 모두). 원래 움직임과 안 겹치게 scale 만 따로 움직임 */
+(function(){const SEL='.tab,.chip,.fchip,.btn,.gal-seg button,.alb-seg button,.cal-tb,.cal-add,.cal-c,.adm-tabs button,.rk-tabs button,.dm-tabs button,.dmw-tb,.pw-tags button,.pw-pick>*,.pm-b,.pmo-bg button,.pmo-sf button,.pmo-bgm,.bp-it,.bp-ctl button,.flt,.cmp-th,.arc-c,.pw-x';
+ const KF=[{scale:1},{scale:.92,offset:.28},{scale:1.05,offset:.62},{scale:1}];
+ document.addEventListener('pointerdown',e=>{const el=e.target&&e.target.closest&&e.target.closest(SEL);if(!el||el.disabled||el.closest('#pnav,#phQuick,[data-nobo]'))return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
+  try{el.animate(KF,{duration:300,easing:'ease-out'});}catch(x){}},{passive:true,capture:true});})();
 /* ══ 12/17 알림: 내 글에 친구가 댓글을 달면 폰 알림 ══
    · 처음 앱을 열면 '알림을 켤까요?' → 켜기 → 폰의 알림 허용 창
    · 앱이 켜져 있거나 뒤에 열려 있을 때 알림이 옴(앱을 완전히 닫으면 안 옴: 보내 주는 서버가 없음)
@@ -6827,7 +6842,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797524325';let VERN=0;
+const BUILD_VER='1797524508';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
