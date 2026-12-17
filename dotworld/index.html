@@ -1446,25 +1446,25 @@ body.gv-on{overflow:hidden}
  /* 아래 메뉴: 시안 비율 그대로 화면 너비에 맞춰 키움 */
  .tabs{display:none!important}
  #writeBtn{display:none!important}
- #pnav{--u:min(calc((100vw - 20px) / 284),1.5px);display:flex;position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:calc(72 * var(--u));align-items:center;gap:calc(8 * var(--u));z-index:40;pointer-events:none}
+ #pnav{--u:min(calc((100vw - 20px) / 284),1.5px);display:flex;position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:calc(72 * var(--u));align-items:center;gap:calc(6 * var(--u));z-index:40;pointer-events:none}
  #pnav>*{pointer-events:auto}
- #pnav .n1,#pnav .n4{width:calc(50 * var(--u));height:calc(50 * var(--u));border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.16);padding:0;cursor:pointer}
+ #pnav .n1,#pnav .n4{width:calc(46 * var(--u));height:calc(46 * var(--u));border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.16);padding:0;cursor:pointer}
  #pnav .n1{background:#fff}#pnav .n1 img{width:calc(32 * var(--u));height:calc(32 * var(--u));border-radius:calc(9 * var(--u))}
  /* M 단추도 고른 배경·스킨 색: 둥근 네모 + 흰 M */
  #pnav .pm-lg{display:flex;align-items:center;justify-content:center;width:calc(32 * var(--u));height:calc(32 * var(--u));border-radius:calc(9 * var(--u));background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 62%,#fff),var(--ac-d));box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}
  #pnav .pm-lg::before{content:"";width:56%;height:52%;background:#fff;-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1015 939'%3E%3Cpath d='M104.0 0.5L123.0 0.0L147.0 1.7L174.0 6.7L198.0 16.4L209.0 23.8L215.6 30.1L255.3 83.0L494.5 412.0L502.9 422.7L507.2 424.6L511.4 422.7L516.2 417.0L789.7 42.0L798.4 31.0L806.0 23.8L821.0 14.2L838.0 7.5L861.0 2.5L890.0 0.0L921.0 1.0L947.0 4.2L970.0 10.5L987.0 20.1L1000.2 35.0L1008.0 51.0L1013.4 76.0L1015.0 97.0L1015.0 841.0L1011.9 871.0L1006.9 890.0L1001.9 901.0L996.4 909.0L987.0 918.2L979.0 923.7L971.0 927.7L954.0 933.4L922.0 938.0L884.0 938.0L867.0 936.5L847.0 932.5L835.0 928.4L823.0 921.9L812.0 913.0L803.8 903.0L798.6 893.0L794.6 881.0L790.0 846.0L790.0 560.0L790.0 411.0L788.8 405.5L785.3 404.6L781.5 408.0L768.6 425.0L618.4 632.0L594.0 665.0L586.0 674.0L575.0 683.5L564.0 690.6L550.0 697.5L535.0 702.3L523.0 704.5L500.0 705.0L477.0 701.5L463.0 696.6L445.0 686.8L433.0 677.7L418.9 663.0L245.3 424.0L232.1 407.1L227.1 404.4L225.0 409.0L225.0 839.0L221.9 870.0L215.4 893.0L211.6 901.0L203.7 912.0L190.0 922.9L166.0 932.5L141.0 937.3L110.0 939.0L73.0 935.8L45.0 928.3L28.0 918.4L15.8 905.0L7.8 889.0L3.2 872.0L0.0 841.0L0.0 96.0L1.5 76.0L4.6 59.0L11.2 41.0L19.0 29.0L29.0 19.3L43.0 11.4L60.0 5.8L77.0 2.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1015 939'%3E%3Cpath d='M104.0 0.5L123.0 0.0L147.0 1.7L174.0 6.7L198.0 16.4L209.0 23.8L215.6 30.1L255.3 83.0L494.5 412.0L502.9 422.7L507.2 424.6L511.4 422.7L516.2 417.0L789.7 42.0L798.4 31.0L806.0 23.8L821.0 14.2L838.0 7.5L861.0 2.5L890.0 0.0L921.0 1.0L947.0 4.2L970.0 10.5L987.0 20.1L1000.2 35.0L1008.0 51.0L1013.4 76.0L1015.0 97.0L1015.0 841.0L1011.9 871.0L1006.9 890.0L1001.9 901.0L996.4 909.0L987.0 918.2L979.0 923.7L971.0 927.7L954.0 933.4L922.0 938.0L884.0 938.0L867.0 936.5L847.0 932.5L835.0 928.4L823.0 921.9L812.0 913.0L803.8 903.0L798.6 893.0L794.6 881.0L790.0 846.0L790.0 560.0L790.0 411.0L788.8 405.5L785.3 404.6L781.5 408.0L768.6 425.0L618.4 632.0L594.0 665.0L586.0 674.0L575.0 683.5L564.0 690.6L550.0 697.5L535.0 702.3L523.0 704.5L500.0 705.0L477.0 701.5L463.0 696.6L445.0 686.8L433.0 677.7L418.9 663.0L245.3 424.0L232.1 407.1L227.1 404.4L225.0 409.0L225.0 839.0L221.9 870.0L215.4 893.0L211.6 901.0L203.7 912.0L190.0 922.9L166.0 932.5L141.0 937.3L110.0 939.0L73.0 935.8L45.0 928.3L28.0 918.4L15.8 905.0L7.8 889.0L3.2 872.0L0.0 841.0L0.0 96.0L1.5 76.0L4.6 59.0L11.2 41.0L19.0 29.0L29.0 19.3L43.0 11.4L60.0 5.8L77.0 2.5Z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 0 rgba(0,0,0,.12))}
  #pnav .n4{background:var(--ac-d);color:#fff}#pnav .n4 svg{width:calc(22 * var(--u));height:calc(22 * var(--u))}
- #pnav .n2{position:relative;flex:1;min-width:0;height:calc(50 * var(--u));border-radius:99px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 calc(4 * var(--u))}
+ #pnav .n2{position:relative;flex:1;min-width:0;height:calc(50 * var(--u));border-radius:99px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 calc(5 * var(--u))}
  /* 강조 동그라미: 누른 칸으로 미끄러지며 뽀잉 */
- #pnav .pn-ind{position:absolute;left:calc(4 * var(--u));top:0;bottom:0;width:calc((100% - 8 * var(--u)) / 3);display:flex;align-items:center;justify-content:center;transform:translateX(calc(var(--i,1) * 100%));pointer-events:none;z-index:1}
+ #pnav .pn-ind{position:absolute;left:calc(5 * var(--u));top:0;bottom:0;width:calc((100% - 10 * var(--u)) / 5);display:flex;align-items:center;justify-content:center;transform:translateX(calc(var(--i,2) * 100%));pointer-events:none;z-index:1}
  #pnav .n2.rd .pn-ind{transition:transform .46s cubic-bezier(.34,1.5,.6,1)}
- #pnav .pn-ind i{flex:none;width:calc(58 * var(--u));height:calc(58 * var(--u));border-radius:50%;background:var(--ac-d);border:calc(5 * var(--u)) solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.16);margin:0;box-sizing:border-box}
+ #pnav .pn-ind i{flex:none;width:calc(41 * var(--u));height:calc(41 * var(--u));border-radius:50%;background:var(--ac-d);border:calc(3 * var(--u)) solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.16);margin:0;box-sizing:border-box}
  #pnav .pn-ind i.bo{animation:phBoing .56s ease .1s}
  #pnav .ni{position:relative;z-index:2;border:0;background:none;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;min-width:0}
- #pnav .ni::before{content:"";width:calc(24 * var(--u));height:calc(24 * var(--u));background:#3a3d44;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:transform .3s ease,background-color .2s}
+ #pnav .ni::before{content:"";width:calc(21 * var(--u));height:calc(21 * var(--u));background:#3a3d44;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:transform .3s ease,background-color .2s}
  #pnav .ni.on::before{background:#fff;transform:scale(1.06)}
  #pnav .ni.on.bo::before{animation:phIco .5s ease}
- #pnav .ph-nd{top:calc(50% - 15 * var(--u));right:auto;left:calc(50% + 7 * var(--u))}
+ #pnav .ph-nd{top:calc(50% - 14 * var(--u));right:auto;left:calc(50% + 6 * var(--u))}
  
  #pnav .n1.bo,#pnav .n4.bo{animation:phPop .38s ease}
  @keyframes phBoing{0%{transform:scale(1)}25%{transform:scale(1.15,.84)}50%{transform:scale(.92,1.1)}75%{transform:scale(1.04,.97)}100%{transform:scale(1)}}
@@ -1574,17 +1574,27 @@ body.gv-on{overflow:hidden}
 .cal-tb{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;color:#4a5563;cursor:pointer;white-space:nowrap}
 .cal-tb em{font-style:normal;font-size:11px;color:#9aa3ad}.cal-tb.on{background:var(--org);border-color:var(--org);color:#fff;font-weight:700}.cal-tb.on em{color:rgba(255,255,255,.85)}
 .cal-tb.cal-add{border-style:dashed;color:var(--org)}
+
+/* 12/17 안드로이드 앱: 폰이 먼저 띄우는 큰 아이콘(가운데 주황 동그라미 160 · M 112)에서 그대로 작아지며 MATE 로고로 이어짐 */
+.spl-big{display:none}
+#loading.spl-and .spl-big{display:block;position:absolute;left:50%;top:76px;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;background:linear-gradient(180deg,#feb06b,#fc8f4e);z-index:2;animation:splBig .46s .03s cubic-bezier(.32,.72,.2,1) forwards,splBigOut .14s .47s linear forwards}
+#loading.spl-and .spl-big::before{content:"";position:absolute;left:50%;top:50%;width:112px;height:104px;margin:-52px 0 0 -56px;background:#fff;-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1015 939'%3E%3Cpath d='M104.0 0.5L123.0 0.0L147.0 1.7L174.0 6.7L198.0 16.4L209.0 23.8L215.6 30.1L255.3 83.0L494.5 412.0L502.9 422.7L507.2 424.6L511.4 422.7L516.2 417.0L789.7 42.0L798.4 31.0L806.0 23.8L821.0 14.2L838.0 7.5L861.0 2.5L890.0 0.0L921.0 1.0L947.0 4.2L970.0 10.5L987.0 20.1L1000.2 35.0L1008.0 51.0L1013.4 76.0L1015.0 97.0L1015.0 841.0L1011.9 871.0L1006.9 890.0L1001.9 901.0L996.4 909.0L987.0 918.2L979.0 923.7L971.0 927.7L954.0 933.4L922.0 938.0L884.0 938.0L867.0 936.5L847.0 932.5L835.0 928.4L823.0 921.9L812.0 913.0L803.8 903.0L798.6 893.0L794.6 881.0L790.0 846.0L790.0 560.0L790.0 411.0L788.8 405.5L785.3 404.6L781.5 408.0L768.6 425.0L618.4 632.0L594.0 665.0L586.0 674.0L575.0 683.5L564.0 690.6L550.0 697.5L535.0 702.3L523.0 704.5L500.0 705.0L477.0 701.5L463.0 696.6L445.0 686.8L433.0 677.7L418.9 663.0L245.3 424.0L232.1 407.1L227.1 404.4L225.0 409.0L225.0 839.0L221.9 870.0L215.4 893.0L211.6 901.0L203.7 912.0L190.0 922.9L166.0 932.5L141.0 937.3L110.0 939.0L73.0 935.8L45.0 928.3L28.0 918.4L15.8 905.0L7.8 889.0L3.2 872.0L0.0 841.0L0.0 96.0L1.5 76.0L4.6 59.0L11.2 41.0L19.0 29.0L29.0 19.3L43.0 11.4L60.0 5.8L77.0 2.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1015 939'%3E%3Cpath d='M104.0 0.5L123.0 0.0L147.0 1.7L174.0 6.7L198.0 16.4L209.0 23.8L215.6 30.1L255.3 83.0L494.5 412.0L502.9 422.7L507.2 424.6L511.4 422.7L516.2 417.0L789.7 42.0L798.4 31.0L806.0 23.8L821.0 14.2L838.0 7.5L861.0 2.5L890.0 0.0L921.0 1.0L947.0 4.2L970.0 10.5L987.0 20.1L1000.2 35.0L1008.0 51.0L1013.4 76.0L1015.0 97.0L1015.0 841.0L1011.9 871.0L1006.9 890.0L1001.9 901.0L996.4 909.0L987.0 918.2L979.0 923.7L971.0 927.7L954.0 933.4L922.0 938.0L884.0 938.0L867.0 936.5L847.0 932.5L835.0 928.4L823.0 921.9L812.0 913.0L803.8 903.0L798.6 893.0L794.6 881.0L790.0 846.0L790.0 560.0L790.0 411.0L788.8 405.5L785.3 404.6L781.5 408.0L768.6 425.0L618.4 632.0L594.0 665.0L586.0 674.0L575.0 683.5L564.0 690.6L550.0 697.5L535.0 702.3L523.0 704.5L500.0 705.0L477.0 701.5L463.0 696.6L445.0 686.8L433.0 677.7L418.9 663.0L245.3 424.0L232.1 407.1L227.1 404.4L225.0 409.0L225.0 839.0L221.9 870.0L215.4 893.0L211.6 901.0L203.7 912.0L190.0 922.9L166.0 932.5L141.0 937.3L110.0 939.0L73.0 935.8L45.0 928.3L28.0 918.4L15.8 905.0L7.8 889.0L3.2 872.0L0.0 841.0L0.0 96.0L1.5 76.0L4.6 59.0L11.2 41.0L19.0 29.0L29.0 19.3L43.0 11.4L60.0 5.8L77.0 2.5Z'/%3E%3C/svg%3E") center/contain no-repeat;animation:splBigM .46s .03s cubic-bezier(.32,.72,.2,1) forwards}
+#loading.spl-and .spl-w0{opacity:0;transform:none;animation:splAndIn .01s .45s forwards}
+@keyframes splBig{to{transform:scale(.75);border-radius:22%}}
+@keyframes splBigM{to{transform:scale(.667)}}
+@keyframes splBigOut{to{opacity:0;visibility:hidden}}
+@keyframes splAndIn{to{opacity:1}}
 </style>
 </head>
 <body data-tab="home">
 <div id="instGate" class="hide"><div class="ig-box"><img class="ig-logo" src="m-logo.png?v=o2" alt=""><b class="ig-t" id="igT">앱으로 설치하세요!</b><button class="ig-btn" id="igBtn">📲 설치하기</button><div class="ig-how hide" id="igHow"></div><button class="ig-skip" id="igSkip">웹으로 볼게요</button></div></div>
 <i id="igShare" class="hide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></i>
 <div id="peekBar" class="hide"><span>👀 <b id="peekNo">21번</b> 학생 화면</span><button id="peekOut">선생님으로 돌아가기</button></div>
-<div id="loading"><div class="spl"><i class="spl-w0"><i class="spl-ic"><i class="spl-sh"></i></i></i><b class="spl-w"><span>M</span><span>A</span><span>T</span><span>E</span></b></div></div>
+<div id="loading"><div class="spl"><i class="spl-big"></i><i class="spl-w0"><i class="spl-ic"><i class="spl-sh"></i></i></i><b class="spl-w"><span>M</span><span>A</span><span>T</span><span>E</span></b></div></div>
 <script>/* 12/15 시작 화면: 설치한 앱 창이 켜지면서 커지는 동안(창 최대화 등) 로고가 따라 미끄러지지 않게, 화면 크기가 멈춘 뒤에 움직이기 시작 */
 /* 앱 코드를 늦게 돌리므로 설치 신호는 여기서 먼저 받아 둠 */
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});
-(function(){var L=document.getElementById('loading');if(!L)return;L.classList.add('spl-wait');var w=innerWidth,h=innerHeight,t0=performance.now(),st=t0;
+(function(){var L=document.getElementById('loading');if(!L)return;L.classList.add('spl-wait');try{if(/Android/i.test(navigator.userAgent)&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||/[?&]spland\b/.test(location.search)))L.classList.add('spl-and');}catch(e){}var w=innerWidth,h=innerHeight,t0=performance.now(),st=t0;
 function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=innerWidth;h=innerHeight;st=n;}if(n-st>=120||n-t0>400){L.classList.remove('spl-wait');window.__splT=n;return;}requestAnimationFrame(chk);}requestAnimationFrame(chk);})();</script>
 <div class="wrap">
  <div class="book" id="book">
@@ -6548,11 +6558,11 @@ function phIcons(){/* 탭 그림(폰에서만 정해짐)을 새 단추에 옮겨
  $$('[data-pt]').forEach(b=>{const v=phIc(b.dataset.pt);if(v&&b.style.getPropertyValue('--ic')!==v)b.style.setProperty('--ic',v);});}
 function phBo(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.classList.remove('bo');void el.offsetWidth;el.classList.add('bo');}
 function phNav(){/* 강조 동그라미가 누른 칸(소식 0 · 가운데 1 · 놀이터 2)으로 옮겨 감 */
- const t=TAB||'home',sl=t==='news'?0:t==='game'?2:1,mid=sl===1?t:'home';
+ const t=TAB||'home',SL={news:0,gal:1,th:3,game:4},sl=t in SL?SL[t]:2,mid=sl===2?t:'home';
  const c=$('#pnMid'),pm=c?c.dataset.pt:'';if(c)c.dataset.pt=mid;
  const bar=$('#pnBar');if(bar){const prev=bar.dataset.sl;bar.style.setProperty('--i',String(sl));bar.dataset.sl=sl;
   $$('#pnBar .ni').forEach(b=>b.classList.toggle('on',+b.dataset.slot===sl));
-  if(prev!=null&&(prev!==String(sl)||(sl===1&&pm!==mid))){if(prev!==String(sl))phBo($('#pnBar .pn-ind i'));phBo($('#pnBar .ni.on'));}}
+  if(prev!=null&&(prev!==String(sl)||(sl===2&&pm!==mid))){if(prev!==String(sl))phBo($('#pnBar .pn-ind i'));phBo($('#pnBar .ni.on'));}}
  phIcons();}
 function phFriendsN(){try{const d=dmFriends();return d.F.length+d.M.length;}catch(e){return Object.keys(FRIENDS||{}).length;}}
 function phProf(){
@@ -6594,7 +6604,7 @@ function phInit(){
   q.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-qt]');if(b)phBo(b);});q.addEventListener('animationend',e=>{const b=e.target.closest('[data-qt]');if(b)b.classList.remove('bo');});q.onclick=e=>{const b=e.target.closest('[data-qt]');if(!b)return;if(!e.detail)phBo(b);SFX.click();setTab(b.dataset.qt);scrollTo(0,0);};pf.appendChild(q);}
  /* 아래 메뉴 */
  if(!$('#pnav')){const n=document.createElement('nav');n.id='pnav';
-  n.innerHTML='<button type="button" class="n1" id="pnM" aria-label="전체 메뉴"><i class="pm-lg"></i></button><div class="n2" id="pnBar"><span class="pn-ind"><i></i></span><button type="button" class="ni" data-slot="0" data-go="news" data-pt="news" aria-label="소식"><b class="dt ph-nd hide"></b></button><button type="button" class="ni" data-slot="1" id="pnMid" data-pt="home" aria-label="홈"></button><button type="button" class="ni" data-slot="2" data-go="game" data-pt="game" aria-label="놀이터"></button></div><button type="button" class="n4" id="pnPen" aria-label="글쓰기">'+PH_PEN+'</button>';
+  n.innerHTML='<button type="button" class="n1" id="pnM" aria-label="전체 메뉴"><i class="pm-lg"></i></button><div class="n2" id="pnBar"><span class="pn-ind"><i></i></span><button type="button" class="ni" data-slot="0" data-go="news" data-pt="news" aria-label="소식"><b class="dt ph-nd hide"></b></button><button type="button" class="ni" data-slot="1" data-go="gal" data-pt="gal" aria-label="사진관"></button><button type="button" class="ni" data-slot="2" id="pnMid" data-pt="home" aria-label="홈"></button><button type="button" class="ni" data-slot="3" data-go="th" data-pt="th" aria-label="극장"></button><button type="button" class="ni" data-slot="4" data-go="game" data-pt="game" aria-label="놀이터"></button></div><button type="button" class="n4" id="pnPen" aria-label="글쓰기">'+PH_PEN+'</button>';
   document.body.appendChild(n);
   $('#pnM').onclick=phMenu;$('#pnPen').onclick=phPen;
   ['#pnM','#pnPen'].forEach(q=>{const b=$(q);b.addEventListener('pointerdown',()=>phBo(b));b.addEventListener('click',e=>{if(!e.detail)phBo(b);});});
@@ -6677,7 +6687,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797517381';let VERN=0;
+const BUILD_VER='1797517857';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
