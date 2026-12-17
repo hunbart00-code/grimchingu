@@ -5846,7 +5846,7 @@ function elClick(e){const H=EL.sh;if(!H)return;const t=e.target;
  if(t.closest('[data-elc]')){if(H.pad){H.pad.clear();if(H.st==='f')delete H.res[H.i];}elRender();return;}
  if(t.closest('[data-elk]')){const b=t.closest('[data-elk]');if(!b.disabled)elCheck();return;}}
 /* 놀이터 영어 칸 맨 위: 7~11과 학습 */
-function elHubHtml(){if(NET.teacher)return '';return '<div class="el-row">'+EL_KEYS.map(k=>'<button type="button" class="el-tile'+(elDone(k)?' done':'')+'" data-elo="'+k+'"><b>📘 '+(k-10)+'과</b><span>'+(elDone(k)?'학습 ✓':'학습')+'</span></button>').join('')+'</div>';}
+function elHubHtml(){return '<div class="el-row">'+EL_KEYS.map(k=>'<button type="button" class="el-tile'+(elDone(k)?' done':'')+'" data-elo="'+k+'"><b>📘 '+(k-10)+'과</b><span>'+(elDone(k)?'학습 ✓':'학습')+'</span></button>').join('')+'</div>';}
 function elInit(){const box=$('#qzHub');if(box)box.addEventListener('click',e=>{const b=e.target.closest('[data-elo]');if(b){SFX.click();elOpen(b.dataset.elo);}});}
 /* ══════════ 도토리 선물가게 ══════════ */
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
@@ -6154,7 +6154,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797507340';let VERN=0;
+const BUILD_VER='1797507838';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
