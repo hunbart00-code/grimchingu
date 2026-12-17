@@ -411,8 +411,8 @@ canvas.px{image-rendering:pixelated}
 .stats li{font-size:13px}
 .news li{padding:8px 4px}
 .news .tx{font-size:14px}
-.roomwrap{background:linear-gradient(#f9fcff,#edf5fb);border-radius:14px;padding:10px}
-#roomCv{max-width:512px}
+.roomwrap{background:none;border:0;border-radius:14px;padding:0;overflow:hidden}
+#roomCv{max-width:none;border-radius:14px}
 .chip{font-size:13px}
 .gb .tx{font-size:14px}
 /* 스토리 */
@@ -1433,7 +1433,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      <div class="sec"><div class="sec-h"><b>사진첩</b><span class="cnt" id="albumN"></span></div><div class="album" id="album"></div><button class="btn more hide" id="albumMore">더 보기</button></div>
      <div class="sec">
       <div class="sec-h"><b>내 방</b><div class="sec-tools" id="roomTools"></div></div>
-      <div class="roomwrap"><canvas class="px" id="roomCv" width="512" height="344"></canvas></div>
+      <div class="roomwrap"><canvas class="px" id="roomCv" width="580" height="344"></canvas></div>
       <div class="edit-bar hide" id="editBar"><span class="sel" id="selName"></span><button class="btn" id="flipBtn">좌우 반전</button><button class="btn" id="outBtn">방에서 빼기</button></div>
       <div class="inv hide" id="inv"></div>
      </div>
@@ -2209,6 +2209,8 @@ function loadPackDefs(){
 }
 /* ══════════ 2.5D 미니룸 (512×344) ══════════ */
 const RW=512,RH=344,FCX=256,FTY=138.4,FHW=200,FHH=100.8,FL=200;
+/* 화면에 보이는 방 칸: 원래 방(512×344)을 오른쪽으로 VX만큼 밀어 넣고, 바깥은 벽·바닥 그림으로 꽉 채움 */
+const VW=580,VH=344,VX=34;
 /* 바닥 좌표: u = 왼쪽 벽에서 떨어진 거리, v = 오른쪽 벽에서 떨어진 거리 (0~200)
    가구 자리: {u,v} = 가장 안쪽 모서리, 가구 크기 a(왼쪽 앞면), b(오른쪽 앞면)
    그림 기준점 ax,ay = 가장 앞 모서리(바닥에 닿는 점)의 그림 속 위치 */
@@ -2312,7 +2314,8 @@ function sceneList(placed,o){
 }
 function floorPoly(g,R){const a=scr(R.u0,R.v0),b=scr(R.u1,R.v0),c=scr(R.u1,R.v1),d=scr(R.u0,R.v1);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.lineTo(d.x,d.y);g.closePath();}
 function drawRoomScene(g,theme,placed,o={}){
- g.clearRect(0,0,RW,RH);const bg=IMG['room_'+theme]||IMG.room_basic;if(bg)g.drawImage(bg,0,0);
+ if(o.ext){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,VW,VH);const e=roomExt(theme);if(e)g.drawImage(e,0,0);g.setTransform(1,0,0,1,VX,0);}
+ else{g.clearRect(0,0,RW,RH);const bg=IMG['room_'+theme]||IMG.room_basic;if(bg)g.drawImage(bg,0,0);}
  const sel=o.sel!=null?placed[o.sel]:null;
  if(sel){const R=rectOf(sel);g.save();floorPoly(g,R);g.fillStyle='rgba(255,122,0,.22)';g.fill();g.restore();}
  const bubs=[],sy=o.say;
@@ -2321,15 +2324,16 @@ function drawRoomScene(g,theme,placed,o={}){
   else{drawItem(g,it.p,it.fr);if(sy&&sy.pet&&!isFurn(it.p)&&sy.pet[it.p.id]){const b=petBox(it.p);if(b)bubs.push([b.l+b.w/2,b.t+3,sy.pet[it.p.id]]);}}
  }
  if(sel){const R=rectOf(sel);g.save();floorPoly(g,R);g.setLineDash([4,3]);g.lineDashOffset=-(o.t||0)/60;g.lineWidth=2;g.strokeStyle='#ff7a00';g.stroke();g.restore();}
- if(bubs.length&&typeof drawBubble==='function')bubs.forEach(([x,y,s],i)=>drawBubble(g,o.bub||'b1',x,Math.round(y+Math.sin((o.t||0)/650+i*1.7)*1.5),s,{fs:13,maxW:150}));
+ if(bubs.length&&typeof drawBubble==='function')bubs.forEach(([x,y,s],i)=>drawBubble(g,o.bub||'b1',x,Math.round(y+Math.sin((o.t||0)/650+i*1.7)*1.5),s,o.ext?{fs:13,maxW:150,W:VW-VX,L:-VX}:{fs:13,maxW:150}));
+ if(o.ext)g.setTransform(1,0,0,1,0,0);
 }
 function snapOf(theme,placed,ch,mu,mv){
  if(mu==null){const f=freeSpot(placed);mu=f.u;mv=f.v;}
- const c=cv(RW,RH);drawRoomScene(c.getContext('2d'),theme,placed,{mini:{ch,u:mu,v:mv}});
+ const c=cv(VW,VH);drawRoomScene(c.getContext('2d'),theme,placed,{mini:{ch,u:mu,v:mv},ext:1});
  let u=c.toDataURL('image/webp',.9);if(u.indexOf('image/webp')<0)u=c.toDataURL('image/png');return u;
 }
 const snapCache={};
-function snapSrc(s){if(!s)return null;if(s[0]==='@'){const f=FRIENDS[s.slice(1)];if(!f||!IMG.room_basic)return null;return snapCache[s]||(snapCache[s]=snapOf(f.room.theme,f.room.placed,f.ch));}return s;}
+function snapSrc(s){if(!s)return null;if(s[0]==='@'){const f=FRIENDS[s.slice(1)];if(!f||!IMG.room_basic)return null;if(snapCache[s])return snapCache[s];const u=snapOf(f.room.theme,f.room.placed,f.ch);if(rxReady(f.room.theme))snapCache[s]=u;return u;}return s;}
 
 /* ── 홈 미니룸 화면 ── */
 const RV={edit:false,sel:null,drag:null,mini:{u:130,v:130,tu:130,tv:130,wait:1,walk:0,flip:false},pets:null,petKey:''};
@@ -2356,9 +2360,9 @@ function drawRoomView(t,dt){
  if(RV.petKey!==key||!RV.pets){RV.petKey=key;RV.pets={};pi.forEach((i,k)=>{const p=R.placed[i];RV.pets[i]={u:p.u,v:p.v,tu:p.u,tv:p.v,wait:1.5+k*.7,walk:0,flip:false,fr:0,f:p.f||0,sp:ITEMS[p.id].sp||24};});}
  let pets=null;
  if(pi.length&&!RV.edit){pets={};pi.forEach(i=>{const P=RV.pets[i];if(!P)return;const mv=wander(P,dt,P.sp,R.placed,PET_R);if(mv)P.f=P.flip?0:1;P.fr=mv?(Math.floor(P.walk*7)%2?2:3):(Math.floor((t+i*300)/420)%2);pets[i]=P;});}
- drawRoomScene(g,R.theme,R.placed,{mini:{ch:curCh(),u:m.u,v:m.v,frame,flip:m.flip},pets,sel:RV.edit?RV.sel:null,t,say:RV.edit?null:sayOf(R,roomOwnerNo()),bub:R.bub});
+ drawRoomScene(g,R.theme,R.placed,{mini:{ch:curCh(),u:m.u,v:m.v,frame,flip:m.flip},pets,sel:RV.edit?RV.sel:null,t,say:RV.edit?null:sayOf(R,roomOwnerNo()),bub:R.bub,ext:1});
 }
-function roomPt(e){const c=$('#roomCv'),r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*RW/r.width,y:(e.clientY-r.top)*RH/r.height};}
+function roomPt(e){const c=$('#roomCv'),r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*VW/r.width-VX,y:(e.clientY-r.top)*VH/r.height};}
 const maskCache={};
 function opaqueAt(p,b,x,y){
  const id=p.id;let M=maskCache[id];
@@ -2435,6 +2439,55 @@ function placeToggle(id){
  else{if(!placeNew(id)){SFX.fail();toast('방에 빈자리가 없어요. 다른 가구를 먼저 빼 주세요');return;}RV.sel=S.room.placed.length-1;SFX.plant();}
  RV.pet=null;save();renderEditBar();renderInv();renderShop();
 }
+
+/* ── 방 바깥 그림(제미나이로 그린 벽·바닥) + 원래 방 그림 합치기 ── */
+const RX_LIST=['basic','sakura','wood','space','cabin','hanok','ocean','candy','neon','station','jungle'],RX_V=1,RX={};
+const RX_J={basic:[66,239.5,246,153.5,266,154,446,240],sakura:[66,239,246,160,266,161,446,240],wood:[66,243,246,165,266,166,446,244],space:[66,244,246,160,266,160,446,244]};
+function rxFront(x){return x<256?239.2+(x-56)*.504:239.2+(456-x)*.504;}
+function rxTop(x){return x<256?111-(x-56)*.5:111-(456-x)*.5;}
+function rxInner(A,W,H){/* 원래 그림에서 벽·바닥 안쪽(테두리·두께 띠 제외) */
+ const a=(x,y)=>(x<0||y<0||x>=W||y>=H)?0:A[(y*W+x)*4+3],m=new Uint8Array(W*H);
+ for(let y=0;y<H;y++)for(let x=66;x<=446;x++){if(a(x,y)<250||y<rxTop(x)+8||y>rxFront(x)-3)continue;
+  if(a(x-5,y)<250||a(x+5,y)<250||a(x,y-5)<250||a(x,y+5)<250)continue;m[y*W+x]=1;}
+ return m;}
+function rxSoft(bg){/* 원래 방 그림의 안쪽만, 가장자리 8칸은 부드럽게 흐려지게 */
+ const W=RW,H=RH,c=cv(W,H),g=c.getContext('2d');g.drawImage(bg,0,0);const d=g.getImageData(0,0,W,H),A=d.data,m=rxInner(A,W,H),D=new Float32Array(W*H);
+ for(let i=0;i<W*H;i++)D[i]=m[i]?1e9:0;
+ const S=1.414;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!D[i])continue;let v=D[i];
+  v=Math.min(v,x>0?D[i-1]+1:1,y>0?D[i-W]+1:1,x>0&&y>0?D[i-W-1]+S:S,x<W-1&&y>0?D[i-W+1]+S:S);D[i]=v;}
+ for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const i=y*W+x;if(!D[i])continue;let v=D[i];
+  v=Math.min(v,x<W-1?D[i+1]+1:1,y<H-1?D[i+W]+1:1,x<W-1&&y<H-1?D[i+W+1]+S:S,x>0&&y<H-1?D[i+W-1]+S:S);D[i]=v;}
+ for(let i=0;i<W*H;i++)A[i*4+3]=m[i]?Math.round(Math.max(0,Math.min(1,(D[i]-1)/7))*255):0;
+ g.putImageData(d,0,0);return c;}
+function rxCode(bg,th){/* 바깥 그림이 없을 때: 벽·바닥 무늬를 이어 붙여 채움 */
+ const W=RW,H=RH,s=cv(W,H),sg=s.getContext('2d');sg.drawImage(bg,0,0);const sd=sg.getImageData(0,0,W,H).data;
+ const A=(x,y)=>(x<0||y<0||x>=W||y>=H)?0:sd[(y*W+x)*4+3];
+ const Jt=RX_J[th]||RX_J.basic,mL=(Jt[3]-Jt[1])/(Jt[2]-Jt[0]),mR=(Jt[7]-Jt[5])/(Jt[6]-Jt[4]);
+ const J=x=>x<256?Jt[1]+(x-Jt[0])*mL:Jt[5]+(x-Jt[4])*mR;
+ const ok=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<66||x>446||A(x,y)<250||y>rxFront(x)-3||y<rxTop(x)+8)return false;
+  return A(x-5,y)>=250&&A(x+5,y)>=250&&A(x,y-5)>=250&&A(x,y+5)>=250;};
+ const c=cv(VW,VH),g=c.getContext('2d'),out=g.createImageData(VW,VH),od=out.data;
+ const PW=34,HB=50,T=70,P=40,md=(a,n)=>((a%n)+n)%n,flo=(x,y)=>ok(x,y)&&y>J(Math.round(x))+2;
+ const dirs=[[P,-.504*P],[-P,-.504*P],[0,-1.008*P],[2*P,0],[-P,.504*P],[P,.504*P],[-2*P,0],[0,1.008*P]];
+ for(let Y=0;Y<VH;Y++)for(let X=0;X<VW;X++){const x=X-VX,y=Y,o=(Y*VW+X)*4;let sx=x,sy=y,hit=false;
+  if(y<J(x)){const L=x<256,aa=L?66+md(x-66,PW):446-md(446-x,PW),h=J(x)-y,hh=h<HB?h:HB+md(h-HB,T);sx=aa;sy=Math.round(J(aa)-hh);hit=sy>=0&&A(sx,sy)>250;}
+  else{hit=flo(x,y);if(!hit){const ds=x<256?dirs:dirs.map(d=>[-d[0],d[1]]);
+   for(const [vx,vy] of ds){for(let k=1;k<40;k++){sx=x+vx*k;sy=y+vy*k;if(sy<-300||sy>H+300)break;if(flo(sx,sy)){hit=true;break;}}if(hit)break;}}}
+  if(hit){const i=(Math.round(sy)*W+Math.round(sx))*4;od[o]=sd[i];od[o+1]=sd[i+1];od[o+2]=sd[i+2];od[o+3]=255;}}
+ g.putImageData(out,0,0);return c;}
+function rxCompose(bg,im,th){const c=cv(VW,VH),g=c.getContext('2d');
+ if(im)g.drawImage(im,0,0,VW,VH);else g.drawImage(rxCode(bg,th),0,0);
+ g.drawImage(rxSoft(bg),VX,0);return c;}
+function roomExt(th){
+ const k=IMG['room_'+th]?th:'basic',bg=IMG['room_'+k];if(!bg)return null;
+ let o=RX[k];
+ if(!o||o.bg!==bg){o=RX[k]={bg,c:null};
+  if(RX_LIST.includes(k)){const t=cv(VW,VH);t.getContext('2d').drawImage(bg,VX,0);o.c=t;/* 받는 동안은 원래 방 그림만 */
+   const im=new Image();im.onload=()=>{if(RX[k]===o){o.c=rxCompose(bg,im,k);o.ok=1;}};im.onerror=()=>{if(RX[k]===o){o.c=rxCompose(bg,null,k);o.ok=1;}};im.src='rx/'+k+'.webp?v='+RX_V;}
+  else{o.c=rxCompose(bg,null,k);o.ok=1;}}
+ return o.c;}
+function rxReady(th){const k=IMG['room_'+th]?th:'basic';roomExt(th);return !!(RX[k]&&RX[k].ok);}
 /* ══════════ 말풍선(12/15): 내 방에서 캐릭터·펫 머리 위에 하고 싶은 말 · 상점에서 말풍선 꾸미기 판매 ══════════
    말풍선 그림은 제미나이(mg/bub.png, 가운데를 늘이는 3조각 그리기) · 선생님은 친구 집에서 '말풍선 지우기'(mgc.sayx) */
 const BUBS=[['b1','기본',0],['b2','하트',80],['b3','별',80],['b4','게임 대화창',120],['b5','반짝',100],['b6','솔방울',100]];
@@ -2450,7 +2503,7 @@ function bubLines(g,s,maxW){const out=[];let cur='';for(const ch of String(s)){i
 function drawBubble(g,skin,x,y,text,o){if(!text)return;o=o||{};const W0=o.W||RW;skin=BUB_META[skin]?skin:'b1';const im=art('bub',skin);
  g.save();g.font=(o.fs||11)+'px '+CVH;const L=bubLines(g,text,o.maxW||118);if(!L.length){g.restore();return;}
  const tw=Math.max(...L.map(l=>g.measureText(l).width)),lh=(o.fs||11)+3,[iw,ih,bb,tx]=BUB_META[skin],bodyH=L.length*lh+12,k=bodyH/bb,H=ih*k,cap=70,capW=cap*k,pad=10+30*k,mid=Math.max(4,tw+2*pad-2*capW),W=2*capW+mid;
- let left=Math.round(x-tx*k),top=Math.round(y-H);left=Math.max(2,Math.min(W0-W-2,left));
+ let left=Math.round(x-tx*k),top=Math.round(y-H);left=Math.max((o.L||0)+2,Math.min(W0-W-2,left));
  if(im){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,cap,ih,left,top,capW,H);g.drawImage(im,cap,0,iw-2*cap,ih,left+capW,top,mid,H);g.drawImage(im,iw-cap,0,cap,ih,left+capW+mid,top,capW,H);}
  else{rrect(g,left,top,W,bodyH,6,'#fff','#3b2a1a',1.5);}
  g.fillStyle=BUB_INK[skin]||'#3b2a1a';g.textAlign='center';g.textBaseline='middle';L.forEach((l,i)=>g.fillText(l,left+W/2,top+6+lh*(i+.5)+.5));g.restore();}
@@ -5868,7 +5921,7 @@ function elInit(){const box=$('#qzHub');if(box)box.addEventListener('click',e=>{
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
 function shopPreview(c,kind,id){
  const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
- if(kind==='theme'){const im=IMG['room_'+id];if(!im)return;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const sc=Math.min(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);return;}
+ if(kind==='theme'){const im=(IMG['room_'+id]&&roomExt(id))||IMG['room_'+id];if(!im)return;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const sc=Math.min(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);return;}
  g.imageSmoothingEnabled=false;
  if(kind==='item'){const im=IMG['it_'+id];if(!im)return;const fw=ITEMS[id]&&ITEMS[id].pet?im.width/4:im.width,fh=im.height;let sc=Math.min((W-8)/fw,(H-8)/fh);
   if(sc>=1)sc=Math.floor(sc);else{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';}
@@ -6170,7 +6223,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797508813';let VERN=0;
+const BUILD_VER='1797512225';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
