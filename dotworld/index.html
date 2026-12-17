@@ -6762,8 +6762,6 @@ function phInit(){
  document.addEventListener('click',()=>{const el=BOS.el,par=BOS.par,was=BOS.on;BOS.el=null;if(!el||Date.now()-BOS.t>1500||was)return;
   requestAnimationFrame(()=>{let t=el.isConnected?el:null;if(!t&&par&&par.isConnected){t=par.querySelector(':scope>.on');}
    if(!t||!t.classList.contains('on')||!t.animate)return;try{t.getAnimations().forEach(x=>{if(x.id==='bo'||x.id==='bo2')x.cancel();});const a=t.animate(KF2,{duration:460,easing:'ease-out'});a.id='bo2';}catch(x){}});});
- /* 12/18 설치한 앱에서는 두 손가락 확대를 막음(확대된 채로 화면이 밀리고 아래 메뉴가 안 보이던 것). 브라우저에서는 그대로 */
- try{if(typeof appStandalone==='function'&&appStandalone()){const m=document.querySelector('meta[name=viewport]');if(m&&!/user-scalable/.test(m.content))m.content+=',maximum-scale=1,user-scalable=no';}}catch(x){}
 })();
 /* ══ 12/17 알림: 내 글에 친구가 댓글을 달면 폰 알림 ══
    · 처음 앱을 열면 '알림을 켤까요?' → 켜기 → 폰의 알림 허용 창
@@ -6851,7 +6849,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797524922';let VERN=0;
+const BUILD_VER='1797525031';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
