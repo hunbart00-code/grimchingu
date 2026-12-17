@@ -5320,7 +5320,7 @@ function openRankSec(){renderRank();rkRefresh(false);}
 /* ══════════ 문제 풀고 솔방울(12/16 밤 다시): 교과서·익힘책처럼 한 장에 10문제 → 채점 ══════════
    수학은 2학기 여섯 단원(단원 문제 만들기에서 고르기 문제만), 영어·사회·과학은 문제 묶음(qb-지문.js, 처음 열 때 받음).
    솔방울: 10문제 중 6개 이상 맞혀야 정답 수 × 25, 다 맞히면 +100(최대 350). 12/17부터 게임과 따로 하루 QZ_DAY_MAX */
-const QB_FILE='qb-d8898a1f47.js';
+const QB_FILE='qb-5d9647b922.js';
 const QZ_SUBJ=[['math','수학','#3a8fd8'],['eng','영어','#e8913a'],['soc','사회','#5aa64a'],['sci','과학','#9b6bd8']];
 /* 수학은 비상 수학 5-2(방정숙, 2022 개정) 단원 이름·수학 익힘 차시 유형대로(qb/gen_math.py) */
 const QZ_U={
@@ -5936,7 +5936,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797477510';let VERN=0;
+const BUILD_VER='1797477730';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
