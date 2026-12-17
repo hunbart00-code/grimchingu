@@ -27,7 +27,7 @@ self.addEventListener('fetch',e=>{
   if(e.request.method==='GET'&&u.origin===self.location.origin){
     const p=u.pathname;
     if(/\/dotworld\/((art|qb)-[0-9a-f]+\.js|bgm\/[a-z0-9]+-[0-9a-f]+\.ogg)$/.test(p)){e.respondWith(caches.open('mate-fix-1').then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r;}));return;}
-    if(/\/dotworld\/(mg\/.+|skins\/.+|m-logo\.png|icon-[a-z0-9-]+\.png)$/.test(p)){e.respondWith(caches.open('mate-img-1').then(async c=>{const hit=await c.match(e.request);const net=fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r;}).catch(()=>hit);return hit||net;}));return;}
+    if(/\/dotworld\/(mg\/.+|skins\/.+|rx\/.+|el\/.+|m-logo\.png|icon-[a-z0-9-]+\.png)$/.test(p)){e.respondWith(caches.open('mate-img-1').then(async c=>{const hit=await c.match(e.request);const net=fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r;}).catch(()=>hit);return hit||net;}));return;}
   }
   if(e.request.mode!=='navigate')return;
   e.respondWith(fetch(u.href,{cache:'no-cache',credentials:'same-origin'}).then(r=>r.redirected?Response.redirect(r.url,302):r).catch(()=>fetch(e.request)).catch(()=>new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATE</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif;background:#fff0e2;color:#14466a;font-size:18px">인터넷 연결이 필요해요</body>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));
