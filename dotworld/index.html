@@ -585,6 +585,12 @@ canvas.px{image-rendering:pixelated}
 .el-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .el-tile{border:2px solid #f2c48d;background:#fff8ef;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0}
 .el-tile b{font-size:14px;white-space:nowrap}.el-tile span{font-size:11.5px;color:#a7651d;white-space:nowrap}.el-tile.done{background:#f1fbf3;border-color:#a9dfb7}.el-tile.done span{color:#2e9b55}
+.el-pic{width:min(220px,60vw);aspect-ratio:1;object-fit:contain;border-radius:16px;background:#fff}
+.el-sb{display:flex;gap:10px;align-items:center}.el-say.slow{background:#eef7ee;color:#3a8a4a;box-shadow:inset 0 0 0 2px #b9dfc0}
+.el-pr{font-size:17px;font-weight:700;color:#7a8ea3;margin-top:-4px}
+.el-b i{font-style:normal;font-size:12.5px;color:#7a8ea3;font-weight:600}.el-sv{display:flex;flex-direction:column;gap:4px}
+.el-hint{font-size:26px;font-weight:800;letter-spacing:4px;color:#c76a12;font-family:"Roboto",sans-serif}
+.el-hb{padding:6px 12px;font-size:16px;margin-left:auto}
 .el-paper{display:flex;flex-direction:column}.el-body{flex:1;padding:18px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .el-steps{display:flex;justify-content:center;gap:6px;padding:10px 12px 0;flex-wrap:wrap}.el-steps span{font-size:12px;padding:4px 10px;border-radius:99px;background:#f2efe8;color:#8b8577;white-space:nowrap}
 .el-steps span.on{background:#e8913a;color:#fff;font-weight:700}.el-steps span.ok{background:#e4f5e8;color:#2e9b55}
@@ -5365,7 +5371,7 @@ function openRankSec(){renderRank();rkRefresh(false);}
 /* ══════════ 문제 풀고 솔방울(12/16 밤 다시): 교과서·익힘책처럼 한 장에 10문제 → 채점 ══════════
    수학은 2학기 여섯 단원(단원 문제 만들기에서 고르기 문제만), 영어·사회·과학은 문제 묶음(qb-지문.js, 처음 열 때 받음).
    솔방울: 10문제 중 6개 이상 맞혀야 정답 수 × 25, 다 맞히면 +100(최대 350). 12/17부터 게임과 따로 하루 QZ_DAY_MAX */
-const QB_FILE='qb-c400b583e1.js';
+const QB_FILE='qb-1e5c6d72bd.js';
 const QZ_SUBJ=[['math','수학','#3a8fd8'],['eng','영어','#e8913a'],['soc','사회','#5aa64a'],['sci','과학','#9b6bd8']];
 /* 수학은 비상 수학 5-2(방정숙, 2022 개정) 단원 이름·수학 익힘 차시 유형대로(qb/gen_math.py) */
 const QZ_U={
@@ -5764,12 +5770,16 @@ function lvRender(){const b=$('#admOn');if(!b||!NET.teacher)return;lvSub();
    자료: __QB.engL['17'..'21'] = {w:[[영어,뜻,덧붙임]], x:[[[물음,뜻],[대답,뜻]|null]], k:[쓰기 낱말]} (qb/gen_eng22.py LEARN) */
 const EL={sh:null,rec:null,recTried:0};
 const EL_KEYS=['17','18','19','20','21'];
+/* 12/17 밤: 영어가 아주 어려운 친구도 따라오게 — 한글 소리, 천천히 듣기(🐢), 쓰기 힌트(💡), 낱말 그림(제미나이) */
+const EL_PR={"festival": "페스티벌", "watermelon": "워터멜런", "beach": "비치", "weekend": "위켄드", "grape": "그레이프", "tomato": "토메이토", "went": "웬트", "swam": "스왬", "picked": "픽트", "made": "메이드", "visited": "비지티드", "played": "플레이드", "What did you do yesterday?": "왓 디드 유 두 예스터데이?", "I went to a watermelon festival.": "아이 웬트 투 어 워터멜런 페스티벌.", "How was your weekend?": "하우 워즈 유어 위켄드?", "It was great.": "잇 워즈 그레이트.", "I picked watermelons.": "아이 픽트 워터멜런즈.", "We had a great time.": "위 해드 어 그레이트 타임.", "pizza": "피자", "spaghetti": "스파게티", "salad": "샐러드", "steak": "스테이크", "cake": "케이크", "juice": "주스", "sandwich": "샌드위치", "carrot": "캐럿", "beef": "비프", "chicken": "치킨", "cheese": "치즈", "tasty": "테이스티", "What would you like?": "왓 우쥬 라이크?", "I'd like a cheese pizza.": "아이드 라이크 어 치즈 피자.", "Do you want some more?": "두 유 원트 썸 모어?", "Yes, please.": "예스, 플리즈.", "No, thanks.": "노, 땡스.", "It is tasty!": "잇 이즈 테이스티!", "glasses": "글래시즈", "gloves": "글러브즈", "socks": "삭스", "pants": "팬츠", "shoes": "슈즈", "thousand": "싸우전드", "ten thousand won": "텐 싸우전드 원", "twenty thousand won": "트웬티 싸우전드 원", "big": "빅", "small": "스몰", "new": "뉴", "try on": "트라이 온", "How much are the gloves?": "하우 머치 아 더 글러브즈?", "They are twenty thousand won.": "데이 아 트웬티 싸우전드 원.", "What color do you want?": "왓 컬러 두 유 원트?", "I want black, please.": "아이 원트 블랙, 플리즈.", "Try these pants on.": "트라이 디즈 팬츠 온.", "They are too big for me.": "데이 아 투 빅 포 미.", "get up": "겟 업", "go to bed": "고 투 베드", "eat breakfast": "잇 브렉퍼스트", "go to school": "고 투 스쿨", "come home": "컴 홈", "study English": "스터디 잉글리시", "morning": "모닝", "afternoon": "애프터눈", "evening": "이브닝", "time": "타임", "What time do you get up?": "왓 타임 두 유 겟 업?", "I get up at 7.": "아이 겟 업 앳 세븐.", "What time do you go to bed?": "왓 타임 두 유 고 투 베드?", "I go to bed at 10.": "아이 고 투 베드 앳 텐.", "I go to school at 8:30.": "아이 고 투 스쿨 앳 에잇 써티.", "Really?": "리얼리?", "subject": "서브젝트", "math": "매스", "science": "사이언스", "art": "아트", "music": "뮤직", "P.E.": "피이", "English": "잉글리시", "favorite": "페이버릿", "good at": "굿 앳", "What's your favorite subject?": "왓츠 유어 페이버릿 서브젝트?", "My favorite subject is math.": "마이 페이버릿 서브젝트 이즈 매스.", "I'm good at drawing pictures.": "아임 굿 앳 드로잉 픽처스.", "My favorite food is pizza.": "마이 페이버릿 푸드 이즈 피자.", "home": "홈", "school": "스쿨", "bed": "베드"};
+const elPr=t=>EL_PR[t]||'';
+const elSay2=t=>'<button type="button" class="el-say s" data-say="'+esc(t)+'">🔊</button><button type="button" class="el-say s slow" data-say="'+esc(t)+'" data-slow="1">🐢</button>';
 /* ── 소리 ── */
 function elVoice(){try{const V=speechSynthesis.getVoices();return V.find(v=>/en[-_]US/i.test(v.lang)&&/Google/i.test(v.name))||V.find(v=>/en[-_]US/i.test(v.lang))||V.find(v=>/^en/i.test(v.lang))||null;}catch(e){return null;}}
-function say(t){try{if(!('speechSynthesis' in window)||!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang='en-US';u.rate=.85;const v=elVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+function say(t,slow){try{if(!('speechSynthesis' in window)||!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang='en-US';u.rate=slow?.5:.85;const v=elVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
 try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}}catch(e){}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(b.dataset.say);
- b.classList.remove('on');void b.offsetWidth;b.classList.add('on');if(EL.sh&&EL.sh.heard)EL.sh.heard.add(b.dataset.say);if(EL.sh&&EL.sh.st==='x')elFoot();},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(b.dataset.say,!!b.dataset.slow);
+ b.classList.remove('on');void b.offsetWidth;b.classList.add('on');if(EL.sh&&EL.sh.heard)EL.sh.heard.add(b.dataset.say);/* 🐢로 들어도 들은 것으로 셈 */if(EL.sh&&EL.sh.st==='x')elFoot();},true);
 /* ── 펜으로 쓰는 칸(영어 네 줄) ── */
 function hwPad(cv,o){o=o||{};const P={cv,st:o.st?o.st.map(s=>s.slice()):[],guide:o.guide||'',cur:null,on:o.on||null};cv._pad=P;cv.style.touchAction='none';
  const pos=e=>{const r=cv.getBoundingClientRect();return {x:Math.round((e.clientX-r.left)/r.width*600),y:Math.round((e.clientY-r.top)/r.height*160),t:Math.round(performance.now())};};
@@ -5801,15 +5811,16 @@ function elTitle(k){const u=(QZ_U.eng||[]).find(x=>String(x[0])===String(k));ret
 function elLayer(){let L=$('#elL');if(!L){L=document.createElement('div');L.id='elL';L.className='qz-layer el-layer hide';document.body.appendChild(L);L.addEventListener('click',elClick);}return L;}
 async function elOpen(k,after){k=String(k);if(!window.__QB){try{await qzLoad();}catch(e){toast('문제를 못 불러왔어요');return;}}
  const D=elData(k);if(!D){S.el=S.el||{};S.el[k]=srvNow();save();if(after)after();return;}
- EL.sh={k,D,st:'w',i:0,heard:new Set(),pads:[],res:{},tries:{},after:after||null};SFX.open();elRender();}
+ EL.sh={k,D,st:'w',i:0,heard:new Set(),pads:[],res:{},tries:{},hint:{},after:after||null};SFX.open();elRender();}
 function elClose(){EL.sh=null;try{speechSynthesis.cancel();}catch(e){}const L=$('#elL');if(L){L.classList.add('hide');L.innerHTML='';}if(!$('#qzL')||$('#qzL').classList.contains('hide'))document.body.classList.remove('qz-on');try{renderQzHub();}catch(e){}}
 const EL_ST=[['w','낱말'],['x','표현'],['t','따라 쓰기'],['f','혼자 쓰기']];
 function elRender(){const H=EL.sh,L=elLayer();if(!H){L.classList.add('hide');return;}const D=H.D;let body='';
- if(H.st==='w'){const w=D.w[H.i];body='<div class="el-card"><button type="button" class="el-say" data-say="'+esc(w[0])+'">🔊</button><div class="el-en">'+esc(w[0])+'</div><div class="el-ko">'+esc(w[1])+'</div>'+(w[2]?'<div class="el-nt">'+esc(w[2])+'</div>':'')+'</div><div class="el-dots">'+D.w.map((_,j)=>'<i'+(j===H.i?' class="on"':j<H.i?' class="ok"':'')+'></i>').join('')+'</div>';}
- else if(H.st==='x'){body='<div class="el-xs">'+D.x.map(([a,b])=>'<div class="el-x"><div class="el-b l"><button type="button" class="el-say s" data-say="'+esc(a[0])+'">🔊</button><div><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></div></div>'+
-   (b?'<div class="el-b r"><div><b>'+esc(b[0])+'</b><span>'+esc(b[1])+'</span></div><button type="button" class="el-say s" data-say="'+esc(b[0])+'">🔊</button></div>':'')+'</div>').join('')+'</div>';}
+ if(H.st==='w'){const w=D.w[H.i];const im=D.img&&D.img[H.i];body='<div class="el-card">'+(im?'<img class="el-pic" alt="" src="'+esc(im)+'" onerror="this.remove()">':'')+'<div class="el-sb"><button type="button" class="el-say" data-say="'+esc(w[0])+'">🔊</button><button type="button" class="el-say slow" data-say="'+esc(w[0])+'" data-slow="1">🐢</button></div><div class="el-en">'+esc(w[0])+'</div>'+(elPr(w[0])?'<div class="el-pr">['+esc(elPr(w[0]))+']</div>':'')+'<div class="el-ko">'+esc(w[1])+'</div>'+(w[2]?'<div class="el-nt">'+esc(w[2])+'</div>':'')+'</div><div class="el-dots">'+D.w.map((_,j)=>'<i'+(j===H.i?' class="on"':j<H.i?' class="ok"':'')+'></i>').join('')+'</div>';}
+ else if(H.st==='x'){body='<div class="el-xs">'+D.x.map(([a,b])=>'<div class="el-x"><div class="el-b l"><span class="el-sv">'+elSay2(a[0])+'</span><div><b>'+esc(a[0])+'</b>'+(elPr(a[0])?'<i>'+esc(elPr(a[0]))+'</i>':'')+'<span>'+esc(a[1])+'</span></div></div>'+
+   (b?'<div class="el-b r"><div><b>'+esc(b[0])+'</b>'+(elPr(b[0])?'<i>'+esc(elPr(b[0]))+'</i>':'')+'<span>'+esc(b[1])+'</span></div><span class="el-sv">'+elSay2(b[0])+'</span></div>':'')+'</div>').join('')+'</div>';}
  else if(H.st==='t'||H.st==='f'){const t=D.k[H.i],w=D.w.find(x=>x[0]===t)||[t,''],r=H.res[H.i];
-  body='<div class="el-wq"><button type="button" class="el-say" data-say="'+esc(t)+'">🔊</button><b>'+esc(w[1])+'</b></div><div class="el-pad"><canvas class="hw" width="600" height="160"></canvas></div>'+
+  const hl=H.st==='f'?(H.hint[H.i]||0):0,hint=hl?'<div class="el-hint">'+esc(t.split('').map((c,j)=>j===0||c===' '||c==='.'?c:'_').join(' '))+'</div>':'';
+  body='<div class="el-wq"><button type="button" class="el-say" data-say="'+esc(t)+'">🔊</button><button type="button" class="el-say s slow" data-say="'+esc(t)+'" data-slow="1">🐢</button><b>'+esc(w[1])+'</b>'+(H.st==='f'&&hl<2?'<button type="button" class="btn el-hb" data-elh="1">💡</button>':'')+'</div>'+hint+'<div class="el-pad"><canvas class="hw" width="600" height="160"></canvas></div>'+
    (H.st==='f'&&r?'<div class="el-chk '+(r.ok===true?'ok':r.ok===false?'no':'me')+'">'+(r.ok===true?'⭕ ':r.ok===false?'✏️ ':'')+'<b>'+esc(t)+'</b>'+(r.ok===false&&r.got?' <small>('+esc(r.got)+')</small>':'')+'</div>':'')+
    '<div class="el-dots">'+D.k.map((_,j)=>'<i'+(j===H.i?' class="on"':j<H.i?' class="ok"':'')+'></i>').join('')+'</div>';}
  else body='<div class="el-end"><div class="el-big">🎉</div><b>'+esc(elTitle(H.k))+'</b></div>';
@@ -5817,7 +5828,7 @@ function elRender(){const H=EL.sh,L=elLayer();if(!H){L.classList.add('hide');ret
   '<div class="el-steps">'+EL_ST.map(([s,n],j)=>{const cur=EL_ST.findIndex(x=>x[0]===H.st);return '<span class="'+(s===H.st?'on':j<cur||H.st==='end'?'ok':'')+'">'+n+'</span>';}).join('')+'</div>'+
   '<div class="el-body">'+body+'</div><div class="qz-foot el-foot"></div></div>';
  L.classList.remove('hide');document.body.classList.add('qz-on');
- if(H.st==='t'||H.st==='f'){const cv=L.querySelector('canvas.hw'),t=D.k[H.i];H.pad=hwPad(cv,{guide:H.st==='t'?t:'',on:()=>{if(H.st==='f'&&H.res[H.i]&&H.res[H.i].ok!==true)delete H.res[H.i];elFoot();}});}
+ if(H.st==='t'||H.st==='f'){const cv=L.querySelector('canvas.hw'),t=D.k[H.i];H.pad=hwPad(cv,{guide:H.st==='t'||(H.st==='f'&&(H.hint[H.i]||0)>=2)?t:'',on:()=>{if(H.st==='f'&&H.res[H.i]&&H.res[H.i].ok!==true)delete H.res[H.i];elFoot();}});}
  if(H.st==='w'||H.st==='t')setTimeout(()=>{if(EL.sh===H)say(H.st==='w'?D.w[H.i][0]:D.k[H.i]);},250);
  elFoot();}
 function elFoot(){const H=EL.sh,F=$('#elL .el-foot');if(!H||!F)return;const D=H.D;let h='';
@@ -5836,7 +5847,7 @@ async function elCheck(){const H=EL.sh;if(!H||H.st!=='f'||!H.pad||H.pad.empty())
 function elNext(){const H=EL.sh,D=H.D;try{speechSynthesis.cancel();}catch(e){}
  if(H.st==='w'){if(H.i<D.w.length-1)H.i++;else{H.st='x';H.i=0;}}
  else if(H.st==='x'){H.st='t';H.i=0;}
- else if(H.st==='t'){if(H.i<D.k.length-1)H.i++;else{H.st='f';H.i=0;H.res={};H.tries={};}}
+ else if(H.st==='t'){if(H.i<D.k.length-1)H.i++;else{H.st='f';H.i=0;H.res={};H.tries={};H.hint={};}}
  else if(H.st==='f'){if(H.i<D.k.length-1)H.i++;else{H.st='end';S.el=S.el&&typeof S.el==='object'?S.el:{};S.el[H.k]=srvNow();save();try{netSchedule();}catch(e){}SFX.fanfare();}}
  SFX.click();elRender();const P=$('#elL .qz-paper');if(P)P.scrollTop=0;}
 function elClick(e){const H=EL.sh;if(!H)return;const t=e.target;
@@ -5844,6 +5855,7 @@ function elClick(e){const H=EL.sh;if(!H)return;const t=e.target;
  if(t.closest('[data-elb]')){if(H.i>0){H.i--;SFX.click();elRender();}return;}
  if(t.closest('[data-eln]')){const b=t.closest('[data-eln]');if(!b.disabled)elNext();return;}
  if(t.closest('[data-elc]')){if(H.pad){H.pad.clear();if(H.st==='f')delete H.res[H.i];}elRender();return;}
+ if(t.closest('[data-elh]')){H.hint[H.i]=(H.hint[H.i]||0)+1;const st=H.pad?H.pad.st:[];SFX.click();elRender();if(H.pad){H.pad.st=st;hwDraw(H.pad);elFoot();}return;}
  if(t.closest('[data-elk]')){const b=t.closest('[data-elk]');if(!b.disabled)elCheck();return;}}
 /* 놀이터 영어 칸 맨 위: 7~11과 학습 */
 function elHubHtml(){return '<div class="el-row">'+EL_KEYS.map(k=>'<button type="button" class="el-tile'+(elDone(k)?' done':'')+'" data-elo="'+k+'"><b>📘 '+(k-10)+'과</b><span>'+(elDone(k)?'학습 ✓':'학습')+'</span></button>').join('')+'</div>';}
@@ -6154,7 +6166,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797507853';let VERN=0;
+const BUILD_VER='1797508568';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
