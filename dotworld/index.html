@@ -1584,6 +1584,9 @@ body.gv-on{overflow:hidden}
 @keyframes splBigM{to{transform:scale(.667)}}
 @keyframes splBigOut{to{opacity:0;visibility:hidden}}
 @keyframes splAndIn{to{opacity:1}}
+
+.pv-cm{list-style:none;margin:6px 0 0;padding:8px 0 0;border-top:1px solid #eef0f3;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.pv-cm li{font-size:13px;line-height:1.45;word-break:break-all}.pv-cm b{margin-right:6px;color:#3a4250}
 </style>
 </head>
 <body data-tab="home">
@@ -3019,7 +3022,7 @@ function homeOwnerNo(){if(VIEW==='me')return NET.no!=null?String(NET.no):null;co
 function mapStory(id,x){return {id,a:aid(x.a),tag:TAGS[x.tag]?x.tag:'room',text:String(x.text||''),time:x.t||0,snap:x.snap||null,ms:Array.isArray(x.ms)?x.ms:null,net:1};}
 async function homeFetch(force){const no=homeOwnerNo();if(!NET.on||!NET.db||no==null)return;const c=HP[no];if(!force&&c&&Date.now()-c.at<90000)return;
  HP[no]={at:Date.now(),list:c?c.list:[]};
- try{const v=(await dref('story').orderByChild('a').equalTo(no).limitToLast(100).get()).val()||{};HP[no].list=Object.keys(v).map(id=>mapStory(id,v[id]));if(homeOwnerNo()===no)renderNews();}
+ try{const v=(await dref('story').orderByChild('a').equalTo(no).limitToLast(400).get()).val()||{};HP[no].list=Object.keys(v).map(id=>mapStory(id,v[id]));if(homeOwnerNo()===no)renderNews();}
  catch(e){console.warn('집 글 불러오기',e);}}
 function homePosts(){const no=homeOwnerNo(),key=VIEW==='me'?'me':VIEW,m=new Map();
  /* 최근 80개 안에 있어야 할 글이 없어졌으면 지운 글 */
@@ -3045,8 +3048,11 @@ async function albumThumb(el){const id=el.dataset.mid;let u=null;
  else u=await mediaGet(id);
  el.classList.remove('ld');if(u)el.style.backgroundImage='url("'+u+'")';else el.classList.add('miss');}
 /* 글 보기 */
+/* 12/17 예전 글(스토리 목록 밖)도 댓글을 함께 보여 줌 */
+function pvCm(id){const o=(NET.cm||{})[id]||{},L=Object.values(o).filter(c=>c&&c.t).sort((a,b)=>(a.time||0)-(b.time||0));if(!L.length)return '';
+ return '<ul class="pv-cm">'+L.map(c=>{const k=aid(c.a),nm=String(c.a)===String(TEACHER_NO)?'선생님':k==='me'?S.me.nick:who(k);return '<li><b>'+esc(nm===k?String(c.a)+'번':nm)+'</b><span>'+esc(String(c.t))+'</span></li>';}).join('')+'</ul>';}
 function openPost(id){const s=homePosts().find(x=>x.id===id);if(!s)return;SFX.click();const ms=storyMs(s),snap=snapSrc(s.snap),inFeed=S.stories.some(x=>x.id===id);
- openModal('<div class="pv"><div class="pv-h"><span class="tag" style="--c:'+TAGS[s.tag].c+'">'+TAGS[s.tag].n+'</span><span class="pv-t">'+ago(s.time)+'</span></div>'+(ms?carouselHTML(ms):snap?'<img class="pv-snap" alt="" src="'+snap+'">':'')+'<p class="pv-x">'+esc(s.text)+'</p></div><div class="m-btns">'+(inFeed?'<button class="btn" id="pvGo">스토리에서 보기</button>':'')+'<button class="btn primary" id="pvNo">닫기</button></div>');
+ openModal('<div class="pv"><div class="pv-h"><span class="tag" style="--c:'+TAGS[s.tag].c+'">'+TAGS[s.tag].n+'</span><span class="pv-t">'+ago(s.time)+'</span></div>'+(ms?carouselHTML(ms):snap?'<img class="pv-snap" alt="" src="'+snap+'">':'')+'<p class="pv-x">'+esc(s.text)+'</p>'+pvCm(id)+'</div><div class="m-btns">'+(inFeed?'<button class="btn" id="pvGo">스토리에서 보기</button>':'')+'<button class="btn primary" id="pvNo">닫기</button></div>');
  const w=$('#mwin');hydrateMedia(w);w.onclick=e=>{const b=e.target.closest('[data-act="play"]');if(b)playSlide(b.closest('.c-slide'));};
  $('#pvNo').onclick=closeModal;const g=$('#pvGo');if(g)g.onclick=()=>{closeModal();FEED.filter='all';setTab('story');focusStory(id);};}
 function initHomeBoard(){
@@ -6687,7 +6693,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797517857';let VERN=0;
+const BUILD_VER='1797518476';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
