@@ -1193,7 +1193,7 @@ body.ready #loading{opacity:.995;visibility:visible;transition:none;pointer-even
 #ptr.spin{animation:ptrSpin .6s linear infinite}
 @keyframes ptrSpin{to{rotate:360deg}}
 @media (max-width:640px){
- .view.vin-r{animation:vinR .28s cubic-bezier(.2,.8,.2,1)}.view.vin-l{animation:vinL .28s cubic-bezier(.2,.8,.2,1)}
+ .view.vin-r{animation:vinR .2s cubic-bezier(.2,.8,.2,1)}.view.vin-l{animation:vinL .2s cubic-bezier(.2,.8,.2,1)}
  /* 12/16 폰: 탭이 옆에서 밀려 들어올 때 화면 밖으로 삐져나온 26px 때문에 폰 크롬이 화면 폭을 잠깐 넓혀 위·아래 고정 칸과 시작 화면 로고가 덜컥 움직였음 → 잘라 냄 */
  .wrap,.book,.pages,.page{overflow-x:clip}
  @keyframes tabPop{0%{transform:scale(1)}40%{transform:scale(1.28) translateY(-2px)}100%{transform:scale(1)}}
@@ -1457,13 +1457,13 @@ body.gv-on{overflow:hidden}
  #pnav .n2{position:relative;flex:1;min-width:0;height:calc(50 * var(--u));border-radius:99px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 calc(5 * var(--u))}
  /* 강조 동그라미: 누른 칸으로 미끄러지며 뽀잉 */
  #pnav .pn-ind{position:absolute;left:calc(5 * var(--u));top:0;bottom:0;width:calc((100% - 10 * var(--u)) / 5);display:flex;align-items:center;justify-content:center;transform:translateX(calc(var(--i,2) * 100%));pointer-events:none;z-index:1}
- #pnav .n2.rd .pn-ind{transition:transform .3s cubic-bezier(.3,1.35,.55,1)}#pnav .pn-ind,#pnav .pn-ind i{will-change:transform}
+ #pnav .n2.rd .pn-ind{transition:transform .2s cubic-bezier(.25,1,.5,1)}#pnav .pn-ind,#pnav .pn-ind i{will-change:transform}
  #pnav .pn-ind i{flex:none;width:calc(41 * var(--u));height:calc(41 * var(--u));border-radius:50%;background:var(--ac-d);border:calc(3 * var(--u)) solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.16);margin:0;box-sizing:border-box}
- #pnav .pn-ind i.bo{animation:phBoing .4s ease .03s}
+ #pnav .pn-ind i.bo{animation:phBoing .28s ease-out .08s}
  #pnav .ni{position:relative;z-index:2;border:0;background:none;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;min-width:0}
  #pnav .ni::before{content:"";width:calc(21 * var(--u));height:calc(21 * var(--u));background:#3a3d44;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:transform .3s ease,background-color .2s}
  #pnav .ni.on::before{background:#fff;transform:scale(1.06)}
- #pnav .ni.on.bo::before{animation:phIco .34s ease}
+ #pnav .ni.on.bo::before{animation:phIco .26s ease-out}
  #pnav .ph-nd{top:calc(50% - 14 * var(--u));right:auto;left:calc(50% + 6 * var(--u))}
  
  #pnav .n1.bo,#pnav .n4.bo{animation:phPop .38s ease}
@@ -6726,7 +6726,10 @@ function phInit(){
   ['#pnM','#pnPen'].forEach(q=>{const b=$(q);b.addEventListener('pointerdown',()=>phBo(b));b.addEventListener('click',e=>{if(!e.detail)phBo(b);});});
   n.querySelectorAll('.bo-x,.n1,.n4,.ni,.pn-ind i').forEach(x=>x.addEventListener('animationend',()=>x.classList.remove('bo')));
   $('#pnMid').onclick=()=>{if(TAB!=='home'){phGo(2,'home');return;}SFX.click();scrollTo({top:0,behavior:'smooth'});};
-  n.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>phGo(+b.dataset.slot,b.dataset.go));}
+  n.querySelectorAll('[data-go]').forEach(b=>{b.onclick=()=>phGo(+b.dataset.slot,b.dataset.go);
+   /* 손가락이 닿는 순간 동그라미 출발, 누르지 않고 끌면 제자리로 */
+   b.addEventListener('pointerdown',()=>phPre(+b.dataset.slot));b.addEventListener('pointercancel',()=>setTimeout(phNav,0));});
+  $('#pnMid').addEventListener('pointerdown',()=>{if(TAB!=='home')phPre(2);});$('#pnMid').addEventListener('pointercancel',()=>setTimeout(phNav,0));}
  /* 원래 함수 뒤에 붙여서 같이 고침 */
  const _st=setTab;setTab=function(t){_st.apply(this,arguments);phNav();};
  if(typeof openCompose==='function'){const _oc=openCompose;openCompose=function(tag,withSnap){_oc.apply(this,arguments);if(phIsPhone())phWriteOpen();};}
@@ -6824,7 +6827,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797524185';let VERN=0;
+const BUILD_VER='1797524325';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
