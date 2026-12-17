@@ -505,7 +505,7 @@ canvas.px{image-rendering:pixelated}
 .c-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .c-track::-webkit-scrollbar{display:none}
 .c-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;position:relative;display:flex;align-items:center;justify-content:center;background:#0b1118}
-.c-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.c-slide img{width:100%;height:100%;object-fit:cover;display:block}.c-slide.fit img{object-fit:contain}
 .c-slide video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .c-load{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1146,7 +1146,7 @@ body.ready #loading{opacity:.995;visibility:visible;transition:none;pointer-even
 .card.c-new{animation:cardIn .38s cubic-bezier(.2,.8,.2,1) both}
 @keyframes likePop{0%{transform:scale(1)}35%{transform:scale(1.35)}70%{transform:scale(.92)}100%{transform:scale(1)}}
 .c-foot button.pop{animation:likePop .42s ease-out;display:inline-block}
-.c-load{display:block;width:100%;height:100%;background:linear-gradient(100deg,#1a2430 30%,#2a3a4a 50%,#1a2430 70%);background-size:300% 100%;animation:shimmer 1.2s linear infinite}
+.c-load{display:block;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(100deg,#1a2430 30%,#2a3a4a 50%,#1a2430 70%);background-size:300% 100%;animation:shimmer 1.2s linear infinite}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-50% 0}}
 /* 알림·창 */
 #toast{transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,10px)}
@@ -3361,10 +3361,16 @@ function storyCard(s){
 function renderFeed(){
  $$('#chips .fchip').forEach(b=>b.classList.toggle('on',b.dataset.f===FEED.filter));
  const L=S.stories.filter(s=>!GAME_TAG[s.tag]&&(FEED.filter==='all'||s.tag===FEED.filter)).sort((a,b)=>b.time-a.time);
- const feed=$('#feed'),keep={};$$('.c-slide video',feed).forEach(v=>{const sl=v.closest('.c-slide');if(sl&&!v.paused)keep[sl.dataset.mid]=v;});
- feed.innerHTML=L.length?L.map(storyCard).join(''):'<div class="empty">아직 글이 없어요</div>';
+ const feed=$('#feed'),html=L.length?L.map(storyCard).join(''):'<div class="empty">아직 글이 없어요</div>';
+ if(html===FEED.h&&feed.firstElementChild)return;
+ const keep={},pos={};let foc=null;$$('.c-slide video',feed).forEach(v=>{const sl=v.closest('.c-slide');if(sl&&!v.paused)keep[sl.dataset.mid]=v;});
+ $$('.card',feed).forEach(c=>{const tr=c.querySelector('.c-track');if(tr&&tr.scrollLeft)pos[c.dataset.id]=tr.scrollLeft;});
+ {const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&feed.contains(ae)){const c=ae.closest('.card');if(c)foc={id:c.dataset.id,v:ae.value,s:ae.selectionStart};}}
+ feed.innerHTML=html;FEED.h=html;
  {let k=0;$$('.card',feed).forEach(c=>{const id=c.dataset.id;if(!FEED.seen.has(id)){FEED.seen.add(id);if(TAB==='story'&&k<8){c.classList.add('c-new');c.style.animationDelay=(k++*45)+'ms';}}});}
  for(const id in keep){const sl=feed.querySelector('.c-slide[data-mid="'+id+'"]');if(sl){sl.innerHTML='';sl.appendChild(keep[id]);sl.dataset.done='1';}}
+ for(const id in pos){const tr=feed.querySelector('.card[data-id="'+id+'"] .c-track');if(tr)tr.scrollLeft=pos[id];}
+ if(foc){const inp=feed.querySelector('.card[data-id="'+foc.id+'"] .c-cm input');if(inp){inp.value=foc.v;inp.focus({preventScroll:true});try{inp.setSelectionRange(foc.s,foc.s);}catch(e){}}}
  hydrateMedia(feed);
 }
 function focusStory(id){renderFeed();const el=$('#feed .card[data-id="'+id+'"]');if(el){el.classList.add('flash');el.scrollIntoView({block:'center'});}}
@@ -3404,7 +3410,7 @@ function initStoryEvents(){
   heartPop(car);if(!s.liked){toggleLike(s,true);const lb=card.querySelector('[data-act="like"]');if(lb){lb.classList.add('liked');lb.textContent='♥ 좋아요 '+(s.likes+1);}}});
  feed.onsubmit=e=>{e.preventDefault();const f=e.target,card=f.closest('.card'),s=S.stories.find(x=>x.id===card.dataset.id),i=f.querySelector('input'),v=i.value.trim();if(!v){shake(i);return;}
   if(NET.on&&s.net){netComment(s.id,v).then(()=>{if(rwOkCm(v))rewardCm(s);}).catch(()=>toast('댓글을 못 달았어요'));i.value='';SFX.plant();return;}
-  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();renderFeed();if(rwOkCm(v))rewardCm(s);const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
+  s.cm.push({a:'me',t:v,time:now()});save();SFX.plant();i.value='';renderFeed();if(rwOkCm(v))rewardCm(s);const inp=$('#feed .card[data-id="'+s.id+'"] .c-cm input');if(inp)inp.focus();};
 }
 
 /* 펌 가능 / 불펌 (사진·영상을 붙였을 때만 보임, 기본 불펌) */
@@ -3511,9 +3517,14 @@ async function processAndStore(){
  return out;
 }
 /* ── 피드에서 보여 주기 ── */
+/* 12/17 다시 그릴 때마다 사진을 새로 불러와 검게 깜빡이던 것: 받아 둔 사진·포스터는 바로 넣음 */
+function carSlide(m,ar){const r=(m.w||4)/(m.h||5),fit=r<ar*.9||r>ar*1.1?' fit':'';let inner='<span class="c-load"></span>',done='';
+ if(m.type!=='vid'&&MEDIA.url[m.id]){inner='<img alt="" src="'+MEDIA.url[m.id]+'">';done=' data-done="1"';}
+ else if(m.type==='vid'&&posterCache[m.id]){inner='<img alt="" src="'+posterCache[m.id]+'"><button class="c-play" data-act="play" aria-label="재생">▶</button>';done=' data-done="1"';}
+ return '<div class="c-slide'+fit+'" data-mid="'+esc(m.id)+'" data-type="'+esc(m.type)+'"'+done+'>'+inner+'</div>';}
 function carouselHTML(ms){
  const f=ms[0],ar=clamp((f.w||4)/(f.h||5),.8,1.91);
- return '<div class="c-car" style="aspect-ratio:'+ar.toFixed(3)+'"><div class="c-track">'+ms.map(m=>'<div class="c-slide" data-mid="'+m.id+'" data-type="'+m.type+'"><span class="c-load"></span></div>').join('')+'</div>'+
+ return '<div class="c-car" style="aspect-ratio:'+ar.toFixed(3)+'"><div class="c-track">'+ms.map(m=>carSlide(m,ar)).join('')+'</div>'+
   (ms.length>1?'<button type="button" class="c-arr l" data-car="-1" aria-label="이전">‹</button><button type="button" class="c-arr r" data-car="1" aria-label="다음">›</button><span class="c-cnt">1/'+ms.length+'</span><div class="c-dots">'+ms.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'<div class="c-heart">♥</div></div>';
 }
 let mediaIO=null;
@@ -3533,7 +3544,7 @@ function hydrateMedia(root){
 async function loadSlide(el){
  const id=el.dataset.mid;
  if(el.dataset.type==='vid'){
-  let p=posterCache[id];if(!p&&typeof netMeta==='function'){const m=await netMeta(id);p=m&&m.poster;}
+  let p=posterCache[id];if(!p&&typeof netMeta==='function'){const m=await netMeta(id);p=m&&m.poster;if(p)posterCache[id]=p;}
   el.innerHTML=(p?'<img alt="" src="'+p+'">':'')+'<button class="c-play" data-act="play" aria-label="재생">▶</button>';return;}
  const u=await mediaGet(id);el.innerHTML=u?'<img alt="" src="'+u+'">':'<span class="m-miss">불러올 수 없어요</span>';
 }
@@ -5960,7 +5971,7 @@ function initApp(){
  addEventListener('touchstart',e=>{py=(MOB()&&TAB==='story'&&scrollY<=0&&!document.querySelector('#modal.on')&&!e.target.closest('.c-car,input,textarea'))?e.touches[0].clientY:null;pd=0;},{passive:true});
  addEventListener('touchmove',e=>{if(py==null)return;pd=Math.max(0,e.touches[0].clientY-py);const k=Math.min(1,pd/80);ptr.style.opacity=k;ptr.style.transform='translateY('+(-40+k*60)+'px) rotate('+(pd*3)+'deg)';},{passive:true});
  addEventListener('touchend',()=>{if(py==null)return;py=null;
-  if(pd>80){hap(15);ptr.classList.add('spin');setTimeout(()=>{FEED.seen.clear();renderFeed();ptr.classList.remove('spin');ptr.style.opacity=0;ptr.style.transform='translateY(-40px)';},650);}
+  if(pd>80){hap(15);ptr.classList.add('spin');setTimeout(()=>{FEED.seen.clear();FEED.h='';renderFeed();ptr.classList.remove('spin');ptr.style.opacity=0;ptr.style.transform='translateY(-40px)';},650);}
   else{ptr.style.opacity=0;ptr.style.transform='translateY(-40px)';}},{passive:true});
  /* 창(시트) 끌어내려 닫기 */
  const mw=$('#mwin');let my=null,md=0;
@@ -5998,7 +6009,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797484562';let VERN=0;
+const BUILD_VER='1797501700';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
