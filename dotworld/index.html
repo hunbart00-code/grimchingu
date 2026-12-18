@@ -6078,7 +6078,7 @@ async function evOpenNow(){const A=EV.a,cur=evNow(),add=EV.mode==='add'&&cur.len
 function evSetCur(fn){const c=mgcNow(),L=evArr(c.evs);if(L.length)c.evs=L.map(x=>{x=Object.assign({},x);fn(x);return x;});else if(c.ev&&typeof c.ev==='object')fn(c.ev);}
 function initEvAdmin(){const box=$('#evAdm');if(!box)return;
  box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled||!NET.teacher)return;const A=EV.a;SFX.click();
-  if(b.dataset.es){if(A.s!==b.dataset.es){A.s=b.dataset.es;A.ks=EV.mode==='add'?evFreeKs().filter(k=>k!=='all'):[];EV.d=null;}renderEvAdmin();return;}
+  if(b.dataset.es){if(A.s!==b.dataset.es){A.s=b.dataset.es;/* 12/18 이어서 내기에서 다른 과목으로 바꾸면 남은 단원을 다 고르지 않고 하나만(영어 12과가 한꺼번에 골라지던 것) */const same=evNow().some(x=>x.s===A.s);A.ks=EV.mode==='add'&&same?evFreeKs().filter(k=>k!=='all'):[];EV.d=null;}renderEvAdmin();return;}
   if(b.dataset.ek!=null){const k=b.dataset.ek;let ks=evKs();if(k==='all')ks=['all'];else{ks=ks.filter(x=>x!=='all');ks=ks.includes(k)?ks.filter(x=>x!==k):ks.concat(k);}if(!ks.length)ks=[k];A.ks=ks;EV.d=null;renderEvAdmin();return;}
   if(b.dataset.eb!=null){A.bo=+b.dataset.eb;renderEvAdmin();return;}
   if(b.dataset.ew!=null){A.wn=+b.dataset.ew;renderEvAdmin();return;}
@@ -6876,7 +6876,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797556030';let VERN=0;
+const BUILD_VER='1797564318';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
