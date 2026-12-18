@@ -6688,7 +6688,7 @@ function phPre(sl){const bar=$('#pnBar');if(!bar||bar.dataset.sl===String(sl))re
  $$('#pnBar .ni').forEach(x=>x.classList.toggle('on',+x.dataset.slot===sl));phBo($('#pnBar .pn-ind i'));phBo($('#pnBar .ni.on'));}
 function phGo(sl,t){SFX.click();phPre(sl);requestAnimationFrame(()=>setTimeout(()=>{setTab(t);scrollTo(0,0);},0));}
 function phNav(){/* 강조 동그라미가 누른 칸(소식 0 · 가운데 1 · 놀이터 2)으로 옮겨 감 */
- const t=TAB||'home',SL={news:0,gal:1,th:3,game:4},sl=t in SL?SL[t]:2,mid=sl===2?t:'home';
+ const t=TAB||'home',SL={news:0,gal:1,story:3,game:4},sl=t in SL?SL[t]:2,mid=sl===2?t:'home';
  const c=$('#pnMid'),pm=c?c.dataset.pt:'';if(c)c.dataset.pt=mid;
  const bar=$('#pnBar');if(bar){const prev=bar.dataset.sl;bar.style.setProperty('--i',String(sl));bar.dataset.sl=sl;
   $$('#pnBar .ni').forEach(b=>b.classList.toggle('on',+b.dataset.slot===sl));
@@ -6777,7 +6777,7 @@ function phInit(){
   q.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-qt]');if(b)phBo(b);});q.addEventListener('animationend',e=>{const b=e.target.closest('[data-qt]');if(b)b.classList.remove('bo');});q.onclick=e=>{const b=e.target.closest('[data-qt]');if(!b)return;if(!e.detail)phBo(b);SFX.click();setTab(b.dataset.qt);scrollTo(0,0);};pf.appendChild(q);}
  /* 아래 메뉴 */
  if(!$('#pnav')){const n=document.createElement('nav');n.id='pnav';
-  n.innerHTML='<button type="button" class="n1" id="pnM" aria-label="전체 메뉴"><i class="pm-lg"></i></button><div class="n2" id="pnBar"><span class="pn-ind"><i></i></span><button type="button" class="ni" data-slot="0" data-go="news" data-pt="news" aria-label="소식"><b class="dt ph-nd hide"></b></button><button type="button" class="ni" data-slot="1" data-go="gal" data-pt="gal" aria-label="사진관"></button><button type="button" class="ni" data-slot="2" id="pnMid" data-pt="home" aria-label="홈"></button><button type="button" class="ni" data-slot="3" data-go="th" data-pt="th" aria-label="극장"></button><button type="button" class="ni" data-slot="4" data-go="game" data-pt="game" aria-label="배움터"></button></div><button type="button" class="n4" id="pnPen" aria-label="글쓰기"><i class="pm-lg pm-pen">'+PH_PEN+'</i></button>';
+  n.innerHTML='<button type="button" class="n1" id="pnM" aria-label="전체 메뉴"><i class="pm-lg"></i></button><div class="n2" id="pnBar"><span class="pn-ind"><i></i></span><button type="button" class="ni" data-slot="0" data-go="news" data-pt="news" aria-label="소식"><b class="dt ph-nd hide"></b></button><button type="button" class="ni" data-slot="1" data-go="gal" data-pt="gal" aria-label="사진관"></button><button type="button" class="ni" data-slot="2" id="pnMid" data-pt="home" aria-label="홈"></button><button type="button" class="ni" data-slot="3" data-go="story" data-pt="story" aria-label="스토리"></button><button type="button" class="ni" data-slot="4" data-go="game" data-pt="game" aria-label="배움터"></button></div><button type="button" class="n4" id="pnPen" aria-label="글쓰기"><i class="pm-lg pm-pen">'+PH_PEN+'</i></button>';
   document.body.appendChild(n);
   $('#pnM').onclick=phMenu;$('#pnPen').onclick=phPen;
   ['#pnM','#pnPen'].forEach(q=>{const b=$(q);b.addEventListener('pointerdown',()=>phBo(b));b.addEventListener('click',e=>{if(!e.detail)phBo(b);});});
@@ -6901,7 +6901,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797566692';let VERN=0;
+const BUILD_VER='1797579167';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
