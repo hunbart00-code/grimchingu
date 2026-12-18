@@ -6289,11 +6289,21 @@ function elVoices(){try{const V=speechSynthesis.getVoices(),en=V.filter(v=>/^en[
  const ord=[...en.filter(v=>/Google/i.test(v.name)),...en.filter(v=>v.localService),...en,...en2.filter(v=>v.localService),...en2],out=[];
  ord.forEach(v=>{if(!out.includes(v)&&!ELV.bad[v.voiceURI])out.push(v);});return out;}catch(e){return [];}}
 function elVoice(){return elVoices()[0]||null;}
-function say(t,slow,tries){try{if(!('speechSynthesis' in window)||!t)return;const S=speechSynthesis;tries=tries||0;clearTimeout(ELV.tm);ELV.u=null;S.cancel();
+/* 12/18 영어 소리를 미리 만든 파일로(제미나이 TTS로 만든 mp3, dotworld/say/). 크롬북 읽어 주기 기능이 안 돼도 배경음악처럼 파일로 틂. 목록에 없는 문장만 읽어 주기 기능으로 */
+const SAY_F={"Do you want some more?":"c371af95","English":"78463a38","How much are the gloves?":"3f3b88ac","How was your weekend?":"0d3a5c08","I get up at 7.":"d4d9ba58","I go to bed at 10.":"c3defd7c","I go to school at 8:30.":"581e5f33","I picked watermelons.":"73dbdbc7","I want black, please.":"5b7c47a5","I went to a watermelon festival.":"8668eef1","I'd like a cheese pizza.":"6154a7d8","I'm good at drawing pictures.":"e21b0ac6","It is tasty!":"09c1ee15","It was great.":"dd69af3b","My favorite food is pizza.":"d496cc89","My favorite subject is math.":"0053928e","No, thanks.":"92501d8f","P.E.":"3db55418","Really?":"e02f73c2","They are too big for me.":"c81a5a62","They are twenty thousand won.":"91a1fd69","Try these pants on.":"b6d2c4a0","We had a great time.":"45b76ba9","What color do you want?":"c3f773dc","What did you do yesterday?":"c1c03688","What time do you get up?":"4afc2d69","What time do you go to bed?":"da917213","What would you like?":"fc0dde88","What's your favorite subject?":"1189709c","Yes, please.":"cbf8659a","afternoon":"75631f39","art":"2c5f64ab","beach":"7193529a","bed":"001cbc05","beef":"34902903","big":"d861877d","cake":"a1b85851","carrot":"005d05de","cheese":"fea0f1f6","chicken":"742929dc","come home":"704e21f8","eat breakfast":"c1b521b3","evening":"ee115084","favorite":"8a6b6ea3","festival":"ae8fc55c","get up":"c6ec1bb2","glasses":"215207df","gloves":"86ff54c0","go to bed":"2aa6db0f","go to school":"32b80dc6","good at":"142b5e37","grape":"b781cbb2","home":"106a6c24","juice":"57f7e96f","made":"4ab8710d","math":"7e676e9e","morning":"c7c3169c","music":"18d67699","new":"22af645d","pants":"ca425b88","swam":"74b2fb0e","tasty":"eb0c2876","ten thousand won":"8a68396f","thousand":"41b1df40","time":"07cc694b","tomato":"006f8789","try on":"3c6ae4c1","twenty thousand won":"6ea27eda","visited":"07715e6d","watermelon":"41fca3a2","weekend":"4ca4f434","went":"dd22b709","picked":"da084524","pizza":"7cf2db5e","played":"d1b335c1","salad":"c2e055ac","sandwich":"4a048904","school":"7516c3b3","science":"fb5c7f9b","shoes":"b0a8b6f8","small":"eb5c1399","socks":"3e5a1b3b","spaghetti":"16fd0a04","steak":"35e24483","study English":"67a51560","subject":"b5e3374e"};
+const SAYA={a:null};
+function sayKey(t){return String(t||'').replace(/\s+/g,' ').trim();}
+function sayFile(t,slow){const h=SAY_F[sayKey(t)];if(!h)return false;try{try{speechSynthesis.cancel();}catch(e){}if(SAYA.a){SAYA.a.pause();}
+ const a=new Audio('say/'+h+'.mp3');a.preservesPitch=true;a.playbackRate=slow?.7:1;SAYA.a=a;
+ a.onerror=()=>{if(SAYA.a===a){SAYA.a=null;sayTts(t,slow);}};
+ const p=a.play();if(p&&p.catch)p.catch(()=>{if(SAYA.a===a){SAYA.a=null;sayTts(t,slow);}});return true;}catch(e){return false;}}
+function sayStop(){try{speechSynthesis.cancel();}catch(e){}if(SAYA.a){try{SAYA.a.pause();}catch(e){}SAYA.a=null;}}
+function say(t,slow){if(!t)return;if(sayFile(t,slow))return;if(SAYA.a){try{SAYA.a.pause();}catch(e){}SAYA.a=null;}sayTts(t,slow);}
+function sayTts(t,slow,tries){try{if(!('speechSynthesis' in window)||!t)return;const S=speechSynthesis;tries=tries||0;clearTimeout(ELV.tm);ELV.u=null;S.cancel();
  setTimeout(()=>{try{S.resume();const u=new SpeechSynthesisUtterance(String(t));u.lang='en-US';u.rate=slow?.5:.85;const v=elVoice();if(v)u.voice=v;let started=false;ELV.u=u;
   const fail=()=>{if(started||ELV.u!==u)return;ELV.u=null;clearTimeout(ELV.tm);try{S.cancel();}catch(e){}
    if(v){ELV.bad[v.voiceURI]=Date.now();try{localStorage.setItem('mate.vbad',JSON.stringify(ELV.bad));}catch(e){}}
-   if(tries<3&&(v||!tries))say(t,slow,tries+1);else toast('🔇');};
+   if(tries<3&&(v||!tries))sayTts(t,slow,tries+1);else toast('🔇');};
   u.onstart=()=>{started=true;clearTimeout(ELV.tm);};
   u.onerror=e=>{const er=e&&e.error;if(er==='interrupted'||er==='canceled')return;fail();};
   u.onend=()=>{if(ELV.u===u)ELV.u=null;};
@@ -6333,7 +6343,7 @@ function elLayer(){let L=$('#elL');if(!L){L=document.createElement('div');L.id='
 async function elOpen(k,after){k=String(k);if(!window.__QB){try{await qzLoad();}catch(e){toast('문제를 못 불러왔어요');return;}}
  const D=elData(k);if(!D){S.el=S.el||{};S.el[k]=srvNow();save();if(after)after();return;}
  EL.sh={k,D,st:'w',i:0,heard:new Set(),pads:[],res:{},tries:{},hint:{},after:after||null};SFX.open();elRender();}
-function elClose(){EL.sh=null;try{speechSynthesis.cancel();}catch(e){}const L=$('#elL');if(L){L.classList.add('hide');L.innerHTML='';}if(!$('#qzL')||$('#qzL').classList.contains('hide'))document.body.classList.remove('qz-on');try{renderQzHub();}catch(e){}}
+function elClose(){EL.sh=null;sayStop();const L=$('#elL');if(L){L.classList.add('hide');L.innerHTML='';}if(!$('#qzL')||$('#qzL').classList.contains('hide'))document.body.classList.remove('qz-on');try{renderQzHub();}catch(e){}}
 const EL_ST=[['w','낱말'],['x','표현'],['t','따라 쓰기'],['f','혼자 쓰기']];
 function elRender(){const H=EL.sh,L=elLayer();if(!H){L.classList.add('hide');return;}const D=H.D;let body='';
  if(H.st==='w'){const w=D.w[H.i];const im=D.img&&D.img[H.i];body='<div class="el-card">'+(im?'<img class="el-pic" alt="" src="'+esc(im)+'" onerror="this.remove()">':'')+'<div class="el-sb"><button type="button" class="el-say" data-say="'+esc(w[0])+'">🔊</button><button type="button" class="el-say slow" data-say="'+esc(w[0])+'" data-slow="1">🐢</button></div><div class="el-en">'+esc(w[0])+'</div>'+(elPr(w[0])?'<div class="el-pr">['+esc(elPr(w[0]))+']</div>':'')+'<div class="el-ko">'+esc(w[1])+'</div>'+(w[2]?'<div class="el-nt">'+esc(w[2])+'</div>':'')+'</div><div class="el-dots">'+D.w.map((_,j)=>'<i'+(j===H.i?' class="on"':j<H.i?' class="ok"':'')+'></i>').join('')+'</div>';}
@@ -6365,7 +6375,7 @@ async function elCheck(){const H=EL.sh;if(!H||H.st!=='f'||!H.pad||H.pad.empty())
  const alts=await hwRec(H.pad);if(EL.sh!==H)return;H.tries[H.i]=(H.tries[H.i]||0)+1;
  if(alts==null)H.res[H.i]={ok:null};else{const ok=hwOk(alts,t);H.res[H.i]={ok,got:alts[0]||''};ok?SFX.pop():SFX.click();}
  const st=H.pad.st;elRender();if(H.pad){H.pad.st=st;hwDraw(H.pad);}elFoot();}
-function elNext(){const H=EL.sh,D=H.D;try{speechSynthesis.cancel();}catch(e){}
+function elNext(){const H=EL.sh,D=H.D;sayStop();
  if(H.st==='w'){if(H.i<D.w.length-1)H.i++;else{H.st='x';H.i=0;}}
  else if(H.st==='x'){H.st='t';H.i=0;}
  else if(H.st==='t'){if(H.i<D.k.length-1)H.i++;else{H.st='f';H.i=0;H.res={};H.tries={};H.hint={};}}
@@ -6891,7 +6901,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797565811';let VERN=0;
+const BUILD_VER='1797566692';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
