@@ -5979,7 +5979,7 @@ async function evLoad(ids){if(!NET.teacher)return;ids=(Array.isArray(ids)?ids:[i
   ids.forEach(id=>{const m=E[id];if(m&&typeof m.p==='string')R[id][n]={p:m.p,r:typeof m.r==='string'?m.r:null,t:+m.t||0,g:m.g==null?null:+m.g,wi:Array.isArray(m.wi)?m.wi:null,wr:Array.isArray(m.wr)?m.wr:null,wa:typeof m.wa==='string'?m.wa:''};});}catch(e){}}));}
  finally{ids.forEach(id=>{EV.res[id]=R[id];EV.at[id]=Date.now();EV.ld[id]=0;});}renderEvAdmin();}
 function evFreeKs(){const A=EV.a,has=new Set(EV.mode==='add'?evNow().map(x=>x.s+'|'+x.k):[]);return evUnits(A.s).map(u=>u[0]).filter(k=>!has.has(A.s+'|'+k));}
-function evKs(){const A=EV.a,U=evFreeKs();let ks=(A.ks||[]).map(String).filter(k=>U.includes(k));if(!ks.length&&U.length)ks=[U[0]];A.ks=ks;return U.filter(k=>ks.includes(k));}
+function evKs(){const A=EV.a,U=evFreeKs();let ks=(A.ks||[]).map(String).filter(k=>U.includes(k));/* 12/18 영어는 학습이 있는 과(7~11과)를 먼저 고름 */if(!ks.length&&U.length){const L=A.s==='eng'&&typeof EL_KEYS!=='undefined'?U.filter(k=>EL_KEYS.includes(k)):[];ks=[L[0]||U[0]];}A.ks=ks;return U.filter(k=>ks.includes(k));}
 function evPickHtml(){const A=EV.a,cur=evNow(),add=EV.mode==='add'&&cur.length>0;
  if(!window.__QB){qzLoad().then(renderEvAdmin).catch(()=>{const b=$('#evAdm');if(b)b.innerHTML='<p class="empty">문제를 못 불러왔어요</p>';});return '<p class="empty">문제를 불러오는 중…</p>';}
  const U=evUnits(A.s),F=evFreeKs(),ks=evKs();
@@ -6281,8 +6281,23 @@ const EL_PR={"festival": "페스티벌", "watermelon": "워터멜런", "beach": 
 const elPr=t=>EL_PR[t]||'';
 const elSay2=t=>'<button type="button" class="el-say s" data-say="'+esc(t)+'">🔊</button><button type="button" class="el-say s slow" data-say="'+esc(t)+'" data-slow="1">🐢</button>';
 /* ── 소리 ── */
-function elVoice(){try{const V=speechSynthesis.getVoices();return V.find(v=>/en[-_]US/i.test(v.lang)&&/Google/i.test(v.name))||V.find(v=>/en[-_]US/i.test(v.lang))||V.find(v=>/^en/i.test(v.lang))||null;}catch(e){return null;}}
-function say(t,slow){try{if(!('speechSynthesis' in window)||!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang='en-US';u.rate=slow?.5:.85;const v=elVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+/* 12/18 크롬북에서 소리가 안 나던 것: 'Google' 목소리는 인터넷으로 받아 오는 목소리라 학교망·크롬북에서 조용히 실패할 수 있음.
+   2.5초 안에 소리가 시작되지 않거나 오류가 나면 그 목소리를 하루 동안 빼고 기기 안의 목소리로 다시 읽음. 끊기고 바로 읽기(cancel→speak) 사이에 틈을 둠 */
+const ELV={bad:{},u:null,tm:0};
+try{const b=JSON.parse(localStorage.getItem('mate.vbad')||'{}');const now=Date.now();for(const k in b)if(now-b[k]<86400000)ELV.bad[k]=b[k];}catch(e){}
+function elVoices(){try{const V=speechSynthesis.getVoices(),en=V.filter(v=>/^en[-_]US/i.test(v.lang)),en2=V.filter(v=>/^en/i.test(v.lang)&&!en.includes(v));
+ const ord=[...en.filter(v=>/Google/i.test(v.name)),...en.filter(v=>v.localService),...en,...en2.filter(v=>v.localService),...en2],out=[];
+ ord.forEach(v=>{if(!out.includes(v)&&!ELV.bad[v.voiceURI])out.push(v);});return out;}catch(e){return [];}}
+function elVoice(){return elVoices()[0]||null;}
+function say(t,slow,tries){try{if(!('speechSynthesis' in window)||!t)return;const S=speechSynthesis;tries=tries||0;clearTimeout(ELV.tm);ELV.u=null;S.cancel();
+ setTimeout(()=>{try{S.resume();const u=new SpeechSynthesisUtterance(String(t));u.lang='en-US';u.rate=slow?.5:.85;const v=elVoice();if(v)u.voice=v;let started=false;ELV.u=u;
+  const fail=()=>{if(started||ELV.u!==u)return;ELV.u=null;clearTimeout(ELV.tm);try{S.cancel();}catch(e){}
+   if(v){ELV.bad[v.voiceURI]=Date.now();try{localStorage.setItem('mate.vbad',JSON.stringify(ELV.bad));}catch(e){}}
+   if(tries<3&&(v||!tries))say(t,slow,tries+1);else toast('🔇');};
+  u.onstart=()=>{started=true;clearTimeout(ELV.tm);};
+  u.onerror=e=>{const er=e&&e.error;if(er==='interrupted'||er==='canceled')return;fail();};
+  u.onend=()=>{if(ELV.u===u)ELV.u=null;};
+  S.speak(u);ELV.tm=setTimeout(fail,2500);}catch(e){}},60);}catch(e){}}
 try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(b.dataset.say,!!b.dataset.slow);
  b.classList.remove('on');void b.offsetWidth;b.classList.add('on');if(EL.sh&&EL.sh.heard)EL.sh.heard.add(b.dataset.say);/* 🐢로 들어도 들은 것으로 셈 */if(EL.sh&&EL.sh.st==='x')elFoot();},true);
@@ -6876,7 +6891,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797564318';let VERN=0;
+const BUILD_VER='1797565811';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
