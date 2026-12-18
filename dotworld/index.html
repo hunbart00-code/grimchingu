@@ -1382,7 +1382,7 @@ body.gv-on{overflow:hidden}
 
 /* ══ 12/17 휴대폰 새 화면(미니홈피풍): 고른 배경·스킨 색 틀 + 바느질 점선 + 다이어리 고리 + 떠 있는 아래 메뉴 ══ */
 #pnav,#phMore,#phBgm,#phPill,#phQuick,.ph-mood{display:none}
-.pm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;padding:6px 2px 4px}
+.pm-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;padding:6px 2px 4px}.pm-grid>.pm-b{flex:0 0 calc((100% - 18px) / 4);min-width:0}
 .pm-b{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:12.5px;color:#3a3d44;padding:4px 0;cursor:pointer}
 .pm-b i{width:52px;height:52px;border-radius:50%;background:#f2f3f5;display:flex;align-items:center;justify-content:center}
 .pm-b i::before{content:"";width:26px;height:26px;background:#2f3238;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
@@ -1843,7 +1843,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
 
     <section class="view hide" id="v-admin">
      <div class="shop-top"><b style="color:var(--org)">우리 반 관리</b><span class="wallet"><i class="pc"></i>∞</span></div>
-     <div class="adm-tabs" id="admTabs"><button type="button" data-at="live" class="on"><i>👀</i><span>실시간</span><em></em></button><button type="button" data-at="ev"><i>📝</i><span>평가</span></button><button type="button" data-at="stu"><i>🪙</i><span>학생<span class="lx">·솔방울</span></span></button><button type="button" data-at="play"><i>🎮</i><span>배움터</span></button><button type="button" data-at="dm"><i>💌</i><span>쪽지</span></button></div>
+     <div class="adm-tabs" id="admTabs"><button type="button" data-at="live" class="on"><i>👀</i><span>실시간</span><em></em></button><button type="button" data-at="ev"><i>📝</i><span>평가</span></button><button type="button" data-at="stu"><i>🪙</i><span>학생<span class="lx">·솔방울</span></span></button><button type="button" data-at="play"><i>🌟</i><span>배움터</span></button><button type="button" data-at="dm"><i>💌</i><span>쪽지</span></button></div>
      <div class="sec" data-at="live"><div class="sec-h"><b>👀 지금 뭐 하나</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
      <div class="sec" data-at="live"><div class="sec-h"><b>🪙 오늘 솔방울 수급</b><span class="adm-cnt" id="admIncN"></span></div><div id="admInc"></div></div>
      <div class="sec" data-at="ev" id="evBox"><div class="sec-h"><b>📝 평가</b><span class="adm-cnt" id="evCnt"></span></div><div id="evAdm"></div></div>
@@ -5176,7 +5176,7 @@ function uShowQ(){const p=U.p;$('#uPanel').classList.remove('hide');$('#uQ').inn
  const O=$('#uOpts'),PN=$('#uMan');O.innerHTML='';PN.classList.toggle('hide',!p.man);O.classList.toggle('hide',!!p.man);$('#uConcept').classList.add('hide');$('#uQ').classList.remove('hide');
  O.classList.toggle('lanes',!!p.lane);O.classList.toggle('draws',!!(p.opts&&p.opts[0]&&p.opts[0].draw));
  requestAnimationFrame(()=>{const P=$('#uPanel');if(P.getBoundingClientRect().bottom>innerHeight)P.scrollIntoView({block:'end',behavior:'smooth'});});
- if(p.role){const me=p.role==='man';$('#uQ').innerHTML=me?'<span class="u-role man">🎮 조작</span>':'<span class="u-role">📜 문제</span> '+p.q;if(!me){PN.classList.add('hide');return;}}
+ if(p.role){const me=p.role==='man';$('#uQ').innerHTML=me?'<span class="u-role man">🕹 조작</span>':'<span class="u-role">📜 문제</span> '+p.q;if(!me){PN.classList.add('hide');return;}}
  if(p.man){if(!p.why)p.why=p.man.why;if(!p.time)p.time=p.man.time||40;uManInit(p.man);return;}
  p.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='btn uopt';b.dataset.i=i;
   if(o.draw){const c=document.createElement('canvas');c.width=120;c.height=96;b.appendChild(c);o.draw(c);}else b.innerHTML=o;O.appendChild(b);});}
@@ -6183,7 +6183,7 @@ function evInit(){const box=$('#qzHub');if(box)box.addEventListener('click',e=>{
 const LV={k:'',s:0,last:0,lastK:0,tm:0,inp:Date.now(),sig:'',pub:{},sub:0,tick:0};
 const LV_IDLE=120000,LV_GAP=3000,LV_GAP_D=12000;
 /* 12/17 솔방울 수급: 받을 때마다 어디서 얼마 받았는지 오늘 기록(S.inc) → pub에 함께 올림 */
-const LV_SRC={quiz:['✏️','문제 풀기'],ev:['📝','평가'],unit:['🎮','단원 게임'],raid:['⚔️','반 레이드'],vs:['🥊','대결'],farm:['🌾','고속 수확'],post:['📖','글 보상'],cm:['💬','댓글 보상'],gift:['🎁','선생님'],cert:['🏅','자격증']};
+const LV_SRC={quiz:['✏️','문제 풀기'],ev:['📝','평가'],unit:['🏘','단원 마을'],raid:['⚔️','반 레이드'],vs:['🥊','대결'],farm:['🌾','고속 수확'],post:['📖','글 보상'],cm:['💬','댓글 보상'],gift:['🎁','선생님'],cert:['🏅','자격증']};
 function lvInc(){const d=dayKey();let I=S.inc;if(!I||typeof I!=='object'||I.d!==d)I=S.inc={d,by:{},L:[]};if(!I.by||typeof I.by!=='object')I.by={};if(!Array.isArray(I.L))I.L=[];return I;}
 function lvGain(n,k){n=Math.round(+n||0);if(n<=0||!LV_SRC[k]||(typeof NET!=='undefined'&&NET.teacher))return;const I=lvInc();I.by[k]=(+I.by[k]||0)+n;I.L.unshift([Math.round(srvNow()),k,n]);if(I.L.length>6)I.L.length=6;try{save();}catch(e){}setTimeout(()=>{try{lvPush(true);}catch(e){}},80);}
 function lvSrcName(k){const v=LV_SRC[k];return v?v[0]+' '+v[1]:k;}
@@ -6198,12 +6198,12 @@ function lvAct(){
   if(typeof QZ!=='undefined'&&QZ.sh){const H=QZ.sh,I=H.I;return ['✏️',H.done?'문제 채점':'문제 풀기',I.sn+' '+I.un+(H.done?'':' · '+H.pick.filter(x=>x>=0).length+'/'+QZ_N)];}
   if(typeof ARC!=='undefined'&&ARC.on){const g=GAMES.find(x=>x[0]===ARC.on);return ['🕹','오락실',g?g[1]:''];}
   if(typeof VS!=='undefined'&&VS.my){const g=VS_G[VS.my.g]||{};return ['⚔️',VS.st?'대결 중':'대결 기다림',g.n||''];}
-  if(typeof G!=='undefined'&&G.view==='unit'&&typeof U!=='undefined'&&U.u)return ['🎮',U.ended?'단원 게임 끝':'단원 게임',U.u.n+'단원 '+U.u.name+(U.mode==='room'?' · 함께':U.mode==='raid'?' · 레이드':'')];
+  if(typeof G!=='undefined'&&G.view==='unit'&&typeof U!=='undefined'&&U.u)return ['🏘',U.ended?'단원 마을 끝':'단원 마을',U.u.n+'단원 '+U.u.name+(U.mode==='room'?' · 함께':U.mode==='raid'?' · 레이드':'')];
   const ws=$('#wStory');if(ws&&!ws.classList.contains('hide'))return ['✍️','스토리 쓰는 중',''];
   if(typeof DM!=='undefined'&&DM.open&&$('#dmL'))return ['💌',DM.view==='list'||DM.view==='read'?'쪽지함':'쪽지 쓰는 중',''];
   if(VIEW!=='me'&&FRIENDS[VIEW]){const f=FRIENDS[VIEW];return ['🏠','친구 홈 구경',(f.no!=null?f.no+'번 ':'')+String(f.nick||'')];}
  }catch(x){}
- const ic={home:'🏠',news:'📰',story:'📖',gal:'🖼',th:'🎬',game:'🎡',shop:'🛍',avshop:'👕'}[TAB]||'·';
+ const ic={home:'🏠',news:'📰',story:'📖',gal:'🖼',th:'🎬',game:'🌟',shop:'🛍',avshop:'👕'}[TAB]||'·';
  return [ic,TAB==='home'?'내 홈':lvTabName(TAB),''];}
 function lvPush(force){
  if(!NET.on||NET.teacher||NET.no==null||NET.peek||typeof firebase==='undefined')return;
@@ -6876,7 +6876,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797555572';let VERN=0;
+const BUILD_VER='1797555735';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
