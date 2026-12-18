@@ -4203,7 +4203,7 @@ function initLoginEvents(){
   try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
   try{if(NET.teacher)await gref('tch/'+NET.uid).remove();}catch(e){}
   try{localStorage.removeItem(SESS_KEY);localStorage.removeItem('mate.tmode');}catch(e){}
-  if(location.hash==='#teacher')history.replaceState(null,'',location.pathname);
+  if(location.hash==='#teacher')history.replaceState(history.state,'',location.pathname);
   location.reload();};
 }
 async function netBoot(){
@@ -6872,10 +6872,51 @@ function bgmAutoInit(){
   if(bgmOffGet()||AU.playing||(typeof YTB!=='undefined'&&YTB.cur))return;
   try{if(typeof bgmPlayHome==='function')bgmPlayHome();else bgmStart();}catch(e){}})();}
 setTimeout(bgmAutoInit,300);
+/* 12/18 뒤로 가기(안드로이드 뒤로 단추·크롬북 브라우저 뒤로): 앱이 꺼지지 않고 열린 창을 닫거나 바로 전 화면으로 돌아감.
+   방법: 맨 아래 'root' 칸 위에 'g'(지킴이) 칸을 하나 쌓아 둠. 뒤로 가면 지킴이가 빠지면서 popstate(state=root)가 오고,
+   그때 할 일을 한 뒤 지킴이를 다시 쌓음. 더 돌아갈 곳이 없으면 지킴이를 다시 쌓지 않음 → 한 번 더 누르면 앱이 닫힘.
+   사진 크게 보기·극장·오락실은 원래대로 자기 칸을 쌓고 스스로 닫음(그 popstate는 state=g 라서 여기서는 무시). */
+const BK={g:false,stack:[],pop:false,last:0};
+function bkGuard(){if(BK.g)return;try{history.pushState({mate:'g'},'',location.href);BK.g=true;}catch(e){}}
+function bkHere(){return {t:TAB||'home',v:VIEW||'me'};}
+function bkPush(prev){if(BK.pop||!prev)return;const n=bkHere();if(prev.t===n.t&&prev.v===n.v)return;const L=BK.stack[BK.stack.length-1];if(L&&L.t===prev.t&&L.v===prev.v)return;BK.stack.push(prev);if(BK.stack.length>30)BK.stack.shift();bkGuard();}
+(function(){const _st=setTab;setTab=function(){const p=bkHere();const r=_st.apply(this,arguments);bkPush(p);return r;};
+ const _vi=visit;visit=function(){const p=bkHere();const r=_vi.apply(this,arguments);bkPush(p);return r;};})();
+function bkVis(sel){const e=document.querySelector(sel);return !!e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';}
+/* 할 일을 했으면 true */
+function bkStep(){
+ const lg=$('#login');if(lg&&lg.classList.contains('on'))return true;
+ if(typeof modalLock!=='undefined'&&modalLock)return true;
+ const m=$('#modal');if(m&&m.classList.contains('on')){closeModal();return true;}
+ const pw=$('#phWrite');if(pw&&pw.classList.contains('on')&&typeof phWriteClose==='function'){phWriteClose(false);return true;}
+ if(bkVis('#wStory'))return true;
+ if(bkVis('#elL')&&typeof elClose==='function'){elClose();return true;}
+ if(bkVis('#qzL')){const x=$('#qzL [data-ex]')||$('#qzL [data-qx]');if(x){x.click();return true;}}
+ if($('#dmL')&&typeof dmClose==='function'){dmClose();return true;}
+ if(TAB==='game'&&typeof G!=='undefined'&&G.view&&G.view!=='lobby'){
+  if(G.view==='unit'&&typeof uLeave==='function'){askBox('게임에서 나갈까요?','나가기').then(y=>{if(y)uLeave();});return true;}
+  if(G.view==='field'&&typeof leaveField==='function'){leaveField();return true;}
+  G.view='lobby';renderGame();return true;}
+ if(TAB==='gal'&&typeof CAL!=='undefined'&&CAL.seg==='cls'&&CAL.cv){CAL.cv=null;renderGal();return true;}
+ while(BK.stack.length){const p=BK.stack.pop();const n=bkHere();if(p.t===n.t&&p.v===n.v)continue;
+  BK.pop=true;try{if(p.v!==VIEW)visit(p.v);if(p.t!==TAB)setTab(p.t);scrollTo(0,0);}finally{BK.pop=false;}return true;}
+ if(VIEW!=='me'){BK.pop=true;try{visit('me');}finally{BK.pop=false;}return true;}
+ if(TAB!=='home'){BK.pop=true;try{setTab('home');scrollTo(0,0);}finally{BK.pop=false;}return true;}
+ return false;}
+window.addEventListener('popstate',e=>{const st=e.state;if(st&&st.mate!=='root')return;BK.g=false;
+ let did=false;try{did=bkStep();}catch(x){did=true;}
+ if(did){bkGuard();return;}
+ /* 더 돌아갈 곳이 없음: 한 번 더 누르면 닫힘 */
+ toast('한 번 더 누르면 나가요');});
+/* 시작: 지금 칸을 root 로, 그 위에 지킴이 */
+try{history.replaceState({mate:'root'},'',location.href);}catch(e){}
+bkGuard();
+/* 나가려다 말고 다시 만지면 지킴이를 다시 쌓음 */
+document.addEventListener('pointerdown',()=>{if(!BK.g)bkGuard();},{capture:true,passive:true});
 /* ══════════ 시작 ══════════ */
 async function init(){
  /* 자동 새로고침 때 붙는 ?v=숫자를 주소창에서 지움(주소는 늘 같게) */
- try{if(/[?&]v=/.test(location.search)){const q=location.search.replace(/[?&]v=[^&]*/,'').replace(/^&/,'?');history.replaceState(null,'',location.pathname+(q==='?'?'':q)+location.hash);}}catch(e){}
+ try{if(/[?&]v=/.test(location.search)){const q=location.search.replace(/[?&]v=[^&]*/,'').replace(/^&/,'?');history.replaceState(history.state,'',location.pathname+(q==='?'?'':q)+location.hash);}}catch(e){}
  await loadPackDefs();
  load();await loadArt();
  if(ART.sky)document.body.style.backgroundImage='url('+ART.sky+')';
@@ -6901,7 +6942,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797579389';let VERN=0;
+const BUILD_VER='1797601960';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
