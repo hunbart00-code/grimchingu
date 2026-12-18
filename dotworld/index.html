@@ -6901,26 +6901,27 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797579167';let VERN=0;
+const BUILD_VER='1797579389';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
  if(typeof ARC!=='undefined'&&ARC.on)return true;
  if(typeof EV!=='undefined'&&EV.sh&&EV.sh.ph!=='done')return true;if(typeof EL!=='undefined'&&EL.sh&&EL.sh.st!=='end')return true;/* 12/17 평가 푸는 중에는 새로고침하지 않음 */
  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value)return true;}catch(e){}return false;}
-async function verCheck(){
+async function verCheck(ret){
  if(!ONLINE||!/^\d+$/.test(BUILD_VER))return;
  let t='';try{const r=await fetch('ver.txt?t='+Date.now(),{cache:'no-store'});if(r.ok)t=(await r.text()).trim();}catch(e){return;}
  if(!/^\d+$/.test(t)||+t<=+BUILD_VER)return;
  let n=0;try{n=+sessionStorage.getItem('dw.vtry.'+t)||0;}catch(e){}if(n>=3)return;
- if(TEACHER_MODE&&NET.on){if(!VERN){VERN=1;toast('새 버전이 올라왔어요 · 새로고침하면 바뀌어요');}return;}
+ /* 12/18 선생님도 앱을 다시 볼 때(다른 앱 갔다 돌아옴)나 뒤에 있을 때는 조용히 새 판으로. 화면을 보며 쓰는 중에는 알림만 */
+ if(TEACHER_MODE&&NET.on){const quiet=(ret===true||document.visibilityState==='hidden')&&!document.body.classList.contains('pw-on');if(!quiet||verBusy()){if(!VERN){VERN=1;toast('새 버전이 올라왔어요 · 새로고침하면 바뀌어요');}return;}}
  if(verBusy())return;
  try{sessionStorage.setItem('dw.vtry.'+t,String(n+1));}catch(e){}
  try{await withTimeout(netPushNow(),3000);}catch(e){}
  location.replace(location.pathname+'?v='+t+location.hash);
 }
 setInterval(verCheck,60000);setTimeout(verCheck,15000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck(true);});
 init();
 </script>
 <script>/* 12/16 폰에서 로고가 끊기지 않게: 앱 코드(약 6MB)는 시작 화면의 등장 움직임(약 2.3초)이 끝나 로고가 멈춘 뒤에 읽어서 돌림.
