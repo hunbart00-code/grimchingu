@@ -6917,8 +6917,16 @@ window.addEventListener('popstate',e=>{const st=e.state;if(st&&st.mate!=='root')
  /* 더 돌아갈 곳이 없음: 한 번 더 누르면 닫힘 */
  toast('한 번 더 누르면 나가요');});
 /* 시작: 지금 칸을 root 로, 그 위에 지킴이 */
-try{history.replaceState({mate:'root'},'',location.href);}catch(e){}
-bkGuard();
+/* 12/19 새로고침하면 지금 칸이 이미 지킴이(g)거나 root 임 → 또 쌓지 않음(새로고침마다 뒤로 기록이 한 칸씩 늘던 것) */
+try{const st0=history.state;if(st0&&st0.mate==='g')BK.g=true;else{if(!st0||st0.mate!=='root')history.replaceState({mate:'root'},'',location.href);bkGuard();}}catch(e){}
+/* 12/19 새로고침해도 보던 탭으로 돌아옴(홈으로 튕기던 것). 같은 창(세션) 안에서만 기억 */
+(function(){const K='mate.curTab';
+ const _st2=setTab;setTab=function(t){const r=_st2.apply(this,arguments);try{sessionStorage.setItem(K,TAB||'home');}catch(e){}return r;};
+ let want=null;try{want=sessionStorage.getItem(K);}catch(e){}
+ if(!want||want==='home')return;let n=0;
+ const go=()=>{if(++n>100)return;const lg=$('#login');if(!document.body.classList.contains('ready')||(lg&&lg.classList.contains('on'))||typeof TAB==='undefined'){setTimeout(go,150);return;}
+  const b=document.querySelector('#tabs [data-tab="'+want+'"]');if(b&&b.offsetParent!==null||document.querySelector('#v-'+want)){if(TAB!==want){BK.pop=true;try{setTab(want);}finally{BK.pop=false;}}}};
+ setTimeout(go,300);})();
 /* 나가려다 말고 다시 만지면 지킴이를 다시 쌓음 */
 document.addEventListener('pointerdown',()=>{if(!BK.g)bkGuard();},{capture:true,passive:true});
 /* ══════════ 시작 ══════════ */
@@ -6950,7 +6958,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797652652';let VERN=0;
+const BUILD_VER='1797657255';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
