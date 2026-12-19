@@ -586,6 +586,9 @@ canvas.px{image-rendering:pixelated}
 #admOn{display:block!important}.say,.el-say{border:0;background:#fff3e2;color:#c76a12;border-radius:99px;width:34px;height:34px;font-size:17px;line-height:1;cursor:pointer;vertical-align:middle;box-shadow:inset 0 0 0 2px #f6c98f;flex:none}
 .say.on,.el-say.on{animation:sayp .5s}@keyframes sayp{40%{transform:scale(1.18)}}
 .el-say{width:56px;height:56px;font-size:26px}.el-say.s{width:38px;height:38px;font-size:18px}
+/* 12/19 선생님이 연 학습(학생 배움터 맨 위)·선생님 학습 열기 칸: 개수와 상관없이 가운데 정렬 */
+.el-asg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}.el-asg .el-tile{flex:0 0 calc((100% - 32px) / 5);min-width:0}
+.ela-t{border-color:#d5dbe2;background:#f6f7f9}.ela-t span{color:#8a929b}.ela-t.on{border-color:#f2a43d;background:#fff3df}.ela-t.on span{color:#c26a00;font-weight:700}
 .el-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .el-tile{border:2px solid #f2c48d;background:#fff8ef;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0}
 .el-tile b{font-size:14px;white-space:nowrap}.el-tile span{font-size:11.5px;color:#a7651d;white-space:nowrap}.el-tile.done{background:#f1fbf3;border-color:#a9dfb7}.el-tile.done span{color:#2e9b55}
@@ -1850,6 +1853,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      <div class="adm-tabs" id="admTabs"><button type="button" data-at="live" class="on"><i>👀</i><span>실시간</span><em></em></button><button type="button" data-at="ev"><i>📝</i><span>평가</span></button><button type="button" data-at="stu"><i>🪙</i><span>학생<span class="lx">·솔방울</span></span></button><button type="button" data-at="play"><i>📖</i><span>배움터</span></button><button type="button" data-at="dm"><i>💌</i><span>쪽지</span></button></div>
      <div class="sec" data-at="live"><div class="sec-h"><b>👀 지금 뭐 하나</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
      <div class="sec" data-at="live"><div class="sec-h"><b>🪙 오늘 솔방울 수급</b><span class="adm-cnt" id="admIncN"></span></div><div id="admInc"></div></div>
+     <div class="sec" data-at="ev" id="elaBox"><div class="sec-h"><b>📘 영어 학습 열기</b><span class="adm-cnt" id="elaCnt"></span></div><div class="el-asg" id="elaKs"></div></div>
      <div class="sec" data-at="ev" id="evBox"><div class="sec-h"><b>📝 평가</b><span class="adm-cnt" id="evCnt"></span></div><div id="evAdm"></div></div>
      <div class="sec" data-at="play"><div class="sec-h"><b>🕹 오락실 잠금</b><button type="button" class="btn adm-arc-all" id="arcAll">모두 잠그기</button></div><div class="arc-adm" id="arcAdm"></div></div>
      <div class="sec" data-at="dm" id="dmaBox"><div class="sec-h"><b>💌 반 쪽지</b><span class="adm-cnt" id="dmaCnt"></span></div><div class="dma-bar"><div class="chips" id="dmaF"></div><div class="dma-tools"><select id="dmaWho" aria-label="학생 고르기"></select><input id="dmaQ" type="search" placeholder="낱말 찾기" autocomplete="off" aria-label="낱말 찾기"></div></div><div class="dma-pair hide" id="dmaPair"></div><ul class="dma-list" id="dmaList"></ul></div>
@@ -5879,7 +5883,7 @@ function renderQzHub(){const box=$('#qzHub');if(!box)return;let s=QZ.s;if(!s){tr
  const evL=typeof evPending==='function'&&evPending();/* 12/17 평가를 내기 전에는 연습 문제를 잠금(같은 문제·풀이가 보여서) */
  if(s==='math')cards=QZ_U.math.map(([k,n])=>qzCard('math'+k,k+'단원 '+n,evL||!unitOpen(k))).join('');
  else cards=QZ_U[s].map(([k,n,t])=>qzCard(s+k,n,evL,t)).join('')+qzCard(s+'all','🔀 전체 섞기',evL);
- box.innerHTML=(typeof evHubHtml==='function'?evHubHtml():'')+'<div class="sec-h"><b>📝 문제 풀고 솔방울</b><span class="tag qz-left" style="--c:#c99400"><i class="pc"></i>오늘 '+left.toLocaleString()+' 남음</span></div>'+
+ box.innerHTML=(typeof elAsgHtml==='function'?elAsgHtml():'')+(typeof evHubHtml==='function'?evHubHtml():'')+'<div class="sec-h"><b>📝 문제 풀고 솔방울</b><span class="tag qz-left" style="--c:#c99400"><i class="pc"></i>오늘 '+left.toLocaleString()+' 남음</span></div>'+
   '<div class="chips qz-s">'+QZ_SUBJ.map(([k,n,c])=>'<button type="button" class="chip'+(k===s?' on':'')+'" data-qs="'+k+'" style="--qc:'+c+'">'+n+'</button>').join('')+'</div>'+
   (s==='eng'&&typeof elHubHtml==='function'?elHubHtml():'')+'<div class="qz-grid" style="--qc:'+col+'">'+cards+'</div>';}
 /* ── 익힘책 한 장 ── */
@@ -6049,7 +6053,7 @@ function evGrpHtml(P,isCur){const on=isCur&&P.some(x=>x.on),nos=evGrpNos(P),S2=P
   '</tbody><tfoot><tr><td colspan="2">평균</td>'+S2.map(({e,st})=>'<td>'+(st.sub.length?'<b>'+(e.re?st.avg2:st.avg)+'</b><small> '+st.sub.length+'명</small>':'-')+'</td>').join('')+'<td></td></tr></tfoot></table></div>';
  return top+cnt+tbl;}
 function evView(){const all=evAll(),v=String(EV.v||'');return v.startsWith('G:')?all.filter(x=>x.g===v.slice(2)):all.filter(x=>x.id===v);}
-function renderEvAdmin(){const box=$('#evAdm');if(!box||!NET.teacher)return;const cur=evNow(),c=$('#evCnt');if(c)c.textContent='';
+function renderEvAdmin(){try{if(typeof renderElAdmin==='function')renderElAdmin();}catch(e){}const box=$('#evAdm');if(!box||!NET.teacher)return;const cur=evNow(),c=$('#evCnt');if(c)c.textContent='';
  if(EV.mode==='add'&&!cur.length)EV.mode=null;
  if(!cur.length||EV.mode){box.innerHTML=evPickHtml();return;}
  let P=evView();if(!P.length){EV.v=cur.length>1?'G:'+cur[0].g:cur[0].id;P=evView();}
@@ -6122,7 +6126,7 @@ function evHubHtml(){if((NET.teacher&&!NET.peek)||!NET.on)return '';const L=evNo
   h+='<button type="button" class="ev-card'+(done?' done':'')+(re?' re':'')+(lock?' lock':'')+'" data-ev="'+esc(e.id)+'" style="--qc:'+evCol(e.s)+'"'+(done||lock?' disabled':'')+'><span class="ev-tag">'+(lock?'🔒':learn?'📘':'평가')+'</span><b>'+esc(e.ti)+'</b><span class="ev-n">'+lab+'</span></button>';});
  return h?'<div class="ev-list'+(k>2?' many':'')+'">'+h+'</div>':'';}
 function evPending(){return !!evNext();}
-function evTick(){evPay();const sig=evNow().map(e=>e.id+':'+e.on+':'+e.sh+':'+e.re).join('|');if(sig===EV.sig)return;EV.sig=sig;if((!NET.teacher||NET.peek)&&TAB==='game')try{renderQzHub();}catch(x){}}
+function evTick(){evPay();const sig=evNow().map(e=>e.id+':'+e.on+':'+e.sh+':'+e.re).join('|')+'#'+(typeof elOpenKs==='function'?elOpenKs().join(','):'');if(sig===EV.sig)return;EV.sig=sig;if((!NET.teacher||NET.peek)&&TAB==='game')try{renderQzHub();}catch(x){}}
 function evPay(){if((NET.teacher&&!NET.peek)||!NET.on||NET.no==null||!S.ev||typeof S.ev!=='object')return;let paid=0;
  evAll().forEach(e=>{const m=S.ev[e.id];if(!m||m.g!=null||!(+e.bo>0))return;if(e.on&&!(e.sh&&evDone(e,m)))return;
   const s=evSc(e,m),n=Math.round(+e.bo*(s.a+s.b/2)/e.n);m.g=n;paid=1;if(n>0){S.acorn+=n;if(typeof lvGain==='function')lvGain(n,'ev');setTimeout(()=>gainPop(n,e.sh?'평가 '+s.f+' / '+e.n:'평가'),350);}});
@@ -6398,6 +6402,19 @@ function elClick(e){const H=EL.sh;if(!H)return;const t=e.target;
 /* 놀이터 영어 칸 맨 위: 7~11과 학습 */
 function elHubHtml(){return '<div class="el-row">'+EL_KEYS.map(k=>'<button type="button" class="el-tile'+(elDone(k)?' done':'')+'" data-elo="'+k+'"><b>📘 '+(k-10)+'과</b><span>'+(elDone(k)?'학습 ✓':'학습')+'</span></button>').join('')+'</div>';}
 function elInit(){const box=$('#qzHub');if(box)box.addEventListener('click',e=>{const b=e.target.closest('[data-elo]');if(b){SFX.click();elOpen(b.dataset.elo);}});}
+
+/* 12/19 선생님이 평가 없이 '영어 학습'만 열기: 선생님 설정 mgc.elo = ['17','18',…]. 학생 배움터 맨 위에 📘 영어 학습 칸 */
+function elOpenKs(){const P=NET.on&&NET.profs?NET.profs[TEACHER_NO]:null,c=(NET.teacher&&S.mgc)||(P&&P.mgc)||{},v=c.elo;
+ return (Array.isArray(v)?v:String(v||'').split(',')).map(String).filter(k=>EL_KEYS.includes(k));}
+function elAsgHtml(){if((NET.teacher&&!NET.peek)||!NET.on)return '';const L=elOpenKs();if(!L.length)return '';
+ return '<div class="sec-h"><b>📘 영어 학습</b></div><div class="el-asg">'+L.map(k=>'<button type="button" class="el-tile'+(elDone(k)?' done':'')+'" data-elo="'+k+'"><b>📘 '+(k-10)+'과</b><span>'+(elDone(k)?'학습 ✓':'학습')+'</span></button>').join('')+'</div>';}
+/* 선생님 관리 탭(평가)의 '📘 영어 학습 열기' */
+function renderElAdmin(){const box=$('#elaKs');if(!box||!NET.teacher)return;const on=new Set(elOpenKs());
+ box.innerHTML=EL_KEYS.map(k=>'<button type="button" class="el-tile ela-t'+(on.has(k)?' on':'')+'" data-ela="'+k+'"><b>'+(k-10)+'과</b><span>'+(on.has(k)?'열림':'닫힘')+'</span></button>').join('');
+ const n=$('#elaCnt');if(n)n.textContent=on.size?on.size+'개 열림':'';}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-ela]');if(!b||!NET.teacher)return;SFX.click();
+ const c=mgcNow(),cur=elOpenKs(),k=b.dataset.ela,nx=cur.includes(k)?cur.filter(x=>x!==k):cur.concat(k).sort();c.elo=nx;
+ if(await mgcSave())toast(nx.includes(k)?(k-10)+'과 학습을 열었어요':(k-10)+'과 학습을 닫았어요');renderElAdmin();});
 /* ══════════ 도토리 선물가게 ══════════ */
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
 function shopPreview(c,kind,id){
@@ -6960,7 +6977,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797657477';let VERN=0;
+const BUILD_VER='1797660820';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
