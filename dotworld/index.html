@@ -6924,7 +6924,9 @@ try{const st0=history.state;if(st0&&st0.mate==='g')BK.g=true;else{if(!st0||st0.m
  const _st2=setTab;setTab=function(t){const r=_st2.apply(this,arguments);try{sessionStorage.setItem(K,TAB||'home');}catch(e){}return r;};
  let want=null;try{want=sessionStorage.getItem(K);}catch(e){}
  if(!want||want==='home')return;let n=0;
- const go=()=>{if(++n>100)return;const lg=$('#login');if(!document.body.classList.contains('ready')||(lg&&lg.classList.contains('on'))||typeof TAB==='undefined'){setTimeout(go,150);return;}
+ const go=()=>{if(++n>240)return;const lg=$('#login');if(!document.body.classList.contains('ready')||(lg&&lg.classList.contains('on'))||typeof TAB==='undefined'||typeof NET==='undefined'||!NET.on||!(NET.teacher||NET.no!=null)){setTimeout(go,150);return;}
+  /* 선생님은 로그인 끝에 스토리 탭으로 한 번 옮기므로, 로그인 뒤 잠깐 기다렸다가 되돌림 */
+  if(!go.w){go.w=1;setTimeout(go,700);return;}
   const b=document.querySelector('#tabs [data-tab="'+want+'"]');if(b&&b.offsetParent!==null||document.querySelector('#v-'+want)){if(TAB!==want){BK.pop=true;try{setTab(want);}finally{BK.pop=false;}}}};
  setTimeout(go,300);})();
 /* 나가려다 말고 다시 만지면 지킴이를 다시 쌓음 */
@@ -6958,7 +6960,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797657255';let VERN=0;
+const BUILD_VER='1797657477';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
