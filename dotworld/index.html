@@ -123,7 +123,11 @@ input.bad{border-color:var(--red)!important;background:#fff3f3}
 .fchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .compose{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px;background:#fbfdff;display:flex;flex-direction:column;gap:8px}
 .c-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.c-row input{flex:1;min-width:150px}
+.c-row input,.c-row #cText{flex:1;min-width:150px}
+/* 12/18 글 1,000자: 한 줄 칸 → 늘어나는 여러 줄 칸, 스토리에서 줄바꿈 보이게 */
+#cText{border:1px solid #cfdbe5;border-radius:8px;padding:6px 8px;background:#fff;font:inherit;line-height:1.45;resize:none;overflow-y:auto;min-height:32px;max-height:220px;box-sizing:border-box}
+#cText:focus{outline:2px solid #ffb27a;outline-offset:0}
+.c-text{white-space:pre-line;overflow-wrap:anywhere}
 .c-row .grow{flex:1}
 .c-prev img{display:block;width:160px;border-radius:6px;border:1px solid var(--line);image-rendering:pixelated}
 .card{padding:12px 4px;border-bottom:1px solid var(--line)}
@@ -1656,7 +1660,7 @@ button,a,label,select,[role=button]{-webkit-tap-highlight-color:transparent}
 #phWrite #cPrev .m-busy{padding:40px 0;text-align:center;font-size:15px;color:#4a4f57}
 #phWrite .pw-snapx{display:flex;position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(17,17,17,.55);color:#fff;align-items:center;justify-content:center;padding:0;cursor:pointer}
 #phWrite .pw-snapx svg{width:16px;height:16px}
-#phWrite #cText{order:2;display:block;width:100%;min-height:118px;border:0;outline:0;resize:none;background:none;box-shadow:none;padding:14px 2px 4px;margin:0;font:inherit;font-size:17px;line-height:1.5;color:#111}
+#phWrite #cText{order:2;display:block;flex:none;width:100%;min-height:118px;max-height:none;border-radius:0;border:0;outline:0;resize:none;background:none;box-shadow:none;padding:14px 2px 4px;margin:0;font:inherit;font-size:17px;line-height:1.5;color:#111}
 #phWrite #cText::placeholder{color:#9ba0a7}
 #phWrite .pw-cnt{order:3;display:block;align-self:flex-end;font-size:12px;color:#a3a8ae;padding:0 2px 12px;font-variant-numeric:tabular-nums}
 #phWrite .pw-tags{order:4;display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #f0f1f3}
@@ -1747,7 +1751,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      </div>
      <form class="compose hide" id="compose" autocomplete="off">
       <div class="cmp-media hide" id="cmpMedia"><div class="cmp-stage" id="cmpStage"></div><div class="cmp-strip" id="cmpStrip"></div><div class="cmp-filters hide" id="cmpFilters"></div></div>
-      <div class="c-row"><select id="cTag"><option value="daily">일상</option><option value="room">놀러 와</option></select><input id="cText" maxlength="150" placeholder="문구를 적어요"></div>
+      <div class="c-row"><select id="cTag"><option value="daily">일상</option><option value="room">놀러 와</option></select><textarea id="cText" maxlength="1000" rows="1" placeholder="문구를 적어요"></textarea></div>
       <div class="c-row"><label class="chip" id="cMediaBtn">🖼 사진·영상<input type="file" id="cFile" accept="image/*,video/*" multiple hidden></label><button type="button" class="chip" id="cSnap">📸 내 방</button><button type="button" class="chip hide" id="cShare" aria-pressed="false">🔒 불펌</button><span class="grow"></span><button class="btn primary" id="cPost">공유하기</button></div>
       <div class="c-prev hide" id="cPrev"></div>
      </form>
@@ -3891,7 +3895,7 @@ function initStoryEvents(){
   const tag=$('#cTag').value,o={tag,text:v};if($('#cShare').classList.contains('on'))o.sh=1;
   if(MEDIA.items.length){try{o.ms=await processAndStore();}catch(err){console.warn(err);setBusy(false);toast(err.message||'올리지 못했어요');return;}setBusy(false);clearDraftMedia();}
   else if(FEED.draftSnap)o.snap=FEED.draftSnap;
-  postStory(o);i.value='';setDraftSnap(false);shareSet(false);GAL.at=0;$('#compose').classList.add('hide');$('#writeBtn').classList.remove('on');
+  postStory(o);i.value='';i.style.height='';setDraftSnap(false);shareSet(false);GAL.at=0;$('#compose').classList.add('hide');$('#writeBtn').classList.remove('on');
   SFX.buy();if(FEED.filter!=='all'&&FEED.filter!==tag)FEED.filter='all';renderFeed();toast('스토리에 올렸어요!');};
  const feed=$('#feed');
  feed.onclick=e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM')return;const card=b.closest('.card'),s=card&&S.stories.find(x=>x.id===card.dataset.id);if(!s)return;
@@ -3918,6 +3922,9 @@ function initStoryEvents(){
 function shareSet(on){const b=$('#cShare');if(!b)return;b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'🔓 펌 가능':'🔒 불펌';}
 function shareVis(){const b=$('#cShare');if(b)b.classList.toggle('hide',!(typeof MEDIA!=='undefined'&&MEDIA.items&&MEDIA.items.length));}
 document.addEventListener('click',e=>{if(e.target.closest('#cShare')){SFX.click();shareSet(!$('#cShare').classList.contains('on'));}});
+
+/* 12/18 글쓰기 칸이 글에 맞춰 늘어남(크롬북 한 줄 칸 → 여러 줄, 최대 220px 뒤로는 스크롤) */
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='cText'){const cap=t.closest('#phWrite')?1e5:220;t.style.height='auto';t.style.height=Math.min(cap,t.scrollHeight+2)+'px';}});
 /* ══════════ 스토리 사진·영상 (고화질) ══════════ */
 const MEDIA={db:null,url:{},items:[],cur:0,busy:false};
 const MAX_ITEMS=10,VID_MAX_SEC=15,IMG_LONG=1080,VID_LONG=960,VID_KEEP_BYTES=3*1024*1024;/* 12/15 무료 서버 한도(저장 1GB·한 달 받기 10GB) 아끼려고 줄임 */
@@ -6741,13 +6748,14 @@ function pwBuild(c){
  if(!c.querySelector('.pw-cnt')){const n=document.createElement('span');n.className='pw-cnt';c.appendChild(n);}
  const pv=$('#cPrev');if(pv&&!PW.pvMo){PW.pvMo=new MutationObserver(pwSnapX);PW.pvMo.observe(pv,{childList:true});}}
 function pwTags(){const v=($('#cTag')||{}).value||'daily';document.querySelectorAll('#phWrite .pw-tags [data-tg]').forEach(b=>b.classList.toggle('on',b.dataset.tg===v));}
-function pwCnt(){const t=$('#cText'),n=document.querySelector('#phWrite .pw-cnt');if(t&&n)n.textContent=[...t.value].length+'/150';}
+function pwCnt(){const t=$('#cText'),n=document.querySelector('#phWrite .pw-cnt');if(t&&n)n.textContent=[...t.value].length+'/1000';}
 /* 내 방 사진 위 ✕ (사진을 다듬는 중일 때는 없음) */
 function pwSnapX(){const pv=$('#cPrev');if(!pv||!$('#phWrite.on'))return;if(pv.querySelector('img')&&!pv.querySelector('.pw-snapx')){const x=document.createElement('button');x.type='button';x.className='pw-snapx';x.setAttribute('aria-label','빼기');x.innerHTML=PW_X;x.onclick=e=>{e.preventDefault();SFX.click();setDraftSnap(false);};pv.appendChild(x);}}
 /* 폰 창에서는 문구 칸을 여러 줄 칸으로 바꿔 끼우고, 닫을 때 원래 한 줄 칸으로 되돌림 */
 function pwSwapText(on){const t=$('#cText');if(!t)return;
- if(on&&t.tagName==='INPUT'){const ta=document.createElement('textarea');ta.id='cText';ta.maxLength=150;ta.rows=4;ta.placeholder='문구 입력...';ta.value=t.value;ta.addEventListener('input',pwCnt);PW.inp=t;t.replaceWith(ta);}
- else if(!on&&t.tagName==='TEXTAREA'&&PW.inp){PW.inp.value=t.value.replace(/\s*\n\s*/g,' ');t.replaceWith(PW.inp);}}
+ /* 12/18 글 칸이 원래부터 여러 줄 칸(1,000자, 서버 규칙과 같음)이 됨: 폰 창에서는 안내 문구만 바꾸고, 글자 세기 붙임 */
+ if(on){if(!t.dataset.ph0)t.dataset.ph0=t.placeholder;t.placeholder='문구 입력...';t.style.height='';if(!t.dataset.pwc){t.dataset.pwc=1;t.addEventListener('input',pwCnt);}}
+ else{if(t.dataset.ph0)t.placeholder=t.dataset.ph0;}}
 function pwVV(){const ov=$('#phWrite'),v=window.visualViewport;if(!ov||!v)return;if(!ov.classList.contains('on')){ov.style.top=ov.style.height=ov.style.bottom='';return;}ov.style.top=v.offsetTop+'px';ov.style.height=v.height+'px';ov.style.bottom='auto';}
 function phWriteOpen(){const c=$('#compose');if(!c)return;let ov=$('#phWrite');
  if(!ov){ov=document.createElement('div');ov.id='phWrite';ov.innerHTML='<div class="pw-h"><button type="button" class="pw-x" aria-label="닫기">'+PW_X+'</button><b>새 게시물</b><i></i></div><div class="pw-b"></div><div class="pw-f"><button type="submit" form="compose" class="pw-go">공유</button></div>';document.body.appendChild(ov);
@@ -6942,7 +6950,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797601960';let VERN=0;
+const BUILD_VER='1797652652';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
