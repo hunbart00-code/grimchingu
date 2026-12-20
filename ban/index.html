@@ -38,7 +38,7 @@ h1{font-size:24px;margin:0 0 4px;text-align:center}
 <body>
 <div class="wrap">
   <h1>우리 반 게임 주소 만들기</h1>
-  <p class="sub">학교·학년·반을 넣으면 그 반만 쓰는 게임 주소가 나와요.</p>
+  <p class="sub">학교마다 서버가 따로 있어요. 같은 학교 반끼리는 한 서버에서 함께 해요.</p>
 
   <div class="card">
     <div class="form">
@@ -53,7 +53,9 @@ h1{font-size:24px;margin:0 0 4px;text-align:center}
 
   <div class="card">
     <ul class="note">
-      <li>선생님 주소로 <b>선생님이 먼저</b> 들어가 비밀번호(또는 구글 계정)를 정해 두세요. 처음 들어온 사람이 그 반 선생님이 돼요.</li>
+      <li>선생님 주소로 <b>선생님이 먼저</b> 들어가 비밀번호(또는 구글 계정)를 정해 두세요. 처음 들어온 사람이 선생님이 돼요.</li>
+      <li>노래방·탈출왕·문방구·브루마블·조선 농장의 선생님 비밀번호는 <b>학교마다 하나</b>예요. 같은 학교에서 먼저 정한 선생님께 받아 쓰세요. 에그 마스터·히스토리 빌더는 반마다 따로예요.</li>
+      <li>같은 학교에서 학년이 달라도 반 번호가 같으면(4학년 1반과 5학년 1반) 서로 겹쳐요.</li>
       <li>학생 주소는 한 번 열면 그 크롬북이 반을 기억해요.</li>
       <li>게임 속 문제는 5학년 수학·영어(천재 함순애) 기준이에요.</li>
     </ul>
@@ -82,8 +84,8 @@ function draw(){
   const s=school($('#sch').value),g=+$('#gr').value,c=+$('#cl').value,L=$('#list');
   if(!s||!(c>=1&&c<=30)){$('#code').innerHTML=$('#sch').value||$('#cl').value?'<span class="err">학교 이름과 반(1~30)을 넣어 주세요</span>':'';L.classList.remove('on');L.innerHTML='';return;}
   const code=`${s}-${g}-${c}`,q='?ban='+code;
-  if(code==='조천초-5-2'){$('#code').innerHTML='<span class="err">조천초 5학년 2반은 원래 주소를 그대로 써요</span>';L.classList.remove('on');L.innerHTML='';return;}
-  $('#code').innerHTML=`반 이름 <b>${s} ${g}학년 ${c}반</b>`;
+  if(s==='조천초'){$('#code').innerHTML='<span class="err">조천초는 원래 주소를 그대로 써요</span>';L.classList.remove('on');L.innerHTML='';return;}
+  $('#code').innerHTML=`<b>${s}</b> 서버 · ${g}학년 ${c}반`;
   L.innerHTML=GAMES.map((G,i)=>{
     let h=`<div class="card"><div class="g"><h3>${G.n}</h3>`;
     if(G.srv){
