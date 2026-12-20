@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 놀이터</title>
+<script src="/grimchingu/ban/gate.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Gowun Dodum','Noto Sans KR',sans-serif;color:#4a3a2c;background:#fdf3e2 url(img/bg.webp) center bottom/cover no-repeat fixed;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.top{margin-top:clamp(14px,3.2vh,36px);display:flex;flex-direction:column;align-items:center;gap:6px}
+h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(30px,5vh,52px);letter-spacing:2px;line-height:1.1;color:#fff;
+  padding:.16em .8em .1em;border-radius:999px;background:#ff8fa3;box-shadow:0 .14em 0 #e0647c;animation:drop .7s cubic-bezier(.2,1.6,.4,1) both}
+h1 span{display:inline-block;animation:hop 2.8s ease-in-out infinite}
+.school{font-family:'Jua',sans-serif;font-size:clamp(14px,2vh,18px);color:#8a6a4e;background:#fffaf0;border:2px solid #f0d9b5;border-radius:999px;padding:2px 14px;min-height:1.6em}
+.school:empty{visibility:hidden}
+.doors{flex:1;width:min(1240px,96vw);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(12px,2.2vh,26px) clamp(12px,1.8vw,26px);padding:clamp(10px,2vh,24px) 0 clamp(18px,4vh,40px)}
+.door{--c:#ff8fa3;--d:#e0647c;width:clamp(136px,min(17vw,25.5vh),214px);container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;
+  background:#fffaf0;border:3px solid var(--c);border-radius:999px 999px 26px 26px;padding:12px 12px 14px;box-shadow:0 7px 0 var(--d);
+  animation:pop .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i) * 70ms + 150ms);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.door .win{width:100%;aspect-ratio:1;border-radius:999px 999px 18px 18px;overflow:hidden;background:#fcefd9;border:3px solid var(--c)}
+.door img{width:100%;height:100%;object-fit:cover;display:block;animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i) * -330ms)}
+.door b{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(13px,10.6cqi,23px);margin-top:9px;line-height:1.2;text-align:center;white-space:nowrap}
+.door small{font-size:clamp(11px,6.9cqi,14.5px);text-wrap:balance;color:#8a7663;margin-top:3px;line-height:1.35;text-align:center;word-break:keep-all;min-height:2.7em}
+.door:hover,.door:focus-visible{transform:translateY(-6px) rotate(-1.5deg);outline:none}
+.door:hover img,.door:focus-visible img{animation:squish .5s ease both}
+.door:active{transform:translateY(2px) scale(.97)}
+.door.go{animation:open .45s ease-in forwards}
+.door.dim{opacity:.35;transform:scale(.96);transition:opacity .3s,transform .3s}
+@keyframes drop{from{transform:translateY(-60px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.4) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5%) scale(1.02)}}
+@keyframes squish{0%{transform:scale(1)}30%{transform:scale(1.12,.9)}60%{transform:scale(.94,1.08)}100%{transform:scale(1.04)}}
+@keyframes hop{0%,82%,100%{transform:translateY(0)}88%{transform:translateY(-.18em)}94%{transform:translateY(.03em)}}
+@keyframes open{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><h1 id="ttl"></h1><div class="school" id="school"></div></div>
+<main class="doors" id="doors"></main>
+<script>
+const GAMES = [
+  ['noraebang', '두근두근 노래방', '노래방을 키우며 장조·단조 익히기', 'nb', '#ff9ebb', '#e2708f'],
+  ['mungu', '추억의 문방구', '문방구를 꾸미고 장사하기', 'mg', '#7fd6c2', '#4fb39d'],
+  ['dream5', '꿈속의 5마을 탈출왕', '영어 문제 풀고 꿈속 방 탈출', 'd5', '#b59cf0', '#8c72d0'],
+  ['jocheon', '무지개 브루마블', '영어 문제로 땅을 사는 보드게임', 'bm', '#7cc3f2', '#4d9ed6'],
+  ['joseon-farm', '조선 농장', '조선 마을에서 농사짓고 집 짓기', 'farm', '#9bd47a', '#6eb04d'],
+  ['egg-master', '에그 마스터', '퀴즈 풀고 알을 깨워 펫 모으기', 'egg', '#ffd166', '#e0aa3a'],
+  ['forge', '학용품 대장간', '문제 풀고 학용품 강화하기', 'forge', '#ffad7a', '#e5844d'],
+  ['jocheon-history', '히스토리 빌더', '선사부터 현대까지 마을 키우기', 'hist', '#6fcfd1', '#41a9ab'],
+  ['chef-master', '셰프 마스터', '수학·영어로 식당 운영하기', 'chef', '#ff9a8b', '#e26f5f'],
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.getElementById('ttl').innerHTML = [...'게임 놀이터'].map((ch, i) => ch === ' ' ? ' ' : `<span style="animation-delay:${i * 0.12}s">${ch}</span>`).join('');
+try { const s = JSON.parse(localStorage.getItem('ban.v2') || 'null'); if (s && s.n) document.getElementById('school').textContent = s.n; } catch (e) { }
+const box = document.getElementById('doors');
+box.innerHTML = GAMES.map(([path, name, desc, img, c, d], i) =>
+  `<a class="door" href="/${path}/" style="--i:${i};--c:${c};--d:${d}"><div class="win"><img src="img/${img}.webp" alt="" draggable="false"></div><b>${esc(name)}</b><small>${esc(desc)}</small></a>`).join('');
+box.addEventListener('click', e => {
+  const a = e.target.closest('.door'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); if (box.dataset.going) return; box.dataset.going = 1;
+  box.querySelectorAll('.door').forEach(x => { if (x !== a) x.classList.add('dim'); });
+  a.classList.add('go'); setTimeout(() => { location.href = a.href; }, 430);
+});
+addEventListener('pageshow', e => { if (e.persisted) { delete box.dataset.going; box.querySelectorAll('.door').forEach(x => x.classList.remove('go', 'dim')); } });
+</script>
+</body>
+</html>
