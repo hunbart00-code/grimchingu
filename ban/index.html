@@ -3,108 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>우리 반 게임 주소 만들기</title>
+<title>학습 게임 놀이터</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f1ea;color:#2b2620;font:15px/1.55 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:24px;margin:0 0 4px;text-align:center}
-.sub{color:#7a7065;text-align:center;margin:0 0 22px}
-.card{background:#fff;border:1px solid #e3dccf;border-radius:14px;padding:18px;margin-bottom:14px}
+:root{--ink:#2b2620;--sub:#6f665c;--line:#e6dfd2;--bg:#f6f2ea;--card:#fff;--blue:#3567c9;--blue2:#e8effc;--green:#2f9a5b}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+button,input,select{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+header{text-align:center;margin-bottom:20px}
+header h1{font-size:28px;margin:0;letter-spacing:-.5px}
+header p{margin:6px 0 0;color:var(--sub)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+#setup h2{margin:0 0 4px;font-size:18px;text-align:center}
+#setup .hint{margin:0 0 16px;text-align:center;color:var(--sub);font-size:14px}
 .form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
-.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6b6258;font-weight:600}
-.form input,.form select{height:42px;border:1px solid #cfc6b8;border-radius:9px;padding:0 12px;font:inherit;font-size:16px;background:#fffdf9}
-#sch{width:200px}#gr{width:90px}#cl{width:90px}
-.code{margin-top:14px;text-align:center;font-size:14px;color:#6b6258;min-height:22px}
-.code b{font-size:18px;color:#2b2620}
-.err{color:#c0392b}
-.g{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start}
-.g h3{margin:0;font-size:16px;grid-column:1/-1;display:flex;align-items:center;gap:8px}
-.g h3 small{font-weight:500;color:#8a8076;font-size:12px}
-.k{font-size:13px;color:#6b6258;font-weight:600;padding-top:7px}
-.row{display:flex;gap:6px;min-width:0}
-.row input{flex:1;min-width:0;height:36px;border:1px solid #e0d8cb;border-radius:8px;padding:0 10px;font:13px ui-monospace,Menlo,monospace;background:#faf7f1;color:#3d362e}
-.row button{flex:none;height:36px;padding:0 14px;border:0;border-radius:8px;background:#3b6ea5;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.row button.ok{background:#3f8f5a}
-.how{grid-column:2;font-size:13px;color:#5c544b;margin:0}
-.how.solo{grid-column:1/-1}
-.note{font-size:13px;color:#6b6258;margin:0}
-.note li{margin:3px 0}
-#list .card{display:none}
-#list.on .card{display:block}
-@media (max-width:560px){.g{grid-template-columns:1fr}.how{grid-column:1}.k{padding-top:0}}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--sub);font-weight:700}
+.form input,.form select{height:46px;border:1.5px solid #d6ccbc;border-radius:11px;padding:0 14px;font-size:17px;background:#fffdf9;color:var(--ink)}
+.form input:focus,.form select:focus{outline:none;border-color:var(--blue)}
+#sch{width:210px}#gr{width:104px}#cl{width:92px}
+.go{height:46px;padding:0 26px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.go:active,.enter:active{transform:translateY(1px)}
+.msg{text-align:center;margin-top:10px;font-size:14px;color:#c0392b}.msg:empty{display:none}
+#bar{display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 18px}
+#bar.on{display:flex}
+.chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:21px;background:var(--blue2);color:#1f4aa0;font-weight:800;font-size:17px;white-space:nowrap}
+.sbtn{height:38px;padding:0 14px;border:1.5px solid #d6ccbc;border-radius:10px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;font-size:14px;white-space:nowrap}
+.sbtn.ok{border-color:var(--green);color:var(--green)}
+.mode{display:inline-flex;background:#efe8db;border-radius:12px;padding:4px;gap:4px}
+.mode button{height:34px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--sub);font-weight:800;cursor:pointer;font-size:14px;white-space:nowrap}
+.mode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#guide{display:none;margin-top:14px}
+#guide.on{display:block}
+#guide h3{margin:0 0 8px;font-size:16px;text-align:center}
+#guide ol{margin:0 auto;max-width:860px;padding-left:20px;color:#4a4239;font-size:14px}
+#guide li{margin:4px 0}
+#games{display:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+#games.on{display:grid}
+.gc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.gc .pic{aspect-ratio:16/9;background:#ebe4d7 center/cover no-repeat}
+.gc .bd{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.gc h3{margin:0;font-size:18px;letter-spacing:-.3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:9px;background:#f1ebe0;color:#6b5f50}
+.tag.m{background:#e6f1ff;color:#2d5fae}.tag.e{background:#fdeef3;color:#b0386a}.tag.s{background:#eaf6ec;color:#2f7a45}.tag.u{background:#f3ecfc;color:#6c45a8}
+.gc .ds{margin:0;color:#4f473e;font-size:14px;flex:1}
+.gc .tip{display:none;margin:0;font-size:13px;color:#7a5a10;background:#fff6dd;border-radius:10px;padding:8px 10px}
+body.t .gc .tip{display:block}
+.enter{width:100%;height:46px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.enter.t{background:#8a5a14}
+.enter:disabled{background:#c9c1b5;cursor:default;font-size:14px}
+.srv{display:none;gap:6px}
+body.t .srv{display:flex}
+.srv input{flex:1;min-width:0;height:38px;border:1.5px solid #d6ccbc;border-radius:10px;padding:0 10px;font-size:13px}
+.srv button{height:38px;padding:0 12px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;font-size:13px}
+footer{margin-top:18px;text-align:center;color:var(--sub);font-size:13px}
+@media (max-width:560px){header h1{font-size:23px}.form label:first-child{width:100%}#sch{width:100%}#games{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>우리 반 게임 주소 만들기</h1>
-  <p class="sub">학교마다 서버가 따로 있어요. 같은 학교 반끼리는 한 서버에서 함께 해요.</p>
+  <header>
+    <h1>🎮 학습 게임 놀이터</h1>
+    <p>크롬북에서 바로 하는 5학년 학습 게임 모음이에요.</p>
+  </header>
 
-  <div class="card">
+  <section class="box" id="setup">
+    <h2>우리 반을 알려 주세요</h2>
+    <p class="hint">학교마다 서버가 따로 있어서, 다른 학교와 기록이 섞이지 않아요.</p>
     <div class="form">
-      <label>학교 이름<input id="sch" placeholder="예) 함덕초" maxlength="20" autocomplete="off"></label>
+      <label>학교 이름<input id="sch" placeholder="예) 한동초" maxlength="20" autocomplete="off"></label>
       <label>학년<select id="gr"></select></label>
       <label>반<input id="cl" type="number" min="1" max="30" inputmode="numeric" placeholder="1"></label>
+      <button class="go" id="goBtn">시작하기</button>
     </div>
-    <div class="code" id="code"></div>
-  </div>
+    <div class="msg" id="msg"></div>
+  </section>
 
-  <div id="list"></div>
+  <section class="box" id="bar">
+    <span class="chip" id="chip"></span>
+    <button class="sbtn" id="chg">반 바꾸기</button>
+    <button class="sbtn" id="share">학생에게 보낼 주소 복사</button>
+    <div class="mode"><button data-m="s" class="on">학생</button><button data-m="t">선생님</button></div>
+  </section>
 
-  <div class="card">
-    <ul class="note">
-      <li>선생님 주소로 <b>선생님이 먼저</b> 들어가 비밀번호(또는 구글 계정)를 정해 두세요. 처음 들어온 사람이 선생님이 돼요.</li>
-      <li>노래방·탈출왕·문방구·브루마블·조선 농장의 선생님 비밀번호는 <b>학교마다 하나</b>예요. 같은 학교에서 먼저 정한 선생님께 받아 쓰세요. 에그 마스터·히스토리 빌더는 반마다 따로예요.</li>
-      <li>같은 학교에서 학년이 달라도 반 번호가 같으면(4학년 1반과 5학년 1반) 서로 겹쳐요.</li>
-      <li>학생 주소는 한 번 열면 그 크롬북이 반을 기억해요.</li>
-      <li>게임 속 문제는 5학년 수학·영어(천재 함순애) 기준이에요.</li>
-    </ul>
-  </div>
+  <section class="box" id="guide">
+    <h3>👩‍🏫 처음 쓰시는 선생님께</h3>
+    <ol>
+      <li>게임마다 <b>선생님으로 들어가기</b>를 눌러 선생님 비밀번호(또는 구글 계정)를 먼저 정해 주세요. 처음 정한 사람이 선생님이 돼요.</li>
+      <li>노래방·탈출왕·문방구·브루마블·조선 농장의 선생님 비밀번호는 <b>학교마다 하나</b>예요. 같은 학교 선생님이 이미 정했다면 그 비밀번호를 받아 쓰세요.</li>
+      <li>위의 <b>학생에게 보낼 주소 복사</b>를 눌러 학생들에게 이 쪽 주소를 보내 주세요. 학생은 게임을 골라 <b>들어가기</b>만 누르면 돼요.</li>
+      <li>학생은 처음 들어갈 때 반·번호·비밀번호로 계정이 만들어져요. 한 번 들어간 크롬북은 우리 반을 기억해요.</li>
+      <li>같은 학교에서 학년이 달라도 반 번호가 같으면(4학년 1반과 5학년 1반) 기록이 겹치니 조심해 주세요.</li>
+    </ol>
+  </section>
+
+  <section id="games"></section>
+
+  <footer>문제는 5학년 수학·영어(천재 함순애)·사회·음악 기준이에요.</footer>
 </div>
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const BASE=location.origin.endsWith('github.io')?location.origin:'https://hunbart00-code.github.io';
+const PIC=BASE+'/grimchingu/dotworld/mg/games/';
+const T={m:['수학','m'],e:['영어','e'],s:['사회','s'],u:['음악','u']};
 const GAMES=[
- {n:'조선 농장 3D',p:'/joseon-farm/',t:'&t=1',how:'선생님 주소로 닉네임·PIN을 정해 먼저 들어가면 그 반 훈장님이 돼요. 학생은 선생님이 들어간 뒤부터 들어올 수 있어요.'},
- {n:'두근두근 노래방',p:'/noraebang/',how:'학생 주소에서 오른쪽 위 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
- {n:'5마을 탈출왕',p:'/dream5/',how:'학생 주소에서 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
- {n:'추억의 문방구',p:'/mungu/',how:'학생 주소에서 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
- {n:'무지개 브루마블',p:'/jocheon/',how:'학생 주소에서 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
- {n:'에그 마스터',p:'/egg-master/',how:'학생 주소에서 [선생님] → [계정 만들기]. 학급 코드는 자동으로 들어가요. 선생님 계정을 만든 뒤부터 학생이 들어올 수 있어요.'},
- {n:'히스토리 빌더',p:'/jocheon-history/',tp:'/jocheon-history/admin.html',t:'&t=1',how:'선생님 주소(교사 화면)에서 구글 계정으로 로그인하면 그 반 선생님으로 등록돼요.'},
- {n:'셰프 마스터',p:'/chef-master/',how:'선생님 화면은 없어요. 학생 주소만 쓰면 돼요.'},
- {n:'학용품 대장간',p:'/forge/',srv:true,how:'이 게임은 선생님 구글 시트가 서버예요. 게임 첫 화면의 선생님 모드에서 안내대로 서버를 만든 뒤, 나온 서버 주소를 위 칸에 넣으면 학생 주소가 완성돼요.'},
+ {k:'farm',n:'조선 농장 3D',p:'/joseon-farm/',tg:['s','e'],tt:'&t=1',
+  d:'조선 시대 마을에서 반 친구들과 함께 농사짓고 장터에서 사고팔며 집을 키워요. 과거 시험에 붙으면 양반이 될 수 있어요.',
+  tip:'선생님으로 들어가 닉네임·PIN을 정하면 그 학교 마을의 훈장님이 돼요. 학생은 선생님이 먼저 들어간 뒤부터 들어올 수 있어요.'},
+ {k:'noraebang',n:'두근두근 노래방',p:'/noraebang/',tg:['u'],
+  d:'노래방 사장이 되어 다장조·사장조·바장조·가단조 노래를 알맞은 방에 넣고 가게를 키워요.',
+  tip:'들어가서 오른쪽 위 [선생님] → 비밀번호 6자리를 두 번 넣으면 선생님 화면이 열려요.'},
+ {k:'dream5',n:'꿈속의 5마을 탈출왕',p:'/dream5/',tg:['e'],
+  d:'꿈속 마을의 그림 방을 눌러 단서를 찾고, 영어 문제를 풀어 10개 마을을 탈출해요.',
+  tip:'들어가서 [선생님] → 비밀번호 6자리를 두 번 넣으면 선생님 화면이 열려요.'},
+ {k:'mungu',n:'추억의 문방구',p:'/mungu/',tg:['m','s'],
+  d:'학교 앞 문방구에서 슬라임·팝잇·간식을 만들어 팔고, 손님 문제를 풀며 가게를 키워요.',
+  tip:'들어가서 [선생님] → 비밀번호 6자리를 두 번 넣으면 선생님 화면이 열려요.'},
+ {k:'marble',n:'무지개 브루마블',p:'/jocheon/',tg:['e'],
+  d:'4명이 한 방에 모여 주사위를 굴리고, 영어 문제를 풀며 세계 도시를 사들이는 보드게임이에요.',
+  tip:'들어가서 [선생님] → 비밀번호 6자리를 두 번 넣으면 선생님 화면이 열려요.'},
+ {k:'egg',n:'에그 마스터',p:'/egg-master/',tg:['m','e'],
+  d:'퀴즈를 풀어 알을 모으고, 펫을 부화·진화시켜 나만의 펫 도감을 채워요.',
+  tip:'들어가서 [선생님] → [계정 만들기]를 먼저 해 주세요. 학급 코드는 자동으로 들어가요. 선생님 계정이 생긴 뒤부터 학생이 들어올 수 있어요.'},
+ {k:'history',n:'히스토리 빌더',p:'/jocheon-history/',tp:'/jocheon-history/admin.html',tg:['s'],tt:'&t=1',
+  d:'선사 시대부터 한 시대씩 마을을 키우는 한국사 타이쿤이에요. 역사 퀴즈를 풀어 다음 시대로 넘어가요.',
+  tip:'선생님으로 들어가면 교사 화면이 열려요. 구글 계정으로 로그인하면 우리 반 선생님으로 등록돼요.'},
+ {k:'chef',n:'셰프 마스터',p:'/chef-master/',tg:['m','e'],noT:true,
+  d:'수학·영어 문제를 풀어 요리를 완성하고, 손님을 받으며 식당을 키워요.',
+  tip:'선생님 화면이 없는 게임이에요. 학생은 바로 들어가면 돼요.'},
+ {k:'forge',n:'학용품 대장간',p:'/forge/',tg:['m'],srv:true,
+  d:'수학 문제를 풀어 재료를 모으고, 학용품을 강화해 반 명예의 전당에 기증해요.',
+  tip:'선생님 구글 시트가 서버인 게임이에요. 선생님으로 들어가 안내대로 서버를 만든 뒤, 나온 서버 주소를 아래 칸에 넣고 저장해 주세요. 그 뒤부터 학생이 들어갈 수 있어요.'},
 ];
 $('#gr').innerHTML=[1,2,3,4,5,6].map(g=>`<option value="${g}"${g===5?' selected':''}>${g}학년</option>`).join('');
 const school=s=>{s=String(s||'').normalize('NFC').toLowerCase().replace(/[^0-9a-z가-힣]/g,'');s=s.replace(/(초등학교|초교|초등|초)$/,'');return s?s.slice(0,9)+'초':'';};
+const parse=v=>{if(!v)return null;const p=String(v).split(/[-_]/);if(p.length<3)return null;const c=+p.pop(),g=+p.pop(),s=school(p.join(''));if(!s||!(g>=1&&g<=6)||!(c>=1&&c<=30)||c%1||g%1)return null;return{s,g,c};};
 const SRV_RE=/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[^/]+\/exec$/;
-let srv='';try{srv=localStorage.getItem('ban.page.srv')||'';}catch(e){}
-function row(label,url,id){return `<div class="k">${label}</div><div class="row"><input readonly value="${url}" id="${id}"><button data-cp="${id}">복사</button></div>`;}
-function draw(){
-  const s=school($('#sch').value),g=+$('#gr').value,c=+$('#cl').value,L=$('#list');
-  if(!s||!(c>=1&&c<=30)){$('#code').innerHTML=$('#sch').value||$('#cl').value?'<span class="err">학교 이름과 반(1~30)을 넣어 주세요</span>':'';L.classList.remove('on');L.innerHTML='';return;}
-  const code=`${s}-${g}-${c}`,q='?ban='+code;
-  if(s==='조천초'){$('#code').innerHTML='<span class="err">조천초는 원래 주소를 그대로 써요</span>';L.classList.remove('on');L.innerHTML='';return;}
-  $('#code').innerHTML=`<b>${s}</b> 서버 · ${g}학년 ${c}반`;
-  L.innerHTML=GAMES.map((G,i)=>{
-    let h=`<div class="card"><div class="g"><h3>${G.n}</h3>`;
-    if(G.srv){
-      const ok=SRV_RE.test(srv);
-      h+=`<div class="k">서버 주소</div><div class="row"><input id="srvIn" placeholder="https://script.google.com/macros/s/…/exec" value="${srv.replace(/"/g,'')}"></div>`;
-      h+=ok?row('학생 주소',BASE+G.p+q+'&srv='+encodeURIComponent(srv),'u'+i):row('선생님 주소',BASE+G.p+q,'u'+i);
-    } else {
-      h+=row('학생 주소',BASE+G.p+q,'u'+i);
-      if(G.t)h+=row('선생님 주소',BASE+(G.tp||G.p)+q+G.t,'t'+i);
-    }
-    return h+`<p class="how${G.t||G.srv?'':''}">${G.how}</p></div></div>`;
-  }).join('');
-  L.classList.add('on');
-  const si=$('#srvIn');if(si)si.addEventListener('change',()=>{srv=si.value.trim();try{localStorage.setItem('ban.page.srv',srv);}catch(e){}draw();});
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;};
+let cur=null,mode='s',srv='';
+function save(c){cur=c;ls('ban.v1',c.s==='조천초'?null:`${c.s}_${c.g}_${c.c}`);srv=ls('ban.srv.'+c.s)||'';}
+function code(){return `${cur.s}-${cur.g}-${cur.c}`;}
+function url(G,t){let u=BASE+(t&&G.tp?G.tp:G.p)+'?ban='+code();if(t&&G.tt)u+=G.tt;if(G.srv&&!t&&SRV_RE.test(srv))u+='&srv='+encodeURIComponent(srv);return u;}
+function show(){
+  const on=!!cur;$('#setup').style.display=on?'none':'';$('#bar').classList.toggle('on',on);$('#games').classList.toggle('on',on);
+  $('#guide').classList.toggle('on',on&&mode==='t');document.body.classList.toggle('t',mode==='t');
+  if(!on)return;
+  $('#chip').textContent=`🏫 ${cur.s} ${cur.g}학년 ${cur.c}반`;
+  $$('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  $('#games').innerHTML=GAMES.map((G,i)=>{
+    const t=mode==='t',dis=G.srv&&!t&&!SRV_RE.test(srv);
+    const btn=t&&!G.noT?`<button class="enter t" data-i="${i}" data-t="1">선생님으로 들어가기 ▶</button>`
+      :`<button class="enter" data-i="${i}" data-t="0"${dis?' disabled':''}>${dis?'선생님이 서버를 연결하면 열려요':'들어가기 ▶'}</button>`;
+    return `<article class="gc"><div class="pic" style="background-image:url('${PIC+G.k}.webp')"></div><div class="bd">
+      <h3>${G.n}</h3><div class="tags">${G.tg.map(x=>`<span class="tag ${T[x][1]}">${T[x][0]}</span>`).join('')}</div>
+      <p class="ds">${G.d}</p><p class="tip">💡 ${G.tip}</p>
+      ${G.srv?`<div class="srv"><input id="srvIn" placeholder="https://script.google.com/…/exec" value="${srv.replace(/"/g,'')}"><button id="srvOk">저장</button></div>`:''}
+      ${btn}</div></article>`;}).join('');
+  const sb=$('#srvOk');if(sb)sb.onclick=()=>{const v=$('#srvIn').value.trim();if(v&&!SRV_RE.test(v)){$('#srvIn').value='';$('#srvIn').placeholder='주소 모양이 맞지 않아요';return;}srv=v;ls('ban.srv.'+cur.s,v||null);show();};
 }
-['#sch','#gr','#cl'].forEach(s=>$(s).addEventListener('input',draw));
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const v=$('#'+b.dataset.cp).value;
-  try{await navigator.clipboard.writeText(v);}catch(err){const i=$('#'+b.dataset.cp);i.select();document.execCommand('copy');}
-  b.textContent='복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok');},1400);});
+$('#games').addEventListener('click',e=>{const b=e.target.closest('.enter');if(!b||b.disabled)return;location.href=url(GAMES[+b.dataset.i],b.dataset.t==='1');});
+$('#goBtn').onclick=()=>{const s=school($('#sch').value),g=+$('#gr').value,c=+$('#cl').value;
+  if(!s){$('#msg').textContent='학교 이름을 적어 주세요';$('#sch').focus();return;}
+  if(!(c>=1&&c<=30)){$('#msg').textContent='반을 1~30 사이로 적어 주세요';$('#cl').focus();return;}
+  $('#msg').textContent='';save({s,g,c});history.replaceState(null,'',location.pathname+'?ban='+code());show();scrollTo(0,0);};
+['#sch','#cl'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')$('#goBtn').click();}));
+$('#chg').onclick=()=>{$('#sch').value=cur.s;$('#gr').value=cur.g;$('#cl').value=cur.c;cur=null;show();$('#sch').focus();};
+$('#share').onclick=async()=>{const u=location.origin+location.pathname+'?ban='+code()+(SRV_RE.test(srv)?'&srv='+encodeURIComponent(srv):''),b=$('#share');
+  try{await navigator.clipboard.writeText(u);}catch(e){const i=document.createElement('textarea');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();}
+  b.textContent='복사했어요!';b.classList.add('ok');setTimeout(()=>{b.textContent='학생에게 보낼 주소 복사';b.classList.remove('ok');},1600);};
+$$('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;show();});
+{let q=null,sv='';try{const sp=new URLSearchParams(location.search);q=sp.get('ban');sv=sp.get('srv')||'';}catch(e){}
+ const c=parse(q)||parse(ls('ban.v1'));if(c){if(SRV_RE.test(sv))ls('ban.srv.'+c.s,sv);save(c);if(!q)history.replaceState(null,'',location.pathname+'?ban='+code());}
+ show();}
 </script>
 </body>
 </html>
