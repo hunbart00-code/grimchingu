@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>게임 놀이터</title>
-<script src="/grimchingu/ban/gate.js?v=2"></script>
+<script src="/grimchingu/ban/gate.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -15,7 +15,9 @@
 html,body{height:100%}
 body{font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:#f6eee8 url(ui/hub_bg.webp) center/cover no-repeat fixed;
   min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-.school{position:fixed;right:14px;top:12px;font-family:'Jua',sans-serif;font-size:15px;color:#9a7a66;opacity:.8}
+.school{position:fixed;right:14px;top:12px;z-index:5;font-family:'Jua',sans-serif;font-size:15px;color:#8a6a56;background:rgba(255,255,255,.65);border:0;border-radius:999px;padding:5px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(120,90,70,.12);transition:transform .15s,background .15s}
+.school:hover{background:rgba(255,255,255,.9);transform:translateY(-1px)}
+.school:empty{display:none}
 .grid{position:absolute;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(var(--cols,3),var(--w,180px));gap:var(--gy,4px) var(--gx,8px)}
 .card{width:var(--w);display:flex;flex-direction:column;align-items:center;text-decoration:none;container-type:inline-size;
   animation:pop .7s cubic-bezier(.2,1.55,.4,1) both;animation-delay:calc(var(--i) * 75ms + 120ms)}
@@ -36,7 +38,7 @@ body{font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:#f6eee8 url(
 </style>
 </head>
 <body>
-<div class="school" id="school"></div>
+<button class="school" id="school" type="button" title="학교 바꾸기"></button>
 <main class="grid" id="grid"></main>
 <script>
 const GAMES = [
@@ -51,7 +53,8 @@ const GAMES = [
   ['chef-master', '셰프 마스터', '수학·영어로 식당 운영', 'chef'],
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-try { const s = JSON.parse(localStorage.getItem('ban.v2') || 'null'); if (s && s.n) document.getElementById('school').textContent = s.n; } catch (e) { }
+try { const s = JSON.parse(localStorage.getItem('ban.v2') || 'null'); if (s && s.n) document.getElementById('school').textContent = s.n + ' ⇄'; } catch (e) { }
+document.getElementById('school').addEventListener('click', () => { location.href = '?code'; });   // 다른 학교 코드 넣기 (취소하면 그대로)
 const grid = document.getElementById('grid');
 grid.innerHTML = GAMES.map(([path, name, desc, img], i) =>
   `<a class="card" href="/${path}/" style="--i:${i}"><div class="face"><img src="ui/c_${img}.webp" alt="" draggable="false"><b>${esc(name)}</b></div><small>${esc(desc)}</small></a>`).join('');

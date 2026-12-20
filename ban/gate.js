@@ -38,6 +38,7 @@
 #banGate input:focus{border-color:#3567c9}
 #banGate button{width:100%;height:52px;border:0;border-radius:14px;background:#3567c9;color:#fff;font-family:inherit;font-weight:800;font-size:18px;cursor:pointer}
 #banGate button:disabled{opacity:.6}
+#banGate .bg-x{width:auto;height:auto;background:none;color:#8a8478;font-size:15px;font-weight:700;padding:2px 10px;margin-top:-4px}
 #banGate .bg-m:empty{display:none}
 #banGate .bg-m{margin:-4px 0 0;font-size:14px;line-height:20px;color:#c0392b;text-align:center}
 #banGate.bad .bg-c{animation:bgShake .35s}
@@ -45,6 +46,10 @@
     document.head.appendChild(st);
     const g = document.createElement('div'); g.id = 'banGate';
     g.innerHTML = '<div class="bg-c"><p class="bg-t">학교 코드</p><input id="banGateIn" inputmode="text" autocapitalize="characters" maxlength="20" autocomplete="off" spellcheck="false"><button id="banGateGo">들어가기</button><p class="bg-m" id="banGateMsg"></p></div>';
+    if (force && cur && cur.h) {   // 학교 바꾸기 중: 그만두면 지금 학교 그대로
+      const x = document.createElement('button'); x.className = 'bg-x'; x.type = 'button'; x.textContent = '취소';
+      x.addEventListener('click', () => location.replace(cleanUrl())); g.querySelector('.bg-c').appendChild(x);
+    }
     document.body.appendChild(g);
     const inp = g.querySelector('#banGateIn'), btn = g.querySelector('#banGateGo'), msg = g.querySelector('#banGateMsg');
     const pre = sp && sp.get('code'); if (pre) inp.value = pre;
