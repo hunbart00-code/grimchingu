@@ -8,67 +8,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="ui/hub_bg.webp">
 <style>
+/* 화면 그림(배경·제목·카드)은 모두 제미나이가 만든 것. 코드는 자리 잡기와 움직임만 */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'Gowun Dodum','Noto Sans KR',sans-serif;color:#4a3a2c;background:#fdf3e2 url(img/bg.webp) center bottom/cover no-repeat fixed;
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-.top{margin-top:clamp(14px,3.2vh,36px);display:flex;flex-direction:column;align-items:center;gap:6px}
-h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(30px,5vh,52px);letter-spacing:2px;line-height:1.1;color:#fff;
-  padding:.16em .8em .1em;border-radius:999px;background:#ff8fa3;box-shadow:0 .14em 0 #e0647c;animation:drop .7s cubic-bezier(.2,1.6,.4,1) both}
-h1 span{display:inline-block;animation:hop 2.8s ease-in-out infinite}
-.school{font-family:'Jua',sans-serif;font-size:clamp(14px,2vh,18px);color:#8a6a4e;background:#fffaf0;border:2px solid #f0d9b5;border-radius:999px;padding:2px 14px;min-height:1.6em}
-.school:empty{visibility:hidden}
-.doors{flex:1;width:min(1240px,96vw);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(12px,2.2vh,26px) clamp(12px,1.8vw,26px);padding:clamp(10px,2vh,24px) 0 clamp(18px,4vh,40px)}
-.door{--c:#ff8fa3;--d:#e0647c;width:clamp(136px,min(17vw,25.5vh),214px);container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;
-  background:#fffaf0;border:3px solid var(--c);border-radius:999px 999px 26px 26px;padding:12px 12px 14px;box-shadow:0 7px 0 var(--d);
-  animation:pop .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i) * 70ms + 150ms);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-.door .win{width:100%;aspect-ratio:1;border-radius:999px 999px 18px 18px;overflow:hidden;background:#fcefd9;border:3px solid var(--c)}
-.door img{width:100%;height:100%;object-fit:cover;display:block;animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i) * -330ms)}
-.door b{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(13px,10.6cqi,23px);margin-top:9px;line-height:1.2;text-align:center;white-space:nowrap}
-.door small{font-size:clamp(11px,6.9cqi,14.5px);text-wrap:balance;color:#8a7663;margin-top:3px;line-height:1.35;text-align:center;word-break:keep-all;min-height:2.7em}
-.door:hover,.door:focus-visible{transform:translateY(-6px) rotate(-1.5deg);outline:none}
-.door:hover img,.door:focus-visible img{animation:squish .5s ease both}
-.door:active{transform:translateY(2px) scale(.97)}
-.door.go{animation:open .45s ease-in forwards}
-.door.dim{opacity:.35;transform:scale(.96);transition:opacity .3s,transform .3s}
-@keyframes drop{from{transform:translateY(-60px) scale(.7);opacity:0}to{transform:none;opacity:1}}
-@keyframes pop{from{transform:scale(.4) translateY(30px);opacity:0}to{transform:none;opacity:1}}
-@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5%) scale(1.02)}}
-@keyframes squish{0%{transform:scale(1)}30%{transform:scale(1.12,.9)}60%{transform:scale(.94,1.08)}100%{transform:scale(1.04)}}
-@keyframes hop{0%,82%,100%{transform:translateY(0)}88%{transform:translateY(-.18em)}94%{transform:translateY(.03em)}}
-@keyframes open{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1.25);opacity:0}}
+body{font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:#f6eee8 url(ui/hub_bg.webp) center/cover no-repeat fixed;
+  min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.school{position:fixed;right:14px;top:12px;font-family:'Jua',sans-serif;font-size:15px;color:#9a7a66;opacity:.8}
+.grid{position:absolute;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(var(--cols,3),var(--w,180px));gap:var(--gy,4px) var(--gx,8px)}
+.card{width:var(--w);display:flex;flex-direction:column;align-items:center;text-decoration:none;container-type:inline-size;
+  animation:pop .7s cubic-bezier(.2,1.55,.4,1) both;animation-delay:calc(var(--i) * 75ms + 120ms)}
+.face{position:relative;width:100%;aspect-ratio:328/323;animation:float 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.41s);transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.face img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+.face b{position:absolute;left:14%;right:14%;top:72.6%;height:11.4%;display:flex;align-items:center;justify-content:center;
+  font-family:'Jua',sans-serif;font-weight:400;font-size:7.6cqi;color:#6d4c3d;white-space:nowrap;letter-spacing:-.2px}
+.card small{margin-top:-4.5cqi;font-size:max(11px,6.4cqi);color:#7d6658;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.card:hover .face,.card:focus-visible .face{transform:translateY(-5%) rotate(-1.5deg) scale(1.03)}
+.card:focus-visible{outline:none}
+.card:active .face{transform:scale(.95)}
+.card.go .face{animation:go .5s ease-in forwards}
+.card.dim{opacity:.35;transition:opacity .3s}
+@keyframes pop{from{transform:scale(.3) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -2.2%}}
+@keyframes go{0%{transform:scale(1)}30%{transform:scale(1.1,.9)}55%{transform:scale(.95,1.08)}100%{transform:scale(1.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top"><h1 id="ttl"></h1><div class="school" id="school"></div></div>
-<main class="doors" id="doors"></main>
+<div class="school" id="school"></div>
+<main class="grid" id="grid"></main>
 <script>
 const GAMES = [
-  ['noraebang', '두근두근 노래방', '노래방을 키우며 장조·단조 익히기', 'nb', '#ff9ebb', '#e2708f'],
-  ['mungu', '추억의 문방구', '문방구를 꾸미고 장사하기', 'mg', '#7fd6c2', '#4fb39d'],
-  ['dream5', '꿈속의 5마을 탈출왕', '영어 문제 풀고 꿈속 방 탈출', 'd5', '#b59cf0', '#8c72d0'],
-  ['jocheon', '무지개 브루마블', '영어 문제로 땅을 사는 보드게임', 'bm', '#7cc3f2', '#4d9ed6'],
-  ['joseon-farm', '조선 농장', '조선 마을에서 농사짓고 집 짓기', 'farm', '#9bd47a', '#6eb04d'],
-  ['egg-master', '에그 마스터', '퀴즈 풀고 알을 깨워 펫 모으기', 'egg', '#ffd166', '#e0aa3a'],
-  ['forge', '학용품 대장간', '문제 풀고 학용품 강화하기', 'forge', '#ffad7a', '#e5844d'],
-  ['jocheon-history', '히스토리 빌더', '선사부터 현대까지 마을 키우기', 'hist', '#6fcfd1', '#41a9ab'],
-  ['chef-master', '셰프 마스터', '수학·영어로 식당 운영하기', 'chef', '#ff9a8b', '#e26f5f'],
+  ['noraebang', '두근두근 노래방', '장조·단조 노래방 키우기', 'nb'],
+  ['mungu', '추억의 문방구', '문방구 꾸미고 장사하기', 'mg'],
+  ['dream5', '꿈속의 5마을 탈출왕', '영어 풀고 꿈속 방 탈출', 'd5'],
+  ['jocheon', '무지개 브루마블', '영어로 땅 사는 보드게임', 'bm'],
+  ['joseon-farm', '조선 농장', '조선 마을 농사·집 짓기', 'farm'],
+  ['egg-master', '에그 마스터', '퀴즈 풀고 펫 모으기', 'egg'],
+  ['forge', '학용품 대장간', '문제 풀고 학용품 강화', 'forge'],
+  ['jocheon-history', '히스토리 빌더', '선사부터 현대까지 마을', 'hist'],
+  ['chef-master', '셰프 마스터', '수학·영어로 식당 운영', 'chef'],
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-document.getElementById('ttl').innerHTML = [...'게임 놀이터'].map((ch, i) => ch === ' ' ? ' ' : `<span style="animation-delay:${i * 0.12}s">${ch}</span>`).join('');
 try { const s = JSON.parse(localStorage.getItem('ban.v2') || 'null'); if (s && s.n) document.getElementById('school').textContent = s.n; } catch (e) { }
-const box = document.getElementById('doors');
-box.innerHTML = GAMES.map(([path, name, desc, img, c, d], i) =>
-  `<a class="door" href="/${path}/" style="--i:${i};--c:${c};--d:${d}"><div class="win"><img src="img/${img}.webp" alt="" draggable="false"></div><b>${esc(name)}</b><small>${esc(desc)}</small></a>`).join('');
-box.addEventListener('click', e => {
-  const a = e.target.closest('.door'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault(); if (box.dataset.going) return; box.dataset.going = 1;
-  box.querySelectorAll('.door').forEach(x => { if (x !== a) x.classList.add('dim'); });
-  a.classList.add('go'); setTimeout(() => { location.href = a.href; }, 430);
+const grid = document.getElementById('grid');
+grid.innerHTML = GAMES.map(([path, name, desc, img], i) =>
+  `<a class="card" href="/${path}/" style="--i:${i}"><div class="face"><img src="ui/c_${img}.webp" alt="" draggable="false"><b>${esc(name)}</b></div><small>${esc(desc)}</small></a>`).join('');
+// 배경 그림 속 제목 아래부터 카드를 놓음 (배경: 1344×756, 제목 아래 끝 = 높이의 20%)
+function fit() {
+  const vw = innerWidth, vh = innerHeight, s = Math.max(vw / 1344, vh / 756);
+  const titleB = (vh - 756 * s) / 2 + 756 * s * 0.205;
+  const cols = vw < 560 ? 2 : 3, rows = Math.ceil(GAMES.length / cols);
+  const top = Math.max(8, titleB + 6), bottom = 10, desc = 0.02;
+  // 카드 칸 높이 = 그림 높이 + 설명 한 줄(그림 너비의 약 2%만큼 겹침)
+  const byW = (Math.min(vw, 1100) - 24 - (cols - 1) * 8) / cols;
+  const byH = cols === 3 ? (vh - top - bottom - (rows - 1) * 4) / rows / (323 / 328 + 0.045 + desc) : byW;
+  const w = Math.floor(Math.max(120, Math.min(byW, byH, 330)));
+  grid.style.setProperty('--w', w + 'px'); grid.style.setProperty('--cols', cols);
+  grid.style.top = top + 'px';
+  document.body.style.minHeight = cols === 3 ? '' : (top + grid.offsetHeight + 20) + 'px';
+}
+fit(); addEventListener('resize', fit);
+grid.addEventListener('click', e => {
+  const a = e.target.closest('.card'); if (!a || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  grid.querySelectorAll('.card').forEach(x => { if (x !== a) x.classList.add('dim'); });
+  a.classList.add('go'); setTimeout(() => { location.href = a.href; }, 450);
 });
-addEventListener('pageshow', e => { if (e.persisted) { delete box.dataset.going; box.querySelectorAll('.door').forEach(x => x.classList.remove('go', 'dim')); } });
+addEventListener('pageshow', () => grid.querySelectorAll('.card').forEach(x => x.classList.remove('go', 'dim')));
 </script>
 </body>
 </html>
