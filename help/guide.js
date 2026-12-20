@@ -34,7 +34,7 @@
 #gdC.hop{animation:gdHop .5s cubic-bezier(.3,1.7,.5,1)${I}}
 #gdC .dot{position:absolute${I};right:-2px${I};top:-2px${I};width:14px${I};height:14px${I};border-radius:50%${I};background:${T.ac}${I};border:2px solid #fff${I};display:none${I}}
 #gdC.new .dot{display:block${I};animation:gdPing 1.2s infinite${I}}
-#gdB{position:fixed${I};z-index:2147482001${I};width:max-content${I};max-width:min(340px,calc(100vw - 24px))${I};min-width:200px${I};box-sizing:border-box${I};margin:0${I};
+#gdB{position:fixed${I};z-index:2147482001${I};width:max-content${I};max-width:var(--gd-mw,min(340px,calc(100vw - 24px)))${I};min-width:var(--gd-mn,200px)${I};box-sizing:border-box${I};margin:0${I};
   background:${T.bg}${I};color:${T.ink}${I};border:${T.bw || 3}px solid ${T.bd}${I};border-radius:${T.rad ?? 18}px${I};padding:14px 16px 12px${I};box-shadow:0 8px 24px rgba(0,0,0,.28)${I};
   font-family:${T.font || "'Jua','Noto Sans KR',sans-serif"}${I};font-weight:400${I};text-align:left${I};animation:gdIn .3s cubic-bezier(.2,1.5,.4,1) both${I};transform-origin:var(--gd-ox,0) 100%}
 #gdB::after{content:''${I};position:absolute${I};bottom:-11px${I};left:var(--gd-tail,26px)${I};width:16px${I};height:16px${I};background:${T.bg}${I};border-right:${T.bw || 3}px solid ${T.bd}${I};border-bottom:${T.bw || 3}px solid ${T.bd}${I};transform:rotate(45deg)${I}}
@@ -65,6 +65,11 @@
     C.style.setProperty('right', p.right == null ? 'auto' : p.right + 'px', 'important');
     C.style.setProperty('bottom', up ? 'auto' : bottom + 'px', 'important'); C.style.setProperty('top', up ? p.top + 'px' : 'auto', 'important');
     if (B) {
+      // 창(패널)이 떠 있으면 말풍선을 창 왼쪽 빈 곳 너비로 줄여 창을 가리지 않게 함
+      const ae = D.avoid && (typeof D.avoid === 'function' ? D.avoid() : document.querySelector(D.avoid)), av = ae && vis(ae) ? ae : null;
+      const ar = av && av.getBoundingClientRect ? av.getBoundingClientRect() : null, cl = C.getBoundingClientRect().left;
+      if (ar && p.right == null && ar.left - cl - 12 < 340) { const mw = Math.max(170, Math.floor(ar.left - Math.max(8, cl) - 12)); B.style.setProperty('--gd-mw', mw + 'px'); B.style.setProperty('--gd-mn', Math.min(200, mw) + 'px'); }
+      else { B.style.removeProperty('--gd-mw'); B.style.removeProperty('--gd-mn'); }
       const r = C.getBoundingClientRect(), bw = B.offsetWidth;
       let x = p.right == null ? r.left : r.right - bw; x = Math.max(8, Math.min(innerWidth - bw - 8, x));
       B.style.setProperty('left', x + 'px', 'important'); B.classList.toggle('dn', up);

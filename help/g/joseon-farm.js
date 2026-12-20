@@ -4,6 +4,7 @@
     name: '선비', img: '/joseon-farm/guide.webp', size: 78,
     theme: { bg: '#f6ecd6', bd: '#7a5232', ink: '#3b2a1a', ac: '#b5532a', ring: '#e0a23a', font: "'Noto Sans KR','Malgun Gothic',sans-serif", fs: 16, rad: 14 },
     // 왼쪽 아래 채팅 칸 바로 위
+    avoid: '#modal.on #panel',
     pos: () => { const r = GUIDE.rect('#chat'); return { left: 12, bottom: r ? Math.max(10, innerHeight - r.top + 8) : 12 }; },
     hide: '#sleepScr.on, #deathScr.on, #fx.on',
     home: { say: ['어서 오시오! 나는 이 마을 선비라오. 모르는 게 있으면 나를 누르시오.', '농사로 돈을 벌고, 세금을 내고, **공부**로 신분을 올리는 것이 이 마을의 길이라오.'] },
