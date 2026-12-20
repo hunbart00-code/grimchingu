@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 반 게임 주소 만들기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;color:#2b2620;font:15px/1.55 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;text-align:center}
+.sub{color:#7a7065;text-align:center;margin:0 0 22px}
+.card{background:#fff;border:1px solid #e3dccf;border-radius:14px;padding:18px;margin-bottom:14px}
+.form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6b6258;font-weight:600}
+.form input,.form select{height:42px;border:1px solid #cfc6b8;border-radius:9px;padding:0 12px;font:inherit;font-size:16px;background:#fffdf9}
+#sch{width:200px}#gr{width:90px}#cl{width:90px}
+.code{margin-top:14px;text-align:center;font-size:14px;color:#6b6258;min-height:22px}
+.code b{font-size:18px;color:#2b2620}
+.err{color:#c0392b}
+.g{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start}
+.g h3{margin:0;font-size:16px;grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.g h3 small{font-weight:500;color:#8a8076;font-size:12px}
+.k{font-size:13px;color:#6b6258;font-weight:600;padding-top:7px}
+.row{display:flex;gap:6px;min-width:0}
+.row input{flex:1;min-width:0;height:36px;border:1px solid #e0d8cb;border-radius:8px;padding:0 10px;font:13px ui-monospace,Menlo,monospace;background:#faf7f1;color:#3d362e}
+.row button{flex:none;height:36px;padding:0 14px;border:0;border-radius:8px;background:#3b6ea5;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.row button.ok{background:#3f8f5a}
+.how{grid-column:2;font-size:13px;color:#5c544b;margin:0}
+.how.solo{grid-column:1/-1}
+.note{font-size:13px;color:#6b6258;margin:0}
+.note li{margin:3px 0}
+#list .card{display:none}
+#list.on .card{display:block}
+@media (max-width:560px){.g{grid-template-columns:1fr}.how{grid-column:1}.k{padding-top:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>우리 반 게임 주소 만들기</h1>
+  <p class="sub">학교·학년·반을 넣으면 그 반만 쓰는 게임 주소가 나와요.</p>
+
+  <div class="card">
+    <div class="form">
+      <label>학교 이름<input id="sch" placeholder="예) 함덕초" maxlength="20" autocomplete="off"></label>
+      <label>학년<select id="gr"></select></label>
+      <label>반<input id="cl" type="number" min="1" max="30" inputmode="numeric" placeholder="1"></label>
+    </div>
+    <div class="code" id="code"></div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="card">
+    <ul class="note">
+      <li>선생님 주소로 <b>선생님이 먼저</b> 들어가 비밀번호(또는 구글 계정)를 정해 두세요. 처음 들어온 사람이 그 반 선생님이 돼요.</li>
+      <li>학생 주소는 한 번 열면 그 크롬북이 반을 기억해요.</li>
+      <li>게임 속 문제는 5학년 수학·영어(천재 함순애) 기준이에요.</li>
+    </ul>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const BASE=location.origin.endsWith('github.io')?location.origin:'https://hunbart00-code.github.io';
+const GAMES=[
+ {n:'조선 농장 3D',p:'/joseon-farm/',t:'&t=1',how:'선생님 주소로 닉네임·PIN을 정해 먼저 들어가면 그 반 훈장님이 돼요. 학생은 선생님이 들어간 뒤부터 들어올 수 있어요.'},
+ {n:'두근두근 노래방',p:'/noraebang/',how:'학생 주소에서 오른쪽 위 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
+ {n:'5마을 탈출왕',p:'/dream5/',how:'학생 주소에서 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
+ {n:'추억의 문방구',p:'/mungu/',how:'학생 주소에서 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
+ {n:'무지개 브루마블',p:'/jocheon/',how:'학생 주소에서 [선생님] → 새 비밀번호 6자리를 두 번 넣어요.'},
+ {n:'에그 마스터',p:'/egg-master/',how:'학생 주소에서 [선생님] → [계정 만들기]. 학급 코드는 자동으로 들어가요. 선생님 계정을 만든 뒤부터 학생이 들어올 수 있어요.'},
+ {n:'히스토리 빌더',p:'/jocheon-history/',tp:'/jocheon-history/admin.html',t:'&t=1',how:'선생님 주소(교사 화면)에서 구글 계정으로 로그인하면 그 반 선생님으로 등록돼요.'},
+ {n:'셰프 마스터',p:'/chef-master/',how:'선생님 화면은 없어요. 학생 주소만 쓰면 돼요.'},
+ {n:'학용품 대장간',p:'/forge/',srv:true,how:'이 게임은 선생님 구글 시트가 서버예요. 게임 첫 화면의 선생님 모드에서 안내대로 서버를 만든 뒤, 나온 서버 주소를 위 칸에 넣으면 학생 주소가 완성돼요.'},
+];
+$('#gr').innerHTML=[1,2,3,4,5,6].map(g=>`<option value="${g}"${g===5?' selected':''}>${g}학년</option>`).join('');
+const school=s=>{s=String(s||'').normalize('NFC').toLowerCase().replace(/[^0-9a-z가-힣]/g,'');s=s.replace(/(초등학교|초교|초등|초)$/,'');return s?s.slice(0,9)+'초':'';};
+const SRV_RE=/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[^/]+\/exec$/;
+let srv='';try{srv=localStorage.getItem('ban.page.srv')||'';}catch(e){}
+function row(label,url,id){return `<div class="k">${label}</div><div class="row"><input readonly value="${url}" id="${id}"><button data-cp="${id}">복사</button></div>`;}
+function draw(){
+  const s=school($('#sch').value),g=+$('#gr').value,c=+$('#cl').value,L=$('#list');
+  if(!s||!(c>=1&&c<=30)){$('#code').innerHTML=$('#sch').value||$('#cl').value?'<span class="err">학교 이름과 반(1~30)을 넣어 주세요</span>':'';L.classList.remove('on');L.innerHTML='';return;}
+  const code=`${s}-${g}-${c}`,q='?ban='+code;
+  if(code==='조천초-5-2'){$('#code').innerHTML='<span class="err">조천초 5학년 2반은 원래 주소를 그대로 써요</span>';L.classList.remove('on');L.innerHTML='';return;}
+  $('#code').innerHTML=`반 이름 <b>${s} ${g}학년 ${c}반</b>`;
+  L.innerHTML=GAMES.map((G,i)=>{
+    let h=`<div class="card"><div class="g"><h3>${G.n}</h3>`;
+    if(G.srv){
+      const ok=SRV_RE.test(srv);
+      h+=`<div class="k">서버 주소</div><div class="row"><input id="srvIn" placeholder="https://script.google.com/macros/s/…/exec" value="${srv.replace(/"/g,'')}"></div>`;
+      h+=ok?row('학생 주소',BASE+G.p+q+'&srv='+encodeURIComponent(srv),'u'+i):row('선생님 주소',BASE+G.p+q,'u'+i);
+    } else {
+      h+=row('학생 주소',BASE+G.p+q,'u'+i);
+      if(G.t)h+=row('선생님 주소',BASE+(G.tp||G.p)+q+G.t,'t'+i);
+    }
+    return h+`<p class="how${G.t||G.srv?'':''}">${G.how}</p></div></div>`;
+  }).join('');
+  L.classList.add('on');
+  const si=$('#srvIn');if(si)si.addEventListener('change',()=>{srv=si.value.trim();try{localStorage.setItem('ban.page.srv',srv);}catch(e){}draw();});
+}
+['#sch','#gr','#cl'].forEach(s=>$(s).addEventListener('input',draw));
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const v=$('#'+b.dataset.cp).value;
+  try{await navigator.clipboard.writeText(v);}catch(err){const i=$('#'+b.dataset.cp);i.select();document.execCommand('copy');}
+  b.textContent='복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok');},1400);});
+</script>
+</body>
+</html>
