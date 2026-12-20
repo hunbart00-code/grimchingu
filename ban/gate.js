@@ -34,7 +34,7 @@
     st.textContent = `#banGate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(18,16,28,.72);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif}
 #banGate .bg-c{width:min(340px,88vw);background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:14px;box-sizing:border-box}
 #banGate .bg-t{margin:0;font-size:22px;font-weight:800;color:#2b2620;letter-spacing:-.3px;line-height:1.3}
-#banGate input{width:100%;height:56px;box-sizing:border-box;border:2px solid #d8cfc0;border-radius:14px;text-align:center;font-family:inherit;font-weight:800;font-size:26px;letter-spacing:6px;color:#2b2620;background:#fffdf8;outline:none;padding:0 8px}
+#banGate input{width:100%;height:56px;box-sizing:border-box;border:2px solid #d8cfc0;border-radius:14px;text-align:center;font-family:inherit;font-weight:800;font-size:26px;letter-spacing:6px;text-transform:uppercase;color:#2b2620;background:#fffdf8;outline:none;padding:0 8px}
 #banGate input:focus{border-color:#3567c9}
 #banGate button{width:100%;height:52px;border:0;border-radius:14px;background:#3567c9;color:#fff;font-family:inherit;font-weight:800;font-size:18px;cursor:pointer}
 #banGate button:disabled{opacity:.6}
@@ -44,7 +44,7 @@
 @keyframes bgShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}`;
     document.head.appendChild(st);
     const g = document.createElement('div'); g.id = 'banGate';
-    g.innerHTML = '<div class="bg-c"><p class="bg-t">학교 코드</p><input id="banGateIn" inputmode="numeric" maxlength="12" autocomplete="off" spellcheck="false"><button id="banGateGo">들어가기</button><p class="bg-m" id="banGateMsg"></p></div>';
+    g.innerHTML = '<div class="bg-c"><p class="bg-t">학교 코드</p><input id="banGateIn" inputmode="text" autocapitalize="characters" maxlength="20" autocomplete="off" spellcheck="false"><button id="banGateGo">들어가기</button><p class="bg-m" id="banGateMsg"></p></div>';
     document.body.appendChild(g);
     const inp = g.querySelector('#banGateIn'), btn = g.querySelector('#banGateGo'), msg = g.querySelector('#banGateMsg');
     const pre = sp && sp.get('code'); if (pre) inp.value = pre;
