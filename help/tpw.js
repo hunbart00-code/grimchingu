@@ -37,11 +37,17 @@
       e.preventDefault();
       const p = a.value, q = b.value;
       if (!/^\d{6}$/.test(p)) { bad('숫자 6자리를 넣어 주세요'); a.focus(); return; }
-      if (p === TPW.INIT) { bad('000000은 쓸 수 없어요'); a.value = b.value = ''; a.focus(); return; }
+      if (p === '000000' || p === TPW.INIT) { bad('처음 비밀번호는 쓸 수 없어요'); a.value = b.value = ''; a.focus(); return; }
       if (p !== q) { bad('두 칸이 달라요'); b.value = ''; b.focus(); return; }
       ov.remove(); res(p);
     });
     document.body.appendChild(ov); setTimeout(() => a.focus(), 60);
   });
-  window.TPW = { INIT: '000000', ask };
+  // 12/20: 아이들이 000000으로 선생님 비밀번호를 먼저 정해 버리는 일을 막음
+  //  · 조천초(home): 메이트 선생님으로 들어왔을 때만 000000이 처음 비밀번호로 통함
+  //  · 다른 학교: 아직은 000000 (학교별 처음 번호로 바꿀 예정)
+  const mateT = () => { try { const B = window.parent !== window && parent.location.origin === location.origin && parent.MATE_BRIDGE; return !!(B && B.teacher && B.teacher()); } catch (e) { return false; } };
+  const school = () => { try { return (JSON.parse(localStorage.getItem('ban.v2') || 'null') || {}).k || 'home'; } catch (e) { return 'home'; } };
+  const NO = 'x-no-init';
+  window.TPW = { get INIT() { return school() === 'home' ? (mateT() ? '000000' : NO) : '000000'; }, ask };
 })();
