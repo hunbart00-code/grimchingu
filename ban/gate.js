@@ -19,10 +19,11 @@
   const cleanUrl = () => { if (!sp || !sp.has('code')) return location.href; sp.delete('code'); const q = sp.toString(); return location.pathname + (q ? '?' + q : '') + location.hash; };
 
   if (cur && cur.h && !force) {   // 이미 정한 학교: 목록에서 지워졌거나 바뀌었으면 맞춰서 다시 엶
+    const again = () => { try { const t = +sessionStorage.getItem('ban.rl') || 0; if (Date.now() - t < 15000) return; sessionStorage.setItem('ban.rl', String(Date.now())); } catch (e) { return; } location.reload(); };
     reg().then(R => {
       const e = R[cur.h];
-      if (!e) { localStorage.removeItem(LS); location.reload(); }
-      else if (e.k !== cur.k || e.n !== cur.n) { localStorage.setItem(LS, JSON.stringify({ h: cur.h, k: e.k, n: e.n })); location.reload(); }
+      if (!e) { localStorage.removeItem(LS); again(); }
+      else if (e.k !== cur.k || e.n !== cur.n) { localStorage.setItem(LS, JSON.stringify({ h: cur.h, k: e.k, n: e.n })); again(); }
     }).catch(() => { });
     return;
   }
@@ -51,6 +52,7 @@
     ['keydown', 'keyup', 'keypress'].forEach(t => g.addEventListener(t, e => { e.stopPropagation(); if (t === 'keydown' && e.key === 'Enter') { e.preventDefault(); go(); } }));
     ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'wheel', 'contextmenu'].forEach(t => g.addEventListener(t, e => e.stopPropagation()));
     const hold = setInterval(() => { if (!document.body.contains(g)) { clearInterval(hold); return; } if (document.activeElement !== inp) inp.focus(); }, 400);
+    document.addEventListener('focusin', e => { if (document.body.contains(g) && !g.contains(e.target)) inp.focus(); }, true);
     inp.focus();
     let busy = false;
     async function go() {
