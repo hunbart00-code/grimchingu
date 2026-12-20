@@ -5740,6 +5740,10 @@ function mateGen(){const a=new Uint8Array(18);crypto.getRandomValues(a);return '
 window.MATE_BRIDGE={v:1,
  who(){if(!NET.on||NET.no==null||NET.teacher)return null;const m=/^c(\d)(\d+)$/.exec(CLASS_ID);return{grade:m?+m[1]:5,cls:m?+m[2]:2,no:+NET.no,nick:S.me.nick,game:ARC.on};},
  key(g){return (S.gk&&S.gk[g])||null;},
+ /* 12/20 선생님: 게임이 선생님 로그인으로 바로 열림. 게임별 선생님 비밀번호는 이 컴퓨터에만 기억(서버에 안 올림) */
+ teacher(){if(!NET.on||!NET.teacher||NET.peek!=null)return null;const m=/^c(\d)(\d+)$/.exec(CLASS_ID);return{grade:m?+m[1]:5,cls:m?+m[2]:2};},
+ tKey(g){if(!this.teacher())return null;try{return (JSON.parse(localStorage.getItem('mate.tkeys')||'{}'))[g]||null;}catch(e){return null;}},
+ setTKey(g,k){if(!this.teacher())return false;try{const o=JSON.parse(localStorage.getItem('mate.tkeys')||'{}');o[g]=String(k);localStorage.setItem('mate.tkeys',JSON.stringify(o));}catch(e){}return true;},
  newKey:mateGen,
  async setKey(g,k){S.gk=Object.assign({},S.gk||{},{[g]:String(k)});save();try{await withTimeout(netPushNow(),6000);}catch(e){}return true;},
  close(){arcClose(false);},
@@ -6977,7 +6981,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797660820';let VERN=0;
+const BUILD_VER='1797760000';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
