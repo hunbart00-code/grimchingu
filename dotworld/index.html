@@ -1950,7 +1950,9 @@ const SKINS=[
 const SKIN_READY=['sk1','sk2','sk3','sk4','sk5','sk6','sk7','sk8','sk9','sk10','sk11','sk12','sk13','sk14','sk15','sk16'];const SKIN_V=1;
 function skinOf(id){return SKIN_READY.includes(id)?SKINS.find(k=>k.id===id)||null:null;}
 function skinUrl(id){return 'skins/'+id+'.webp?v='+SKIN_V;}
-const TRACKS=[{id:'t1',n:'메이트 테마',price:0},{id:'t2',n:'도토리 산책',price:0},{id:'t3',n:'벚꽃 왈츠',price:150},{id:'t4',n:'우주 정거장',price:150},{id:'t5',n:'농장 아침',price:150}];
+const TRACKS=[{id:'t1',n:'메이트 테마',price:0},{id:'t2',n:'도토리 산책',price:0},{id:'t3',n:'벚꽃 왈츠',price:150},{id:'t4',n:'우주 정거장',price:150},{id:'t5',n:'농장 아침',price:150},
+ /* 12/21 새 BGM 12곡(힉스필드 ElevenLabs 음악, 반복 이음새 정리) — 파일은 힉스필드 저장소, 03c-packs.js 의 BGM2 */
+ {id:'t6',n:'비 오는 카페',price:150},{id:'t7',n:'눈 오는 밤',price:150},{id:'t8',n:'여름 바닷가',price:150},{id:'t9',n:'오락실 8비트',price:150},{id:'t10',n:'마법 학교',price:150},{id:'t11',n:'별 보는 밤',price:150},{id:'t12',n:'소풍 가는 길',price:150},{id:'t13',n:'밤길 드라이브',price:150},{id:'t14',n:'해적선 모험',price:150},{id:'t15',n:'공부 집중',price:150},{id:'t16',n:'숲속 요정',price:150},{id:'t17',n:'크리스마스 종소리',price:150}];
 const FRIENDS={
  f1:{nick:'별빛소녀',ch:'f1',intro:'오늘도 반짝반짝 빛나는 하루 ✨',mood:'notes',acorn:820,cert:1,room:{theme:'sakura',placed:[{id:'dessert',u:30,v:0,f:0},{id:'sofa',u:0,v:62,f:1},{id:'plant',u:0,v:0,f:0},{id:'lamp',u:0,v:40,f:0}]},today:7,total:412,likes:23},
  f2:{nick:'슛돌이',ch:'f2',intro:'방과후 축구 할 사람 ⚽',mood:'fire',acorn:410,cert:0,room:{theme:'basic',placed:[{id:'bed',u:0,v:0,f:0},{id:'computer',u:112,v:0,f:0},{id:'lamp',u:90,v:0,f:0}]},today:12,total:688,likes:31},
@@ -2096,7 +2098,7 @@ const TRACKDATA={
 /* 배경음악: 힉스필드 곡(반복 이음새 정리)을 Web Audio로 끊김 없이 반복, 실패하면 8비트 연주 */
 function bgmIdx(){if(typeof VIEW!=='undefined'&&VIEW!=='me'&&typeof FRIENDS!=='undefined'){const f=FRIENDS[VIEW],i=f&&f.bgmT?TRACKS.findIndex(t=>t.id===f.bgmT):-1;if(i>=0)return i;}return S.bgm;}
 function synthStart(){
- const tr=TRACKS[bgmIdx()]||TRACKS[0],d=TRACKDATA[tr.id],e=60/d.bpm/2,t0=AU.ctx.currentTime+.06;
+ const tr=TRACKS[bgmIdx()]||TRACKS[0],d=TRACKDATA[tr.id]||TRACKDATA.t1,e=60/d.bpm/2,t0=AU.ctx.currentTime+.06;
  const vs=[{n:seq(d.mel),i:0,t:t0,type:d.lead,vol:.5},{n:seq(d.bass),i:0,t:t0,type:'triangle',vol:.7}];
  const tick=()=>{const lim=AU.ctx.currentTime+.3;vs.forEach(v=>{while(v.t<lim){const x=v.n[v.i],dur=x.d*e;if(x.m!=null)tone(mtof(x.m),v.t,Math.max(.06,dur*.88),v.type,v.vol,AU.bgm8);v.t+=dur;v.i=(v.i+1)%v.n.length;}});};
  tick();AU.timer=setInterval(tick,60);
@@ -2104,7 +2106,7 @@ function synthStart(){
 async function bgmStart(){
  if(!ac())return;bgmHalt();AU.playing=true;const tk=++AU.tk,id=(TRACKS[bgmIdx()]||TRACKS[0]).id;bgmUI();
  try{
-  if(AU.bufId!==id){AU.buf=null;const ab=await (await fetch(BGM_SRC[id])).arrayBuffer();const buf=await AU.ctx.decodeAudioData(ab);if(tk!==AU.tk)return;AU.buf=buf;AU.bufId=id;}
+  if(AU.bufId!==id){AU.buf=null;const ab=(typeof BGM2!=='undefined'&&BGM2[id])?await (await packBlob(BGM2[id])).arrayBuffer():await (await fetch(BGM_SRC[id])).arrayBuffer();const buf=await AU.ctx.decodeAudioData(ab);if(tk!==AU.tk)return;AU.buf=buf;AU.bufId=id;}
   if(tk!==AU.tk||!AU.playing)return;
   const s=AU.ctx.createBufferSource();s.buffer=AU.buf;s.loop=true;s.connect(AU.bgm);
   AU.bgm.gain.cancelScheduledValues(AU.ctx.currentTime);AU.bgm.gain.setValueAtTime(0,AU.ctx.currentTime);AU.bgm.gain.linearRampToValueAtTime(.5,AU.ctx.currentTime+.8);
@@ -2474,6 +2476,16 @@ async function packBlob(f){
  const b=await res.blob();
  try{const db=await packDB();db.transaction('m','readwrite').objectStore('m').put(b,key);}catch(e){}
  return b;
+}
+/* 12/21 새 BGM 12곡(t6~t17): 소리(ogg를 .mp3 이름으로 올림)·아이콘 모두 힉스필드 저장소, 한 번 받으면 기기(IndexedDB)에 저장 */
+const BGM2={t6:'dbe1adef-7150-41b9-8727-e1bf8f45407e.mp3',t7:'260faf76-d39b-42d5-808d-60ba7edb1695.mp3',t8:'ed69660c-2c60-459a-8cba-7976a67c60a4.mp3',t9:'4c1e7efe-725a-471c-938e-62d9355288bc.mp3',t10:'cd1ce87e-d047-4e58-ba54-4530997745d0.mp3',t11:'253ba985-fec5-4c47-be40-d3c3a0d0c94e.mp3',t12:'39c7ffd6-c1af-4cde-bf72-0420ae9992ee.mp3',t13:'3d46e971-bc96-4d49-b498-8e91a4f68e27.mp3',t14:'9b1d9493-d739-4819-902a-f70599782d39.mp3',t15:'b15a4b39-e195-45c6-a188-82b9e9fd73c2.mp3',t16:'ace156d3-487b-4ae1-a944-31414414b900.mp3',t17:'52e7c705-2f0d-4d88-8165-d78ab9cd64e1.mp3'};
+for(const k in BGM2)BGM_SRC[k]=PACK_CDN+BGM2[k];
+const BGM2_ICONS='02c528df-16ee-4277-8f02-dbb54226e3e6.png',BGM2_FIRST=6;   /* 56px 아이콘 12개 가로 한 줄 → IMG.bgm_i6~bgm_i17 */
+async function bgm2Icons(){
+ try{const im=await packImg(BGM2_ICONS),S=im.height,n=Math.floor(im.width/S);
+  for(let i=0;i<n;i++){const c=document.createElement('canvas');c.width=S;c.height=S;c.getContext('2d').drawImage(im,i*S,0,S,S,0,0,S,S);IMG['bgm_i'+(BGM2_FIRST+i)]=c;}
+  if(typeof TAB!=='undefined'&&TAB==='shop'&&typeof renderShop==='function')renderShop();
+ }catch(e){console.warn('BGM 아이콘',e);}
 }
 async function packImg(f){
  const b=await packBlob(f);
@@ -6968,7 +6980,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  /* 시작 화면: 로고를 3초 이상 보여 주고, 서버 연결이 끝나면 걷음(연결 중 표시는 안 띄움) */
  const splDone=()=>{const go=()=>{let w=Math.max(0,Math.max(1900,(window.__splT||0)+1800)-performance.now());if(w<500){document.body.classList.add('pre');w=500;}else setTimeout(()=>document.body.classList.add('pre'),w-600>0?w-600:0);setTimeout(()=>{document.body.classList.add('ready');setTimeout(()=>{const L=document.getElementById('loading');if(L)L.classList.add('gone');},400);},w);};if(window.__splT||!document.querySelector('#loading.spl-wait'))go();else{const iv=setInterval(()=>{if(window.__splT){clearInterval(iv);go();}},50);}};
  Promise.resolve(netBoot()).catch(e=>console.warn(e)).finally(splDone);
- loadPacks();
+ loadPacks();bgm2Icons();
  window.addEventListener('resize',fitPixels);fitPixels();
  let last=performance.now();
  const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
@@ -6981,7 +6993,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797760000';let VERN=0;
+const BUILD_VER='1797782872';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
