@@ -337,7 +337,7 @@ body.qz-on .modal{z-index:950}body.qz-on #toast{z-index:960}
 .skin-it.cur{outline:2px solid var(--org);outline-offset:-2px}
 .shop-sc .chip{flex:none;white-space:nowrap}
 #v-shop .sec[data-sc]{display:none}
-#v-shop[data-sc=skin] .sec[data-sc=skin],#v-shop[data-sc=theme] .sec[data-sc=theme],#v-shop[data-sc=item] .sec[data-sc=item],#v-shop[data-sc=pet] .sec[data-sc=pet],#v-shop[data-sc=bub] .sec[data-sc=bub],#v-shop[data-sc=bgm] .sec[data-sc=bgm]{display:block}
+#v-shop[data-sc=skin] .sec[data-sc=skin],#v-shop[data-sc=theme] .sec[data-sc=theme],#v-shop[data-sc=item] .sec[data-sc=item],#v-shop[data-sc=pet] .sec[data-sc=pet],#v-shop[data-sc=bub] .sec[data-sc=bub],#v-shop[data-sc=dm] .sec[data-sc=dm],#v-shop[data-sc=bgm] .sec[data-sc=bgm]{display:block}
 .wallet{white-space:nowrap;font-weight:bold;background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:4px 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
 .item{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
@@ -1529,6 +1529,19 @@ body.gv-on{overflow:hidden}
  .dmw.tk .dmw-f .dmb{flex:1;border-radius:99px;padding:10px 8px;font-size:13.5px}
 }
 
+/* 12/21 쪽지창 스킨: 무늬 테두리 + 색 제목줄, 글 칸은 흰 바탕(글씨 잘 보이게) */
+.dmw.dsk{padding:0 8px 8px;background:#fff var(--dsk-bg,none) repeat 0 0/160px 160px}
+.dmw.dsk .dmw-t{margin:0 -8px 8px;background:linear-gradient(var(--dsk-t1,#fff),var(--dsk-t2,#eef0f2));border-bottom:0}
+.dmw.dsk .dmw-lf,.dmw.dsk .dmw-t b{color:var(--dsk-ink,#1c1c1c)}
+.dmw.dsk .dmw-b{background:rgba(255,255,255,.92);border-radius:10px 10px 0 0}
+.dmw.dsk .dmw-f{background:rgba(255,255,255,.92);border-radius:0 0 10px 10px;border-top:1px solid rgba(0,0,0,.06)}
+.dsk-grid .item{align-items:center}
+.dsk-prev{position:relative;width:132px;height:96px;min-width:0;max-width:none;box-shadow:0 2px 6px rgba(0,0,0,.12);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.dsk-prev.dsk{padding:0 6px 6px}.dsk-prev.dsk .dmw-t{margin:0 -6px 6px}
+.dsk-prev .dmw-t{height:20px;padding:0 6px;gap:4px;flex:none}.dsk-prev .dmw-t b{font-size:10.5px;flex:1;white-space:nowrap}.dsk-prev .dmw-lf{font-size:11px}
+.dsk-prev .dmw-b{flex:1;padding:8px 8px 4px;display:flex;flex-direction:column;gap:5px}
+.dsk-prev .dmw-f{height:12px;padding:0;flex:none}
+.dsk-pl{display:block;height:6px;border-radius:3px;background:#e6e8eb}.dsk-pl.s{width:60%}
 /* 12/17 관리 탭 세부 탭 · 솔방울 수급 */
 .adm-tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 0 8px;margin:0 0 4px;background:var(--paper,#fff)}
 .adm-tabs::-webkit-scrollbar{display:none}
@@ -1819,12 +1832,13 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
 
     <section class="view hide" id="v-shop">
      <div class="shop-top"><b style="color:var(--org)">상점</b><span class="wallet" id="wallet"></span>
-     <div class="chips shop-sc" id="shopSc"><button class="chip" data-sc="skin">홈피 스킨</button><button class="chip" data-sc="theme">벽지</button><button class="chip" data-sc="item">가구</button><button class="chip" data-sc="pet">펫</button><button class="chip" data-sc="bub">말풍선</button><button class="chip" data-sc="bgm">BGM</button></div></div>
+     <div class="chips shop-sc" id="shopSc"><button class="chip" data-sc="skin">홈피 스킨</button><button class="chip" data-sc="theme">벽지</button><button class="chip" data-sc="item">가구</button><button class="chip" data-sc="pet">펫</button><button class="chip" data-sc="bub">말풍선</button><button class="chip" data-sc="dm">쪽지창</button><button class="chip" data-sc="bgm">BGM</button></div></div>
      <div class="sec" data-sc="skin"><div class="grid skin-grid" id="shopSkins"></div></div>
      <div class="sec" data-sc="theme"><div class="grid" id="shopThemes"></div></div>
      <div class="sec" data-sc="item"><div class="grid" id="shopItems"></div></div>
      <div class="sec" data-sc="pet"><div class="grid" id="shopPets"></div></div>
      <div class="sec" data-sc="bub"><div class="grid" id="shopBubs"></div></div>
+     <div class="sec" data-sc="dm"><div class="grid dsk-grid" id="shopDms"></div></div>
      <div class="sec" data-sc="bgm"><div class="sec-h"><b>기본 BGM</b></div><div class="grid" id="shopTracks"></div></div>
      <div class="sec" data-sc="bgm"><div class="sec-h"><b>유튜브 BGM</b><span class="tag" style="--c:#c99400" id="ytCost">등록 <i class="pc"></i></span></div>
       <div class="yt-form"><input id="ytIn" placeholder="유튜브 링크 붙여 넣기" autocomplete="off"><button class="btn" id="ytTry">▶ 미리 듣기</button><button class="btn gold" id="ytAdd">등록하기</button></div>
@@ -3606,7 +3620,7 @@ async function dmSend(r,t){const me=dmMe(),now=Date.now();
  catch(err){console.warn(err);toast('보내지 못했어요');return null;}}
 
 /* ── 창 뼈대 ── */
-function dmWin(title,body,foot,cls){return '<div class="dmw '+(cls||'')+'" role="dialog" aria-label="'+title+'"><div class="dmw-t"><i class="dmw-lf">✤</i><b>'+title+'</b><span class="dmw-tb"><button type="button" class="dmw-min" data-w="min" aria-label="내리기">_</button><button type="button" class="dmw-x" data-w="x" aria-label="닫기">×</button></span></div>'+
+function dmWin(title,body,foot,cls){const sk=/\btk\b/.test(cls||'')||typeof dmSkCls!=='function'?'':dmSkCls();if(sk&&typeof dmskLoad==='function')dmskLoad();return '<div class="dmw '+(cls||'')+(sk?' '+sk:'')+'" role="dialog" aria-label="'+title+'"><div class="dmw-t"><i class="dmw-lf">✤</i><b>'+title+'</b><span class="dmw-tb"><button type="button" class="dmw-min" data-w="min" aria-label="내리기">_</button><button type="button" class="dmw-x" data-w="x" aria-label="닫기">×</button></span></div>'+
  '<div class="dmw-b">'+body+'</div><div class="dmw-f">'+foot+'</div></div>';}
 function dmLeft(a,btn){return '<div class="dmw-l"><div class="dmw-av">'+dmAv(a,2)+'</div><b class="dmw-nk">'+esc(dmName(a))+'</b><span class="dmw-id">'+dmSub2(a)+'</span>'+(btn||'')+'</div>';}
 function dmHomeBtn(a){return FRIENDS[nid(a)]&&String(a)!==dmMe()?'<button type="button" class="dmb dmw-lb" data-w="home"><i class="dmi home"></i>놀러가기</button>':'';}
@@ -3832,6 +3846,39 @@ function initDmAdmin(){const b=$('#dmaBox');if(!b)return;
   if(r.some(x=>x.status==='rejected'))toast('지우지 못했어요');else{try{SFX.pop();}catch(x){}}};
  $('#dmaWho').onchange=e=>{DMA.who=e.target.value;DMA.pair='';DMA.lim=40;dmaRender();};
  const qi=$('#dmaQ');let tm=0;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{DMA.q=qi.value;DMA.lim=40;dmaRender();},200);};}
+/* ══════════ 쪽지창 스킨(12/21): 상점에서 사서 내 쪽지창(읽기·쓰기·보낸 쪽지)을 꾸밈 ══════════
+   무늬 그림은 제미나이(Nano Banana) — 320px 무늬 8장을 가로 한 줄로 묶어 힉스필드 저장소에 둠, 한 번 받으면 기기에 저장
+   고른 스킨은 내 저장(S.room.dmk)에만 둠(서버 규칙 변경 없음) */
+const DMSK=[['d1','기본',0],['d2','딸기 우유',100],['d3','별빛 밤',100],['d4','네잎클로버',100],['d5','구름 무지개',100],['d6','솔방울 숲',100],['d7','레몬 소다',100],['d8','크리스마스',120],['d9','고양이 발바닥',100]];
+/* [제목줄 위, 제목줄 아래, 글자·✤ 색] */
+const DMSK_COL={d2:['#ffe1e8','#ffc9d6','#d9415f'],d3:['#ece6ff','#dcd2fa','#6d4fc0'],d4:['#e2f5e1','#cbeccb','#2f8c3c'],d5:['#e1f1fc','#c9e5f8','#2f78bd'],
+ d6:['#f4ebd8','#e8d9b8','#86562a'],d7:['#fff5c6','#ffea98','#a88400'],d8:['#ffe2e2','#ffcbcb','#c22f3a'],d9:['#ffe7dc','#ffd3c1','#d0623f']};
+const DMSK_IMG='a7507fc2-3922-4d0e-a7b3-e74fcf025ea3.jpg';
+function dmskOwned(){const o=S.owned.dmk||(S.owned.dmk=['d1']);if(!o.includes('d1'))o.unshift('d1');return o;}
+function dmskCur(){const k=S.room&&S.room.dmk;return k&&DMSK_COL[k]&&dmskOwned().includes(k)?k:'d1';}
+function dmSkCls(){const k=dmskCur();return k==='d1'?'':'dsk dsk-'+k;}
+let dmskReady=false;
+async function dmskLoad(){
+ if(dmskReady)return;
+ try{const im=await packImg(DMSK_IMG),T=im.height,css=[];
+  DMSK.slice(1).forEach(([k],i)=>{const c=document.createElement('canvas');c.width=T;c.height=T;c.getContext('2d').drawImage(im,i*T,0,T,T,0,0,T,T);
+   const u=c.toDataURL('image/jpeg',.86),[a,b,ink]=DMSK_COL[k];
+   css.push('.dmw.dsk-'+k+'{--dsk-bg:url('+u+');--dsk-t1:'+a+';--dsk-t2:'+b+';--dsk-ink:'+ink+'}');});
+  let st=$('#dmskStyle');if(!st){st=document.createElement('style');st.id='dmskStyle';document.head.appendChild(st);}
+  st.textContent=css.join('\n');dmskReady=true;
+  if(typeof TAB!=='undefined'&&TAB==='shop')renderDmskShop();
+ }catch(e){console.warn('쪽지창 스킨',e);}
+}
+/* 상점 미리보기: 작은 쪽지창 모양 */
+function dmskPrev(k){return '<div class="dsk-prev dmw '+(k==='d1'?'':'dsk dsk-'+k)+'"><div class="dmw-t"><i class="dmw-lf">✤</i><b>받은 쪽지</b></div><div class="dmw-b"><span class="dsk-pl"></span><span class="dsk-pl s"></span></div><div class="dmw-f"></div></div>';}
+function renderDmskShop(){const box=$('#shopDms');if(!box)return;const own=dmskOwned(),cur=dmskCur();
+ box.innerHTML=DMSK.map(([k,n,p])=>{const o=own.includes(k);const b=o?(cur===k?'<button class="btn" disabled>쓰는 중</button>':'<button class="btn primary" data-dsk-use="'+k+'">쓰기</button>'):'<button class="btn gold" data-dsk-buy="'+k+'">구매</button>';
+  return '<div class="item">'+dmskPrev(k)+'<span class="nm">'+n+'</span><span class="pr">'+(o?'보유 중':'<i class="pc"></i>'+cost(p).toLocaleString())+'</span>'+b+'</div>';}).join('');
+ box.onclick=e=>{const b=e.target.closest('[data-dsk-buy],[data-dsk-use]');if(!b)return;
+  if(b.dataset.dskBuy){const k=b.dataset.dskBuy,it=DMSK.find(x=>x[0]===k);if(!pay(cost(it[2])))return;dmskOwned().push(k);S.room.dmk=k;const c=it[1].charCodeAt(it[1].length-1)-0xAC00,ro=c<0||c>11171||c%28===0||c%28===8?'로':'으로';toast('쪽지창을 '+it[1]+ro+' 바꿨어요!');}
+  else{S.room.dmk=b.dataset.dskUse;SFX.click();}
+  save();if(typeof netSchedule==='function')netSchedule();renderWallet();renderDmskShop();};
+ dmskLoad();}
 /* ══════════ 스토리 ══════════ */
 const FEED={filter:'all',open:new Set(),draftSnap:null,seen:new Set(),first:true};
 function openCompose(tag,withSnap){
@@ -6471,7 +6518,7 @@ function renderShop(){
   const b=own?(cur?'<button class="btn" disabled>♪ 듣는 중</button>':'<button class="btn primary" data-act="play" data-id="'+T.id+'">▶ 듣기</button>'):'<button class="btn gold" data-act="buyM" data-id="'+T.id+'">구매</button>';
   return shopCard('track',T.id,T.n,cost(T.price),b,own);}).join('');
  $$('#v-shop canvas[data-k]').forEach(c=>shopPreview(c,c.dataset.k,c.dataset.id));
- renderYtShop();if(typeof renderBubShop==='function')renderBubShop();
+ renderYtShop();if(typeof renderBubShop==='function')renderBubShop();if(typeof renderDmskShop==='function')renderDmskShop();
 }
 function pay(price){if(NET.teacher&&NET.no!=null){SFX.buy();return true;}if(S.acorn<price){SFX.fail();shake($('#wallet'));toast('솔방울이 '+(price-S.acorn).toLocaleString()+'개 모자라요');return false;}S.acorn-=price;SFX.buy();return true;}
 function initShopEvents(){
@@ -6993,7 +7040,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797782872';let VERN=0;
+const BUILD_VER='1797808564';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
