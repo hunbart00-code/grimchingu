@@ -1867,7 +1867,6 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      <div class="adm-tabs" id="admTabs"><button type="button" data-at="live" class="on"><i>👀</i><span>실시간</span><em></em></button><button type="button" data-at="ev"><i>📝</i><span>평가</span></button><button type="button" data-at="stu"><i>🪙</i><span>학생<span class="lx">·솔방울</span></span></button><button type="button" data-at="play"><i>📖</i><span>배움터</span></button><button type="button" data-at="dm"><i>💌</i><span>쪽지</span></button></div>
      <div class="sec" data-at="live"><div class="sec-h"><b>👀 지금 뭐 하나</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
      <div class="sec" data-at="live"><div class="sec-h"><b>🪙 오늘 솔방울 수급</b><span class="adm-cnt" id="admIncN"></span></div><div id="admInc"></div></div>
-     <div class="sec" data-at="ev" id="elaBox"><div class="sec-h"><b>📘 영어 학습 열기</b><span class="adm-cnt" id="elaCnt"></span></div><div class="el-asg" id="elaKs"></div></div>
      <div class="sec" data-at="ev" id="evBox"><div class="sec-h"><b>📝 평가</b><span class="adm-cnt" id="evCnt"></span></div><div id="evAdm"></div></div>
      <div class="sec" data-at="play"><div class="sec-h"><b>🕹 오락실 잠금</b><button type="button" class="btn adm-arc-all" id="arcAll">모두 잠그기</button></div><div class="arc-adm" id="arcAdm"></div></div>
      <div class="sec" data-at="dm" id="dmaBox"><div class="sec-h"><b>💌 반 쪽지</b><span class="adm-cnt" id="dmaCnt"></span></div><div class="dma-bar"><div class="chips" id="dmaF"></div><div class="dma-tools"><select id="dmaWho" aria-label="학생 고르기"></select><input id="dmaQ" type="search" placeholder="낱말 찾기" autocomplete="off" aria-label="낱말 찾기"></div></div><div class="dma-pair hide" id="dmaPair"></div><ul class="dma-list" id="dmaList"></ul></div>
@@ -6412,7 +6411,8 @@ function hwOk(alts,t){return !!alts&&alts.some(a=>hwNorm(a)===hwNorm(t));}
 /* ── 학습 창 ── */
 function elData(k){return window.__QB&&window.__QB.engL&&window.__QB.engL[String(k)]||null;}
 function elDone(k){return !!(S.el&&S.el[String(k)]);}
-function elNeed(e){return !!e&&e.s==='eng'&&EL_KEYS.includes(String(e.k))&&!elDone(e.k);}
+/* 12/21 평가와 학습을 떼어 냄: 영어 평가도 학습 없이 바로 열림 */
+function elNeed(e){return false;}
 function elTitle(k){const u=(QZ_U.eng||[]).find(x=>String(x[0])===String(k));return (k-10)+'과'+(u?' · '+u[1]:'');}
 function elLayer(){let L=$('#elL');if(!L){L=document.createElement('div');L.id='elL';L.className='qz-layer el-layer hide';document.body.appendChild(L);L.addEventListener('click',elClick);}return L;}
 async function elOpen(k,after){k=String(k);if(!window.__QB){try{await qzLoad();}catch(e){toast('문제를 못 불러왔어요');return;}}
@@ -6470,7 +6470,7 @@ function elInit(){const box=$('#qzHub');if(box)box.addEventListener('click',e=>{
 /* 12/19 선생님이 평가 없이 '영어 학습'만 열기: 선생님 설정 mgc.elo = ['17','18',…]. 학생 배움터 맨 위에 📘 영어 학습 칸 */
 function elOpenKs(){const P=NET.on&&NET.profs?NET.profs[TEACHER_NO]:null,c=(NET.teacher&&S.mgc)||(P&&P.mgc)||{},v=c.elo;
  return (Array.isArray(v)?v:String(v||'').split(',')).map(String).filter(k=>EL_KEYS.includes(k));}
-function elAsgHtml(){if((NET.teacher&&!NET.peek)||!NET.on)return '';const L=elOpenKs();if(!L.length)return '';
+function elAsgHtml(){return '';/* 12/21 선생님이 여는 '영어 학습' 칸은 평가와 헷갈려서 뺌 */if((NET.teacher&&!NET.peek)||!NET.on)return '';const L=elOpenKs();if(!L.length)return '';
  return '<div class="sec-h"><b>📘 영어 학습</b></div><div class="el-asg">'+L.map(k=>'<button type="button" class="el-tile'+(elDone(k)?' done':'')+'" data-elo="'+k+'"><b>📘 '+(k-10)+'과</b><span>'+(elDone(k)?'학습 ✓':'학습')+'</span></button>').join('')+'</div>';}
 /* 선생님 관리 탭(평가)의 '📘 영어 학습 열기' */
 function renderElAdmin(){const box=$('#elaKs');if(!box||!NET.teacher)return;const on=new Set(elOpenKs());
@@ -7041,7 +7041,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797812851';let VERN=0;
+const BUILD_VER='1797812988';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
