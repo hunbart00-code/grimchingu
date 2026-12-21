@@ -1895,7 +1895,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
   </div>
  </div>
 </div>
-<div class="login" id="login"><div class="lg-box"><div class="lg-logo"><img class="lg-ic" src="m-logo.png?v=o2" alt="" draggable="false"><b>MATE</b></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button><button class="btn hide" id="lgStu">학생</button></div></div></div></div>
+<div class="login" id="login"><div class="lg-box"><div class="lg-logo"><img class="lg-ic" src="m-logo.png?v=o2" alt="" draggable="false"><b>MATE</b></div><div class="lg-title" id="lgTitle"></div><div class="lg-wait hide" id="lgWait"><i></i><i></i><i></i></div><div class="lg-nos hide" id="lgNos"></div><form class="lg-form hide" id="lgForm" autocomplete="on"><input id="lgId" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="아이디"><input id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="12" placeholder="비밀번호"><input id="lgPw2" type="password" autocomplete="new-password" maxlength="12" placeholder="비밀번호 한 번 더"><button class="btn primary lg-go" id="lgGo">들어가기</button></form><div class="lg-msg" id="lgMsg"></div><div class="lg-row"><button class="btn hide" id="lgNew">아이디 만들기</button><button class="btn hide" id="lgBack">← 뒤로</button><button class="btn primary hide" id="lgRetry">다시 연결</button><button class="btn hide" id="lgSolo">혼자 하기</button><button class="btn hide" id="lgTch">선생님</button><button class="btn hide" id="lgStu">학생</button></div></div></div></div>
 <div class="ytbox hide" id="ytBox"><div class="yt-head"><span id="ytTitle">♪</span><button id="ytClose" title="끄기">✕</button></div><div id="ytPlayer"></div></div>
 <div id="arc" class="arc hide"><button type="button" id="arcX" aria-label="홈으로">🏠 홈</button></div>
 <div id="thv" class="thv hide"><div class="thv-stage"><video id="thVid" controls playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture></video><div class="th-bar hide" id="thBar"><i id="thPct"></i></div></div><div class="thv-side"><div class="thv-cap"><b id="thTitle"></b><button type="button" class="th-ed hide" id="thTitleEd" aria-label="제목 바꾸기">✏️</button></div><ul class="th-cm" id="thCm"></ul><form class="th-cmf" id="thCmF" autocomplete="off"><input id="thCmIn" maxlength="80" placeholder="댓글 달기"><button class="btn primary" type="submit">달기</button></form></div><button type="button" class="gv-x" id="thX" aria-label="닫기">✕</button></div>
@@ -4174,7 +4174,7 @@ function ko2en(s){let o='';for(const ch of String(s||'')){const c=ch.charCodeAt(
  else o+=KO_KEY[ch]||ch;}return o;}
 /* 아이디는 각 학생 프로필(prof/번호/lid)에 들어 있음 */
 function lidNo(profs,id){for(const no in profs){const p=profs[no];if(p&&STUDENT_NOS.includes(+no)&&String(p.lid||'')===id)return +no;}return null;}
-function lgShow(parts){['lgWait','lgNos','lgForm','lgNew','lgBack','lgRetry','lgSolo','lgStu'].forEach(k=>$('#'+k).classList.toggle('hide',!parts.includes(k)));}
+function lgShow(parts){['lgWait','lgNos','lgForm','lgNew','lgBack','lgRetry','lgSolo','lgStu','lgTch'].forEach(k=>$('#'+k).classList.toggle('hide',!parts.includes(k)));}
 function lgMsg(t){$('#lgMsg').textContent=t||'';}
 function lgMode(m){
  LG.mode=m;LG.first='';lgMsg('');
@@ -4186,7 +4186,7 @@ function lgMode(m){
  pw.placeholder=t?'선생님 비밀번호':nw?'비밀번호 만들기 (4~12자)':'비밀번호';pw.setAttribute('autocomplete',nw?'new-password':'current-password');
  $('#lgGo').textContent=mk?'만들기':'들어가기';
  T.textContent=t?'선생님':mk?LG.no+'번 · 아이디 만들기':'';
- lgShow(m==='in'?['lgForm','lgNew']:t?(T_APP?['lgForm','lgStu']:['lgForm']):['lgForm','lgBack']);
+ lgShow(m==='in'?['lgForm','lgNew','lgTch']:t?['lgForm','lgStu']:['lgForm','lgBack']);   /* 12/21 학생 첫 화면에 '선생님', 선생님 화면에 '학생' */
  setTimeout(()=>{try{(t?pw:id).focus();}catch(e){}},40);
 }
 function showLogin(state){
@@ -4263,7 +4263,8 @@ function initLoginEvents(){
  $('#lgBack').onclick=()=>{if(LG.busy)return;SFX.click();lgMode(LG.mode==='mk'?'nos':'in');};
  $('#lgRetry').onclick=()=>netBoot();
  $('#lgSolo').onclick=()=>{hideLogin();};
- $('#lgStu').onclick=()=>{try{localStorage.removeItem('mate.tmode');}catch(e){}location.reload();};
+ $('#lgStu').onclick=()=>{try{localStorage.removeItem('mate.tmode');}catch(e){}history.replaceState(null,'',location.pathname+location.search.replace(/[?&]t=1\b/,''));location.reload();};
+ $('#lgTch').onclick=()=>{if(LG.busy)return;SFX.click();history.replaceState(null,'',location.pathname+location.search+'#teacher');location.reload();};
  $('#logoutBtn').onclick=async()=>{if(!await askBox('로그아웃할까요?','로그아웃'))return;
   try{await netPushNow();}catch(e){}
   S.gk=null;try{saveNow();}catch(e){}
@@ -7040,7 +7041,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797808564';let VERN=0;
+const BUILD_VER='1797812625';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
