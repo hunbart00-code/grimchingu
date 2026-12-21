@@ -2078,7 +2078,7 @@ function ac(){
   const m=AU.ctx.createGain();m.gain.value=.9;m.connect(AU.ctx.destination);
   AU.bgm=AU.ctx.createGain();AU.bgm.gain.value=.5;AU.bgm.connect(m);AU.bgm8=AU.ctx.createGain();AU.bgm8.gain.value=.075;AU.bgm8.connect(m);
   AU.sfx=AU.ctx.createGain();AU.sfx.gain.value=.13;AU.sfx.connect(m);}
- if(AU.ctx.state==='suspended')AU.ctx.resume();
+ if(AU.ctx.state==='suspended'&&!(window.AWAY&&AWAY.on))AU.ctx.resume();   /* 12/22 나가 있는 동안 효과음(쪽지 띵동 등)이 소리를 다시 켜지 않게 */
  return AU.ctx;
 }
 const mtof=n=>440*Math.pow(2,(n-69)/12);
@@ -2162,6 +2162,19 @@ const SFX={
  ding:()=>sfx(t=>{tone(1319,t,.18,'triangle',.45,AU.sfx);tone(1047,t+.17,.32,'triangle',.45,AU.sfx);}),
  buy:()=>sfx(t=>{tone(784,t,.06,'square',.25,AU.sfx);tone(1047,t+.07,.06,'square',.25,AU.sfx);tone(1568,t+.14,.14,'square',.25,AU.sfx);}),
 };
+/* 12/22 메이트를 나가면(다른 앱·탭으로 가거나 화면을 끄면) 모든 소리 멈춤, 돌아오면 듣던 것만 이어서 */
+var AWAY={on:false,bgm:false,yt:false,vids:[]};
+function awayStop(){if(AWAY.on)return;AWAY.on=true;AWAY.bgm=!!AU.playing;AWAY.yt=false;AWAY.vids=[];
+ if(AU.ctx&&AU.ctx.state==='running'){try{AU.ctx.suspend();}catch(e){}}
+ try{if(typeof YTB!=='undefined'&&YTB.player&&YTB.cur&&YTB.player.getPlayerState&&YTB.player.getPlayerState()===1){YTB.player.pauseVideo();AWAY.yt=true;}}catch(e){}
+ document.querySelectorAll('video,audio').forEach(v=>{if(!v.paused&&!v.muted){try{v.pause();AWAY.vids.push(v);}catch(e){}}});
+ try{document.querySelectorAll('iframe').forEach(f=>{const d=f.contentDocument;if(d)d.querySelectorAll('video,audio').forEach(v=>{if(!v.paused){try{v.pause();AWAY.vids.push(v);}catch(e){}}});});}catch(e){}}
+function awayBack(){if(!AWAY.on)return;AWAY.on=false;
+ if(AU.ctx&&AU.ctx.state==='suspended'&&AWAY.bgm){try{AU.ctx.resume();}catch(e){}}
+ if(AWAY.yt){try{YTB.player.playVideo();}catch(e){}}
+ AWAY.vids.forEach(v=>{if(v.isConnected)v.play().catch(()=>{});});AWAY.vids=[];AWAY.yt=false;AWAY.bgm=false;}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')awayStop();else awayBack();});
+window.addEventListener('pagehide',awayStop);window.addEventListener('pageshow',()=>{if(document.visibilityState==='visible')awayBack();});
 /* ══════════ 그림·음악: 따로 받는 파일(앱 코드를 가볍게) — 원본은 src_assets/02b-assets-full.js, 만들기는 gen_assets.py ══════════ */
 const ART=window.__ART||{};
 const BGM_SRC={"t1": "bgm/t1-3c2e6a0fa7.ogg", "t2": "bgm/t2-b76a9a517f.ogg", "t3": "bgm/t3-9c0efa33bb.ogg", "t4": "bgm/t4-ca9a4f4e8b.ogg", "t5": "bgm/t5-1b35016132.ogg"};
@@ -7041,7 +7054,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797846468';let VERN=0;
+const BUILD_VER='1797892917';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
