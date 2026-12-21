@@ -1778,7 +1778,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      <div id="g-lobby">
       <div class="units"><div class="sec-h"><b>단원 미니게임</b><span class="tag" style="--c:#3a8fd8">5학년 2학기 수학</span><span class="tag hide" id="uX2" style="--c:#e8913a"><i class="pc"></i>×2</span><button class="btn stk-btn" id="stkBtn">📒 스티커 <b id="stkN">0</b>/18</button></div><div id="uRaidBox"></div><div id="qzHub" class="qz-hub"></div><div class="ucards" id="unitCards"></div><div id="uRooms" class="hide"></div></div>
       <div class="fast-sec"><div class="sec-h"><b>⚡ 솔방울 파밍</b></div><button class="btn gold big" id="fastBtn">⚡ 고속 수확</button></div>
-      <div class="arc-sec"><div class="sec-h"><b>🕹 마을 오락실</b></div><div class="arc-list" id="arcList"></div></div>
+      <div class="arc-sec"><div class="sec-h"><b>🕹 미니 학습게임</b></div><div class="arc-list" id="arcList"></div></div>
       <div class="rk-sec hide" id="rkSec"><div class="sec-h"><b>🏆 게임 랭커</b></div><div class="rk-list" id="rkList"></div></div>
       <div class="sec-h u-rh"><b>🌾 분수 농장 짝꿍 놀이</b><span class="tag" style="--c:#5aa64a">한 크롬북 2명</span></div>
       <div class="lob-top"><input id="lobQ" placeholder="방 제목 검색" autocomplete="off"><select id="lobF"><option value="all">전체</option><option value="wait">대기중</option></select><button class="btn" id="lobR">🔄 새로고침</button></div>
@@ -1868,7 +1868,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      <div class="sec" data-at="live"><div class="sec-h"><b>👀 지금 뭐 하나</b><span class="adm-cnt" id="admOnN"></span></div><div class="adm-on" id="admOn"></div></div>
      <div class="sec" data-at="live"><div class="sec-h"><b>🪙 오늘 솔방울 수급</b><span class="adm-cnt" id="admIncN"></span></div><div id="admInc"></div></div>
      <div class="sec" data-at="ev" id="evBox"><div class="sec-h"><b>📝 평가</b><span class="adm-cnt" id="evCnt"></span></div><div id="evAdm"></div></div>
-     <div class="sec" data-at="play"><div class="sec-h"><b>🕹 오락실 잠금</b><button type="button" class="btn adm-arc-all" id="arcAll">모두 잠그기</button></div><div class="arc-adm" id="arcAdm"></div></div>
+     <div class="sec" data-at="play"><div class="sec-h"><b>🕹 미니 학습게임 잠금</b><button type="button" class="btn adm-arc-all" id="arcAll">모두 잠그기</button></div><div class="arc-adm" id="arcAdm"></div></div>
      <div class="sec" data-at="dm" id="dmaBox"><div class="sec-h"><b>💌 반 쪽지</b><span class="adm-cnt" id="dmaCnt"></span></div><div class="dma-bar"><div class="chips" id="dmaF"></div><div class="dma-tools"><select id="dmaWho" aria-label="학생 고르기"></select><input id="dmaQ" type="search" placeholder="낱말 찾기" autocomplete="off" aria-label="낱말 찾기"></div></div><div class="dma-pair hide" id="dmaPair"></div><ul class="dma-list" id="dmaList"></ul></div>
           <div class="sec" data-at="stu"><div class="sec-h"><b>솔방울 보내기</b></div>
       <div class="adm-give">
@@ -6270,7 +6270,7 @@ function lvAct(){
    return ['📝','평가 푸는 중',un+' · '+H.d.p.filter(x=>x>=0).length+'/'+e.n];}
   if(typeof EL!=='undefined'&&EL.sh){const H=EL.sh,nm={w:'낱말',x:'표현',t:'따라 쓰기',f:'혼자 쓰기',end:'끝'}[H.st]||'';return ['📘','영어 학습',(H.k-10)+'과 · '+nm];}
   if(typeof QZ!=='undefined'&&QZ.sh){const H=QZ.sh,I=H.I;return ['✏️',H.done?'문제 채점':'문제 풀기',I.sn+' '+I.un+(H.done?'':' · '+H.pick.filter(x=>x>=0).length+'/'+QZ_N)];}
-  if(typeof ARC!=='undefined'&&ARC.on){const g=GAMES.find(x=>x[0]===ARC.on);return ['🕹','오락실',g?g[1]:''];}
+  if(typeof ARC!=='undefined'&&ARC.on){const g=GAMES.find(x=>x[0]===ARC.on);return ['🕹','미니 학습게임',g?g[1]:''];}
   if(typeof VS!=='undefined'&&VS.my){const g=VS_G[VS.my.g]||{};return ['⚔️',VS.st?'대결 중':'대결 기다림',g.n||''];}
   if(typeof G!=='undefined'&&G.view==='unit'&&typeof U!=='undefined'&&U.u)return ['🏘',U.ended?'단원 마을 끝':'단원 마을',U.u.n+'단원 '+U.u.name+(U.mode==='room'?' · 함께':U.mode==='raid'?' · 레이드':'')];
   const ws=$('#wStory');if(ws&&!ws.classList.contains('hide'))return ['✍️','스토리 쓰는 중',''];
@@ -7041,7 +7041,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797812988';let VERN=0;
+const BUILD_VER='1797846468';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
