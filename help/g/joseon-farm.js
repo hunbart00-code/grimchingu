@@ -5,7 +5,7 @@
     theme: { bg: '#f6ecd6', bd: '#7a5232', ink: '#3b2a1a', ac: '#b5532a', ring: '#e0a23a', font: "'Noto Sans KR','Malgun Gothic',sans-serif", fs: 16, rad: 14 },
     // 왼쪽 아래 채팅 칸 바로 위
     avoid: '#modal.on #panel',
-    pos: () => { const r = GUIDE.rect('#chat'); return { left: 12, bottom: r ? Math.max(10, innerHeight - r.top + 8) : 12 }; },
+    pos: () => { const r = GUIDE.rect('#chat'); if (r && document.body.classList.contains('touch')) return { left: Math.round(r.right + 6), bottom: Math.max(10, innerHeight - r.bottom) }; return { left: 12, bottom: r ? Math.max(10, innerHeight - r.top + 8) : 12 }; },
     hide: '#sleepScr.on, #deathScr.on, #fx.on',
     home: { say: ['어서 오시오! 나는 이 마을 선비라오. 모르는 게 있으면 나를 누르시오.', '농사로 돈을 벌고, 세금을 내고, **공부**로 신분을 올리는 것이 이 마을의 길이라오.'] },
     spots: [
@@ -35,13 +35,13 @@
       { id: 'fish', when: P('fish'), say: ['**낚시**요. 찌가 움직일 때 재빨리 당기시오!'] },
       { id: 'petcare', when: P('petcare'), say: ['펫 돌보기요. **먹이**를 주고 **쓰다듬어** 애정을 채우면 아기가 자라 어른이 된다오.', '주인이 맞거나 짐승을 치면 펫이 같이 싸우오. 쓰러지면 **의원**에서 고쳐 주시오.'] },
       { id: 'teacher', when: P('teacher'), say: ['선생님 관리 창이에요. 학생 PIN 초기화·잠금 풀기·삭제를 할 수 있어요.'] },
+      { id: 'menu', when: P('menu59'), say: ['**메뉴**요. 오늘의 할 일과 신분·세금·시세도 여기서 본다오.'] },
       { id: 'panel', when: '#modal.on', say: ['창 안의 단추를 눌러 고르시오. 다 보면 오른쪽 위 **✕**로 닫소.'] },
       { id: 'hud', when: '#hud.on', say: [
-        { t: '여기가 조선 마을이오! 위쪽에 **돈·신분·다음 세금·민심**이 보이오.', at: '#res' },
-        { t: '**오늘의 할 일**을 따라 하면 금방 익숙해지오.', at: '#mis' },
-        { t: '아래 단추는 **가방(I)·제작(C)·건축(B)·도감·순위**요.', at: '#keys' },
-        { t: '**공부**를 누르면 영어·수학 문제가 나오오. 연달아 맞힐수록 냥을 더 받소.', at: '#studyBtn' },
-        { t: '허기·갈증·피로·건강 막대를 살피시오. 비면 쓰러진다오.', at: '#vit' }] },
+        { t: '여기가 조선 마을이오! 위쪽 막대는 **건강·허기·갈증·피로**라오. 건강이 비면 쓰러지오.', at: '#vit' },
+        { t: '**공부**를 누르면 영어·수학 문제가 나오오. 연달아 맞힐수록 냥을 더 받소.', at: '#mbStudy' },
+        { t: '**메뉴**에 오늘의 할 일·제작·건축·도감·순위가 모여 있소.', at: '#mbMenu' },
+        { t: '모르는 것은 마우스를 올려 보시오. 손가락이면 **길게** 누르시오.' }] },
     ],
   });
 })();
