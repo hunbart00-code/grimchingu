@@ -1386,7 +1386,7 @@ body.arc-on .modal,body.thv-on .modal{z-index:950}body.arc-on #toast,body.thv-on
 .kl-fr.w label{display:flex;align-items:center;min-height:26px}.kl-all{margin-left:auto;padding:4px 11px;border:1px solid #d9dce1;border-radius:99px;background:#fff;font:inherit;font-size:12px;color:#3b414d;cursor:pointer}.kl-nq>div{display:flex;gap:5px;margin-top:6px}.kl-nq button{flex:1;padding:6px 0;border:1px solid #d9dce1;border-radius:99px;background:#fff;font:inherit;font-size:12.5px;color:#3b414d;cursor:pointer}
 @media (min-width:1100px){body[data-tab=cls] .wrap{max-width:1380px}body[data-tab=cls] .pages{max-height:1100px}.kl-lay{grid-template-columns:138px minmax(0,1fr);gap:20px}}
 @media (min-width:1100px){#v-cls{zoom:1.06}}@media (min-width:1600px){body[data-tab=cls] .wrap{max-width:1560px}#v-cls{zoom:1.18}.mwin.kl-win{zoom:1.12}}
-@media (max-width:640px){.kl-top.t{gap:8px;margin-bottom:10px}.kl-hd b{font-size:17px}.kl-hd p{font-size:12px}#v-cls .kl-snd{padding:9px 11px}.kl-td{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}.kl-td button{padding:8px}.kl-td .kli{width:32px;height:32px}.kl-nav.t .kl-nb{position:relative}.kl-nav.t .kl-nb em{position:absolute;right:5px;top:4px;margin:0}.kl-hm small{font-size:11px}.kl-2c.fin{grid-template-columns:minmax(0,1fr)}.kl-crl{grid-template-columns:minmax(0,1fr)}.kl-crl button{width:38px;height:32px}.kl-3 span{font-size:11px}}
+@media (max-width:640px){#v-cls .kl-nav{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center}.kl-nav .kl-nb{width:calc(25% - 3px);box-sizing:border-box}.kl-nav.t .kl-nb{width:calc(20% - 3.2px)}.kl-top.t{gap:8px;margin-bottom:10px}.kl-hd b{font-size:17px}.kl-hd p{font-size:12px}#v-cls .kl-snd{padding:9px 11px}.kl-td{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}.kl-td button{padding:8px}.kl-td .kli{width:32px;height:32px}.kl-nav.t .kl-nb{position:relative}.kl-nav.t .kl-nb em{position:absolute;right:5px;top:4px;margin:0}.kl-hm small{font-size:11px}.kl-2c.fin{grid-template-columns:minmax(0,1fr)}.kl-crl{grid-template-columns:minmax(0,1fr)}.kl-crl button{width:38px;height:32px}.kl-3 span{font-size:11px}}
 /* 12/22 새 글 표시 */
 .nmk{position:absolute;box-sizing:border-box;background:#ff3b5c;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none;font-family:var(--fb);font-style:normal;z-index:2}
 .nmk-dot{width:9px;height:9px;border-radius:50%}.nmk-num{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:800;line-height:18px;text-align:center}
@@ -6973,7 +6973,8 @@ function klForm(title,F,o){o=o||{};return new Promise(res=>{
  const d=$('#klFd');if(d)d.onclick=()=>{SFX.click();closeModal();res('del');};});}
 
 /* ── 화면 ── */
-function klTabs(){return klT()?KL_NAVT:KL_NAV;}
+/* 12/23 선생님 관할(신용 등급·국세청·권한·세율)은 학생 화면에 안 보임. 국세청은 그 직업을 맡은 학생만 */
+function klTabs(){return klT()?KL_NAVT:klCan(klNo(),'tax')?KL_NAV:KL_NAV.filter(x=>x[0]!=='tax');}
 function klGo(t){if(!klTabs().some(x=>x[0]===t))t='home';KL.t=t;try{sessionStorage.setItem('mate.kl',t);}catch(e){}if(klT()&&['asset','stat','wr','log','fin'].includes(t)&&Date.now()-KL.at>60000)klLoad();klRender();}
 function openCls(){if(!KL.t){let t='';try{t=sessionStorage.getItem('mate.kl')||'';}catch(e){}klGo(t);}else klGo(KL.t);klClaim();}
 function klSeg(k,L,d){const v=KL.sg[k]||d;return '<div class="kl-seg">'+L.map(([a,n])=>'<button type="button" class="'+(a===v?'on':'')+'" data-ks="'+k+'" data-kv="'+a+'">'+n+'</button>').join('')+'</div>';}
@@ -6990,7 +6991,7 @@ function klRender(){const box=$('#klBody');if(!box||!NET.on||NET.no==null)return
 
 /* 학급 홈: 번호순 캐릭터 카드 */
 function klVHome(){const T=klT(),N=klNos().filter(n=>!TEST_NOS.includes(n)),me=klNo();
- return (T?klHomeT():'')+'<div class="kl-hm">'+N.map(n=>{const p=NET.profs[n];return '<button type="button" class="'+(String(n)===me?'me':'')+(p?'':' no')+'" data-k="mb" data-id="'+n+'"><span class="kl-hv">'+(p?dmAv(n,1.5):'')+(p&&p.on?'<i class="kl-on"></i>':'')+'</span><b>'+esc(klNo1(n))+'</b>'+(T?'<small>'+(p?klM(p.acorn):'아직 안 들어옴')+'</small>':'')+'</button>';}).join('')+(klOn()?'<button type="button" data-kt="tax"><span class="kl-hv">'+klI(34,'m')+'</span><b>국세청</b></button>':'')+'</div>';}
+ return (T?klHomeT():'')+'<div class="kl-hm">'+N.map(n=>{const p=NET.profs[n];return '<button type="button" class="'+(String(n)===me?'me':'')+(p?'':' no')+'" data-k="mb" data-id="'+n+'"><span class="kl-hv">'+(p?dmAv(n,1.5):'')+(p&&p.on?'<i class="kl-on"></i>':'')+'</span><b>'+esc(klNo1(n))+'</b>'+(T?'<small>'+(p?klM(p.acorn):'아직 안 들어옴')+'</small>':'')+'</button>';}).join('')+(klOn()&&(T||klCan(me,'tax'))?'<button type="button" data-kt="tax"><span class="kl-hv">'+klI(34,'m')+'</span><b>국세청</b></button>':'')+'</div>';}
 function klMem(n){if(klT())return klAsOpen(+n);if(String(n)===klNo()){klGo('log');return;}const p=NET.profs[n];if(!p){toast('아직 들어오지 않았어요');return;}SFX.click();const J=klL('job').filter(j=>j.m&&j.m[n]);
  openModal('<div class="kl-ask"><span class="kl-pa">'+dmAv(n,2)+'</span><b>'+esc(klNN(n))+'</b>'+(J.length?'<div class="kl-as g">'+J.map(j=>esc(j.n)).join(' · ')+'</div>':'')+'</div><div class="m-btns">'+(klSet().xfer&&klOn()?'<button class="btn primary" id="kmS">보내기</button>':'')+'<button class="btn" id="kmD">쪽지</button><button class="btn" id="kmV">놀러가기</button></div>');$('#mwin').classList.add('kl-win');
  const a=$('#kmS');if(a)a.onclick=()=>{closeModal();klSend(n);};$('#kmD').onclick=()=>{closeModal();DM.box='in';dmCompose(String(n));};$('#kmV').onclick=()=>{closeModal();if(FRIENDS[nid(n)])visit(nid(n));};}
@@ -7065,8 +7066,8 @@ async function klMark(mid,day,no){const M=klOf('ms',mid);if(!M||String(no)===klN
 
 /* 직업 */
 function klVJob(){const T=klT(),me=klNo(),L=klL('job').sort((a,b)=>T?0:!!(b.m&&b.m[me])-!!(a.m&&a.m[me])),P=Object.values((KL.c&&KL.c.pay)||{}).filter(Boolean).sort((a,b)=>b.t-a.t);
- return '<div class="kl-bar">'+(T?'<small class="kl-sm">'+(P[0]?'지난 급여 '+klMD(P[0].t)+' · '+klN(P[0].tot):'')+'</small><button type="button" class="btn ln" data-k="pay">급여 보내기</button><button type="button" class="btn primary" data-k="jobNew">+ 직업 만들기</button>':'<span class="kl-ttl">직업</span><small class="kl-sm">급여의 '+klSet().inc+'%는 소득세</small>')+'</div>'+
- (L.length?'<div class="kl-tbx"><div class="kl-th jb"><span>직업명</span><span>급여</span><span>구성원</span><span></span></div>'+L.map(j=>'<div class="kl-r jb'+(!T&&j.m&&j.m[me]?' my':'')+'">'+klI(j.ic,'s')+'<div class="kl-rn"><b>'+esc(j.n)+'</b>'+(j.d?'<small>'+esc(j.d)+'</small>':'')+(j.cp?'<small>'+esc(KL_CAPS.filter(c=>String(j.cp).split(',').includes(c[0])).map(c=>c[1]).join('·'))+' 권한</small>':'')+'</div><span class="kl-pr">'+klM(j.w)+'</span><span class="kl-mb">'+(Object.keys(j.m||{}).map(n=>'<i>'+esc(klNo1(n))+'</i>').join('')||'<u>비어 있음</u>')+'</span>'+(T?'<button type="button" class="btn" data-k="jobEd" data-id="'+j.id+'">수정</button>':'')+'</div>').join('')+'</div>':'<p class="empty">직업이 없어요</p>');}
+ return '<div class="kl-bar">'+(T?'<small class="kl-sm">'+(P[0]?'지난 급여 '+klMD(P[0].t)+' · '+klN(P[0].tot):'')+'</small><button type="button" class="btn ln" data-k="pay">급여 보내기</button><button type="button" class="btn primary" data-k="jobNew">+ 직업 만들기</button>':'<span class="kl-ttl">직업</span>')+'</div>'+
+ (L.length?'<div class="kl-tbx"><div class="kl-th jb"><span>직업명</span><span>급여</span><span>구성원</span><span></span></div>'+L.map(j=>'<div class="kl-r jb'+(!T&&j.m&&j.m[me]?' my':'')+'">'+klI(j.ic,'s')+'<div class="kl-rn"><b>'+esc(j.n)+'</b>'+(j.d?'<small>'+esc(j.d)+'</small>':'')+(T&&j.cp?'<small>'+esc(KL_CAPS.filter(c=>String(j.cp).split(',').includes(c[0])).map(c=>c[1]).join('·'))+' 권한</small>':'')+'</div><span class="kl-pr">'+klM(j.w)+'</span><span class="kl-mb">'+(Object.keys(j.m||{}).map(n=>'<i>'+esc(klNo1(n))+'</i>').join('')||'<u>비어 있음</u>')+'</span>'+(T?'<button type="button" class="btn" data-k="jobEd" data-id="'+j.id+'">수정</button>':'')+'</div>').join('')+'</div>':'<p class="empty">직업이 없어요</p>');}
 
 /* 은행 · 국세청 */
 function klGrade(no){const g=(klSet().cr||{})[no]||'S';return ['S','A','B','C'].includes(g)?g:'S';}
@@ -7075,9 +7076,9 @@ function klVTax(){const T=klT(),can=klCan(klNo(),'tax'),X=klRec('cb-x-').slice(0
  return '<div class="kl-bar">'+(T?'':'<span class="kl-ttl">국세청</span>')+(can?'<button type="button" class="btn primary" data-k="tax">'+(T?'학생에게 나눠 주기':'보내기')+'</button>':'')+'</div><div class="kl-cd tx">'+klI(34)+'<div><small>모인 솔방울</small><b class="kl-big">'+klM(klTax())+'</b></div></div><div class="kl-3"><span>부가가치세 '+klSet().vat+'%<b>'+klN(klVat())+'</b></span><span>소득세 '+klSet().inc+'%<b>'+klN(x.inc)+'</b></span><span>나간 돈<b>'+klN(klRec('cb-x-').reduce((a,r)=>a+(+r.n||0),0))+'</b></span></div>'+
  '<div class="kl-ttl m">기록</div>'+(X.length?'<ul class="kl-l">'+X.map(r=>'<li><span>'+esc(klNN(r.to))+(r.m?' · '+esc(r.m):'')+'</span><b class="dn">-'+klN(r.n)+'</b><small>'+esc(klNick(r.host))+' · '+klMD(r.t)+'</small></li>').join('')+'</ul>':'<p class="empty">아직 기록이 없어요</p>');}
 /* 재테크: 내 계좌 · 은행 · 증권 거래소 */
-function klVFin(){if(klT())return klVFinT();const K=klSt(),s=klSet(),me=klNo(),r=klRate(me),t=srvNowSafe(),dep=K.bk.reduce((a,b)=>a+(+b.n||0),0),sv=klStkSum(K),all=S.acorn+dep+sv,pc=v=>all?Math.round(v/all*100):0,g=klGrade(me);
+function klVFin(){if(klT())return klVFinT();const K=klSt(),t=srvNowSafe(),dep=K.bk.reduce((a,b)=>a+(+b.n||0),0),sv=klStkSum(K),all=S.acorn+dep+sv,pc=v=>all?Math.round(v/all*100):0;
  return '<div class="kl-cd ac"><small>내 계좌</small><b class="kl-big">'+klM(all)+'</b><div class="kl-sb"><i style="flex:'+Math.max(.001,S.acorn)+'"></i><i class="b" style="flex:'+dep+'"></i><i class="c" style="flex:'+sv+'"></i></div><div class="kl-sl"><span><i></i>쓸 수 있는 솔방울<b>'+klN(S.acorn)+'</b><u>'+pc(S.acorn)+'%</u></span><span><i class="b"></i>예금<b>'+klN(dep)+'</b><u>'+pc(dep)+'%</u></span><span><i class="c"></i>증권<b>'+klN(sv)+'</b><u>'+pc(sv)+'%</u></span></div></div>'+
- '<div class="kl-2c"><div class="kl-cd"><div class="kl-ch">은행</div><div class="kl-gd g'+g+'"><small>내 신용 등급</small><b>'+g+'</b><em>'+s.term+'일 · '+r+'% 이자율</em></div><button type="button" class="btn dk w" data-k="dep">예금하기</button>'+(K.bk.length?'<div class="kl-ml">'+K.bk.map((b,i)=>{const d=Math.max(0,Math.ceil((b.due-t)/864e5));return '<div><span><b>'+klN(b.n)+'</b><small>'+klMD(b.due)+' 만기 · 이자 +'+klN(Math.floor(b.n*b.r/100))+'</small></span><em>D-'+d+'</em><button type="button" class="btn" data-k="wd" data-id="'+i+'">찾기</button></div>';}).join('')+'</div>':'')+'</div>'+
+ '<div class="kl-2c"><div class="kl-cd"><div class="kl-ch">은행</div><div class="kl-kv"><div><span>맡긴 솔방울</span><b>'+klM(dep)+'</b></div></div><button type="button" class="btn dk w" data-k="dep">예금하기</button>'+(K.bk.length?'<div class="kl-ml">'+K.bk.map((b,i)=>{const d=Math.max(0,Math.ceil((b.due-t)/864e5));return '<div><span><b>'+klN(b.n)+'</b><small>'+klMD(b.due)+' 만기 · 이자 +'+klN(Math.floor(b.n*b.r/100))+'</small></span><em>D-'+d+'</em><button type="button" class="btn" data-k="wd" data-id="'+i+'">찾기</button></div>';}).join('')+'</div>':'')+'</div>'+
  '<div class="kl-cd"><div class="kl-ch">증권 거래소</div>'+klVStk()+'</div></div>';}
 async function klDep(){const s=klSet(),K=klSt(),r=klRate(klNo());if(K.bk.length>=10){toast('예금은 10개까지예요');return;}
  const v=await klForm('예금하기',[['n','솔방울','num','']],{yes:'맡기기',sub:'가진 솔방울 '+klN(S.acorn)+'개 · '+s.term+'일 뒤 이자 '+r+'%',chk:v=>!(v.n>=100)?'100개부터 맡길 수 있어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!v)return;
@@ -7967,7 +7968,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797949831';let VERN=0;
+const BUILD_VER='1797967555';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
