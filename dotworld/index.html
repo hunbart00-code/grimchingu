@@ -298,6 +298,7 @@ i.qh{display:none!important}
 .dq-card.done{cursor:default;border-style:dashed;background:#fff}
 .dq-card.lock{cursor:default;opacity:.55;background:#fafafa;border-color:#cfcfd6;border-style:dashed}.dq-card.lock .ev-tag{background:#b8b8c2}.dq-card.lock .dq-big{color:#8a8a96}
 .ev-bot{margin-top:18px}
+.dq-p{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;line-height:1.7}.dq-p em{font-style:normal;font-size:11px;font-weight:700;color:#d2541b}
 .dq-sh{margin:14px 0 6px;font-size:14px;font-weight:700;text-align:left}
 .dq-w{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;text-align:left}.dq-wn{flex:1 1 45%;min-width:0;line-height:1.35}
 .dq-wb{flex:1 1 30%;height:10px;border-radius:5px;background:#eef1f5;overflow:hidden}.dq-wb u{display:block;height:100%;background:var(--qc)}
@@ -6398,7 +6399,7 @@ function admTab(k){const ks=['live','ev','stu','play','dm'];if(!ks.includes(k))k
  $$('#admTabs [data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at===k));
  $$('#v-admin .sec[data-at]').forEach(s=>s.classList.toggle('at-off',s.dataset.at!==k));
  try{localStorage.setItem('mate.at',k);}catch(e){}
- if(k==='live')lvRender();if(k==='play'&&typeof dqaLoad==='function'&&!DQA.at)dqaLoad();}
+ if(k==='live')lvRender();if(k==='play'&&typeof dqaLoad==='function'&&Date.now()-DQA.at>5000)dqaLoad();}
 function admTabsInit(){const t=$('#admTabs');if(!t||t.dataset.ok)return;t.dataset.ok=1;
  t.onclick=e=>{const b=e.target.closest('[data-at]');if(!b)return;SFX.click();admTab(b.dataset.at);const v=$('#v-admin');if(v&&v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start'});};
  let k='live';try{k=localStorage.getItem('mate.at')||'live';}catch(e){}admTab(k);
@@ -6635,9 +6636,9 @@ function dqNext(){const day=dayKey(),h=dqSt().h[day]||{};const x=DQ_SUB.find(([s
 function dqInit(){const box=$('#qzHub');if(box)box.addEventListener('click',e=>{const c=e.target.closest('[data-dq]');if(c&&!c.disabled){SFX.click();dqOpen(c.dataset.dq);}});}
 
 /* ── 선생님: 관리 → 📖 배움터 '📅 일일 퀘스트' 현황 ── */
-const DQA={h:{},b:{},u:{},w:{},at:0,ld:false,day:null};
-async function dqaLoad(){if(!NET.teacher||DQA.ld)return;DQA.ld=true;renderDqAdmin();const H={},B={},U={},W={};try{await qzLoad();}catch(e){}
- try{await Promise.all(evNos().map(async n=>{try{const v=(await dref('save/'+n).get()).val();if(!v)return;const o=JSON.parse(v),d=o&&o.dq;if(d&&typeof d==='object'){H[n]=d.h&&typeof d.h==='object'?d.h:{};B[n]=d.b&&typeof d.b==='object'?d.b:{};U[n]=dqUnits(d);W[n]=d.w&&typeof d.w==='object'?d.w:{};}}catch(e){}}));DQA.h=H;DQA.b=B;DQA.u=U;DQA.w=W;DQA.at=Date.now();}
+const DQA={h:{},b:{},u:{},w:{},m:{},at:0,ld:false,day:null};
+async function dqaLoad(){if(!NET.teacher||DQA.ld)return;DQA.ld=true;renderDqAdmin();const H={},B={},U={},W={},M={};try{await qzLoad();}catch(e){}
+ try{await Promise.all(evNos().map(async n=>{try{const v=(await dref('save/'+n).get()).val();if(!v)return;const o=JSON.parse(v),d=o&&o.dq;if(d&&typeof d==='object'){H[n]=d.h&&typeof d.h==='object'?d.h:{};B[n]=d.b&&typeof d.b==='object'?d.b:{};U[n]=dqUnits(d);M[n]=d.m&&typeof d.m==='object'?d.m:{};W[n]=d.w&&typeof d.w==='object'?d.w:{};}}catch(e){}}));DQA.h=H;DQA.b=B;DQA.u=U;DQA.w=W;DQA.m=M;DQA.at=Date.now();}
  finally{DQA.ld=false;renderDqAdmin();}}
 /* 단원 목록을 정답률 낮은 순으로 [{s,k,n,ok,r}] */
 function dqUL(U){const L=[];DQ_SUB.forEach(([s])=>{const o=(U||{})[s]||{};for(const k in o){const [n,ok]=o[k];if(n>0)L.push({s,k,n,ok,r:Math.round(100*ok/n)});}});return L.sort((a,b)=>a.r-b.r||b.n-a.n);}
@@ -6656,11 +6657,13 @@ function renderDqAdmin(){const box=$('#dqAdm');if(!box||!NET.teacher)return;cons
  const chips='<div class="chips dq-days">'+days.map((k,i)=>'<button type="button" class="chip'+(k===day?' on':'')+'" data-dqd="'+k+'">'+dl(k)(i)+'</button>').join('')+'<button type="button" class="btn" data-dqr="1">'+(DQA.ld?'불러오는 중…':'새로고침')+'</button>'+(DQA.at?'<small class="dq-at">'+evWhen(DQA.at)+' 기준</small>':'')+'</div>';
  if(!DQA.at){box.innerHTML=chips;return;}
  const real=nos.filter(n=>!TEST_NOS.includes(n)),fin=real.filter(n=>DQ_SUB.every(([s])=>{const h=(DQA.h[n]||{})[day]||{};return h[s]&&h[s+'2'];})).length;
- const cell=(h)=>{if(!h)return '<td class="q">·</td>';const a=h[0],b=h[1],N=h[2];return '<td>'+(b?'<small>'+a+'→</small>':'')+'<b>'+(a+b)+'</b><small>/'+N+'</small></td>';};
- const rows=nos.map(n=>{const p=NET.profs[n]||{},hd=(DQA.h[n]||{})[day]||{},any=DQ_SUB.some(([s])=>hd[s]);
-  return '<tr class="'+(any?'':'no-sub')+'"><td>'+n+'</td><td class="nk">'+esc(String(p.nick||n+'번'))+'</td>'+DQ_SUB.map(([s])=>{const a=hd[s],b=hd[s+'2'];return cell(a&&b?[a[0]+b[0],a[1]+b[1],a[2]+b[2]]:a);}).join('')+'<td>'+(dqStreakOf(DQA.h[n]||{},DQA.b[n]||{})||'-')+'</td><td class="dq-wt">'+(()=>{const w=dqWeak(DQA.u[n]);return '<button type="button" class="btn" data-dqs="'+n+'">'+(w.length?esc(dqName(w[0].s)+' '+evShort(w[0].s,w[0].k))+' '+w[0].r+'%'+(w.length>1?' 외 '+(w.length-1):''):'보기')+'</button>';})()+'</td></tr>';}).join('');
+ const re=(n,s,pt)=>{const m=((DQA.m[n]||{})[dqId(s,day,pt)]);return !!m&&m.r==null;},one=(h,n,s,pt)=>'<div class="dq-p"><small>'+pt+'회</small>'+(h?'<span>'+(h[1]?'<small>'+h[0]+'→</small>':'')+'<b>'+(h[0]+h[1])+'</b><small>/'+h[2]+'</small></span>':re(n,s,pt)?'<em>다시 푸는 중</em>':'<span class="q">·</span>')+'</div>';
+ const rows=nos.map(n=>{const p=NET.profs[n]||{},hd=(DQA.h[n]||{})[day]||{},any=DQ_SUB.some(([s])=>hd[s]||re(n,s,1));
+  return '<tr class="'+(any?'':'no-sub')+'"><td>'+n+'</td><td class="nk">'+esc(String(p.nick||n+'번'))+'</td>'+DQ_SUB.map(([s])=>'<td>'+one(hd[s],n,s,1)+one(hd[s+'2'],n,s,2)+'</td>').join('')+'<td>'+(dqStreakOf(DQA.h[n]||{},DQA.b[n]||{})||'-')+'</td><td class="dq-wt">'+(()=>{const w=dqWeak(DQA.u[n]);return '<button type="button" class="btn" data-dqs="'+n+'">'+(w.length?esc(dqName(w[0].s)+' '+evShort(w[0].s,w[0].k))+' '+w[0].r+'%'+(w.length>1?' 외 '+(w.length-1):''):'보기')+'</button>';})()+'</td></tr>';}).join('');
  box.innerHTML=chips+'<div class="ev-cnt">네 과목 다 한 학생 <b>'+fin+'</b> / '+real.length+'</div><div class="ev-tw"><table class="ev-t ev-g"><thead><tr><th>번</th><th class="nk">별명</th>'+DQ_SUB.map(([s,n,,,n2])=>'<th>'+dqName(s)+'<small> '+(n+n2)+'</small></th>').join('')+'<th>🔥</th><th>취약점</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(()=>{const A={};real.forEach(n=>{const U=DQA.u[n]||{};for(const s in U)for(const k in U[s]){const o=A[s]||(A[s]={}),a=o[k]||(o[k]=[0,0]);a[0]+=U[s][k][0];a[1]+=U[s][k][1];}});const L=dqUL(A).filter(x=>x.n>=DQ_WN&&x.r<90).slice(0,6);return L.length?'<div class="dq-sh">우리 반 취약 단원</div>'+L.map(x=>dqBar(x)).join(''):'';})();}
 function initDqAdmin(){const box=$('#dqAdm');if(!box||box.dataset.ok)return;box.dataset.ok=1;
+ /* 표가 보이는 동안 1분마다 새로 */
+ setInterval(()=>{if(NET.teacher&&NET.on&&TAB==='admin'&&box.offsetParent&&document.visibilityState==='visible'&&Date.now()-DQA.at>55000)dqaLoad();},5000);
  box.addEventListener('click',e=>{const d=e.target.closest('[data-dqd]');if(d){SFX.click();DQA.day=d.dataset.dqd;renderDqAdmin();return;}const st=e.target.closest('[data-dqs]');if(st){SFX.click();dqStuOpen(+st.dataset.dqs);return;}if(e.target.closest('[data-dqr]')){SFX.click();dqaLoad();}});}
 
 /* ── 🏅 우리 반 랭킹(12/22): 점수는 안 보이고 노력한 개수만, 12/22부터 수료까지 쌓음 ──
@@ -7244,7 +7247,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797905178';let VERN=0;
+const BUILD_VER='1797906041';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
