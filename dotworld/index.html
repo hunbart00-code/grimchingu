@@ -299,6 +299,12 @@ i.qh{display:none!important}
 .dq-card.lock{cursor:default;opacity:.55;background:#fafafa;border-color:#cfcfd6;border-style:dashed}.dq-card.lock .ev-tag{background:#b8b8c2}.dq-card.lock .dq-big{color:#8a8a96}
 .ev-bot{margin-top:18px}
 .dq-p{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;line-height:1.7}.dq-p em{font-style:normal;font-size:11px;font-weight:700;color:#d2541b}
+.dq-in{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:10px}
+.dq-i{box-sizing:border-box;height:44px;padding:0 12px;border:2px solid color-mix(in srgb,var(--qc) 45%,#d8dbe2);border-radius:10px;background:#fff;font:600 18px var(--fb);color:#2b2b33}
+.dq-i:focus{outline:0;border-color:var(--qc)}.dq-i.n:not([data-tj]){width:130px;text-align:center}.dq-i.e,.dq-i.w:not([data-tj]){width:min(260px,100%)}
+.dq-i[data-tj]{width:62px;padding:0 4px;text-align:center}.dq-fr{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.dq-fr i{width:70px;height:2px;background:#2b2b33}.dq-fr .dq-i{height:38px}
+.dq-u{font-size:17px;font-weight:600}.dq-h{flex-basis:100%;font-size:16px;font-weight:700;letter-spacing:1px;color:color-mix(in srgb,var(--qc) 75%,#333)}
+.dq-i.sp{border-color:#e8913a}.dq-sp{font-style:normal;font-size:13px;font-weight:700;color:#d2541b}.dq-my{margin-top:10px;font-size:17px;font-weight:600;color:#4a5060}
 .dq-sh{margin:14px 0 6px;font-size:14px;font-weight:700;text-align:left}
 .dq-w{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;text-align:left}.dq-wn{flex:1 1 45%;min-width:0;line-height:1.35}
 .dq-wb{flex:1 1 30%;height:10px;border-radius:5px;background:#eef1f5;overflow:hidden}.dq-wb u{display:block;height:100%;background:var(--qc)}
@@ -6257,16 +6263,16 @@ function evKeep(){try{if(EV.sh)localStorage.setItem(evDk(),JSON.stringify(EV.sh.
 function evOpen(id){const e=evNext();if(!e||(id&&id!==e.id)){if(!e)toast('평가가 끝났어요');EV.sh=null;evRender();renderQzHub();return;}const m=evMine(e.id);
  if(typeof elNeed==='function'&&elNeed(e)&&!m){EV.sh=null;evRender();elOpen(e.k,()=>evOpen(e.id));return;}
  QZ.sh=null;EV.sh={e,d:evDraft(e,m),ph:m?'r':'a',busy:0};evKeep();SFX.open();evRender();const P=$('#qzL .qz-paper');if(P)P.scrollTop=0;}
-function evBind(L){if(L.dataset.ev)return;L.dataset.ev='1';L.addEventListener('click',evClick);}
+function evBind(L){if(L.dataset.ev)return;L.dataset.ev='1';L.addEventListener('click',evClick);L.addEventListener('input',dqInput);L.addEventListener('keydown',dqEnter);}
 function evWrong(H){return H.d.o.filter(i=>H.d.p[i]!==0&&!(H.ph==='r'&&H.d.k&&H.d.k.includes(i)));}
 function evRender(){const L=qzLayer();evBind(L);const H=EV.sh;if(!H){if(!QZ.sh){L.classList.add('hide');document.body.classList.remove('qz-on');}return;}
  const e=H.e,d=H.d,ph=H.ph,W=ph==='a'?[]:evWrong(H),show=ph==='done'&&e.sh,nx=ph==='done'&&!e.dq?evNext():null,dn=ph==='done'&&e.dq?dqNext():null;
  const qs=ph==='r'?W:ph==='done'&&!show?[]:d.o;
- const list=qs.length?'<ol class="qz-list">'+qs.map(qi=>{const r=e.q[qi],p=d.p[qi],rr=d.r[qi],mark=show?(p===0?' ok':rr===0?' tri':' no'):'';
-  return '<li class="qz-it'+mark+'" data-i="'+qi+'" style="--d:'+(show?(d.o.indexOf(qi)*.1).toFixed(2):0)+'s"><div class="qz-qh"><span class="qz-n">'+(qi+1)+'</span><div class="qz-qt">'+r[0]+'</div></div>'+
-   (ph==='r'?'<div class="ev-tip"><b>💡</b><span>'+evHint(e,qi)+'</span></div>':'')+
-   '<div class="qz-ch">'+d.m[qi].map((oi,j)=>{let c='';if(ph==='a'&&p===oi)c=' on';if(ph==='r'){if(p===oi)c=' x';else if(rr===oi)c=' on';}if(show&&e.dq&&p!==0&&rr!==0&&oi===0)c=' ans';
-    return '<button type="button" class="qz-o'+c+'" data-o="'+oi+'"'+(ph==='done'||(ph==='r'&&p===oi)?' disabled':'')+'><i>'+QZ_NUM[j]+'</i><span>'+r[1+oi]+'</span></button>';}).join('')+'</div>'+(show&&e.dq&&p!==0&&rr!==0?'<div class="qz-exp"><b>풀이</b>정답은 '+QZ_NUM[d.m[qi].indexOf(0)]+' '+r[1]+(e.why&&e.why[qi]?' · '+esc(e.why[qi]):'')+'</div>':'')+'</li>';}).join('')+'</ol>':'';
+ const list=qs.length?'<ol class="qz-list">'+qs.map(qi=>{const V=e.dq?dqView(H,qi):null,TT=V&&V.T,r=V?V.x:e.q[qi],M=V?V.m:d.m[qi],p0=d.p[qi],p=V&&V.tw?-9:p0,rr=d.r[qi],mark=show?(p===0?' ok':rr===0?' tri':' no'):'';
+  return '<li class="qz-it'+mark+'" data-i="'+qi+'" style="--d:'+(show?(d.o.indexOf(qi)*.1).toFixed(2):0)+'s"><div class="qz-qh"><span class="qz-n">'+(qi+1)+'</span><div class="qz-qt">'+(V?dqQt(V):r[0])+'</div></div>'+
+   (ph==='r'?'<div class="ev-tip"><b>💡</b><span>'+(V?V.tip:evHint(e,qi))+'</span></div>':'')+
+   (TT?dqInHtml(H,qi,TT,ph==='done'):'<div class="qz-ch">'+M.map((oi,j)=>{let c='';if(ph==='a'&&p===oi)c=' on';if(ph==='r'){if(p===oi)c=' x';else if(rr===oi)c=' on';}if(show&&e.dq&&p!==0&&rr!==0&&oi===0)c=' ans';
+    return '<button type="button" class="qz-o'+c+'" data-o="'+oi+'"'+(ph==='done'||(ph==='r'&&p===oi)?' disabled':'')+'><i>'+QZ_NUM[j]+'</i><span>'+r[1+oi]+'</span></button>';}).join('')+'</div>')+(show&&e.dq&&p!==0&&rr!==0?'<div class="qz-exp"><b>풀이</b>정답은 '+(TT?'':QZ_NUM[d.m[qi].indexOf(0)]+' ')+r[1]+(e.why&&e.why[qi]?' · '+esc(e.why[qi]):'')+'</div>':'')+'</li>';}).join('')+'</ol>':'';
  const s=evSc(e,{p:d.p.map(x=>x<0?'-':String(x)).join(''),r:d.r.map(x=>x<0?'-':String(x)).join('')});
  const res=ph==='done'?(show?'<div class="qz-res"><div class="qz-score"><b>'+s.f+'</b><span>/'+e.n+'</span></div>'+(s.b?'<div class="qz-rs"><b class="qz-get">△ '+s.b+'</b></div>':'')+'</div>':'<div class="ev-sent">제출했어요</div>'):'';
  const wsec=ph==='a'&&e.w.length?'<div class="ev-ws"><div class="ev-ws-h">✍️</div>'+e.w.map((w,i)=>'<div class="ev-wi" data-wi="'+i+'"><div class="ev-wq"><span class="qz-n">'+(e.n+i+1)+'</span><button type="button" class="el-say s" data-say="'+esc(w[0])+'">🔊</button><b>'+esc(w[1])+'</b><button type="button" class="btn ev-wc" data-wclr="'+i+'">지우기</button></div><canvas class="hw" width="600" height="160"></canvas></div>').join('')+'</div>':'';
@@ -6285,12 +6291,12 @@ function evClick(ev){const H=EV.sh;if(!H)return;const t=ev.target;
  if(t.closest('[data-eg]')){H.ph==='r'?evSubmitRe():evSubmit();return;}
  const wc=t.closest('[data-wclr]');if(wc){const cv=$('#qzL .ev-wi[data-wi="'+wc.dataset.wclr+'"] canvas');if(cv&&cv._pad)cv._pad.clear();return;}
  const o=t.closest('[data-o]');if(!o||o.disabled||H.ph==='done')return;const it=o.closest('[data-i]'),qi=+it.dataset.i,oi=+o.dataset.o;
- if(H.ph==='a')H.d.p[qi]=oi;else{if(oi===H.d.p[qi])return;H.d.r[qi]=oi;}evKeep();SFX.click();
+ if(H.ph==='a')H.d.p[qi]=oi;else{if(oi===H.d.p[qi]&&!(H.dq&&dqView(H,qi).tw))return;H.d.r[qi]=oi;}evKeep();SFX.click();
  it.querySelectorAll('.qz-o').forEach(b=>{if(!b.disabled)b.classList.toggle('on',+b.dataset.o===oi);});
  evCntUpd();}
 function evSaveMine(e,m){if(e.dq)return dqSaveMine(e,m);S.ev=S.ev&&typeof S.ev==='object'?S.ev:{};S.ev[e.id]=m;
  Object.keys(S.ev).sort((a,b)=>(+S.ev[b].t||0)-(+S.ev[a].t||0)).slice(12).forEach(k=>delete S.ev[k]);save();}
-async function evSubmit(){const H=EV.sh;if(!H||H.ph!=='a'||H.busy)return;const e=H.e;{const [n,N]=evCnt(H);if(n<N)return;}
+async function evSubmit(){const H=EV.sh;if(!H||H.ph!=='a'||H.busy)return;const e=H.e;{const [n,N]=evCnt(H);if(n<N)return;}if(H.dq&&dqSpell(H))return;
  if(!await askBox(e.re?'채점할까요?':'제출할까요?',e.re?'채점':'제출'))return;if(EV.sh!==H||H.ph!=='a')return;H.busy=1;
  const m={p:H.d.p.map(x=>x<0?'-':String(x)).join(''),t:srvNow()};
  if(e.w.length){const pads=[...document.querySelectorAll('#qzL .ev-wi canvas')].map(c=>c._pad);m.wi=[];m.wr=[];let wa='';
@@ -6300,7 +6306,7 @@ async function evSubmit(){const H=EV.sh;if(!H||H.ph!=='a'||H.busy)return;const e
  if(evNeedRe(e,m)){H.ph='r';H.d.r=Array(e.q.length).fill(-1);evKeep();SFX.pop();evRender();if(P)$('#qzL .qz-paper').scrollTop=0;try{renderQzHub();}catch(x){}return;}
  try{localStorage.removeItem(e.dq?DQ_DKEY:EV_DKEY);}catch(x){}
  H.ph='done';SFX.fanfare();evRender();e.dq?dqPay(e):evPay();if(P)$('#qzL .qz-paper').scrollTop=0;try{renderQzHub();}catch(x){}}
-async function evSubmitRe(){const H=EV.sh;if(!H||H.ph!=='r'||H.busy)return;const e=H.e;let W=evWrong(H);if(W.some(i=>H.d.r[i]<0))return;
+async function evSubmitRe(){const H=EV.sh;if(!H||H.ph!=='r'||H.busy)return;const e=H.e;let W=evWrong(H);if(W.some(i=>H.d.r[i]<0))return;if(H.dq&&dqSpell(H))return;
  if(!await askBox('제출할까요?','제출'))return;if(EV.sh!==H||H.ph!=='r')return;if(e.dq){if(dqAgain(H,W))return;W=evWrong(H);}H.busy=1;
  const m=Object.assign({},(e.dq?dqMine(e.id):evMine(e.id))||{p:H.d.p.map(x=>x<0?'-':String(x)).join('')});m.r=H.d.o.map(i=>W.includes(i)&&H.d.r[i]>=0?String(H.d.r[i]):'-').join('');m.t2=srvNow();
  evSaveMine(e,m);try{await netPushNow();}catch(x){console.warn('평가 저장',x);}
@@ -6575,19 +6581,18 @@ function dqToday(){const D=dqSt(),day=dayKey();if(D.d&&D.d.day===day&&D.d.q)retu
  D.d={day,q:Q};save();return Q;}
 function dqId(s,day,pt){return 'dq'+(day||dayKey())+'|'+dqHk(s,pt);}
 function dqMine(id){const D=dqSt();return D.m[id]||null;}
+function dqTip(s,R){const qh=String(R.x[0]).match(/<i class="qh">([\s\S]*?)<\/i>/);if(qh)return qh[1];
+ let w=String(R.why||'').replace(/^정답:[^—]*—\s*/,'').trim();const plain=String(R.x[1]).replace(/<[^>]+>/g,'').trim();if(w&&(plain.length>1||s!=='eng'&&/^[가-힣]$/.test(plain)))w=w.split(plain).join('○○');
+ const u=(QZ_U[s]||[]).find(y=>String(y[0])===String(R.k));return w?esc(w):u?'「'+esc(u[1])+'」에서 배운 내용을 다시 떠올려 봐요.':'교과서에서 배운 내용을 다시 떠올려 봐요.';}
 /* 평가 화면에 그대로 띄울 수 있는 퀘스트 한 묶음 */
 function dqEval(s){const Q=dqToday(),day=dayKey(),pt=dqPart(day,s),keys=pt===2?dqSecond(s):Q[s]||[],q=[],tips=[],why=[],ks=[],m=[],sub=DQ_SUB.find(x=>x[0]===s);
- keys.forEach(key=>{const R=dqRow(s,key);if(!R)return;const x=R.x,ans=x[1];q.push(x);ks.push(key);
+ keys.forEach(key=>{const R=dqRow(s,key);if(!R)return;const x=R.x;q.push(x);ks.push(key);
   m.push(dqShuf([...Array(x.length-1).keys()],'m|'+day+'|'+NET.no+'|'+key));
-  const qh=String(x[0]).match(/<i class="qh">([\s\S]*?)<\/i>/);
-  let w=String(R.why||'').replace(/^정답:[^—]*—\s*/,'').trim();
-  const plain=String(ans).replace(/<[^>]+>/g,'').trim();if(w&&plain.length>1)w=w.split(plain).join('○○');
-  const u=(QZ_U[s]||[]).find(y=>String(y[0])===String(R.k));
-  tips.push(qh?qh[1]:w?esc(w):u?'「'+esc(u[1])+'」에서 배운 내용을 다시 떠올려 봐요.':'교과서에서 배운 내용을 다시 떠올려 봐요.');
+  tips.push(dqTip(s,R));
   why.push(R.why?String(R.why).replace(/^정답:[^—]*—\s*/,''):'');});
  if(!q.length)return null;
  const e=evFix({id:dqId(s,day,pt),s,k:'',ti:'오늘의 '+dqName(s)+' 복습 '+pt+'회',q,m,re:1,sh:1,bo:sub[3],on:1});
- if(!e)return null;e.dq=1;e.tips=tips;e.why=why;e.keys=ks;e.day=day;e.pt=pt;e.hk=dqHk(s,pt);return e;}
+ if(!e)return null;e.dq=1;e.tips=tips;e.why=why;e.keys=ks;e.day=day;e.pt=pt;e.hk=dqHk(s,pt);e.tp=dqTypes(s,e.q,ks,day);return e;}
 function dqSaveMine(e,m){const D=dqSt();D.m[e.id]=m;
  if(evDone(e,m)){const sc=evSc(e,m),h=D.h[e.day]||(D.h[e.day]={});const was=!!h[e.hk];h[e.hk]=[sc.a,sc.b,e.n,m.g==null?null:m.g];
   const p=String(m.p||''),r=String(m.r||''),W=new Set(D.w[e.s]||[]);
@@ -6625,13 +6630,13 @@ async function dqOpen(s){
  const toA=x=>[...String(x||'')].map(c=>c==='-'?-1:+c);
  const p=m?toA(m.p):dr&&Array.isArray(dr.p)&&dr.p.length===n?dr.p:Array(n).fill(-1);
  const r=m&&m.r!=null?toA(m.r):m&&dr&&Array.isArray(dr.r)&&dr.r.length===n?dr.r:Array(n).fill(-1);
- QZ.sh=null;EV.sh={e,d:{id:e.id,no:NET.no,o:[...Array(n).keys()],m:e.m,p,r,ws:[],k:m&&m.r==null&&dr&&Array.isArray(dr.k)?dr.k:null,r1:m&&m.r==null&&dr&&Array.isArray(dr.r1)?dr.r1:null},ph:m?(evDone(e,m)?'done':'r'):'a',busy:0,dq:1};
+ QZ.sh=null;EV.sh={e,d:{id:e.id,no:NET.no,o:[...Array(n).keys()],m:e.m,p,r,ws:[],k:m&&m.r==null&&dr&&Array.isArray(dr.k)?dr.k:null,r1:m&&m.r==null&&dr&&Array.isArray(dr.r1)?dr.r1:null,t:!m&&dr&&dr.t||{},t2:m&&m.r==null&&dr&&dr.t2||{},rn:m&&m.r==null&&dr&&+dr.rn||0,sp:dr&&dr.sp||{}},ph:m?(evDone(e,m)?'done':'r'):'a',busy:0,dq:1};
  evKeep();SFX.open();evRender();const P=$('#qzL .qz-paper');if(P)P.scrollTop=0;}
 /* 찍기 방지: 첫 점수가 절반이 안 되면 틀린 문제를 다 맞힐 때까지 되풀이(점수는 첫 다시 풀기까지만) */
 function dqAgain(H,W){const d=H.d,e=H.e;if(d.p.filter(x=>x===0).length*2>=e.n)return false;if(!d.r1)d.r1=d.r.slice();
  d.k=(d.k||[]).concat(W.filter(i=>d.r[i]===0));const L=W.filter(i=>d.r[i]!==0);
  if(!L.length){d.r=d.r1;d.k=null;return false;}
- L.forEach(i=>{d.r[i]=-1;});evKeep();SFX.pop();evRender();toast('🔁 '+L.length+'문제 남음');return true;}
+ L.forEach(i=>{d.r[i]=-1;});d.t2={};d.rn=(d.rn||0)+1;evKeep();SFX.pop();evRender();toast('🔁 '+L.length+'문제 남음');return true;}
 function dqNext(){const day=dayKey(),h=dqSt().h[day]||{};const x=DQ_SUB.find(([s])=>!h[s])||DQ_SUB.find(([s])=>!h[s+'2']);return x?x[0]:null;}
 function dqInit(){const box=$('#qzHub');if(box)box.addEventListener('click',e=>{const c=e.target.closest('[data-dq]');if(c&&!c.disabled){SFX.click();dqOpen(c.dataset.dq);}});}
 
@@ -6650,7 +6655,7 @@ function dqStuOpen(n){const p=NET.profs[n]||{},L=dqUL(DQA.u[n]),W=DQA.w[n]||{},Q
  DQ_SUB.forEach(([s])=>(W[s]||[]).slice().reverse().forEach(k=>{const R=dqRow(s,k);if(R)Q.push({s,k:R.k,x:R.x});}));
  openModal('<h3>'+n+'번 '+esc(String(p.nick||''))+'</h3><div class="dq-sm">'+(L.length?'<div class="dq-sh">단원별 첫 번 정답률</div>'+L.map(x=>dqBar(x)).join(''):'<div class="rk-none">아직 기록이 없어요</div>')+
   (Q.length?'<div class="dq-sh">아직 못 고친 문제 '+Q.length+'</div>'+Q.map(q=>'<div class="dq-q"><span class="ev-tag" style="--qc:'+evCol(q.s)+'">'+esc(evShort(q.s,q.k))+'</span><div>'+evTq(q.x[0])+'<div class="dq-qa">정답 '+q.x[1]+'</div></div></div>').join(''):'')+
-  '</div><div class="m-btns"><button class="btn" id="dqSx">닫기</button></div>');$('#mwin').classList.add('rk-win');$('#dqSx').onclick=()=>{SFX.click();closeModal();};}
+  '</div><div class="m-btns"><button class="btn" id="dqMc">영어 '+(dqMcOnly('eng',n)?'객관식만':'단답형 섞기')+'</button><button class="btn" id="dqSx">닫기</button></div>');$('#dqMc').onclick=async()=>{SFX.click();if(await dqMcSet(n,!dqMcOnly('eng',n)))$('#dqMc').textContent='영어 '+(dqMcOnly('eng',n)?'객관식만':'단답형 섞기');};$('#mwin').classList.add('rk-win');$('#dqSx').onclick=()=>{SFX.click();closeModal();};}
 function renderDqAdmin(){const box=$('#dqAdm');if(!box||!NET.teacher)return;const t=srvNowSafe(),days=[...Array(7).keys()].map(i=>dayKeyOf(t-i*864e5));
  if(!DQA.day||!days.includes(DQA.day))DQA.day=days[0];const day=DQA.day,nos=evNos();
  const dl=k=>{const [y,mo,d]=k.split('-');return i=>i===0?'오늘':i===1?'어제':(+mo)+'/'+(+d);};
@@ -6685,6 +6690,69 @@ function dqRkHtml(){if(!NET.on||NET.no==null)return '';const me=myNo();
   return '<div class="dq-rc"><div class="dq-rh">'+B.i+' '+B.n+'</div>'+S5.map(x=>'<div class="rk-r'+(String(x.no)===me?' me':'')+'"><i class="rk-m m'+(x.r-1)+'">'+x.r+'</i><span class="rk-n">'+esc(rkNick(x.no))+'</span><b class="rk-s">'+x.v+B.u+'</b></div>').join('')+
    (T.length>5?'<div class="dq-re">외 '+(T.length-5)+'명</div>':'')+(!T.length?'<div class="dq-re">-</div>':'')+
    (!NET.teacher&&!inTop&&B.my>0?'<div class="rk-r me dq-rme"><span class="rk-n">나</span><b class="rk-s">'+B.my+B.u+'</b></div>':'')+'</div>';}).join('')+'</div></div>';}
+/* ══════════ 일일 퀘스트 단답형(12/22): 찍기 막기 ══════════
+   처음: 단답으로 바꿀 수 있는 문제 중 과목 문제 수의 3분의 1까지 단답형
+   다시 풀기: 단답이 되는 문제는 모두 단답형, 안 되는 문제(긴 문장·그림·OX)는 같은 단원의 다른 문제(단답형 먼저)로
+   종류 n:수(단위는 칸 옆에 보임) f:분수(자연수·분자·분모 칸) e:영어(첫 글자 힌트) w:우리말 용어(초성 힌트)
+   채점: 띄어쓰기·대소문자·문장부호 무시, 분수·소수는 값이 같으면 맞음, 영어가 한 글자만 다르면 '철자 확인' 한 번 */
+const DQ_TY_FROM='2026-12-23';
+const DQ_CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+function dqTyOn(day){return (day||dayKey())>=DQ_TY_FROM;}
+function dqPlain(s){return String(s==null?'':s).replace(/<i class="qh">[\s\S]*?<\/i>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();}
+function dqCho(s){return [...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?DQ_CHO[Math.floor(n/588)]:c;}).join('');}
+/* 이 문제를 단답형으로 낼 수 있나 → {t, 정답, 단위, 힌트} 또는 null */
+function dqTy(s,x){const a=String(x[1]),q=dqPlain(x[0]);
+ if(/<img|<svg|<button/.test(a)||/맞으면 O|다음 중|아닌|않은|않는 것|비슷한|배열|글을 읽고/.test(q))return null;
+ if(s==='math'||/^[\d.,]+\s*(g|년)$/.test(a)){
+  const qf=/class="frac"/.test(x[0]),f=a.match(/^(\d*)\s*<span class="frac"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>\s*([a-zA-Z가-힣㎠㎡%]{0,3})$/),n=a.match(/^([\d,]*\.?\d+)\s*([^\d\s]{0,3})$/);
+  if(/어느 것|고르|말로|모둠은/.test(q))return null;
+  if(f)return {t:'f',v:(+f[1]||0)+f[2]/f[3],u:f[4]||''};
+  if(n&&!/^(이상|이하|초과|미만)/.test(n[2]))return {t:qf?'f':'n',v:+n[1].replace(/,/g,''),u:n[2]||''};
+  if(!/무엇이라고 하나요/.test(q))return null;}
+ if(s==='eng'){const b=dqPlain(a);if(!/^[A-Za-z' .?!-]+$/.test(b)||b.split(' ').length>3||!/영어로 하면|과거형|반대말|줄인 말|빈칸에 알맞은|알맞은 낱말을 고르세요/.test(q))return null;
+  const c=b.replace(/[.?!]+$/,'');return {t:'e',v:c,h:c.split(' ').map(w=>w[0]+' _'.repeat(Math.max(0,w.length-1))).join('   ')};}
+ const b=dqPlain(a).replace(/\([^)]*\)/g,'').trim();
+ if(!/^[가-힣 ]{1,7}$/.test(b)||/요$|다$/.test(b)||/알맞|옳|바르|까닭|방법|어떻게|어느 것|고르|클까요|비교/.test(q)||!/(무엇|누구|어디|언제|[은는])[^.]{0,8}\?$/.test(q))return null;
+ const al=(dqPlain(a).match(/\(([가-힣 ]{2,7})\)/)||[])[1]||'';return {t:'w',v:b,al,h:[...dqCho(b)].join(' ')};}
+function dqNum(s){s=String(s||'').replace(/,/g,'').trim();let m=s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);if(m)return +m[3]?+m[1]+m[2]/m[3]:NaN;m=s.match(/^(\d+)\s*\/\s*(\d+)$/);if(m)return +m[2]?m[1]/m[2]:NaN;return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN;}
+const dqEn=s=>String(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z']/g,'').replace(/^the(?=us$)/,'');
+const dqKo=s=>String(s||'').normalize('NFC').replace(/[^가-힣a-zA-Z0-9]/g,'');
+function dqFull(T,v){if(T.t==='f'){const a=(v||[]).map(x=>String(x||'').trim());return !!(a[0]&&!a[1]&&!a[2]||a[1]&&a[2]);}return !!String(v||'').trim();}
+function dqOk(T,v){if(!dqFull(T,v))return false;
+ if(T.t==='f'){const [w,n,d]=v.map(x=>String(x||'').trim());const z=dqNum(w||'0')+(n?(+d?n/d:NaN):0);return Math.abs(z-T.v)<1e-9;}
+ if(T.t==='n'){let x=String(v).trim();const u=T.u.replace('℃','°C');x=x.replace('℃','°C');if(T.u&&x.toLowerCase().endsWith(u.toLowerCase()))x=x.slice(0,-u.length);return Math.abs(dqNum(x)-T.v)<1e-9;}
+ return T.t==='e'?dqEn(v)===dqEn(T.v):dqKo(v)===dqKo(T.v)||!!T.al&&dqKo(v)===dqKo(T.al);}
+/* 한 글자 차이(빠짐·더함·바뀜·앞뒤 바뀜) */
+function dqNear1(a,b){if(a===b||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2);}
+/* 선생님이 '영어 객관식'으로 바꾼 학생 */
+function dqMcOnly(s,no){const o=evCfg().dqo;return s==='eng'&&!!(o&&o['n'+(no==null?NET.no:no)]);}
+/* 첫 풀이에서 단답형으로 낼 문제 고르기 */
+function dqTypes(s,q,keys,day){if(!dqTyOn(day)||dqMcOnly(s))return q.map(()=>null);const T=q.map(x=>dqTy(s,x)),L=T.map((t,i)=>t?i:-1).filter(i=>i>=0);dqShuf(L,'ty|'+day+'|'+NET.no+'|'+s);const on=new Set(L.slice(0,Math.round(q.length/3)));return T.map((t,i)=>on.has(i)?t:null);}
+/* 지금 화면에 낼 문제: {x,m,tip,T,tw} */
+function dqView(H,i){const e=H.e,d=H.d,base={x:e.q[i],m:d.m[i],tip:e.tips[i],T:null,tw:false};if(!dqTyOn(e.day))return base;
+ if(H.ph!=='r')return Object.assign(base,{T:e.tp[i]});
+ const rn=d.rn||0,id=i+'|'+rn,C=H.vc||(H.vc={});if(C[id])return C[id];
+ const mc=dqMcOnly(e.s),T=mc?null:dqTy(e.s,e.q[i]);if(T)return C[id]=Object.assign(base,{T});
+ const k=String(e.keys[i]).split(':')[0],D=dqSt(),used=new Set([].concat(...Object.values(D.d.q||{}),...Object.values(D.d.q2||{}))),ban=dqEvBan();
+ let L=dqKeys(e.s).filter(y=>y.split(':')[0]===k&&(e.s==='eng'||e.s==='math'||!used.has(y))&&y!==e.keys[i]).map(y=>dqRow(e.s,y)).filter(R=>R&&!ban.has(R.x[0]+'|'+R.x[1])&&R.x[0]!==e.q[i][0]);
+ const TY=mc?[]:L.filter(R=>dqTy(e.s,R.x));if(TY.length)L=TY;else L=L.filter(R=>R.x.length>3);if(!L.length)return C[id]=base;
+ dqShuf(L,'tw|'+e.id+'|'+NET.no+'|'+i);const R=L[(rn+i)%L.length];
+ return C[id]={x:R.x,m:dqShuf([...Array(R.x.length-1).keys()],'tm|'+e.id+'|'+id),tip:dqTip(e.s,R),T:mc?null:dqTy(e.s,R.x),tw:true};}
+const dqVals=H=>H.ph==='r'?(H.d.t2||(H.d.t2={})):(H.d.t||(H.d.t={}));
+function dqQt(V){let q=String(V.x[0]);if(V.T)q=q.replace('알맞은 낱말을 고르세요','낱말을 쓰세요');return q;}
+function dqInHtml(H,i,T,show){const A=dqVals(H)[i];if(show){const v=(H.d.t||{})[i];if(v==null)return '';const s=T.t==='f'?((v[0]||'')+(v[1]?' '+v[1]+'/'+v[2]:'')).trim():v;return '<div class="dq-my">'+esc(s)+(T.u?' '+esc(T.u):'')+'</div>';}
+ const at='autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"',u=T.u?'<span class="dq-u">'+esc(T.u)+'</span>':'';
+ if(T.t==='f'){const v=A||[];const b=(j,c)=>'<input class="dq-i '+c+'" data-ti="'+i+'" data-tj="'+j+'" inputmode="numeric" maxlength="5" '+at+' value="'+esc(String(v[j]||''))+'">';return '<div class="dq-in">'+b(0,'w')+'<span class="dq-fr">'+b(1,'n')+'<i></i>'+b(2,'d')+'</span>'+u+'</div>';}
+ return '<div class="dq-in'+(T.h?' h':'')+'">'+(T.h?'<span class="dq-h">'+esc(T.h)+'</span>':'')+'<input class="dq-i '+T.t+'" data-ti="'+i+'" '+(T.t==='n'?'inputmode="decimal" maxlength="12"':T.t==='e'?'lang="en" maxlength="30"':'lang="ko" maxlength="14"')+' '+at+' value="'+esc(String(A||''))+'">'+u+'</div>';}
+function dqInput(ev){const H=EV.sh,t=ev.target;if(!H||!H.dq||H.ph==='done'||!t.dataset||t.dataset.ti==null)return;const i=+t.dataset.ti,V=dqView(H,i);if(!V.T)return;const A=dqVals(H);
+ if(V.T.t==='f'){const v=Array.isArray(A[i])?A[i].slice():['','',''];v[+t.dataset.tj]=t.value.replace(/[^\d.]/g,'');if(t.value!==v[+t.dataset.tj])t.value=v[+t.dataset.tj];A[i]=v;}else A[i]=t.value;
+ const r=dqFull(V.T,A[i])?(dqOk(V.T,A[i])?0:1):-1;(H.ph==='r'?H.d.r:H.d.p)[i]=r;evKeep();evCntUpd();}
+function dqEnter(ev){if(ev.key!=='Enter'||ev.isComposing||!ev.target.dataset||ev.target.dataset.ti==null)return;ev.preventDefault();const L=[...document.querySelectorAll('#qzL [data-ti]')],n=L[L.indexOf(ev.target)+1];if(n)n.focus();else ev.target.blur();}
+/* 채점 누를 때: 영어 한 글자 차이는 한 번만 알려 주고 멈춤 */
+function dqSpell(H){const A=dqVals(H),W=H.d.sp||(H.d.sp={}),L=(H.ph==='r'?evWrong(H):H.d.o).filter(i=>{const T=dqView(H,i).T,k=H.ph+(H.d.rn||0)+'|'+i;return T&&T.t==='e'&&!W[k]&&dqEn(T.v).length>=4&&dqNear1(dqEn(A[i]),dqEn(T.v))&&(W[k]=1);});
+ if(!L.length)return false;evKeep();L.forEach(i=>{const el=document.querySelector('#qzL [data-ti="'+i+'"]');if(el){el.classList.add('sp');if(!el.parentElement.querySelector('.dq-sp'))el.insertAdjacentHTML('afterend','<em class="dq-sp">철자 확인</em>');}});
+ const f=document.querySelector('#qzL [data-ti="'+L[0]+'"]');if(f){f.closest('.qz-it').scrollIntoView({block:'center'});f.focus();}SFX.pop();return true;}
+async function dqMcSet(no,on){const c=mgcNow();c.dqo=Object.assign({},c.dqo||{});if(on)c.dqo['n'+no]=1;else delete c.dqo['n'+no];return mgcSave();}
 /* ══════════ 도토리 선물가게 ══════════ */
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
 function shopPreview(c,kind,id){
@@ -7247,7 +7315,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797906041';let VERN=0;
+const BUILD_VER='1797906883';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
