@@ -34,6 +34,6 @@ self.addEventListener('fetch',e=>{
 });
 
 /* 12/17 알림을 누르면 MATE 를 앞으로 가져오고 그 글로 감 */
-self.addEventListener('notificationclick',e=>{e.notification.close();const sid=(e.notification.data||{}).sid||'';
+self.addEventListener('notificationclick',e=>{e.notification.close();const sid=(e.notification.data||{}).sid||'',dm=(e.notification.data||{}).dm;
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>x.url.startsWith(self.registration.scope))||cs[0];
-    if(c){if(sid)c.postMessage({t:'openStory',sid});return c.focus();}return self.clients.openWindow(self.registration.scope);}));});
+    if(c){if(dm)c.postMessage({t:'openDm'});else if(sid)c.postMessage({t:'openStory',sid});return c.focus();}return self.clients.openWindow(self.registration.scope);}));});
