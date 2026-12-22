@@ -297,6 +297,11 @@ i.qh{display:none!important}
 .dq-card.re{background:color-mix(in srgb,var(--qc) 20%,#fff)}
 .dq-card.done{cursor:default;border-style:dashed;background:#fff}
 .dq-card.lock{cursor:default;opacity:.55;background:#fafafa;border-color:#cfcfd6;border-style:dashed}.dq-card.lock .ev-tag{background:#b8b8c2}.dq-card.lock .dq-big{color:#8a8a96}
+.dq-rk{margin:0 0 14px}.dq-rl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:900px){.dq-rl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dq-rc{min-width:0;padding:9px 11px;border:1px solid #e3edf4;border-radius:12px;background:#fff}
+.dq-rh{margin-bottom:4px;font-size:13.5px;font-weight:700;text-align:center;white-space:nowrap}
+.dq-re{padding:3px 0;font-size:12px;text-align:center;color:#8a96a6}.dq-rme{margin-top:4px;border-top:1px dashed #dfe8ef;padding-top:6px}
 .dq-days{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.dq-at{font-size:12px;color:var(--sub)}
 .ev-ks .btn small{font-size:10.5px;color:var(--sub);margin-left:2px}.ev-ks .btn:disabled{opacity:.4;cursor:default}
 .ev-add-h{text-align:center;font-weight:700;font-size:13px;margin:0 0 8px;color:var(--org)}
@@ -4348,8 +4353,8 @@ async function afterLogin(no,isT,peek){
  if(!L.ok){NET.no=null;NET.on=false;showLogin('off');return;}
  NET.on=true;if(peek){}else if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=L.v;NET.rev=0;NET.lastCore=null;
- const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;S.gpt=null;S.gp=null;S.mates={};S.ev=null;S.el=null;S.inc=null;
- if(sv){try{const o=JSON.parse(sv);NET.rev=+o._r||0;['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp','inc'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
+ const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;S.gpt=null;S.gp=null;S.mates={};S.ev=null;S.el=null;S.inc=null;S.dq=null;
+ if(sv){try{const o=JSON.parse(sv);NET.rev=+o._r||0;['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp','inc','dq'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
  else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;S.gift={};
   if(isT)S.me.nick='선생님';else{try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}}
  saveFix();
@@ -4464,13 +4469,13 @@ async function claimGifts(){
 }
 /* ── 올리기 ── */
 function netSaveCore(){const o={};SAVE_KEYS.forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return o;}
-const SAVE_KEYS=['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp','inc'];
+const SAVE_KEYS=['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp','inc','dq'];
 function netSaveBody(){return JSON.stringify(Object.assign(netSaveCore(),{_r:NET.rev||0,_d:DEV_ID}));}
 function netProf(){const o={nick:String(S.me.nick).slice(0,12),hpn:String(S.me.hpn||'').slice(0,16)||null,intro:String(S.me.intro||'').slice(0,40),sm:String(S.me.sm||'').slice(0,30)||null,mood:S.me.mood,bg:String(skinOf(S.me.skin)?S.me.skin:(S.me.bg||'sky')).slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed,say:S.room.say||null,sayT:+S.room.sayT||0,bub:S.room.bub||'b1'},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,bgmT:(TRACKS[S.bgm]||TRACKS[0]).id,acorn:S.acorn,cert:certMask(S.certs),today:S.visits.today,total:S.visits.total,tday:S.visits.day,t:Date.now()};
  if(NET.lid&&!NET.teacher)o.lid=NET.lid;
  if(!NET.teacher)o.ns=+S.ns||0;
- if(!NET.teacher&&S.gpt)o.gpt=S.gpt;if(!NET.teacher&&S.gp)o.gp=S.gp;
+ if(!NET.teacher&&S.gpt)o.gpt=S.gpt;if(!NET.teacher&&S.gp)o.gp=S.gp;if(!NET.teacher&&S.dq&&typeof dqRkMine==='function')o.gp=Object.assign({},S.gp||{},{dq:dqRkMine()});
  return netProfMg(o);}
 /* 미니게임: 단원별 별(mgs), 오늘 받은 도토리(mgg), 레이드 피해(rdd), 친구 방(mp), 선생님 설정(mgc) */
 function netProfMg(o){const M=S.mg||{};o.mgs=UNITS.map(u=>Math.min(9,(M.u&&M.u[u.n]&&M.u[u.n].stars)||0)).join('');o.mgday=String(M.day||'');o.mgg=+M.got||0;o.mgr=mgrStr();
@@ -5977,7 +5982,7 @@ function renderQzHub(){const box=$('#qzHub');if(!box)return;let s=QZ.s;if(!s){tr
  const evL=typeof evPending==='function'&&evPending();/* 12/17 평가를 내기 전에는 연습 문제를 잠금(같은 문제·풀이가 보여서) */
  if(s==='math')cards=QZ_U.math.map(([k,n])=>qzCard('math'+k,k+'단원 '+n,evL||!unitOpen(k))).join('');
  else cards=QZ_U[s].map(([k,n,t])=>qzCard(s+k,n,evL,t)).join('')+qzCard(s+'all','🔀 전체 섞기',evL);
- box.innerHTML=(typeof elAsgHtml==='function'?elAsgHtml():'')+(typeof evHubHtml==='function'?evHubHtml():'')+(typeof dqHubHtml==='function'?dqHubHtml():'')+'<div class="sec-h"><b>📝 문제 풀고 솔방울</b><span class="tag qz-left" style="--c:#c99400"><i class="pc"></i>오늘 '+left.toLocaleString()+' 남음</span></div>'+
+ box.innerHTML=(typeof elAsgHtml==='function'?elAsgHtml():'')+(typeof evHubHtml==='function'?evHubHtml():'')+(typeof dqHubHtml==='function'?dqHubHtml()+dqRkHtml():'')+'<div class="sec-h"><b>📝 문제 풀고 솔방울</b><span class="tag qz-left" style="--c:#c99400"><i class="pc"></i>오늘 '+left.toLocaleString()+' 남음</span></div>'+
   '<div class="chips qz-s">'+QZ_SUBJ.map(([k,n,c])=>'<button type="button" class="chip'+(k===s?' on':'')+'" data-qs="'+k+'" style="--qc:'+c+'">'+n+'</button>').join('')+'</div>'+
   (s==='eng'&&typeof elHubHtml==='function'?elHubHtml():'')+'<div class="qz-grid" style="--qc:'+col+'">'+cards+'</div>';}
 /* ── 익힘책 한 장 ── */
@@ -6017,7 +6022,7 @@ async function qzGrade(){const H=QZ.sh;if(!H||H.done||H.busy)return;H.busy=1;try
  const ok=H.L.filter((q,i)=>H.pick[i]===+q.a).length,M=mgState(),cap=QZ_DAY_MAX*mgMult(),r=M.u[H.key]||(M.u[H.key]={stars:0,clears:0,best:0});
  const stars=ok>=10?3:ok>=8?2:ok>=QZ_PASS?1:0,want=NET.teacher||ok<QZ_PASS?0:(ok*QZ_PER+(ok>=QZ_N?QZ_FULL:0))*mgMult(),get=Math.min(want,Math.max(0,cap-(M.qg||0)));
  r.stars=Math.max(r.stars||0,stars);r.best=Math.max(r.best||0,ok*10);if(stars)r.clears=(r.clears||0)+1;M.qg=(M.qg||0)+get;S.acorn+=get;if(typeof lvGain==='function')lvGain(get,'quiz');
- H.done=true;H.got=get;H.busy=0;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
+ if(typeof dqRkMore==='function')dqRkMore(ok);H.done=true;H.got=get;H.busy=0;save();renderWallet();renderProfile();try{netSchedule();}catch(e){}
  qzRender();const P=$('#qzL .qz-paper');if(P)P.scrollTop=0;
  /* 선생님이 채점하듯 하나씩 표시 */
  $$('#qzL .qz-it').forEach((li,i)=>{li.style.setProperty('--d',(i*.12)+'s');});
@@ -6530,7 +6535,7 @@ const DQ={ord:{}};
 function dqRng(a){return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
 function dqHash(s){let h=2166136261>>>0;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function dqShuf(a,seed){const r=dqRng(dqHash(seed));for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function dqSt(){let d=S.dq;if(!d||typeof d!=='object')d=S.dq={};['c','r','w','m','h','b'].forEach(k=>{if(!d[k]||typeof d[k]!=='object')d[k]={};});return d;}
+function dqSt(){let d=S.dq;if(!d||typeof d!=='object')d=S.dq={};['c','r','w','m','h','b','k'].forEach(k=>{if(!d[k]||typeof d[k]!=='object')d[k]={};});return d;}
 function dqName(s){return (QZ_SUBJ.find(x=>x[0]===s)||[0,s])[1];}
 /* 과목 문제 은행의 모든 문제 열쇠('단원:번호'), 같은 문제는 하나만 */
 function dqKeys(s){const seen=new Set(),L=[];(QZ_U[s]||[]).forEach(([k])=>{qzRows(s,String(k)).forEach((r,i)=>{const x=evRow(r);if(x.length<3)return;const t=x[0]+'|'+x[1];if(seen.has(t))return;seen.add(t);L.push(k+':'+i);});});return L;}
@@ -6561,9 +6566,9 @@ function dqEval(s){const Q=dqToday(),day=dayKey(),keys=Q[s]||[],q=[],tips=[],why
  const e=evFix({id:dqId(s,day),s,k:'',ti:'오늘의 '+dqName(s)+' 복습',q,m,re:1,sh:1,bo:sub[3],on:1});
  if(!e)return null;e.dq=1;e.tips=tips;e.why=why;e.keys=ks;e.day=day;return e;}
 function dqSaveMine(e,m){const D=dqSt();D.m[e.id]=m;
- if(evDone(e,m)){const sc=evSc(e,m),h=D.h[e.day]||(D.h[e.day]={});h[e.s]=[sc.a,sc.b,e.n,m.g==null?null:m.g];
+ if(evDone(e,m)){const sc=evSc(e,m),h=D.h[e.day]||(D.h[e.day]={});const was=!!h[e.s];h[e.s]=[sc.a,sc.b,e.n,m.g==null?null:m.g];
   const p=String(m.p||''),r=String(m.r||''),W=new Set(D.w[e.s]||[]);
-  e.keys.forEach((k,i)=>{if(p[i]==='0')W.delete(k);else W.add(k);});
+  let fx=0;e.keys.forEach((k,i)=>{if(p[i]==='0'){if(W.delete(k))fx++;}else W.add(k);});if(!was&&fx)dqRkAdd(e.day,0,fx);
   D.w[e.s]=[...W].slice(-40);
   Object.keys(D.h).sort().slice(0,-DQ_HDAYS).forEach(k=>{delete D.h[k];delete D.b[k];});}
  save();}
@@ -6614,6 +6619,29 @@ function renderDqAdmin(){const box=$('#dqAdm');if(!box||!NET.teacher)return;cons
  box.innerHTML=chips+'<div class="ev-cnt">네 과목 다 한 학생 <b>'+fin+'</b> / '+real.length+'</div><div class="ev-tw"><table class="ev-t ev-g"><thead><tr><th>번</th><th class="nk">별명</th>'+DQ_SUB.map(([s,n])=>'<th>'+dqName(s)+'<small> '+n+'</small></th>').join('')+'<th>🔥</th></tr></thead><tbody>'+rows+'</tbody></table></div>';}
 function initDqAdmin(){const box=$('#dqAdm');if(!box||box.dataset.ok)return;box.dataset.ok=1;
  box.addEventListener('click',e=>{const d=e.target.closest('[data-dqd]');if(d){SFX.click();DQA.day=d.dataset.dqd;renderDqAdmin();return;}if(e.target.closest('[data-dqr]')){SFX.click();dqaLoad();}});}
+
+/* ── 🏅 우리 반 랭킹(12/22): 점수는 안 보이고 노력한 개수만, 12/22부터 수료까지 쌓음 ──
+   S.dq.k={날짜:[오답 정복, 더 풀기]} 하루 상한이 있어 일부러 틀리기·도배로 못 벌어짐. 친구에게는 합계만(prof.gp.dq) */
+const DQR_FROM=Date.parse('2026-12-22T00:00:00+09:00'),DQR_W=6,DQR_X=50,DQR_CM=5,DQR_ST=2;
+function dqRkAdd(day,i,n){const D=dqSt(),a=Array.isArray(D.k[day])?D.k[day]:(D.k[day]=[0,0]);a[i]=Math.min(i?DQR_X:DQR_W,(+a[i]||0)+n);}
+/* 더 풀기: 네 과목을 끝낸 날, 6개 이상 맞힌 장만 셈(찍기 방지) */
+function dqRkMore(ok){if(NET.teacher||!NET.on||ok<QZ_PASS||!dqAllDone(dayKey()))return;dqRkAdd(dayKey(),1,ok);}
+function dqRkMine(){let w=0,x=0;const k=dqSt().k;for(const d in k){w+=+(k[d]||[])[0]||0;x+=+(k[d]||[])[1]||0;}return {w,x};}
+/* 댓글: 남의 글에만, 한 글에 하나, 하루 5개까지 / 글: 하루 2개까지 */
+function dqRkSoc(){const C={},P={},ST=NET.story||{},CM=NET.cm||{},day=(o,no,t,max)=>{const a=o[no]||(o[no]={}),d=dayKeyOf(t);a[d]=Math.min(max,(a[d]||0)+1);};
+ for(const id in ST){const x=ST[id];if(!x)continue;if(+x.t>=DQR_FROM)day(P,x.a,+x.t,DQR_ST);const by={};
+  Object.values(CM[id]||{}).forEach(c=>{if(c&&c.a!=null&&String(c.a)!==String(x.a)&&+c.time>=DQR_FROM)by[c.a]=Math.min(by[c.a]||Infinity,+c.time);});for(const no in by)day(C,no,by[no],DQR_CM);}
+ const sum=o=>no=>Object.values(o[no]||{}).reduce((a,b)=>a+b,0);return [sum(C),sum(P)];}
+function dqRkBoards(){const [c,p]=dqRkSoc(),me=myNo(),mine=NET.teacher?null:dqRkMine(),q=f=>no=>mine&&String(no)===me?mine[f]:+((((NET.profs[no]||{}).gp||{}).dq||{})[f])||0;
+ return [['💪','오답 정복왕','문제',q('w')],['➕','더 풀기왕','문제',q('x')],['💬','댓글왕','개',c],['📖','스토리왕','개',p]].map(([i,n,u,f])=>{
+  const L=Object.keys(NET.profs||{}).filter(rkStu).map(no=>({no,v:f(no)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v||a.no-b.no);
+  L.forEach(x=>{x.r=1+L.filter(y=>y.v>x.v).length;});return {i,n,u,L,my:f(me)};});}
+/* 이름은 3등까지만(같은 개수는 같은 등수), 나머지는 자기 개수만 */
+function dqRkHtml(){if(!NET.on||NET.no==null)return '';const me=myNo();
+ return '<div class="dq-rk"><div class="sec-h"><b>🏅 우리 반 랭킹</b></div><div class="dq-rl">'+dqRkBoards().map(B=>{const T=B.L.filter(x=>x.r<=3),S5=T.slice(0,5),inTop=S5.some(x=>String(x.no)===me);
+  return '<div class="dq-rc"><div class="dq-rh">'+B.i+' '+B.n+'</div>'+S5.map(x=>'<div class="rk-r'+(String(x.no)===me?' me':'')+'"><i class="rk-m m'+(x.r-1)+'">'+x.r+'</i><span class="rk-n">'+esc(rkNick(x.no))+'</span><b class="rk-s">'+x.v+B.u+'</b></div>').join('')+
+   (T.length>5?'<div class="dq-re">외 '+(T.length-5)+'명</div>':'')+(!T.length?'<div class="dq-re">-</div>':'')+
+   (!NET.teacher&&!inTop&&B.my>0?'<div class="rk-r me dq-rme"><span class="rk-n">나</span><b class="rk-s">'+B.my+B.u+'</b></div>':'')+'</div>';}).join('')+'</div></div>';}
 /* ══════════ 도토리 선물가게 ══════════ */
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
 function shopPreview(c,kind,id){
@@ -7176,7 +7204,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797896015';let VERN=0;
+const BUILD_VER='1797901225';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
