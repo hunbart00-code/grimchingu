@@ -6541,12 +6541,14 @@ function dqName(s){return (QZ_SUBJ.find(x=>x[0]===s)||[0,s])[1];}
 function dqKeys(s){const seen=new Set(),L=[];(QZ_U[s]||[]).forEach(([k])=>{qzRows(s,String(k)).forEach((r,i)=>{const x=evRow(r);if(x.length<3)return;const t=x[0]+'|'+x[1];if(seen.has(t))return;seen.add(t);L.push(k+':'+i);});});return L;}
 function dqOrder(s,round){const id=s+'|'+round+'|'+NET.no;if(DQ.ord[id])return DQ.ord[id];return DQ.ord[id]=dqShuf(dqKeys(s),'dq|'+id);}
 function dqRow(s,key){const [k,i]=String(key).split(':'),r=qzRows(s,k)[+i];if(!r)return null;const why=r.length>2?r[r.length-1]:'';return {k,x:evRow(r),why:why==null?'':String(why)};}
+/* 12/22 평가 중에도 퀘스트는 열어 둠 → 아직 안 끝낸 평가에 나온 문제만 뺌 */
+function dqEvBan(){const B=new Set();try{evNow().forEach(e=>{if(e.on&&!evDone(e,evMine(e.id)))e.q.forEach(x=>B.add(x[0]+'|'+x[1]));});}catch(x){}return B;}
 /* 오늘 문제 정하기(하루에 한 번, 기기를 바꿔도 같은 문제) */
 function dqToday(){const D=dqSt(),day=dayKey();if(D.d&&D.d.day===day&&D.d.q)return D.d.q;
- const Q={};DQ_SUB.forEach(([s,n,wn])=>{const all=dqKeys(s);if(!all.length){Q[s]=[];return;}
-  const W=(D.w[s]||[]).filter(k=>dqRow(s,k)).slice(0,wn),pick=W.slice(),has=new Set(pick);
+ const Q={},ban=dqEvBan(),okk=(s,k)=>{const R=dqRow(s,k);return !!R&&!ban.has(R.x[0]+'|'+R.x[1]);};DQ_SUB.forEach(([s,n,wn])=>{const all=dqKeys(s).filter(k=>okk(s,k));if(!all.length){Q[s]=[];return;}
+  const W=(D.w[s]||[]).filter(k=>okk(s,k)).slice(0,wn),pick=W.slice(),has=new Set(pick);
   let c=+D.c[s]||0,round=+D.r[s]||0,O=dqOrder(s,round),guard=0;
-  while(pick.length<Math.min(n,all.length)&&guard++<5000){if(c>=O.length){c=0;round++;O=dqOrder(s,round);}const k=O[c++];if(!has.has(k)){has.add(k);pick.push(k);}}
+  while(pick.length<Math.min(n,all.length)&&guard++<5000){if(c>=O.length){c=0;round++;O=dqOrder(s,round);}const k=O[c++];if(!has.has(k)&&okk(s,k)){has.add(k);pick.push(k);}}
   D.c[s]=c;D.r[s]=round;Q[s]=pick;});
  Object.keys(D.m).forEach(id=>{if(!id.startsWith('dq'+day+'|'))delete D.m[id];});
  D.d={day,q:Q};save();return Q;}
@@ -6583,7 +6585,7 @@ function dqPay(e){const D=dqSt(),m=D.m[e.id];if(!m||m.g!=null||!evDone(e,m))retu
 function dqStreakOf(h,b){const ok=k=>b&&b[k]||DQ_SUB.every(([s])=>h&&h[k]&&h[k][s]);let t=srvNowSafe(),n=0;if(!ok(dayKeyOf(t)))t-=864e5;for(let i=0;i<400&&ok(dayKeyOf(t));i++){n++;t-=864e5;}return n;}
 function dqDraftOf(e){let d=null;try{d=JSON.parse(localStorage.getItem(DQ_DKEY)||'null');}catch(x){}return d&&d.id===e.id&&String(d.no)===String(NET.no)?d:null;}
 function dqHubHtml(){if((NET.teacher&&!NET.peek)||!NET.on||NET.no==null)return '';
- const D=dqSt(),day=dayKey(),lock=typeof evPending==='function'&&evPending(),fin=DQ_SUB.filter(([s])=>dqDoneOf(day,s)).length,stk=dqStreakOf(D.h,D.b);
+ const D=dqSt(),day=dayKey(),lock=false,fin=DQ_SUB.filter(([s])=>dqDoneOf(day,s)).length,stk=dqStreakOf(D.h,D.b);
  const cards=DQ_SUB.map(([s,n])=>{const col=evCol(s),id=dqId(s,day),m=D.m[id],h=(D.h[day]||{})[s];let st='',cls='',lab;
   if(h){cls=' done';lab='<b class="dq-big">'+(h[0]+h[1])+'<small>/'+h[2]+'</small></b>';st=h[3]!=null?'<span class="dq-g"><i class="pc"></i>'+h[3]+'</span>':'';}
   else if(m&&m.r==null){cls=' re';lab='<b class="dq-big">'+(n-evScore({n:String(m.p).length},m.p))+'<small>문제</small></b>';st='<span class="dq-s">다시 풀기</span>';}
@@ -6591,7 +6593,7 @@ function dqHubHtml(){if((NET.teacher&&!NET.peek)||!NET.on||NET.no==null)return '
    lab='<b class="dq-big">'+n+'<small>문제</small></b>';st=dn?'<span class="dq-s">'+dn+' / '+n+'</span>':'';}
   return '<button type="button" class="dq-card'+cls+(lock?' lock':'')+'" data-dq="'+s+'" style="--qc:'+col+'"'+(lock?' disabled':'')+'><span class="ev-tag">'+(lock?'🔒 ':'')+dqName(s)+'</span>'+lab+st+'</button>';}).join('');
  return '<div class="dq-box"><div class="sec-h"><b>📅 일일 퀘스트</b><span class="dq-top">'+(stk?'<span class="dq-fire">🔥 '+stk+'일</span>':'')+'<span class="dq-cnt'+(fin===4?' all':'')+'">'+fin+' / 4</span>'+(fin<4?'<span class="dq-bo"><i class="pc"></i>+'+DQ_BONUS+'</span>':'')+'</span></div><div class="dq-list">'+cards+'</div></div>';}
-async function dqOpen(s){if(typeof evPending==='function'&&evPending()){toast('평가를 먼저 끝내요');return;}
+async function dqOpen(s){
  try{await qzLoad();}catch(e){toast('문제를 못 불러왔어요');return;}
  const e=dqEval(s);if(!e){toast('문제를 못 불러왔어요');return;}const m=dqMine(e.id),dr=dqDraftOf(e),n=e.q.length;
  const toA=x=>[...String(x||'')].map(c=>c==='-'?-1:+c);
@@ -7204,7 +7206,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797901225';let VERN=0;
+const BUILD_VER='1797903872';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
