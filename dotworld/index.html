@@ -1314,11 +1314,11 @@ body.arc-on .modal,body.thv-on .modal{z-index:950}body.arc-on #toast,body.thv-on
 .tab{position:relative}
 .ndot{position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #fff}
 /* 12/22 새 글 표시 */
-.nm{position:absolute;box-sizing:border-box;background:#ff3b5c;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none;font-family:var(--fb);font-style:normal;z-index:2}
-.nm.dot{width:9px;height:9px;border-radius:50%}.nm.num{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:800;line-height:18px;text-align:center}
-.nm.t{right:8px;top:6px}.nm.num.t{right:4px;top:-5px}.nm.q,.nm.m{right:0;top:0}.nm.num.q,.nm.num.m{right:-5px;top:-3px}
-.nm.p{left:calc(50% + 7px);top:calc(50% - 16px)}.nm.num.p{left:calc(50% + 4px);top:calc(50% - 20px)}
-.pm-b i,#pnav #pnM{position:relative}#pnav #pnM .nm{left:auto;right:3px;top:3px}
+.nmk{position:absolute;box-sizing:border-box;background:#ff3b5c;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none;font-family:var(--fb);font-style:normal;z-index:2}
+.nmk-dot{width:9px;height:9px;border-radius:50%}.nmk-num{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.nmk-t{right:8px;top:6px}.nmk-num.nmk-t{right:4px;top:-5px}.nmk-q,.nmk-m{right:0;top:0}.nmk-num.nmk-q,.nmk-num.nmk-m{right:-5px;top:-3px}
+.nmk-p{left:calc(50% + 7px);top:calc(50% - 16px)}.nmk-num.nmk-p{left:calc(50% + 4px);top:calc(50% - 20px)}
+.pm-b i,#pnav #pnM{position:relative}#pnav #pnM .nmk{left:auto;right:3px;top:3px}
 .nm-n{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border-radius:5px;background:#ff3b5c;color:#fff;font-size:11px;font-weight:800;line-height:1;vertical-align:middle}
 .news-f{background:#fff8f0;border:1px solid #ffd9b3;border-radius:12px;padding:10px;margin-bottom:12px}
 .news-in{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:2px solid #e3edf4;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.5}
@@ -7336,7 +7336,7 @@ async function nmPoll(){if(!nmOn()||NET.teacher||document.visibilityState!=='vis
  try{const v=(await withTimeout(dref('gal/cal').get(),10000)).val();GAL.cal=v||{};}catch(e){}
  try{await thFetch(true);}catch(e){}nmSeen();}
 function initNewMark(){
- const add=(sel,k,c)=>$$(sel).forEach(b=>{if(b.querySelector('[data-nm]'))return;const i=document.createElement('b');i.className='nm '+(k==='story'?'num':'dot')+' hide '+c;i.dataset.nm=k;b.appendChild(i);});
+ const add=(sel,k,c)=>$$(sel).forEach(b=>{if(b.querySelector('[data-nm]'))return;const i=document.createElement('b');i.className='nmk nmk-'+(k==='story'?'num':'dot')+' hide nmk-'+c;i.dataset.nm=k;b.appendChild(i);});
  ['story','gal','th'].forEach(k=>{add('#tabs .tab[data-tab="'+k+'"]',k,'t');add('#phQuick [data-pt="'+k+'"]',k,'q');add('#pnav [data-go="'+k+'"]',k,'p');});
  add('#pnM','th','p');/* 극장은 폰 아래 메뉴에 없어서 M 단추에 */
  const _ss=syncStories;syncStories=function(){nmInit();_ss.apply(this,arguments);nmSeen();setTimeout(nmPoll,2500);};
@@ -7374,7 +7374,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797935693';let VERN=0;
+const BUILD_VER='1797941351';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
