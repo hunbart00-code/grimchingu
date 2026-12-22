@@ -1313,6 +1313,13 @@ body.arc-on .modal,body.thv-on .modal{z-index:950}body.arc-on #toast,body.thv-on
 /* 소식 */
 .tab{position:relative}
 .ndot{position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #fff}
+/* 12/22 새 글 표시 */
+.nm{position:absolute;box-sizing:border-box;background:#ff3b5c;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none;font-family:var(--fb);font-style:normal;z-index:2}
+.nm.dot{width:9px;height:9px;border-radius:50%}.nm.num{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.nm.t{right:8px;top:6px}.nm.num.t{right:4px;top:-5px}.nm.q,.nm.m{right:0;top:0}.nm.num.q,.nm.num.m{right:-5px;top:-3px}
+.nm.p{left:calc(50% + 7px);top:calc(50% - 16px)}.nm.num.p{left:calc(50% + 4px);top:calc(50% - 20px)}
+.pm-b i,#pnav #pnM{position:relative}#pnav #pnM .nm{left:auto;right:3px;top:3px}
+.nm-n{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border-radius:5px;background:#ff3b5c;color:#fff;font-size:11px;font-weight:800;line-height:1;vertical-align:middle}
 .news-f{background:#fff8f0;border:1px solid #ffd9b3;border-radius:12px;padding:10px;margin-bottom:12px}
 .news-in{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:2px solid #e3edf4;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.5}
 .news-in:focus{border-color:var(--org);outline:none}
@@ -3972,7 +3979,7 @@ function canDel(s){return s.a==='me'||NET.teacher;}
 function storyCard(s){
  const T=TAGS[s.tag],snap=snapSrc(s.snap),mine=s.a==='me',open=true,lk=s.likes+(s.liked?1:0),ms=storyMs(s);
  let h='<article class="card'+(s.tag==='cert'?' cert-card':'')+(ms?' has-media':'')+'" data-id="'+s.id+'">';
- h+='<div class="c-head"><span class="c-av"><img alt="" src="'+avatarURL(s.a)+'"></span><div class="c-meta"><b class="c-who">'+esc(who(s.a))+'</b><span class="c-sub"><span class="tag" style="--c:'+T.c+'">'+T.n+'</span><span class="c-time">'+ago(s.time)+'</span></span></div>'+
+ h+='<div class="c-head"><span class="c-av"><img alt="" src="'+avatarURL(s.a)+'"></span><div class="c-meta"><b class="c-who">'+esc(who(s.a))+'</b><span class="c-sub"><span class="tag" style="--c:'+T.c+'">'+T.n+'</span><span class="c-time">'+ago(s.time)+'</span>'+(typeof nmNew==='function'&&nmNew(s)?'<b class="nm-n">N</b>':'')+'</span></div>'+
   (!mine&&FRIENDS[s.a]?'<button class="mini" data-act="visit">🏠 방문하기</button>':'')+(canDel(s)?'<button class="mini del" data-act="del" title="지우기">🗑</button>':'')+'</div>';
  if(ms)h+=carouselHTML(ms);
  h+='<p class="c-text">'+esc(s.text)+'</p>';
@@ -4375,8 +4382,8 @@ async function afterLogin(no,isT,peek){
  if(!L.ok){NET.no=null;NET.on=false;showLogin('off');return;}
  NET.on=true;if(peek){}else if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=L.v;NET.rev=0;NET.lastCore=null;
- const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;S.gpt=null;S.gp=null;S.mates={};S.ev=null;S.el=null;S.inc=null;S.dq=null;
- if(sv){try{const o=JSON.parse(sv);NET.rev=+o._r||0;['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp','inc','dq'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
+ const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;S.gpt=null;S.gp=null;S.mates={};S.ev=null;S.el=null;S.inc=null;S.dq=null;S.sn=null;if(typeof NM!=='undefined'){NM.prev=0;NM.at=0;}
+ if(sv){try{const o=JSON.parse(sv);NET.rev=+o._r||0;['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp','inc','dq','sn'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
  else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;S.gift={};
   if(isT)S.me.nick='선생님';else{try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}}
  saveFix();
@@ -4491,7 +4498,7 @@ async function claimGifts(){
 }
 /* ── 올리기 ── */
 function netSaveCore(){const o={};SAVE_KEYS.forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return o;}
-const SAVE_KEYS=['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp','inc','dq'];
+const SAVE_KEYS=['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp','inc','dq','sn'];
 function netSaveBody(){return JSON.stringify(Object.assign(netSaveCore(),{_r:NET.rev||0,_d:DEV_ID}));}
 function netProf(){const o={nick:String(S.me.nick).slice(0,12),hpn:String(S.me.hpn||'').slice(0,16)||null,intro:String(S.me.intro||'').slice(0,40),sm:String(S.me.sm||'').slice(0,30)||null,mood:S.me.mood,bg:String(skinOf(S.me.skin)?S.me.skin:(S.me.bg||'sky')).slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed,say:S.room.say||null,sayT:+S.room.sayT||0,bub:S.room.bub||'b1'},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,bgmT:(TRACKS[S.bgm]||TRACKS[0]).id,acorn:S.acorn,cert:certMask(S.certs),today:S.visits.today,total:S.visits.total,tday:S.visits.day,t:Date.now()};
@@ -7300,6 +7307,44 @@ try{const st0=history.state;if(st0&&st0.mate==='g')BK.g=true;else{if(!st0||st0.m
  setTimeout(go,300);})();
 /* 나가려다 말고 다시 만지면 지킴이를 다시 쌓음 */
 document.addEventListener('pointerdown',()=>{if(!BK.g)bkGuard();},{capture:true,passive:true});
+/* ══════════ 새 글 표시(12/22): 스토리 탭 빨간 숫자, 사진관·극장 탭 빨간 점, 안 본 글 옆 N ══════════
+   본 자리는 학생 저장 S.sn={s:스토리 본 시각, g:반 사진첩 본 시각, t:[본 극장 영상 id]} — 기기를 바꿔도 이어짐
+   처음 켠 때 있던 것은 모두 본 것으로 침. 내 글은 안 셈. 선생님은 스토리만(사진첩·극장은 선생님이 올리는 곳) */
+const NM={prev:0,at:0,n:{story:0,gal:0,th:0}};
+function nmOn(){return NET.on&&NET.no!=null&&NET.peek==null&&S.sn;}
+function nmTopS(){let m=0;const o=NET.story||{};for(const k in o)m=Math.max(m,+(o[k]&&o[k].t)||0);return m;}
+function nmTopG(){let m=0;const C=GAL.cal||{};for(const a in C){const it=(C[a]&&C[a].items)||{};for(const k in it)m=Math.max(m,+(it[k]&&it[k].t)||0);}return m;}
+/* 처음 한 번: 지금까지 올라온 것은 본 것으로 */
+function nmInit(){if(!NET.on||NET.no==null||NET.peek!=null)return;if(!S.sn||typeof S.sn!=='object'){const t=Math.round(srvNowSafe());S.sn={s:t,g:t};save();}NM.prev=NM.prev||+S.sn.s||0;}
+function nmCount(){const n=NM.n;n.story=n.gal=n.th=0;if(!nmOn())return;const me=myNo(),o=NET.story||{},s=+S.sn.s||0;
+ for(const k in o){const x=o[k];if(x&&+x.t>s&&String(x.a)!==me&&!NET.hide[x.a]&&!GAME_TAG[x.tag])n.story++;}
+ if(NET.teacher)return;
+ if(GAL.cal&&nmTopG()>(+S.sn.g||0))n.gal=1;
+ if(Array.isArray(TH.list)&&Array.isArray(S.sn.t)&&TH.list.some(x=>!S.sn.t.includes(x.id)))n.th=1;}
+function nmPaint(){nmCount();const txt=NM.n.story>9?'9+':String(NM.n.story);
+ $$('[data-nm]').forEach(b=>{const k=b.dataset.nm,on=NM.n[k]>0;b.classList.toggle('hide',!on);if(k==='story')b.textContent=on?txt:'';});}
+/* 지금 보고 있는 탭은 본 것으로 */
+function nmSeen(){if(!nmOn()||document.visibilityState!=='visible'){nmPaint();return;}let ch=false;
+ if(TAB==='story'){const t=nmTopS();if(t>(+S.sn.s||0)){S.sn.s=t;ch=true;}}
+ if(TAB==='gal'&&GAL.cal){const t=nmTopG();if(t>(+S.sn.g||0)){S.sn.g=t;ch=true;}}
+ if(Array.isArray(TH.list)&&TH.at&&(TAB==='th'||!Array.isArray(S.sn.t))){const ids=TH.list.map(x=>x.id);if(JSON.stringify(ids)!==JSON.stringify(S.sn.t||null)){S.sn.t=ids;ch=true;}}
+ if(ch)save();nmPaint();}
+/* 스토리 탭을 연 뒤에도 이번에 처음 본 글에는 N 이 남아 있음(탭을 나갔다 오면 사라짐) */
+function nmNew(s){return !!(nmOn()&&s.a!=='me'&&+s.time>NM.prev);}
+/* 반 사진첩·극장 목록은 5분에 한 번만 확인(목록만, 사진·영상은 안 받음) */
+async function nmPoll(){if(!nmOn()||NET.teacher||document.visibilityState!=='visible'||Date.now()-NM.at<300000)return;NM.at=Date.now();
+ try{const v=(await withTimeout(dref('gal/cal').get(),10000)).val();GAL.cal=v||{};}catch(e){}
+ try{await thFetch(true);}catch(e){}nmSeen();}
+function initNewMark(){
+ const add=(sel,k,c)=>$$(sel).forEach(b=>{if(b.querySelector('[data-nm]'))return;const i=document.createElement('b');i.className='nm '+(k==='story'?'num':'dot')+' hide '+c;i.dataset.nm=k;b.appendChild(i);});
+ ['story','gal','th'].forEach(k=>{add('#tabs .tab[data-tab="'+k+'"]',k,'t');add('#phQuick [data-pt="'+k+'"]',k,'q');add('#pnav [data-go="'+k+'"]',k,'p');});
+ add('#pnM','th','p');/* 극장은 폰 아래 메뉴에 없어서 M 단추에 */
+ const _ss=syncStories;syncStories=function(){nmInit();_ss.apply(this,arguments);nmSeen();setTimeout(nmPoll,2500);};
+ const _st=setTab;setTab=function(t){if(t==='story'&&TAB!=='story'&&nmOn())NM.prev=+S.sn.s||0;_st.apply(this,arguments);nmSeen();if(t==='th'||t==='gal')setTimeout(nmSeen,1500);};
+ const _pm=phMenu;phMenu=function(){_pm.apply(this,arguments);['story','gal','th'].forEach(k=>add('#mwin [data-pm="'+k+'"] i',k,'m'));nmPaint();};
+ const pm=$('#pnM');if(pm)pm.onclick=phMenu;
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){nmSeen();nmPoll();}});
+ setInterval(nmPoll,60000);}
 /* ══════════ 시작 ══════════ */
 async function init(){
  /* 자동 새로고침 때 붙는 ?v=숫자를 주소창에서 지움(주소는 늘 같게) */
@@ -7307,7 +7352,7 @@ async function init(){
  await loadPackDefs();
  load();await loadArt();
  if(ART.sky)document.body.style.backgroundImage='url('+ART.sky+')';
- initHomeEvents();initAdminEvents();initRoomEvents();initStoryEvents();initGameEvents();initUnitEvents();initQzHub();if(typeof evInit==='function')evInit();if(typeof lvInit==='function')lvInit();if(typeof elInit==='function')elInit();initShopEvents();initAvShopEvents();initLoginEvents();initYtEvents();initApp();initHomeBoard();initArcade();initNews();initGal();initTh();initDm();initDmAdmin();if(typeof phInit==='function')phInit();
+ initHomeEvents();initAdminEvents();initRoomEvents();initStoryEvents();initGameEvents();initUnitEvents();initQzHub();if(typeof evInit==='function')evInit();if(typeof lvInit==='function')lvInit();if(typeof elInit==='function')elInit();initShopEvents();initAvShopEvents();initLoginEvents();initYtEvents();initApp();initHomeBoard();initArcade();initNews();initGal();initTh();initDm();initDmAdmin();if(typeof phInit==='function')phInit();if(typeof initNewMark==='function')initNewMark();
 try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if(b&&b.offsetParent)renderBubShop();});}catch(e){}
  $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();});
@@ -7329,7 +7374,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797907249';let VERN=0;
+const BUILD_VER='1797935693';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
