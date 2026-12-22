@@ -219,6 +219,11 @@ input.bad{border-color:var(--red)!important;background:#fff3f3}
 .qz-c:hover{box-shadow:0 3px 0 color-mix(in srgb,var(--qc) 45%,#fff);transform:translateY(-1px)}.qz-c:active{transform:scale(.97)}
 .qz-c.lock{opacity:.5;cursor:default}
 @media (max-width:640px){.qz-grid>.qz-c{flex-basis:calc(50% - 4px);min-width:0}}
+/* 12/22 문제 풀고 솔방울: 한 줄 칸 + 단원 고르는 창 */
+.qz-mini{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}.qz-mh{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}.qz-mh b{font-size:13.5px;color:var(--org)}.qz-mh small{font-size:12px;color:#a07400}
+.qz-mb{flex:1 1 220px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.qz-mb button{height:34px;padding:0;border:0;border-radius:10px;background:var(--qc);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.qz-mb button:active{transform:scale(.96)}
+.mwin.qz-pw{width:min(560px,100%)}.qz-pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:56vh;overflow:auto;padding:1px}.qz-pl .qz-c{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px;min-height:44px;padding:6px 10px;text-align:left}.qz-pl .qz-c b{grid-column:1;font-size:13px}.qz-pl .qz-c>b:first-child{grid-row:1/span 2}.qz-pl .qz-c .qz-ct{grid-column:1;white-space:normal}.qz-pl .qz-c .u-star{grid-column:2;grid-row:1/span 2;font-size:11px}.qz-pl .el-row{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}.qz-pl .el-tile{padding:5px 2px;gap:0}.qz-pl .el-tile b{font-size:12.5px}
+@media (max-width:420px){.qz-pl .qz-c{padding:6px 8px}.qz-pl .qz-c .u-star{font-size:10px}}
 /* ═══ 수학 그림(12/17): 길이·눈금이 문제와 맞아야 해서 코드(SVG)로 그림 ═══ */
 .mf{display:block;max-width:100%;height:auto;margin:10px 0 2px;overflow:visible}
 .mf text{font-family:var(--fb,sans-serif);font-size:13px;font-weight:700;fill:#2b2b33}
@@ -6068,14 +6073,18 @@ function qzStars(key){const r=mgState().u[key];return r?r.stars||0:0;}
 function qzCard(key,name,lock,tag){const st=qzStars(key);
  return '<button type="button" class="qz-c'+(lock?' lock':'')+'" data-qz="'+esc(key)+'"'+(lock?' disabled':'')+'>'+(tag?'<small class="qz-ct">'+esc(tag)+'</small>':'')+'<b>'+(lock?'🔒 ':'')+esc(name)+'</b><span class="u-star">'+'★'.repeat(st)+'<i>'+'★'.repeat(3-st)+'</i></span></button>';}
 function renderQzHub(){const box=$('#qzHub');if(!box)return;const eb=$('#evBotL');if(eb&&typeof evHubHtml==='function'){const h=evHubHtml();eb.innerHTML=h;$('#evBot').classList.toggle('hide',!h);}let s=QZ.s;if(!s){try{s=sessionStorage.getItem('mate.qz');}catch(e){}if(!QZ_SUBJ.some(x=>x[0]===s))s='math';QZ.s=s;}
- const M=mgState(),cap=QZ_DAY_MAX*mgMult(),left=Math.max(0,cap-(M.qg||0)),col=QZ_SUBJ.find(x=>x[0]===s)[2];
- let cards='';
- const evL=typeof evPending==='function'&&evPending();/* 12/17 평가를 내기 전에는 연습 문제를 잠금(같은 문제·풀이가 보여서) */
- if(s==='math')cards=QZ_U.math.map(([k,n])=>qzCard('math'+k,k+'단원 '+n,evL||!unitOpen(k))).join('');
- else cards=QZ_U[s].map(([k,n,t])=>qzCard(s+k,n,evL,t)).join('')+qzCard(s+'all','🔀 전체 섞기',evL);
- box.innerHTML=(typeof elAsgHtml==='function'?elAsgHtml():'')+(typeof dqHubHtml==='function'?dqRkHtml()+dqHubHtml():'')+'<div class="sec-h"><b>📝 문제 풀고 솔방울</b><span class="tag qz-left" style="--c:#c99400"><i class="pc"></i>오늘 '+left.toLocaleString()+' 남음</span></div>'+
-  '<div class="chips qz-s">'+QZ_SUBJ.map(([k,n,c])=>'<button type="button" class="chip'+(k===s?' on':'')+'" data-qs="'+k+'" style="--qc:'+c+'">'+n+'</button>').join('')+'</div>'+
-  (s==='eng'&&typeof elHubHtml==='function'?elHubHtml():'')+'<div class="qz-grid" style="--qc:'+col+'">'+cards+'</div>';}
+ const left=qzLeft();
+ /* 12/22 자리를 적게: 배움터에는 과목 단추 한 줄만, 단원은 과목을 누르면 뜨는 창에서 고름 */
+ box.innerHTML=(typeof elAsgHtml==='function'?elAsgHtml():'')+(typeof dqHubHtml==='function'?dqRkHtml()+dqHubHtml():'')+'<div class="qz-mini"><div class="qz-mh"><b>📝 문제 풀고 솔방울</b><small><i class="pc"></i>'+left.toLocaleString()+' 남음</small></div><div class="qz-mb">'+QZ_SUBJ.map(([k,n,c])=>'<button type="button" data-qs="'+k+'" style="--qc:'+c+'">'+n+'</button>').join('')+'</div></div>';
+ if($('#qzPk'))qzPick(s);}
+function qzLeft(){const M=mgState();return Math.max(0,QZ_DAY_MAX*mgMult()-(M.qg||0));}
+/* 과목 창: 과목 바꾸기 + 단원 */
+function qzPick(s){QZ.s=s;try{sessionStorage.setItem('mate.qz',s);}catch(e){}const col=QZ_SUBJ.find(x=>x[0]===s)[2],evL=typeof evPending==='function'&&evPending();/* 12/17 평가를 내기 전에는 연습 문제를 잠금(같은 문제·풀이가 보여서) */
+ const cards=s==='math'?QZ_U.math.map(([k,n])=>qzCard('math'+k,k+'단원 '+n,evL||!unitOpen(k))).join(''):qzCard(s+'all','🔀 전체 섞기',evL)+QZ_U[s].map(([k,n,t])=>qzCard(s+k,n,evL,t)).join('');
+ const h='<div class="chips qz-s">'+QZ_SUBJ.map(([k,n,c])=>'<button type="button" class="chip'+(k===s?' on':'')+'" data-qs="'+k+'" style="--qc:'+c+'">'+n+'</button>').join('')+'</div><div class="qz-pl" style="--qc:'+col+'">'+(s==='eng'&&typeof elHubHtml==='function'?elHubHtml():'')+cards+'</div>';
+ const o=$('#qzPk');if(o){o.innerHTML=h;return;}
+ openModal('<h3>문제 풀고 솔방울</h3><div id="qzPk">'+h+'</div><div class="m-btns"><button class="btn" id="qzPx">닫기</button></div>');$('#mwin').classList.add('qz-pw');$('#qzPx').onclick=()=>{SFX.click();closeModal();};
+ $('#qzPk').onclick=e=>{const q=e.target.closest('[data-qs]');if(q){if(q.dataset.qs!==QZ.s){SFX.click();qzPick(q.dataset.qs);}return;}const c=e.target.closest('[data-qz]');if(c&&!c.disabled){SFX.click();closeModal();qzOpen(c.dataset.qz);return;}const l=e.target.closest('[data-elo]');if(l){SFX.click();closeModal();elOpen(l.dataset.elo);}};}
 /* ── 익힘책 한 장 ── */
 function qzSheetInfo(key){if(/^\d+$/.test(key))key='math'+key;
  const m=/^([a-z]+)(\d+|all)$/.exec(key);if(!m)return null;const s=m[1],k=m[2],it=k==='all'?null:(QZ_U[s]||[]).find(x=>String(x[0])===k);
@@ -6128,8 +6137,7 @@ async function qzGrade(){const H=QZ.sh;if(!H||H.done||H.busy)return;if(dqSpellQ(
  $$('#qzL .qz-it').forEach((li,i)=>{li.style.setProperty('--d',(i*.12)+'s');});
  setTimeout(()=>{stars>=3?SFX.fanfare():stars?SFX.coin():SFX.pop();if(get>0)setTimeout(()=>gainPop(get,stars>=3?'만점 보너스 포함':''),500);else if(want>0)setTimeout(()=>gainPop(0),500);},QZ_N*120);}
 function initQzHub(){const box=$('#qzHub');if(!box)return;
- box.addEventListener('click',e=>{const sb=e.target.closest('[data-qs]');if(sb){if(sb.dataset.qs===QZ.s)return;QZ.s=sb.dataset.qs;try{sessionStorage.setItem('mate.qz',QZ.s);}catch(x){}SFX.click();renderQzHub();if(QZ.s!=='math')qzLoad().catch(()=>{});return;}
-  const c=e.target.closest('[data-qz]');if(c&&!c.disabled)qzOpen(c.dataset.qz);});}
+ box.addEventListener('click',e=>{const sb=e.target.closest('[data-qs]');if(sb){SFX.click();qzPick(sb.dataset.qs);if(QZ.s!=='math')qzLoad().catch(()=>{});}});}
 /* ══════════ 평가(12/17): 선생님이 과목·단원·문항 수를 골라 문제를 확인하고 열면, 학생은 놀이터 맨 위에서 한 번만 풂 ══════════
    서버 규칙은 바꾸지 않음
    - 문제·설정: 선생님 프로필 mgc.ev = {id, s, k, ti, n, q:[[문제, 정답, 오답…]], on, sh, t} (모두 읽음)
@@ -7932,7 +7940,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797948555';let VERN=0;
+const BUILD_VER='1797948956';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
