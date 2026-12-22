@@ -1314,49 +1314,59 @@ body.arc-on .modal,body.thv-on .modal{z-index:950}body.arc-on #toast,body.thv-on
 /* 소식 */
 .tab{position:relative}
 .ndot{position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #fff}
-/* ═══ 우리 반(12/22) ═══ */
-.kli{display:inline-block;flex:none;width:52px;height:52px;background:url(mg/kl.webp) calc(var(--c)*25%) calc(var(--r)*100%/9)/500% 1000% no-repeat}.kli.b{width:104px;height:104px}
-.kl-w{display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:linear-gradient(#fff7ec,#ffeed8);border:1px solid #ffdcb4;margin-bottom:10px}
-.kl-wm{display:inline-flex;align-items:center;gap:6px;font-size:19px;white-space:nowrap}.kl-wm b{font-weight:800}.kl-wm .pc{width:24px;height:24px;background-size:contain}.kl-wm .kli{width:34px;height:34px}.kl-wm+.kl-wx{margin-left:auto}
-.kl-wx{font-size:12.5px;color:#8a6a45;white-space:nowrap}.kl-wx b{color:var(--ink);font-size:14px}
-.kl-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:12px}.kl-nav.t{grid-template-columns:repeat(12,minmax(0,1fr))}
-.kl-nb{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border:2px solid transparent;border-radius:14px;background:#f4f7fa;font:inherit;color:#5a6675;cursor:pointer;min-width:0;transition:background .15s,border-color .15s}
-.kl-nb .kli{width:36px;height:36px}.kl-nb span{font-size:11.5px;line-height:1.2;white-space:nowrap}.kl-nb.on{background:#fff;border-color:var(--org);color:var(--org);font-weight:700}.kl-nb:active{transform:scale(.95)}
-.kl-nb em{position:absolute;top:2px;right:4px;min-width:18px;height:18px;line-height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#ff3b5c;color:#fff;font-size:11px;font-weight:800;font-style:normal;text-align:center}
-.kl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.kl-bar.r{justify-content:flex-end}.kl-bar>.btn{margin-left:auto}.kl-bar.r>.btn{margin-left:0}.kl-cat{flex:0 1 auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.kl-cat::-webkit-scrollbar{display:none}.kl-cat .chip{flex:none}
-.kl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}
-.kl-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:12px 8px 10px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}.kl-card>.kli{width:72px;height:72px}.kl-card>.btn,.kl-card>.kl-2{margin-top:auto;width:100%}
-.kl-card.off>.kli{filter:grayscale(.85);opacity:.55}.kl-n{display:flex;align-items:center;justify-content:center;min-height:34px;font-size:13px;line-height:1.3;word-break:keep-all}
-.kl-pr{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:800;color:#c0651a;white-space:nowrap}.kl-lf{font-size:11.5px;color:var(--sub);white-space:nowrap}.kl-lf.z{color:#e0465a;font-weight:700}.kl-ct{font-size:14px;font-weight:800;color:#c0651a}.kl-hid{position:absolute;left:8px;top:8px;padding:1px 7px;border-radius:9px;background:#9aa6b4;color:#fff;font-size:10.5px;font-style:normal}
-.kl-pg{position:relative;width:100%;height:18px;border-radius:9px;background:#eef1f4;overflow:hidden}.kl-pg i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb35c,#ff8a3a)}.kl-pg span{position:absolute;inset:0;font-size:11px;font-weight:800;line-height:18px;color:#5a3a1a}
-.kl-2{display:flex;gap:6px;justify-content:center}.kl-2 .btn{flex:1 1 auto}
-.sec-h.kl-h{margin-top:16px}.kl-h:first-child{margin-top:0}.kl-hr{margin-left:auto}.kl-sm{font-size:12px;color:var(--sub);white-space:nowrap}
-.kl-l{list-style:none;margin:0;padding:0}.kl-l li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px dotted var(--line);font-size:13px}.kl-l li:first-child{border-top:0}.kl-l li>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.kl-l li>b{white-space:nowrap}.kl-l small{flex:none;font-size:11.5px;color:var(--sub);white-space:nowrap}.kl-l p{margin:3px 0;white-space:pre-wrap;line-height:1.55}.kl-l .kl-2{flex:none}
-.kl-l .up,.kl-j .up{color:#d2413a}.kl-l .dn,.kl-j .dn{color:#2f6fd0}.kl-j em{font-style:normal;font-size:12px;font-weight:700}.kl-j u{text-decoration:none;font-weight:700}
-.kl-q{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px}.kl-q.dn{background:#f5faf4;border-color:#d3e8cf}.kl-q.off,.kl-j.off{opacity:.55}
-.kl-qt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kl-qt b{font-size:13.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.kl-qt small{font-size:12px;color:var(--sub);line-height:1.4}.kl-qr{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:#c0651a}.kl-qr.c{display:flex;justify-content:center;margin:-6px 0 10px}
-.kl-qb{flex:none;display:flex;gap:6px;align-items:center}.kl-ok{padding:4px 12px;border-radius:99px;background:#4cae5a;color:#fff;font-size:12px;font-weight:700}
-.kl-j{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px}.kl-j.my{border-color:#ffc58a;background:#fffaf3}.kl-jt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.kl-jt>b{font-size:13.5px;line-height:1.35;word-break:keep-all}.kl-jt>small{font-size:12px;color:var(--sub)}.kl-jt>span{display:flex;flex-wrap:wrap;gap:4px;font-size:12px;color:var(--sub)}.kl-jt>span>i{font-style:normal;padding:1px 8px;border-radius:9px;background:#eef4f8;color:#46566a;font-size:11.5px;white-space:nowrap}.kl-jt>span>i.e{background:none;padding:1px 0;color:var(--sub)}
-.kl-jr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.kl-jr>b{display:inline-flex;align-items:center;gap:4px;font-size:14px;white-space:nowrap}.kl-jr>small{font-size:11.5px;color:var(--sub);white-space:nowrap}
-.kl-bk,.kl-tx{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#f4f8fc;margin-bottom:10px}.kl-bk>div,.kl-tx>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kl-bk b{font-size:15px}.kl-bk small,.kl-tx small{font-size:12px;color:var(--sub)}.kl-tx b{display:inline-flex;align-items:center;gap:5px;font-size:19px}
-.kl-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.kl-3.f{grid-template-columns:repeat(4,minmax(0,1fr))}.kl-3 span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:12px;background:#f4f7fa;font-size:12px;color:var(--sub)}.kl-3 b{font-size:15px;color:var(--ink);white-space:nowrap}
-.kl-kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-top:1px dotted var(--line);font-size:13px}.kl-kv div:first-child{border-top:0}.kl-kv b{text-align:right}
-.kl-cr{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-bottom:10px}.kl-cr button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer}.kl-cr i{font-style:normal;font-size:11px;color:var(--sub)}.kl-cr b{font-size:14px}.kl-cr .gS{color:#e08a1a}.kl-cr .gA{color:#2f8f4a}.kl-cr .gB{color:#2f6fd0}.kl-cr .gC{color:#8a94a0}.kl-cr .on{border-color:var(--org);background:#fff2e6}
-.kl-0{display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 10px;text-align:center}.kl-0>.kli{width:88px;height:88px}.kl-0>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.kl-bb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
-.kl-tb td{white-space:nowrap}.kl-tb tbody tr[data-k]{cursor:pointer}.kl-tb .sum td{border-top:2px solid var(--line);font-weight:700}
-.mwin.kl-win{width:min(480px,100%)}.mwin.kl-win.big{width:min(720px,100%)}
-.kl-f{display:flex;flex-direction:column;gap:9px}.kl-fr{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px}.kl-fr.w{grid-template-columns:minmax(0,1fr);gap:5px}.kl-fr label{font-size:12.5px;color:#5a6675;font-weight:600}.kl-fr input,.kl-fr select,.kl-fr textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #cfdbe5;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:none}.kl-fr textarea{resize:vertical;line-height:1.6}.kl-fr input:focus,.kl-fr select:focus,.kl-fr textarea:focus{border-color:var(--org)}.kl-tg{justify-self:start;min-width:72px}
-.kl-ms{display:flex;flex-wrap:wrap;gap:5px;max-height:250px;overflow:auto}.kl-ms .btn{padding:6px 10px}.kl-ics{display:flex;flex-wrap:wrap;gap:5px;max-height:172px;overflow:auto}.kl-ics button{padding:3px;border:2px solid transparent;border-radius:10px;background:#f4f7fa;cursor:pointer}.kl-ics .kli{display:block;width:40px;height:40px}.kl-ics .on{border-color:var(--org);background:#fff2e6}
-.kl-ferr{min-height:18px;margin-top:6px;text-align:center;font-size:12.5px;color:#e0465a}.kl-del{margin-right:auto;color:#d23c4c}
-.kl-ask{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 2px;text-align:center}.kl-ask>b{font-size:17px}.kl-as{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:700;color:#c0651a}.kl-as small{flex-basis:100%;font-size:12.5px;font-weight:500;color:var(--sub)}
-.kl-bd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#klBd .kl-cat{justify-content:center;margin-bottom:10px}.kl-bd button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:8px 2px;border:2px solid #e3eaf0;border-radius:12px;background:#fff;font:inherit;cursor:pointer}.kl-bd b{font-size:15px}.kl-bd span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--sub)}.kl-bd .dn{border-color:#4cae5a;background:#e9f7ea}.kl-bd .dn b{color:#2d8a3a}.kl-bd .rq{border-color:#ff9a3a;background:#fff3e2}.kl-bd .rq b{color:#d06a10}.kl-bd button:disabled{opacity:.4;cursor:default}
-.kl-rd{padding:12px;border-radius:12px;background:#fbf8f2;font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;max-height:46vh;overflow:auto}.kl-wl{display:flex;flex-direction:column;gap:14px}.kl-wh{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}.kl-wh small{font-size:12px;color:var(--sub)}.kl-wi form{display:flex;gap:6px;margin-top:6px}.kl-wi input{min-width:0;padding:8px 10px;border:1px solid #cfdbe5;border-radius:10px;font:inherit;font-size:13px}.kl-wi input:first-child{flex:1}.kl-wi input[type=number]{width:84px}
-.kl-ii{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.kl-ii div{display:flex;align-items:center;gap:8px;font-size:13px}.kl-ii .kli{width:34px;height:34px}.kl-ii span{flex:1;min-width:0}.kl-lgx{max-height:40vh;overflow:auto}
-.kl-pk{display:flex;flex-direction:column;align-items:center;gap:14px}.kl-pn{display:flex;align-items:center;gap:14px}.kl-pn b{min-width:56px;text-align:center;font-size:20px}.kl-pn .btn{width:40px;font-size:18px;padding:4px 0}.kl-pb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.kl-pb small{font-size:11.5px;opacity:.8}.kl-ps{display:flex;align-items:center;justify-content:center;width:100%;min-height:190px;padding:14px;box-sizing:border-box;border-radius:18px;background:#fff8ec;border:1px solid #ffe2bd}
-.kl-pr2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px}.kl-pr2>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px}.kl-pr2 b{font-size:24px;line-height:1.2;color:var(--org)}.kl-pa{display:flex;align-items:flex-end;justify-content:center;height:112px}.kl-pa img{image-rendering:pixelated}
-.kl-rc{width:100%}.kl-ln{display:flex;align-items:center;gap:8px;height:27px;border-top:1px dashed #f0d9b8}.kl-ln:first-child{border-top:0}.kl-ln>i{width:22px;font-style:normal;font-size:12px;font-weight:700;text-align:right;color:#a0733c}.kl-ln>div{position:relative;flex:1;height:100%;border-right:4px double #e0703a}.kl-ln span{position:absolute;left:0;top:0;width:26px;height:26px}.kl-ln img{width:26px;height:26px;image-rendering:pixelated;border:0;background:none;border-radius:0}
-.kl-pu{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}.kl-pu small{font-size:12px;color:var(--sub)}.kl-pu span{min-width:24px;padding:3px 6px;box-sizing:border-box;border-radius:9px;background:#eef1f4;font-size:12px;text-align:center;color:#5a6675}
-@media (max-width:640px){.kl-ln{height:24px}.kl-ln img,.kl-ln span{width:24px;height:24px}.kl-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.kl-nav.t{grid-template-columns:repeat(6,minmax(0,1fr))}.kl-nav.t .kli{width:30px;height:30px}.kl-nav.t span{font-size:11px}.kl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kl-3.f{grid-template-columns:repeat(2,minmax(0,1fr))}.kl-w{justify-content:flex-start;gap:6px 14px}.kl-w .btn{order:1}.kl-w:has(.btn) .kl-wm{flex:1 1 calc(100% - 110px)}.kl-w:has(.btn) .kl-wx{order:2;margin-left:0}.kl-q{align-items:center;flex-wrap:wrap}.kl-q .kl-qt{flex:1 1 180px}.kl-q .kl-qb{margin-left:auto}#phQuick button[data-qt]{width:50px}.kl-l.a li{flex-wrap:wrap}.kl-l.a .kl-2{margin-left:auto}}
+/* ═══ 클래스벗 탭(12/22): 왼쪽 메뉴 + 표 + 알약 탭 ═══ */
+.kli{display:inline-block;flex:none;width:52px;height:52px;background:url(mg/kl.webp) calc(var(--c)*25%) calc(var(--r)*100%/9)/500% 1000% no-repeat}.kli.b{width:104px;height:104px}.kli.m{width:66px;height:66px}.kli.s{width:34px;height:34px}
+#v-cls{--k:#1f2430;--kl:#e6e8ec;--kg:#f4f5f7}
+.kl-lay{display:grid;grid-template-columns:122px minmax(0,1fr);gap:14px;align-items:start}
+.kl-nav{position:sticky;top:0;display:flex;flex-direction:column;gap:2px}.kl-gp{padding:10px 8px 3px;font-size:11px;font-weight:700;color:#9aa1ab}
+.kl-nb{display:flex;align-items:center;gap:7px;width:100%;padding:7px 8px;border:0;border-radius:10px;background:none;font:inherit;font-size:13px;color:#5b6270;cursor:pointer;text-align:left;white-space:nowrap;transition:background .15s}.kl-nb .kli{width:22px;height:22px}.kl-nb:hover{background:var(--kg)}.kl-nb.on{background:#e9ebee;color:var(--k);font-weight:700}
+.kl-main{min-width:0}.kl-top{display:flex;align-items:center;gap:6px;min-height:38px;margin-bottom:10px;flex-wrap:wrap}.kl-top .grow{flex:1}
+.kl-wm{display:inline-flex;align-items:center;gap:6px;font-size:20px;white-space:nowrap}.kl-wm b{font-weight:800}.kl-wm .pc{width:24px;height:24px;margin:0}
+.kl-tb1{padding:8px 11px;border:0;border-radius:99px;background:none;font:inherit;font-size:12.5px;color:#4b5260;cursor:pointer;white-space:nowrap}.kl-tb1:hover{background:var(--kg)}.kl-tb1.on{background:#e4e7eb;font-weight:700}.kl-tb1 em{display:inline-block;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#ff3b5c;color:#fff;font-size:11px;font-weight:800;font-style:normal;line-height:18px;text-align:center}
+#v-cls .btn,.kl-win .btn{border:1px solid #d9dce1;border-radius:99px;background:#fff;box-shadow:none;color:#3b414d;padding:7px 13px;font-size:12.5px}#v-cls .btn.primary,#v-cls .btn.dk,.kl-win .btn.primary,.kl-win .btn.dk{background:var(--k,#1f2430);border-color:var(--k,#1f2430);color:#fff;font-weight:700}#v-cls .btn.ln{border-color:var(--k);font-weight:700}#v-cls .btn.dk.w{width:100%;padding:10px 0}#v-cls .btn.on,.kl-win .btn.on{background:#e8f1ff;border-color:#4a86e8;color:#2360c4;font-weight:700}
+.kl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;min-height:36px}.kl-bar>.btn:first-of-type{margin-left:auto}.kl-ttl{font-size:15px;font-weight:800;color:var(--k,#1f2430)}.kl-ttl.m{margin:18px 0 8px;font-size:13.5px}.kl-sm{font-size:12px;color:#8a919c;white-space:nowrap}
+.kl-seg{display:inline-flex;padding:3px;border-radius:99px;background:#e4e7eb;max-width:100%;overflow-x:auto;scrollbar-width:none}.kl-seg::-webkit-scrollbar{display:none}.kl-seg button{flex:none;padding:7px 13px;border:0;border-radius:99px;background:none;font:inherit;font-size:12.5px;color:#5b6270;cursor:pointer;white-space:nowrap}.kl-seg .on{background:#fff;color:var(--k);font-weight:700;box-shadow:0 1px 3px rgba(20,30,50,.14)}
+.kl-sel{padding:7px 10px;border:1px solid #d9dce1;border-radius:99px;background:#fff;font:inherit;font-size:12.5px;color:#3b414d;max-width:130px}
+.kl-tbx,.kl-cd{border:1px solid var(--kl);border-radius:14px;background:#fff}.kl-tbx{overflow:hidden}.kl-tbx.ev-tw{overflow-x:auto}
+.kl-th{display:grid;gap:8px;padding:8px 12px;background:var(--kg);font-size:11.5px;color:#8a919c}.kl-th.sh{grid-template-columns:68px 34px minmax(0,1fr) 84px 42px 60px}.kl-th.sh span:nth-child(2),.kl-th.jb span:nth-child(1),.kl-th.bg span:nth-child(1){grid-column:span 2}.kl-th.sh span:nth-child(3),.kl-th.sh span:nth-child(4),.kl-th.jb span:nth-child(2),.kl-th.bg span:nth-child(2){text-align:center}.kl-th.jb{grid-template-columns:34px minmax(0,1.1fr) 84px minmax(0,1.2fr) 54px}.kl-th.bg{grid-template-columns:34px minmax(0,1fr) 44px 60px}
+.kl-g{display:grid;grid-template-columns:88px minmax(0,1fr);border-top:1px solid var(--kl)}.kl-g:first-of-type{border-top:0}.kl-gc{padding:16px 0 0 12px}.kl-cb{padding:4px 9px;border-radius:99px;background:#eaf1ff;color:#2f5fb8;font-size:11.5px;font-weight:700;font-style:normal;white-space:nowrap}.kl-cb.o{background:#ffeedd;color:#d2691e}
+.kl-r{display:grid;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #f0f1f3;font-size:13px}.kl-gr .kl-r{grid-template-columns:34px minmax(0,1fr) 84px 42px 60px;padding-left:0}.kl-gr .kl-r:first-child,.kl-tbx>.kl-r:first-child{border-top:0}.kl-r.off>.kli,.kl-r.off>.kl-rn,.kl-r.off>.kl-pr{opacity:.5}
+.kl-r.bg{grid-template-columns:34px minmax(0,1fr) 44px minmax(60px,auto)}.kl-r[data-k]{cursor:pointer}.kl-r.jb{grid-template-columns:34px minmax(0,1.1fr) 84px minmax(0,1.2fr) 54px}.kl-r.jb.my{background:#fff8ec}.kl-r.q{display:flex;min-height:38px}.kl-r.q .kl-rn{flex:1}
+.kl-rn{min-width:0;display:flex;flex-direction:column;gap:2px}.kl-rn b{font-size:13.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.kl-rn b i{font-style:normal;font-size:11.5px;color:#3b82e0;font-weight:600}.kl-rn b small{font-size:11px;color:#8a919c;font-weight:500}.kl-rn>small{font-size:11.5px;color:#8a919c;line-height:1.4}
+.kl-pr{display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;white-space:nowrap}.kl-pr .pc{width:17px;height:17px;margin-right:3px;vertical-align:0}.kl-sk{text-align:center}.kl-st{display:inline-block;min-width:26px;padding:3px 7px;box-sizing:border-box;border-radius:8px;background:#dff8e6;color:#17834a;font-size:11.5px;font-weight:700;font-style:normal;text-align:center;white-space:nowrap}.kl-st.z{background:#ffe4e6;color:#d63a4a}.kl-st.n{background:#eef0f3;color:#3b414d}
+.kl-pl{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#8a919c}.kl-pl i{font-style:normal}.kl-pl em{margin-left:auto;padding:1px 8px;border-radius:9px;background:#eceef1;font-size:11px;font-style:normal}.kl-pg{height:4px;border-radius:4px;background:#e9ebee;overflow:hidden}.kl-pg i{display:block;height:100%;border-radius:4px;background:#3b82e0}.kl-pg.f i{background:#16935a}
+.kl-bg{flex:none;min-width:48px;padding:4px 8px;box-sizing:border-box;border-radius:99px;background:#0f8a56;color:#fff;font-size:11px;font-weight:700;font-style:normal;text-align:center;white-space:nowrap}.kl-bg.e{background:#8a8f98}.kl-bg.d{background:#dff8e6;color:#17834a}.kl-bg.w{background:#fff0d6;color:#b86a00}
+.kl-dn{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:0;border-radius:10px;background:none;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}.kl-dn:hover{background:var(--kg)}.kl-dn>span{width:44px;height:4px;border-radius:4px;background:#e4e6ea;overflow:hidden}.kl-dn>span i{display:block;height:100%;background:var(--k)}.kl-dn em{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#ff8a1f;color:#fff;font-size:11px;font-style:normal;line-height:18px;text-align:center}
+.kl-mb{display:flex;flex-wrap:wrap;gap:4px}.kl-mb i{padding:3px 9px;border-radius:99px;background:#8d9198;color:#fff;font-size:11.5px;font-weight:600;font-style:normal;white-space:nowrap}.kl-mb u{text-decoration:none;font-size:12px;color:#a8aeb8}
+.kl-hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px 9px}.kl-hm button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}.kl-hv{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:104px;padding:8px 4px;box-sizing:border-box;border:1px solid var(--kl);border-radius:12px;background:#eef1ed;overflow:hidden}.kl-hv img{image-rendering:pixelated;max-height:100%;width:auto}.kl-hv .kli{align-self:center}.kl-hm b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:700}.kl-hm .me .kl-hv{border-color:#4a86e8;background:#eaf2ff}.kl-hm .no{opacity:.45}.kl-hm button:active .kl-hv{transform:scale(.96)}.kl-on{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#28c76f}
+.kl-cd{padding:14px;margin-bottom:10px}.kl-cd small{font-size:12px;color:#8a919c}.kl-cd.tx{display:flex;align-items:center;gap:12px}.kl-cd.tx>div{display:flex;flex-direction:column}.kl-big{display:flex;align-items:center;gap:4px;font-size:24px;font-weight:800;line-height:1.35}.kl-big .pc{margin:0}.kl-ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;font-weight:800}.kl-ch .btn,.kl-ch small{margin-left:auto}.kl-ch small{font-weight:500}
+.kl-sb{display:flex;gap:2px;height:8px;margin:8px 0 10px;border-radius:9px;overflow:hidden}.kl-sb i{background:#1db07a}.kl-sb .b,.kl-sl .b{background:#f3b321!important}.kl-sb .c,.kl-sl .c{background:#ef5350!important}.kl-sl span{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:13px;color:#5b6270}.kl-sl i{width:8px;height:8px;border-radius:50%;background:#1db07a}.kl-sl b{margin-left:auto;color:var(--k)}.kl-sl u{min-width:36px;text-decoration:none;text-align:right;color:#a0a6b0;font-size:12px}
+.kl-2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.kl-gd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px;margin-bottom:10px;border-radius:12px;background:#dcfbe8}.kl-gd b{font-size:40px;line-height:1.15;font-weight:900;color:#0b8a57}.kl-gd em{padding:3px 11px;border-radius:99px;background:#bdf0d2;font-size:11.5px;font-weight:700;font-style:normal;color:#0b7a4d}.kl-gd.gA{background:#e4f1ff}.kl-gd.gA b{color:#2a6fd0}.kl-gd.gA em{background:#c8e0ff;color:#2a5fb0}.kl-gd.gB{background:#fff3d9}.kl-gd.gB b{color:#c98400}.kl-gd.gB em{background:#ffe3a8;color:#946000}.kl-gd.gC{background:#f0f1f3}.kl-gd.gC b{color:#6b7280}.kl-gd.gC em{background:#dfe2e6;color:#5b6270}
+.kl-ml{display:flex;flex-direction:column}.kl-ml>div{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #f0f1f3}.kl-ml>div:first-child{border-top:0}.kl-cd .btn+.kl-ml{margin-top:8px}.kl-ml>div.off{opacity:.5}.kl-ml span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.kl-ml b{font-size:13px;line-height:1.35;word-break:keep-all}.kl-ml small{font-size:11.5px}.kl-ml .r{flex:none;align-items:flex-end}.kl-ml em{font-size:11.5px;font-weight:700;font-style:normal;color:#8a919c;white-space:nowrap}.kl-ml .btn{padding:6px 10px}
+.kl-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.kl-3.f{grid-template-columns:repeat(4,minmax(0,1fr))}.kl-3 span{display:flex;flex-direction:column;gap:3px;padding:11px 12px;border:1px solid var(--kl);border-radius:12px;background:#fff;font-size:11.5px;color:#6b7280;min-width:0}.kl-3 b{font-size:16px;color:var(--k);white-space:nowrap}
+#v-cls .up,.kl-win .up{color:#d63a3a}#v-cls .dn,.kl-win .dn{color:#2f6fd0}.kl-ml u{text-decoration:none;font-weight:700}
+.kl-l{list-style:none;margin:0;padding:0 12px;border:1px solid var(--kl,#e6e8ec);border-radius:14px;background:#fff}.kl-l li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f0f1f3;font-size:13px}.kl-l li:first-child{border-top:0}.kl-l li>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.kl-l li>b{white-space:nowrap}.kl-l small{flex:none;font-size:11.5px;color:#8a919c;white-space:nowrap}.kl-l p{margin:3px 0;white-space:pre-wrap;line-height:1.55}.kl-l .kl-2{flex:none}.kl-2{display:flex;gap:6px;justify-content:flex-end}
+.kl-kv div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #f0f1f3;font-size:13px}.kl-kv div:first-child{border-top:0;padding-top:0}.kl-kv b{text-align:right}
+.kl-cr{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-bottom:10px}.kl-cr button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border:1px solid var(--kl);border-radius:10px;background:#fff;font:inherit;cursor:pointer}.kl-cr i{font-style:normal;font-size:11px;color:#8a919c}.kl-cr b{font-size:14px}.kl-cr .gS{color:#0b8a57}.kl-cr .gA{color:#2f6fd0}.kl-cr .gB{color:#c98400}.kl-cr .gC{color:#8a94a0}.kl-cr .on{border-color:var(--k);background:#e9ebee}
+.kl-0{display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 10px;text-align:center}.kl-0>.kli{width:88px;height:88px}.kl-0>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.kl-bb{display:flex;gap:8px;flex-wrap:wrap}.kl-bkp{margin:0 0 10px;font-size:13px;color:#5b6270}
+.kl-tb td{white-space:nowrap}.kl-tb thead th{background:var(--kg)!important}.kl-tb tbody tr[data-k]{cursor:pointer}.kl-tb tbody tr[data-k]:hover td{background:#fafbfc}.kl-tb .sum td{border-top:1px solid var(--kl);font-weight:700}
+.kl-sv{display:block;width:100%;height:auto}.kl-sv line{stroke:#eceef1}.kl-sv text{font-size:11px;fill:#8a919c}.kl-br{display:flex;align-items:flex-end;gap:4px;height:110px}.kl-br>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:3px}.kl-br span{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.kl-br i{width:38%;max-width:12px;min-height:1px;border-radius:3px 3px 0 0;background:#1f2430}.kl-br .o{background:#ef5350}.kl-br small{font-size:10.5px}.kl-ch .k{display:inline-block;width:8px;height:8px;margin-right:3px;border-radius:2px;background:#1f2430}.kl-ch .k.o{margin-left:6px;background:#ef5350}
+.mwin.kl-win{--k:#1f2430;width:min(480px,100%);border:0;box-shadow:0 18px 50px rgba(15,25,45,.28);border-radius:20px;padding:20px}.mwin.kl-win.big{width:min(720px,100%)}.mwin.kl-win h3{font-size:17px;font-weight:800;text-align:left;font-family:var(--fb)}.mwin.kl-win .sub{text-align:left}
+.kl-f{display:flex;flex-direction:column;gap:9px}.kl-fr{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px}.kl-fr.w{grid-template-columns:minmax(0,1fr);gap:5px}.kl-fr label{font-size:12.5px;color:#5b6270;font-weight:600}.kl-fr input,.kl-fr select,.kl-fr textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #d9dce1;border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--k);outline:none}.kl-fr textarea{resize:vertical;line-height:1.6}.kl-fr input:focus,.kl-fr select:focus,.kl-fr textarea:focus{border-color:var(--k)}.kl-tg{justify-self:start;min-width:72px}
+.kl-ms{display:flex;flex-wrap:wrap;gap:5px;max-height:250px;overflow:auto}.kl-ics{display:flex;flex-wrap:wrap;gap:5px;max-height:172px;overflow:auto}.kl-ics button{padding:3px;border:2px solid transparent;border-radius:10px;background:#f4f5f7;cursor:pointer}.kl-ics .kli{display:block;width:40px;height:40px}.kl-ics .on{border-color:var(--k);background:#fff}
+.kl-ferr{min-height:18px;margin-top:6px;text-align:center;font-size:12.5px;color:#d63a4a}.kl-win .m-btns{justify-content:flex-end}.kl-win .kl-del{margin-right:auto;color:#d23c4c}
+.kl-ask{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 2px;text-align:center}.kl-ask>b{font-size:17px}.kl-as{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:700}.kl-as.g{font-size:13px;font-weight:500;color:#8a919c}.kl-as small{flex-basis:100%;font-size:12.5px;font-weight:500;color:#8a919c}
+.kl-ph{display:flex;align-items:center;gap:14px}.kl-ph>div{display:flex;flex-direction:column;gap:2px;min-width:0}.kl-ph b{font-size:17px}.kl-ph small{font-size:12px;color:#8a919c}.kl-ph div>span{display:flex;align-items:center;font-size:20px;font-weight:800}.kl-ph .kl-pa{height:90px;padding:6px 14px;border-radius:14px;background:#eef1ed}.kl-win .kl-pb2{justify-content:flex-start;margin-top:12px}
+.kl-qr.c{display:flex;justify-content:center;align-items:center;margin:-4px 0 10px;font-weight:800}.kl-cat{display:flex;gap:5px;justify-content:center;margin-bottom:10px;background:none;padding:0;overflow-x:auto}.kl-bd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.kl-bd button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:8px 2px;border:1.5px solid #e3e6ea;border-radius:12px;background:#fff;font:inherit;cursor:pointer}.kl-bd b{font-size:15px}.kl-bd span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#8a919c}.kl-bd .dn{border-color:#16935a;background:#e6f8ed}.kl-bd .dn b{color:#17834a}.kl-bd .rq{border-color:#ff9a3a;background:#fff3e2}.kl-bd .rq b{color:#d06a10}.kl-bd button:disabled{opacity:.4;cursor:default}
+.kl-rd{padding:12px;border-radius:12px;background:#f7f8f9;font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;max-height:46vh;overflow:auto}.kl-wl{display:flex;flex-direction:column;gap:14px}.kl-wh{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}.kl-wh small{font-size:12px;color:#8a919c}.kl-wi form{display:flex;gap:6px;margin-top:6px}.kl-wi input{min-width:0;padding:8px 12px;border:1px solid #d9dce1;border-radius:99px;font:inherit;font-size:13px}.kl-wi input:first-child{flex:1}.kl-wi input[type=number]{width:84px}
+.kl-ii{display:flex;flex-direction:column;gap:6px}.kl-ii div{display:flex;align-items:center;gap:8px;font-size:13px}.kl-ii .kli{width:34px;height:34px}.kl-ii span{flex:1;min-width:0}.kl-lgx{max-height:34vh;overflow:auto}.kl-lgx .kl-l{border:0;padding:0}
+.kl-pk{display:flex;flex-direction:column;align-items:center;gap:14px}.kl-pn{display:flex;align-items:center;gap:14px}.kl-pn b{min-width:56px;text-align:center;font-size:20px}#v-cls .kl-pn .btn{width:40px;font-size:18px;padding:4px 0}.kl-pb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#v-cls .kl-pb .btn{padding:10px 18px;font-size:14px}.kl-pb small{font-size:11.5px;opacity:.8}.kl-ps{display:flex;align-items:center;justify-content:center;width:100%;min-height:190px;padding:14px;box-sizing:border-box;border-radius:18px;background:#f4f5f7;border:1px solid var(--kl)}
+.kl-pr2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px}.kl-pr2>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px}.kl-pr2 b{font-size:24px;line-height:1.2}.kl-pa{display:flex;align-items:flex-end;justify-content:center;height:112px}.kl-pa img{image-rendering:pixelated}
+.kl-rc{width:100%}.kl-ln{display:flex;align-items:center;gap:8px;height:27px;border-top:1px dashed #dde0e5}.kl-ln:first-child{border-top:0}.kl-ln>i{width:22px;font-style:normal;font-size:12px;font-weight:700;text-align:right;color:#8a919c}.kl-ln>div{position:relative;flex:1;height:100%;border-right:4px double #1f2430}.kl-ln span{position:absolute;left:0;top:0;width:26px;height:26px}.kl-ln img{width:26px;height:26px;image-rendering:pixelated;border:0;background:none;border-radius:0}
+.kl-pu{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}.kl-pu small{font-size:12px;color:#8a919c}.kl-pu span{min-width:24px;padding:3px 6px;box-sizing:border-box;border-radius:9px;background:#eef1f4;font-size:12px;text-align:center;color:#5a6675}
+@media (max-width:640px){.kl-lay{display:block}.kl-nav{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:12px}.kl-nav.t{grid-template-columns:repeat(5,minmax(0,1fr))}.kl-gp{display:none}.kl-nb{flex-direction:column;gap:3px;padding:7px 0 6px;font-size:11.5px;border-radius:12px;background:var(--kg)}.kl-nb .kli{width:30px;height:30px}.kl-nav.t .kl-nb{font-size:10.5px}
+ .kl-top{gap:3px}.kl-tb1{padding:8px 7px;font-size:12px}.kl-top .btn{padding:7px 10px!important}.kl-th{display:none}.kl-g{display:block}.kl-gc{padding:12px 12px 4px}.kl-gr .kl-r{grid-template-columns:34px minmax(0,1fr) auto auto auto;padding-left:12px}.kl-sk:empty{display:none}.kl-r.jb{grid-template-columns:34px minmax(0,1fr) auto auto}.kl-r.jb .kl-mb{grid-column:2/-1;grid-row:2}.kl-r.q{flex-wrap:wrap}.kl-r.q .kl-rn{flex:1 1 calc(100% - 70px)}.kl-r.q .kl-pr{margin-left:auto}.kl-2c{grid-template-columns:minmax(0,1fr);gap:0}.kl-3.f{grid-template-columns:repeat(2,minmax(0,1fr))}.kl-3 b{font-size:15px}
+ .kl-hm{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}.kl-hv{height:92px}.kl-hm b{font-size:11.5px}.kl-ln{height:24px}.kl-ln img,.kl-ln span{width:24px;height:24px}#phQuick button[data-qt]{width:50px}.kl-l.a li{flex-wrap:wrap}.kl-l.a .kl-2{margin-left:auto}.mwin.kl-win{border-radius:22px 22px 0 0}}
 /* 12/22 새 글 표시 */
 .nmk{position:absolute;box-sizing:border-box;background:#ff3b5c;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none;font-family:var(--fb);font-style:normal;z-index:2}
 .nmk-dot{width:9px;height:9px;border-radius:50%}.nmk-num{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:800;line-height:18px;text-align:center}
@@ -1808,7 +1818,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
    <button class="tab" data-tab="gal">사진관</button>
    <button class="tab" data-tab="th">극장</button>
    <button class="tab" data-tab="game">배움터</button>
-   <button class="tab hide" data-tab="cls" id="clsTab">우리 반<i class="ndot hide" id="clsDot"></i></button>
+   <button class="tab hide" data-tab="cls" id="clsTab">클래스벗<i class="ndot hide" id="clsDot"></i></button>
    <button class="tab" data-tab="shop">상점</button>
    <button class="tab" data-tab="avshop">코디</button>
    <button class="tab hide" data-tab="admin" id="adminTab">관리<i class="ndot hide" id="admDot"></i></button>
@@ -1926,7 +1936,7 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
      </div>
     </section>
 
-    <section class="view hide" id="v-cls"><div id="klTop"></div><div class="kl-nav" id="klNav" data-noswipe></div><div id="klBody"></div></section>
+    <section class="view hide" id="v-cls"><div class="kl-lay"><nav class="kl-nav" id="klNav" data-noswipe></nav><div class="kl-main"><div class="kl-top" id="klTop"></div><div id="klBody"></div></div></div></section>
 
     <section class="view hide" id="v-shop">
      <div class="shop-top"><b style="color:var(--org)">상점</b><span class="wallet" id="wallet"></span>
@@ -3729,7 +3739,7 @@ async function dmLoadSent(){try{DM.sent=(await withTimeout(dref('dms/'+dmMe()).g
 async function dmReadOf(m){if(DM.rd[m.id])return DM.rd[m.id];try{const r=(await dref('dm/'+m.to+'/'+m.id+'/r').get()).val();if(r)DM.rd[m.id]=r;return r||0;}catch(e){return -1;}}
 async function dmSend(r,t){const me=dmMe(),now=Date.now();
  try{const id=dref('dm/'+r).push().key;await dref('dm/'+r+'/'+id).set({a:me,t,time:now});await dref('dms/'+me+'/'+id).set({to:r,t,time:now}).catch(err=>console.warn(err));dref('dml/'+id).set({a:me,to:r,t,time:now}).catch(err=>console.warn('dml',err));
-  if(DM.sent)DM.sent[id]={to:r,t,time:now};try{SFX.pop();}catch(x){}return id;}
+  if(DM.sent)DM.sent[id]={to:r,t,time:now};if(typeof puSend==='function')puSend(r,id);try{SFX.pop();}catch(x){}return id;}
  catch(err){console.warn(err);toast('보내지 못했어요');return null;}}
 
 /* ── 창 뼈대 ── */
@@ -4240,7 +4250,7 @@ async function playSlide(el){
 function heartPop(car){const h=car.querySelector('.c-heart');if(!h)return;h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');}
 function fixDuration(v){v.addEventListener('loadedmetadata',()=>{if(v.duration!==Infinity)return;const back=()=>{v.removeEventListener('timeupdate',back);v.currentTime=0;};v.addEventListener('timeupdate',back);v.currentTime=1e101;},{once:true});}
 /* ══════════ 서버 (그림친구 Firebase · dw 칸) ══════════ */
-const FB_CONFIG={apiKey:'AIzaSyCBSp0Ace88oigeyD9E0wTjD-j3KJLP9e8',authDomain:'grimchingu.firebaseapp.com',databaseURL:'https://grimchingu-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'grimchingu',appId:'1:847168626843:web:f3e7ca9eedf011f95ba63e'};
+const FB_CONFIG={apiKey:'AIzaSyCBSp0Ace88oigeyD9E0wTjD-j3KJLP9e8',authDomain:'grimchingu.firebaseapp.com',databaseURL:'https://grimchingu-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'grimchingu',messagingSenderId:'847168626843',appId:'1:847168626843:web:f3e7ca9eedf011f95ba63e'};
 const CLASS_ID='c52';
 const STUDENT_NOS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21];
 const TEST_NOS=[21];   /* 12/15 21번: 선생님이 학생 화면을 확인하는 계정(랭커·읽음 수에서 뺌) */
@@ -4379,6 +4389,7 @@ function initLoginEvents(){
  $('#lgStu').onclick=()=>{try{localStorage.removeItem('mate.tmode');sessionStorage.removeItem('mate.tok');}catch(e){}history.replaceState(null,'',location.pathname+location.search.replace(/[?&]t=1\b/,''));location.reload();};
  $('#lgTch').onclick=()=>{if(LG.busy)return;SFX.click();try{sessionStorage.removeItem('mate.tok');}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#teacher');location.reload();};
  $('#logoutBtn').onclick=async()=>{if(!await askBox('로그아웃할까요?','로그아웃'))return;
+  try{if(typeof puOut==='function'&&puOut())save();}catch(e){}
   try{await netPushNow();}catch(e){}
   S.gk=null;try{saveNow();}catch(e){}
   try{if(typeof dmOff==='function')dmOff();}catch(e){}
@@ -4431,8 +4442,8 @@ async function afterLogin(no,isT,peek){
  if(!L.ok){NET.no=null;NET.on=false;showLogin('off');return;}
  NET.on=true;if(peek){}else if(!isT){try{localStorage.setItem(SESS_KEY,JSON.stringify({cls:CLASS_ID,no}));localStorage.removeItem('mate.tmode');}catch(e){}}else{try{localStorage.setItem('mate.tmode','1');}catch(e){}}
  let sv=L.v;NET.rev=0;NET.lastCore=null;
- const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;S.gpt=null;S.gp=null;S.mates={};S.ev=null;S.el=null;S.inc=null;S.dq=null;S.sn=null;S.kl=null;if(typeof NM!=='undefined'){NM.prev=0;NM.at=0;}
- if(sv){try{const o=JSON.parse(sv);NET.rev=+o._r||0;['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp','inc','dq','sn','kl'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
+ const base=defState();clearFakeWorld();S.gk=null;S.ns=0;S.rw=null;S.cmr=null;S.gpt=null;S.gp=null;S.mates={};S.ev=null;S.el=null;S.inc=null;S.dq=null;S.sn=null;S.kl=null;S.ft=null;if(typeof NM!=='undefined'){NM.prev=0;NM.at=0;}
+ if(sv){try{const o=JSON.parse(sv);NET.rev=+o._r||0;['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','mgc','gk','ns','rw','cmr','gpt','gp','inc','dq','sn','kl','ft'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}catch(e){}}
  else{S.me=base.me;S.acorn=base.acorn;S.certs=[];S.owned=base.owned;S.room=base.room;S.game=base.game;S.visits={day:'',today:0,total:0};S.yt=[];S.ytCur=null;S.gift={};
   if(isT)S.me.nick='선생님';else{try{const c=(await gref('card/'+no).get()).val();if(c&&c.nick)S.me.nick=String(c.nick).slice(0,12);else S.me.nick=no+'번';}catch(e){S.me.nick=no+'번';}}}
  saveFix();
@@ -4547,7 +4558,7 @@ async function claimGifts(){
 }
 /* ── 올리기 ── */
 function netSaveCore(){const o={};SAVE_KEYS.forEach(k=>o[k]=S[k]);if(NET.teacher&&S.mgc)o.mgc=S.mgc;return o;}
-const SAVE_KEYS=['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp','inc','dq','sn','kl'];
+const SAVE_KEYS=['mates','ev','el','me','acorn','certs','visits','owned','room','bgm','game','fLike','yt','ytCur','gift','mg','gk','ns','rw','cmr','gpt','gp','inc','dq','sn','kl','ft'];
 function netSaveBody(){return JSON.stringify(Object.assign(netSaveCore(),{_r:NET.rev||0,_d:DEV_ID}));}
 function netProf(){const o={nick:String(S.me.nick).slice(0,12),hpn:String(S.me.hpn||'').slice(0,16)||null,intro:String(S.me.intro||'').slice(0,40),sm:String(S.me.sm||'').slice(0,30)||null,mood:S.me.mood,bg:String(skinOf(S.me.skin)?S.me.skin:(S.me.bg||'sky')).slice(0,8),look:S.me.look,room:{theme:S.room.theme,placed:S.room.placed,say:S.room.say||null,sayT:+S.room.sayT||0,bub:S.room.bub||'b1'},
  bgm:S.ytCur&&S.yt?(S.yt.find(y=>y.v===S.ytCur)||null):null,bgmT:(TRACKS[S.bgm]||TRACKS[0]).id,acorn:S.acorn,cert:certMask(S.certs),today:S.visits.today,total:S.visits.total,tday:S.visits.day,t:Date.now()};
@@ -6823,7 +6834,7 @@ function dqSpMark(L){L.forEach(i=>{const el=document.querySelector('#qzL [data-t
  const f=document.querySelector('#qzL [data-ti="'+L[0]+'"]');if(f){f.closest('.qz-it').scrollIntoView({block:'center'});f.focus();}SFX.pop();return true;}
 function dqSpellQ(H){const W=H.sp||(H.sp={}),L=H.L.map((q,i)=>i).filter(i=>{const T=H.L[i].T;return T&&T.t==='e'&&!W[i]&&dqEn(T.v).length>=4&&dqNear1(dqEn((H.ty||{})[i]),dqEn(T.v))&&(W[i]=1);});return L.length?dqSpMark(L):false;}
 async function dqMcSet(no,on){const c=mgcNow();c.dqo=Object.assign({},c.dqo||{});if(on)c.dqo['n'+no]=1;else delete c.dqo['n'+no];return mgcSave();}
-/* ══════════ 🏫 우리 반(12/22): 클래스벗에 있던 가게·물건·퀘스트·직업·은행·증권·글쓰기를 MATE 안으로. 돈은 모두 솔방울 ══════════
+/* ══════════ 🏫 클래스벗 탭(12/22): 클래스벗에 있던 상점·재테크·직업·국세청·퀘스트·주제 글쓰기를 MATE 안으로(메뉴·표도 클래스벗과 같은 흐름). 돈은 모두 솔방울 ══════════
    서버 (규칙 바꾸지 않음)
    · 설정  dw/c52/gal/cb   {shop,job,ms,stk,wt,set,tx,give,pay} ← 모두 읽기, 선생님만 쓰기
    · 기록  dw/c52/game/cb-종류-…  {host:쓴 번호,t,…}          ← 새 기록은 자기 번호로만, 고치기는 쓴 사람·선생님만
@@ -6832,11 +6843,13 @@ async function dqMcSet(no,on){const c=mgcNow();c.dqo=Object.assign({},c.dqo||{})
        cb-d-퀘스트-회-번호 확인됨(x:1 이면 취소)               cb-x-id 국세청에서 나간 돈
    · 학생 저장 S.kl {it 물건, bk 예금, st 증권, cl 받은 퀘스트, gv·tr 받은 선물, wr 글, lg 기록, ag 합계, vt 낸 부가세}
    · 솔방울 보내기: 쪽지(dm)에 g 를 실어 보냄 → 받는 쪽이 한 번만 더함 */
-const KL={c:null,g:{},sub:0,t:'',cat:'전체',busy:false,buying:false,A:{},at:0,ld:false,board:null,bcyc:null};
+const KL={c:null,g:{},sub:0,t:'',sg:{},busy:false,buying:false,A:{},at:0,ld:false,board:null,bcyc:null};
 const KL_CAPS=[['ms','퀘스트 확인'],['tax','국세청']];
-const KL_NAV=[['shop','가게',26],['bag','내 물건',27],['ms','퀘스트',28],['job','직업',29],['bank','은행',30],['stk','증권',31],['wr','글쓰기',32],['log','기록',33]];
-const KL_NAVT=[['todo','확인',35],['shop','가게',26],['ms','퀘스트',28],['job','직업',29],['bank','은행',34],['stk','증권',31],['wr','글쓰기',32],['asset','자산',27],['obs','관찰',48],['pick','뽑기',47],['stat','통계',33],['bk','백업',49]];
-const KL_LOG={buy:'물건 사기',gp:'함께 사기',use:'물건 쓰기',send:'보냄',recv:'받음',gift:'선생님',ms:'퀘스트',dep:'예금',wd:'예금 찾기',int:'이자',sb:'증권 사기',ss:'증권 팔기',give:'물건 받음',isnd:'물건 보냄',ref:'돌려받음'};
+/* [칸, 이름, 그림, 묶음] — 클래스벗 왼쪽 메뉴와 같은 순서 */
+const KL_NAV=[['home','학급 홈',25,''],['log','활동 기록',33,''],['shop','상점',26,'경제'],['fin','재테크',30,'경제'],['job','직업',29,'경제'],['tax','국세청',34,'경제'],['ms','퀘스트',28,'활동'],['wr','주제 글쓰기',32,'활동']];
+const KL_NAVT=[['home','학급 홈',25,''],['log','활동 기록',33,''],['shop','상점',26,'경제'],['fin','재테크',30,'경제'],['job','직업 관리',29,'경제'],['tax','국세청',34,'경제'],['stat','통계',31,'경제'],['ms','퀘스트',28,'활동'],['wr','주제 글쓰기',32,'활동'],['bk','설정',49,'활동']];
+const KL_SUB={todo:'확인할 것',asset:'자산 살피기',obs:'관찰 기록',pick:'뽑기'};/* 학급 홈 위 단추로 여는 화면 */
+const KL_LOG={buy:'아이템 구매',gp:'함께 사기',use:'아이템 사용',send:'보냄',recv:'받음',gift:'선생님',ms:'퀘스트',dep:'예금',wd:'예금 찾기',int:'이자',sb:'증권 사기',ss:'증권 팔기',give:'아이템 받음',isnd:'아이템 보냄',ref:'돌려받음'};
 function klT(){return !!NET.teacher;}
 function klNo(){return NET.no!=null?String(NET.no):'';}
 function klOn(){return !!(KL.c&&(KL.c.shop||KL.c.job||KL.c.ms));}
@@ -6855,6 +6868,7 @@ function klHM(t){const d=new Date(t+9*3600000);return klMD(t)+' '+String(d.getUT
 function klNick(n){const p=NET.profs&&NET.profs[n];return +n===TEACHER_NO?'선생님':p&&p.nick?String(p.nick):n+'번';}
 function klWho(n){return +n===TEACHER_NO?'선생님':n+'번 '+klNick(n);}
 function klNN(n){const p=NET.profs&&NET.profs[n];return p&&p.nick&&p.nick!==n+'번'?n+' '+p.nick:n+'번';}
+function klNo1(n){const p=NET.profs&&NET.profs[n];return p&&p.nick&&p.nick!==n+'번'?n+'. '+p.nick:n+'번';}
 function klCan(no,cap){if(+no===TEACHER_NO)return true;return klL('job').some(j=>j.m&&j.m[no]&&String(j.cp||'').split(',').includes(cap));}
 function klNos(){return STUDENT_NOS.filter(n=>!(NET.hide&&NET.hide[n]));}
 function klLog(k,n,m){const K=klSt();K.lg.unshift([Math.round(srvNowSafe()),k,Math.round(+n||0),String(m||'').slice(0,40)]);if(K.lg.length>120)K.lg.length=120;K.ag[k]=(+K.ag[k]||0)+(Math.round(+n||0)||(k==='use'||k==='give'||k==='isnd'?1:0));}
@@ -6931,38 +6945,46 @@ function klForm(title,F,o){o=o||{};return new Promise(res=>{
 
 /* ── 화면 ── */
 function klTabs(){return klT()?KL_NAVT:KL_NAV;}
-function klGo(t){if(!klTabs().some(x=>x[0]===t))t=klTabs()[0][0];KL.t=t;try{sessionStorage.setItem('mate.kl',t);}catch(e){}if(klT()&&['asset','stat','wr'].includes(t)&&Date.now()-KL.at>60000)klLoad();klRender();}
+function klGo(t){if(!klTabs().some(x=>x[0]===t)&&!(klT()&&KL_SUB[t]))t='home';KL.t=t;try{sessionStorage.setItem('mate.kl',t);}catch(e){}if(klT()&&['asset','stat','wr','log','fin'].includes(t)&&Date.now()-KL.at>60000)klLoad();klRender();}
 function openCls(){if(!KL.t){let t='';try{t=sessionStorage.getItem('mate.kl')||'';}catch(e){}klGo(t);}else klGo(KL.t);klClaim();}
-function klRender(){const box=$('#klBody');if(!box||!NET.on||NET.no==null)return;if(!klTabs().some(x=>x[0]===KL.t))KL.t=klTabs()[0][0];
- const K=klSt(),T=klT(),dep=K.bk.reduce((a,b)=>a+(+b.n||0),0),stv=klStkSum(K);
- $('#klTop').innerHTML=T?'<div class="kl-w"><span class="kl-wm">'+klI(25)+'<b>우리 반</b></span><span class="kl-wx">국세청 <b>'+klM(klTax())+'</b></span></div>'
-  :'<div class="kl-w"><span class="kl-wm"><i class="pc"></i><b>'+klN(S.acorn)+'</b></span><span class="kl-wx">예금 <b>'+klN(dep)+'</b></span><span class="kl-wx">증권 <b>'+klN(stv)+'</b></span>'+(klSet().xfer?'<button type="button" class="btn primary" data-k="send">보내기</button>':'')+'</div>';
- const td=T?klTodoN():0;$('#klNav').innerHTML=klTabs().map(([k,n,i])=>'<button type="button" class="kl-nb'+(k===KL.t?' on':'')+'" data-kt="'+k+'">'+klI(i)+'<span>'+n+'</span>'+(k==='todo'&&td?'<em>'+(td>99?'99+':td)+'</em>':'')+'</button>').join('');
+function klSeg(k,L,d){const v=KL.sg[k]||d;return '<div class="kl-seg">'+L.map(([a,n])=>'<button type="button" class="'+(a===v?'on':'')+'" data-ks="'+k+'" data-kv="'+a+'">'+n+'</button>').join('')+'</div>';}
+function klSg(k,d){return KL.sg[k]||d;}
+function klRender(){const box=$('#klBody');if(!box||!NET.on||NET.no==null)return;const T=klT();if(!klTabs().some(x=>x[0]===KL.t)&&!(T&&KL_SUB[KL.t]))KL.t='home';
+ const td=T?klTodoN():0,bt=(k,n,c)=>'<button type="button" class="kl-tb1'+(c?' '+c:'')+(KL.t===k?' on':'')+'" data-kt="'+k+'">'+n+'</button>';
+ $('#klTop').innerHTML=T?bt('todo','🔔 확인'+(td?' <em>'+(td>99?'99+':td)+'</em>':''))+'<span class="grow"></span>'+bt('pick','뽑기')+bt('asset','자산 살피기')+bt('obs','관찰 기록')+'<button type="button" class="btn primary" data-k="gvM">보내기 · 받기</button>'
+  :'<span class="kl-wm"><i class="pc"></i><b>'+klN(S.acorn)+'</b></span><span class="grow"></span>'+(klSet().xfer?'<button type="button" class="btn primary" data-k="send">보내기</button>':'');
+ let gp='';$('#klNav').innerHTML=klTabs().map(([k,n,i,g])=>{const h=g&&g!==gp?'<span class="kl-gp">'+g+'</span>':'';gp=g;return h+'<button type="button" class="kl-nb'+(k===KL.t||(k==='home'&&KL_SUB[KL.t])?' on':'')+'" data-kt="'+k+'">'+klI(i)+'<span>'+n+'</span></button>';}).join('');
  $('#klNav').classList.toggle('t',T);
- if(!klOn()&&T&&KL.t!=='bk'&&KL.t!=='pick'&&KL.t!=='obs'){box.innerHTML='<div class="kl-0">'+klI(25)+'<b>아직 비어 있어요</b><div><button type="button" class="btn primary" data-kt="bk">클래스벗 자료 넣기</button><button type="button" class="btn" data-k="new0">빈 가게로 시작</button></div></div>';return;}
- const f={shop:klVShop,bag:klVBag,ms:klVMs,job:klVJob,bank:klVBank,stk:klVStk,wr:klVWr,log:klVLog,todo:klVTodo,asset:klVAsset,obs:klVObs,pick:klVPick,stat:klVStat,bk:klVBk}[KL.t];
+ if(!klOn()&&T&&!['bk','pick','obs','home'].includes(KL.t)){box.innerHTML='<div class="kl-0">'+klI(25)+'<b>아직 비어 있어요</b><div><button type="button" class="btn primary" data-kt="bk">클래스벗 자료 넣기</button><button type="button" class="btn" data-k="new0">빈 상점으로 시작</button></div></div>';return;}
+ const f={home:klVHome,shop:klVShop,ms:klVMs,job:klVJob,fin:klVFin,tax:klVTax,wr:klVWr,log:klVLog,todo:klVTodo,asset:klVAsset,obs:klVObs,pick:klVPick,stat:klVStat,bk:klVBk}[KL.t];
  try{const h=f();if(h!=null)box.innerHTML=h;}catch(e){console.error(e);box.innerHTML='<p class="empty">화면을 그리지 못했어요</p>';}}
+
+/* 학급 홈: 번호순 캐릭터 카드 */
+function klVHome(){const N=klNos().filter(n=>!TEST_NOS.includes(n)),me=klNo();
+ return '<div class="kl-hm">'+N.map(n=>{const p=NET.profs[n];return '<button type="button" class="'+(String(n)===me?'me':'')+(p?'':' no')+'" data-k="mb" data-id="'+n+'"><span class="kl-hv">'+(p?dmAv(n,1.5):'')+(p&&p.on?'<i class="kl-on"></i>':'')+'</span><b>'+esc(klNo1(n))+'</b></button>';}).join('')+(klOn()?'<button type="button" data-kt="tax"><span class="kl-hv">'+klI(34,'m')+'</span><b>국세청</b></button>':'')+'</div>';}
+function klMem(n){if(klT())return klAsOpen(+n);if(String(n)===klNo()){klGo('log');return;}const p=NET.profs[n];if(!p){toast('아직 들어오지 않았어요');return;}SFX.click();const J=klL('job').filter(j=>j.m&&j.m[n]);
+ openModal('<div class="kl-ask"><span class="kl-pa">'+dmAv(n,2)+'</span><b>'+esc(klNN(n))+'</b>'+(J.length?'<div class="kl-as g">'+J.map(j=>esc(j.n)).join(' · ')+'</div>':'')+'</div><div class="m-btns">'+(klSet().xfer&&klOn()?'<button class="btn primary" id="kmS">보내기</button>':'')+'<button class="btn" id="kmD">쪽지</button><button class="btn" id="kmV">놀러가기</button></div>');$('#mwin').classList.add('kl-win');
+ const a=$('#kmS');if(a)a.onclick=()=>{closeModal();klSend(n);};$('#kmD').onclick=()=>{closeModal();DM.box='in';dmCompose(String(n));};$('#kmV').onclick=()=>{closeModal();if(FRIENDS[nid(n)])visit(nid(n));};}
 
 /* 가게 */
 function klSold(id){let n=0;const p='cb-s-'+id+'-';for(const k in KL.g)if(k.startsWith(p))n++;return n;}
 function klLeft(x){return x.st==null||x.st===''?null:Math.max(0,(+x.st||0)-klSold(x.id));}
 function klGot(x){return (+x.gb||0)+klRec('cb-g-'+x.id+'-').reduce((a,r)=>a+Math.max(0,+r.n||0),0);}
 function klCats(){const L=[];klL('shop').forEach(x=>{const c=x.c||'물건';if((klT()||x.on)&&!L.includes(c))L.push(c);});return L;}
-function klVShop(){const T=klT(),C=['전체',...klCats()];if(!C.includes(KL.cat))KL.cat='전체';
- const L=klL('shop').filter(x=>(T||x.on)&&(KL.cat==='전체'||(x.c||'물건')===KL.cat)),W=x=>x.goal?0:klLeft(x)===0?2:1;L.sort((a,b)=>(T?0:W(a)-W(b)));
- return '<div class="kl-bar"><div class="chips kl-cat" data-noswipe>'+C.map(c=>'<button type="button" class="chip'+(c===KL.cat?' on':'')+'" data-kc="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'+(T?'<button type="button" class="btn primary" data-k="itNew">+ 새 물건</button>':'')+'</div>'+
- (L.length?'<div class="kl-grid">'+L.map(x=>{const lf=klLeft(x);let m='',b='';
-  if(x.goal){const g=Math.min(+x.goal,klGot(x)),pc=Math.floor(g/x.goal*100),dn=x.ge?Math.ceil((Date.parse(x.ge+'T23:59:59+09:00')-srvNowSafe())/864e5):null,fin=g>=x.goal,late=dn!=null&&dn<=0;
-   m='<div class="kl-pg"><i style="width:'+pc+'%"></i><span>'+pc+'%</span></div><small class="kl-lf">'+klN(g)+' / '+klN(x.goal)+(fin||late||dn==null?'':' · D-'+dn)+'</small>';
-   b=T?'':fin?'<button type="button" class="btn" disabled>다 모였어요</button>':late?'<button type="button" class="btn" disabled>마감</button>':'<button type="button" class="btn gold" data-k="gp" data-id="'+x.id+'">모으기</button>';}
-  else{m='<span class="kl-pr">'+klM(x.p)+'</span><small class="kl-lf'+(lf===0?' z':'')+'">'+(lf==null?'&nbsp;':lf===0?'품절':lf+'개 남음')+'</small>';
-   b=T?'':lf===0?'<button type="button" class="btn" disabled>품절</button>':'<button type="button" class="btn gold" data-k="buy" data-id="'+x.id+'">사기</button>';}
-  if(T)b='<button type="button" class="btn" data-k="itEd" data-id="'+x.id+'">고치기</button>';
-  return '<div class="kl-card'+(!x.on||lf===0?' off':'')+'">'+klI(x.ic)+'<b class="kl-n">'+esc(x.n)+'</b>'+m+(T&&!x.on?'<em class="kl-hid">숨김</em>':'')+b+'</div>';}).join('')+'</div>':'<p class="empty">물건이 없어요</p>');}
+function klStB(lf){return lf==null?'':'<em class="kl-st'+(lf===0?' z':'')+'">'+(lf===0?'품절':lf)+'</em>';}
+function klVShop(){const T=klT(),sg=T?'item':klSg('shop','item');const hd='<div class="kl-bar">'+(T?'<span class="kl-ttl">아이템 상점</span><button type="button" class="btn primary" data-k="itNew">+ 아이템 만들기</button>':klSeg('shop',[['item','아이템 상점'],['bag','내 아이템']],'item'))+'</div>';if(sg==='bag')return hd+klVBag();
+ const C=klCats();let R='';C.forEach(c=>{const L=klL('shop').filter(x=>(T||x.on)&&(x.c||'물건')===c);if(!L.length)return;R+='<div class="kl-g"><div class="kl-gc"><em class="kl-cb'+(c==='공동구매'?' o':'')+'">'+esc(c)+'</em></div><div class="kl-gr">'+L.map(x=>{const lf=klLeft(x);let nm='<b>'+esc(x.n)+(T&&!x.on?' <small>숨김</small>':'')+'</b>',b='',s='';
+   if(x.goal){const g=Math.min(+x.goal,klGot(x)),pc=Math.floor(g/x.goal*100),dn=x.ge?Math.ceil((Date.parse(x.ge+'T23:59:59+09:00')-srvNowSafe())/864e5):null,fin=g>=x.goal,late=dn!=null&&dn<=0;
+    nm+='<span class="kl-pl"><i>'+pc+'%</i>'+(dn==null?'':'<em>'+(late?'마감':'D-'+dn)+'</em>')+'</span><span class="kl-pg'+(fin?' f':'')+'"><i style="width:'+pc+'%"></i></span>';
+    b=fin||late?'<button type="button" class="btn" disabled>'+(fin?'달성':'마감')+'</button>':'<button type="button" class="btn dk" data-k="gp" data-id="'+x.id+'">참여</button>';}
+   else{s=klStB(lf);b='<button type="button" class="btn dk" data-k="buy" data-id="'+x.id+'"'+(lf===0?' disabled':'')+'>구매</button>';}
+   if(T)b='<button type="button" class="btn" data-k="itEd" data-id="'+x.id+'">수정</button>';
+   return '<div class="kl-r'+(!x.on||lf===0?' off':'')+'">'+klI(x.ic,'s')+'<div class="kl-rn">'+nm+'</div><span class="kl-pr">'+klM(x.goal||x.p)+'</span><span class="kl-sk">'+s+'</span>'+b+'</div>';}).join('')+'</div></div>';});
+ return hd+(R?'<div class="kl-tbx"><div class="kl-th sh"><span>분류</span><span>아이템</span><span>가격</span><span>재고</span><span></span></div>'+R+'</div>':'<p class="empty">아이템이 없어요</p>');}
 async function klBuy(id){const x=klOf('shop',id);if(!x||!x.on||KL.buying||klT())return;const p=Math.max(0,+x.p||0),lf=klLeft(x);
  if(lf===0){SFX.fail();toast('다 팔렸어요');return;}
  if(S.acorn<p){SFX.fail();toast('솔방울이 '+klN(p-S.acorn)+'개 모자라요');return;}
- if(!await klAsk(klI(x.ic,'b'),x.n,klM(p)+'<small>사고 나면 '+klN(S.acorn-p)+'개</small>','사기'))return;
+ if(!await klAsk(klI(x.ic,'b'),x.n,klM(p)+'<small>사고 나면 '+klN(S.acorn-p)+'개</small>','구매'))return;
  if(KL.buying)return;KL.buying=true;let key=null;
  try{
   if(lf!=null){for(let k=1;k<=+x.st;k++){const q='cb-s-'+id+'-'+k;if(KL.g[q])continue;try{await withTimeout(klGRef(q).set({host:klNo(),t:Math.round(srvNowSafe())}),8000);key=q;break;}catch(e){if(!denied(e)){toast('연결이 안 돼요');return;}}}
@@ -6972,17 +6994,17 @@ async function klBuy(id){const x=klOf('shop',id);if(!x||!x.on||KL.buying||klT())
  }finally{KL.buying=false;}}
 function klAsk(ic,t,sub,yes){return new Promise(r=>{openModal('<div class="kl-ask">'+ic+'<b>'+esc(t)+'</b><div class="kl-as">'+sub+'</div></div><div class="m-btns"><button class="btn" id="klAn">취소</button><button class="btn primary" id="klAy">'+yes+'</button></div>');$('#klAn').onclick=()=>{SFX.click();closeModal();r(false);};$('#klAy').onclick=()=>{closeModal();r(true);};});}
 async function klGp(id){const x=klOf('shop',id);if(!x||KL.buying)return;const lack=Math.max(0,x.goal-klGot(x)),mx=Math.min(lack,S.acorn);if(!lack)return;
- const r=await klForm(x.n,[['n','솔방울','num','']],{yes:'모으기',sub:klN(lack)+'개 남았어요 · 가진 솔방울 '+klN(S.acorn)+'개',chk:v=>!(v.n>=1)?'몇 개인지 적어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!r)return;
+ const r=await klForm(x.n,[['n','솔방울','num','']],{yes:'참여',sub:klN(lack)+'개 남았어요 · 가진 솔방울 '+klN(S.acorn)+'개',chk:v=>!(v.n>=1)?'몇 개인지 적어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!r)return;
  const n=Math.min(Math.floor(r.n),mx,Math.max(0,x.goal-klGot(klOf('shop',id)||x)));if(n<1)return;KL.buying=true;
  try{S.acorn-=n;try{await withTimeout(klGRef('cb-g-'+id+'-'+klId()).set({host:klNo(),n,t:Math.round(srvNowSafe())}),8000);}catch(e){S.acorn+=n;SFX.fail();toast('모으지 못했어요');return;}
   klLog('gp',-n,x.n);SFX.buy();renderWallet();klSave();klRender();toast(klN(n)+'개를 보탰어요');}finally{KL.buying=false;}}
 
-/* 내 물건 */
+/* 내 아이템 */
 function klVBag(){const K=klSt(),L=Object.keys(K.it).filter(i=>+K.it[i]>0),me=klNo(),W=klRec('cb-u-').filter(r=>String(r.host)===me),ix=klSet().ixfer;
- return (L.length?'<div class="kl-grid">'+L.map(i=>{const x=klOf('shop',i)||{n:'물건',ic:24};return '<div class="kl-card">'+klI(x.ic)+'<b class="kl-n">'+esc(x.n)+'</b><span class="kl-ct">'+K.it[i]+'개</span><div class="kl-2"><button type="button" class="btn primary" data-k="use" data-id="'+esc(i)+'">쓰기</button>'+(ix?'<button type="button" class="btn" data-k="isend" data-id="'+esc(i)+'">선물</button>':'')+'</div></div>';}).join('')+'</div>':'<p class="empty">아직 물건이 없어요</p>')+
- (W.length?'<div class="sec-h kl-h"><b>선생님 확인 기다리는 물건</b></div><ul class="kl-l">'+W.map(r=>'<li><span>'+esc(klItN(r.i))+'</span><small>'+klHM(r.t)+'</small></li>').join('')+'</ul>':'');}
+ return (L.length?'<div class="kl-tbx"><div class="kl-th bg"><span>아이템</span><span>수량</span><span></span></div>'+L.map(i=>{const x=klOf('shop',i)||{n:'아이템',ic:24};return '<div class="kl-r bg">'+klI(x.ic,'s')+'<div class="kl-rn"><b>'+esc(x.n)+'</b></div><em class="kl-st n">'+K.it[i]+'</em><span class="kl-2">'+(ix?'<button type="button" class="btn" data-k="isend" data-id="'+esc(i)+'">선물</button>':'')+'<button type="button" class="btn dk" data-k="use" data-id="'+esc(i)+'">사용</button></span></div>';}).join('')+'</div>':'<p class="empty">아직 아이템이 없어요</p>')+
+ (W.length?'<div class="kl-ttl m">선생님 확인 중</div><ul class="kl-l">'+W.map(r=>'<li><span>'+esc(klItN(r.i))+'</span><small>'+klHM(r.t)+'</small></li>').join('')+'</ul>':'');}
 async function klUse(id){const K=klSt(),x=klOf('shop',id)||{n:'물건',ic:24};if(!(K.it[id]>0)||KL.buying)return;
- if(!await klAsk(klI(x.ic,'b'),x.n,'지금 쓸까요?','쓰기'))return;KL.buying=true;
+ if(!await klAsk(klI(x.ic,'b'),x.n,'지금 사용할까요?','사용'))return;KL.buying=true;
  try{try{await withTimeout(klGRef('cb-u-'+klId()).set({host:klNo(),i:id,t:Math.round(srvNowSafe())}),8000);}catch(e){SFX.fail();toast('연결이 안 돼요');return;}
   K.it[id]--;if(!(K.it[id]>0))delete K.it[id];klLog('use',0,x.n);SFX.plant();klSave();klRender();toast('선생님께 알렸어요');}finally{KL.buying=false;}}
 
@@ -6991,13 +7013,15 @@ function klCyc(M,day){return M.rep==='day'?'d'+String(day||klDay()).replace(/-/g
 function klMsOk(M,day){const d=day||klDay();if(!M.on||(M.s&&d<M.s)||(M.e&&d>M.e))return false;if(M.rep==='day'){const w=new Date(d+'T00:00:00Z').getUTCDay();return String(M.wd||'12345').includes(String(w));}return true;}
 function klMsReq(mid){let n=0;const p='cb-q-'+mid+'-';for(const k in KL.g)if(k.startsWith(p)&&!klDone('cb-d-'+k.slice(5)))n++;return n;}
 function klRw(M){return (+M.r?klM(M.r):'')+(M.ri?(+M.r?' + ':'')+esc(klItN(M.ri)):'');}
-function klVMs(){const T=klT(),me=klNo(),mg=klCan(me,'ms'),A=klL('ms').filter(M=>T||klMsOk(M)),st=M=>klDone('cb-d-'+M.id+'-'+klCyc(M)+'-'+me)?2:KL.g['cb-q-'+M.id+'-'+klCyc(M)+'-'+me]?1:0;
- const row=M=>{const s=T?0:st(M),q=(T||mg)?klMsReq(M.id):0,ok=klMsOk(M);
-  return '<div class="kl-q'+(s===2?' dn':'')+(T&&!ok?' off':'')+'"><div class="kl-qt"><b>'+esc(M.n)+'</b>'+(M.d?'<small>'+esc(M.d)+'</small>':'')+'<span class="kl-qr">'+klRw(M)+'</span></div><div class="kl-qb">'+
-   (T||mg?'<button type="button" class="btn'+(q?' primary':'')+'" data-k="bd" data-id="'+M.id+'">확인'+(q?' '+q:'')+'</button>':'')+
-   (T?'<button type="button" class="btn" data-k="msEd" data-id="'+M.id+'">고치기</button>':s===2?'<span class="kl-ok">완료</span>':s===1?'<button type="button" class="btn" data-k="unreq" data-id="'+M.id+'">확인 중</button>':'<button type="button" class="btn gold" data-k="req" data-id="'+M.id+'">해냈어요</button>')+'</div></div>';};
- const D=A.filter(M=>M.rep==='day'),O=A.filter(M=>M.rep!=='day');if(!T)O.sort((a,b)=>(st(a)===2)-(st(b)===2));
- return (T?'<div class="kl-bar r"><button type="button" class="btn primary" data-k="msNew">+ 새 퀘스트</button></div>':'')+(D.length?'<div class="sec-h kl-h"><b>날마다</b></div>'+D.map(row).join(''):'')+(O.length?'<div class="sec-h kl-h"><b>한 번</b></div>'+O.map(row).join(''):'')+(!A.length?'<p class="empty">지금 할 퀘스트가 없어요</p>':'');}
+function klTurn(M){if(M.rep!=='day'||!M.s)return 0;let n=0,t=Date.parse(M.s+'T00:00:00Z');const e=Date.parse((M.e&&M.e<klDay()?M.e:klDay())+'T00:00:00Z');for(;t<=e&&n<999;t+=864e5)if(String(M.wd||'12345').includes(String(new Date(t).getUTCDay())))n++;return n;}
+function klMsN(M){const cy=klCyc(M),N=klNos().filter(n=>!TEST_NOS.includes(n));return [N.filter(n=>klDone('cb-d-'+M.id+'-'+cy+'-'+n)).length,N.length];}
+function klVMs(){const T=klT(),me=klNo(),mg=klCan(me,'ms'),st=M=>klDone('cb-d-'+M.id+'-'+klCyc(M)+'-'+me)?2:KL.g['cb-q-'+M.id+'-'+klCyc(M)+'-'+me]?1:0,end=M=>!!(M.e&&klDay()>M.e);
+ const sg=klSg('ms',T?'all':'go'),A=klL('ms').filter(M=>T?(sg==='all'||(sg==='go'?M.on&&!end(M):sg==='end'?end(M):!M.on)):klMsOk(M)&&(sg==='go'?st(M)!==2:sg==='done'?st(M)===2:true));
+ const row=M=>{const s=T?0:st(M),q=(T||mg)?klMsReq(M.id):0,[d,n]=klMsN(M),tn=klTurn(M),bd=end(M)?['종료','e']:!M.on?['숨김','e']:s===2?['완료','d']:s===1?['확인 중','w']:['진행중',''];
+  return '<div class="kl-r q">'+'<em class="kl-bg '+bd[1]+'">'+bd[0]+'</em><div class="kl-rn"><b>'+esc(M.n)+(tn?' <i>· '+tn+'회차</i>':'')+'</b>'+(M.d?'<small>'+esc(M.d)+'</small>':'')+'</div><span class="kl-pr">'+klRw(M)+'</span>'+
+   (T||mg?'<button type="button" class="kl-dn" data-k="bd" data-id="'+M.id+'"><span><i style="width:'+Math.round(d/Math.max(1,n)*100)+'%"></i></span>'+d+'/'+n+(q?'<em>'+q+'</em>':'')+'</button>':'')+
+   (T?'<button type="button" class="btn" data-k="msEd" data-id="'+M.id+'">수정</button>':s===2?'':s===1?'<button type="button" class="btn" data-k="unreq" data-id="'+M.id+'">취소</button>':'<button type="button" class="btn dk" data-k="req" data-id="'+M.id+'">완료 요청</button>')+'</div>';};
+ return '<div class="kl-bar">'+klSeg('ms',T?[['all','전체'],['go','진행중'],['end','종료'],['hid','숨김']]:[['go','할 것'],['done','완료'],['all','전체']],T?'all':'go')+(T?'<button type="button" class="btn primary" data-k="msNew">+ 퀘스트 만들기</button>':'')+'</div>'+(A.length?'<div class="kl-tbx">'+A.map(row).join('')+'</div>':'<p class="empty">'+(T||sg!=='go'?'없어요':'지금 할 퀘스트가 없어요')+'</p>');}
 async function klReq(id,on){const M=klOf('ms',id);if(!M||!klMsOk(M))return;const k='cb-q-'+id+'-'+klCyc(M)+'-'+klNo();SFX.click();
  try{await withTimeout(klGRef(k).set(on?{host:klNo(),t:Math.round(srvNowSafe())}:null),8000);if(on)toast('확인을 기다려요');}catch(e){toast('연결이 안 돼요');}}
 /* 확인 판: 번호를 눌러 완료/취소 (선생님, '퀘스트 확인' 직업) */
@@ -7011,24 +7035,21 @@ async function klMark(mid,day,no){const M=klOf('ms',mid);if(!M||String(no)===klN
  try{await withTimeout(klGRef(k).set(dn?{host:klNo(),t,x:1}:{host:klNo(),t,n:+M.r||0}),8000);}catch(e){toast(denied(e)?'다른 사람이 확인한 거예요':'연결이 안 돼요');}}
 
 /* 직업 */
-function klVJob(){const T=klT(),me=klNo(),L=klL('job'),mine=L.filter(j=>j.m&&j.m[me]),tx=klSet().inc;
- const card=(j,my)=>'<div class="kl-j'+(my?' my':'')+'">'+klI(j.ic)+'<div class="kl-jt"><b>'+esc(j.n)+'</b>'+(j.d?'<small>'+esc(j.d)+'</small>':'')+'<span>'+(Object.keys(j.m||{}).map(n=>'<i>'+esc(T?klNN(n):klNick(n))+'</i>').join('')||'<i class="e">비어 있음</i>')+'</span></div><div class="kl-jr"><b>'+klM(j.w)+'</b>'+(j.cp?'<small>'+esc(KL_CAPS.filter(c=>String(j.cp).split(',').includes(c[0])).map(c=>c[1]).join('·'))+'</small>':'')+(T?'<button type="button" class="btn" data-k="jobEd" data-id="'+j.id+'">고치기</button>':'')+'</div></div>';
- const P=Object.values((KL.c&&KL.c.pay)||{}).filter(Boolean).sort((a,b)=>b.t-a.t);
- return (T?'<div class="kl-bar r">'+(P[0]?'<small class="kl-sm">지난 급여 '+klMD(P[0].t)+' · '+klN(P[0].tot)+'</small>':'')+'<button type="button" class="btn" data-k="jobNew">+ 새 직업</button><button type="button" class="btn primary" data-k="pay">급여 보내기</button></div>':mine.length?'<div class="sec-h kl-h"><b>내 직업</b></div>'+mine.map(j=>card(j,1)).join(''):'')+
- (T?'':'<div class="sec-h kl-h"><b>우리 반 직업</b><small class="kl-sm">급여의 '+tx+'%는 소득세</small></div>')+(L.length?L.map(j=>card(j)).join(''):'<p class="empty">직업이 없어요</p>');}
+function klVJob(){const T=klT(),me=klNo(),L=klL('job').sort((a,b)=>T?0:!!(b.m&&b.m[me])-!!(a.m&&a.m[me])),P=Object.values((KL.c&&KL.c.pay)||{}).filter(Boolean).sort((a,b)=>b.t-a.t);
+ return '<div class="kl-bar">'+(T?'<small class="kl-sm">'+(P[0]?'지난 급여 '+klMD(P[0].t)+' · '+klN(P[0].tot):'')+'</small><button type="button" class="btn ln" data-k="pay">급여 보내기</button><button type="button" class="btn primary" data-k="jobNew">+ 직업 만들기</button>':'<span class="kl-ttl">직업</span><small class="kl-sm">급여의 '+klSet().inc+'%는 소득세</small>')+'</div>'+
+ (L.length?'<div class="kl-tbx"><div class="kl-th jb"><span>직업명</span><span>급여</span><span>구성원</span><span></span></div>'+L.map(j=>'<div class="kl-r jb'+(!T&&j.m&&j.m[me]?' my':'')+'">'+klI(j.ic,'s')+'<div class="kl-rn"><b>'+esc(j.n)+'</b>'+(j.d?'<small>'+esc(j.d)+'</small>':'')+(j.cp?'<small>'+esc(KL_CAPS.filter(c=>String(j.cp).split(',').includes(c[0])).map(c=>c[1]).join('·'))+' 권한</small>':'')+'</div><span class="kl-pr">'+klM(j.w)+'</span><span class="kl-mb">'+(Object.keys(j.m||{}).map(n=>'<i>'+esc(klNo1(n))+'</i>').join('')||'<u>비어 있음</u>')+'</span>'+(T?'<button type="button" class="btn" data-k="jobEd" data-id="'+j.id+'">수정</button>':'')+'</div>').join('')+'</div>':'<p class="empty">직업이 없어요</p>');}
 
 /* 은행 · 국세청 */
 function klGrade(no){const g=(klSet().cr||{})[no]||'S';return ['S','A','B','C'].includes(g)?g:'S';}
 function klRate(no){return +klSet()['r'+klGrade(no)]||0;}
-function klTaxBox(){const T=klT(),can=klCan(klNo(),'tax'),X=klRec('cb-x-').slice(0,T||can?30:8),x=(KL.c&&KL.c.tx)||{};
- return '<div class="sec-h kl-h"><b>국세청</b>'+(can?'<button type="button" class="btn primary kl-hr" data-k="tax">보내기</button>':'')+'</div><div class="kl-tx">'+klI(34)+'<div><b>'+klM(klTax())+'</b><small>부가세 '+klSet().vat+'% · 소득세 '+klSet().inc+'%</small></div></div>'+
- (T?'<div class="kl-3"><span>부가세<b>'+klN(klVat())+'</b></span><span>소득세<b>'+klN(x.inc)+'</b></span><span>나간 돈<b>'+klN(klRec('cb-x-').reduce((a,r)=>a+(+r.n||0),0))+'</b></span></div>':'')+
- (X.length?'<ul class="kl-l">'+X.map(r=>'<li><span>'+esc(klNick(r.to))+(r.m?' · '+esc(r.m):'')+'</span><b>-'+klN(r.n)+'</b><small>'+esc(klNick(r.host))+' · '+klMD(r.t)+'</small></li>').join('')+'</ul>':'');}
-function klVBank(){const T=klT(),s=klSet();
- if(T)return klTaxBox()+'<div class="sec-h kl-h"><b>은행 · 규칙</b><button type="button" class="btn kl-hr" data-k="setEd">고치기</button></div><div class="kl-kv">'+[['부가세(물건값에 들어 있음)',s.vat+'%'],['소득세(급여에서 뗌)',s.inc+'%'],['예금 기간',s.term+'일'],['이자','S '+s.rS+'% · A '+s.rA+'% · B '+s.rB+'% · C '+s.rC+'%'],['학생끼리 솔방울 보내기',s.xfer?'켜짐':'꺼짐'],['학생끼리 물건 선물',s.ixfer?'켜짐':'꺼짐']].map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('')+'</div><div class="sec-h kl-h"><b>신용등급</b></div><div class="kl-cr">'+klNos().map(n=>'<button type="button" data-k="cr" data-id="'+n+'"><i>'+n+'</i><b class="g'+klGrade(n)+'">'+klGrade(n)+'</b></button>').join('')+'</div>';
- const K=klSt(),me=klNo(),r=klRate(me),t=srvNowSafe();
- return '<div class="kl-bk">'+klI(30)+'<div><b>신용등급 '+klGrade(me)+'</b><small>'+s.term+'일 맡기면 이자 '+r+'%</small></div><button type="button" class="btn primary" data-k="dep">예금하기</button></div>'+
- (K.bk.length?K.bk.map((b,i)=>{const d=Math.max(0,Math.ceil((b.due-t)/864e5));return '<div class="kl-j">'+klI(33)+'<div class="kl-jt"><b>'+klM(b.n)+'</b><span>'+klMD(b.t)+' ~ '+klMD(b.due)+'</span></div><div class="kl-jr"><b>+'+klN(Math.floor(b.n*b.r/100))+'</b><small>D-'+d+'</small><button type="button" class="btn" data-k="wd" data-id="'+i+'">찾기</button></div></div>';}).join(''):'')+klTaxBox();}
+function klVTax(){const T=klT(),can=klCan(klNo(),'tax'),X=klRec('cb-x-').slice(0,T||can?60:15),x=(KL.c&&KL.c.tx)||{};
+ return '<div class="kl-bar"><span class="kl-ttl">국세청</span>'+(can?'<button type="button" class="btn primary" data-k="tax">보내기</button>':'')+'</div><div class="kl-cd tx">'+klI(34)+'<div><small>공동 계좌</small><b class="kl-big">'+klM(klTax())+'</b></div></div><div class="kl-3"><span>부가가치세 '+klSet().vat+'%<b>'+klN(klVat())+'</b></span><span>소득세 '+klSet().inc+'%<b>'+klN(x.inc)+'</b></span><span>나간 돈<b>'+klN(klRec('cb-x-').reduce((a,r)=>a+(+r.n||0),0))+'</b></span></div>'+
+ '<div class="kl-ttl m">기록</div>'+(X.length?'<ul class="kl-l">'+X.map(r=>'<li><span>'+esc(klNN(r.to))+(r.m?' · '+esc(r.m):'')+'</span><b class="dn">-'+klN(r.n)+'</b><small>'+esc(klNick(r.host))+' · '+klMD(r.t)+'</small></li>').join('')+'</ul>':'<p class="empty">아직 기록이 없어요</p>');}
+/* 재테크: 내 계좌 · 은행 · 증권 거래소 */
+function klVFin(){if(klT())return klVFinT();const K=klSt(),s=klSet(),me=klNo(),r=klRate(me),t=srvNowSafe(),dep=K.bk.reduce((a,b)=>a+(+b.n||0),0),sv=klStkSum(K),all=S.acorn+dep+sv,pc=v=>all?Math.round(v/all*100):0,g=klGrade(me);
+ return '<div class="kl-cd ac"><small>내 계좌</small><b class="kl-big">'+klM(all)+'</b><div class="kl-sb"><i style="flex:'+Math.max(.001,S.acorn)+'"></i><i class="b" style="flex:'+dep+'"></i><i class="c" style="flex:'+sv+'"></i></div><div class="kl-sl"><span><i></i>쓸 수 있는 솔방울<b>'+klN(S.acorn)+'</b><u>'+pc(S.acorn)+'%</u></span><span><i class="b"></i>예금<b>'+klN(dep)+'</b><u>'+pc(dep)+'%</u></span><span><i class="c"></i>증권<b>'+klN(sv)+'</b><u>'+pc(sv)+'%</u></span></div></div>'+
+ '<div class="kl-2c"><div class="kl-cd"><div class="kl-ch">은행</div><div class="kl-gd g'+g+'"><small>내 신용 등급</small><b>'+g+'</b><em>'+s.term+'일 · '+r+'% 이자율</em></div><button type="button" class="btn dk w" data-k="dep">예금하기</button>'+(K.bk.length?'<div class="kl-ml">'+K.bk.map((b,i)=>{const d=Math.max(0,Math.ceil((b.due-t)/864e5));return '<div><span><b>'+klN(b.n)+'</b><small>'+klMD(b.due)+' 만기 · 이자 +'+klN(Math.floor(b.n*b.r/100))+'</small></span><em>D-'+d+'</em><button type="button" class="btn" data-k="wd" data-id="'+i+'">찾기</button></div>';}).join('')+'</div>':'')+'</div>'+
+ '<div class="kl-cd"><div class="kl-ch">증권 거래소</div>'+klVStk()+'</div></div>';}
 async function klDep(){const s=klSet(),K=klSt(),r=klRate(klNo());if(K.bk.length>=10){toast('예금은 10개까지예요');return;}
  const v=await klForm('예금하기',[['n','솔방울','num','']],{yes:'맡기기',sub:'가진 솔방울 '+klN(S.acorn)+'개 · '+s.term+'일 뒤 이자 '+r+'%',chk:v=>!(v.n>=100)?'100개부터 맡길 수 있어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!v)return;
  const n=Math.floor(v.n),t=Math.round(srvNowSafe());if(n>S.acorn)return;S.acorn-=n;K.bk.push({n,t,due:t+s.term*864e5,r});klLog('dep',-n,'');SFX.coin();renderWallet();klSave();klRender();}
@@ -7036,10 +7057,10 @@ async function klWd(i){const K=klSt(),b=K.bk[i];if(!b)return;if(!await klAsk(klI
 
 /* 보내기 */
 async function klDm(to,x){const id=dref('dm/'+to).push().key,t=Date.now(),a=dmMe();await withTimeout(dref('dm/'+to+'/'+id).set(Object.assign({a,time:t},x)),8000);
- dref('dms/'+a+'/'+id).set({to:String(to),t:x.t,time:t}).catch(()=>{});dref('dml/'+id).set({a,to:String(to),t:x.t,time:t}).catch(()=>{});return id;}
+ dref('dms/'+a+'/'+id).set({to:String(to),t:x.t,time:t}).catch(()=>{});dref('dml/'+id).set({a,to:String(to),t:x.t,time:t}).catch(()=>{});if(typeof puSend==='function')puSend(to,id);return id;}
 function klFr(){const me=klNo();return klNos().filter(n=>String(n)!==me&&NET.profs[n]).map(n=>[n,klNN(n)]);}
-async function klSend(){if(!klSet().xfer||KL.buying)return;
- const v=await klForm('솔방울 보내기',[['to','누구에게','multi',[],klFr()],['n','솔방울','num',''],['m','한마디','text','',20]],{yes:'보내기',one:1,sub:'가진 솔방울 '+klN(S.acorn)+'개',chk:v=>!v.to.length?'친구를 골라요':!(v.n>=1)?'몇 개인지 적어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!v)return;
+async function klSend(to0){if(!klSet().xfer||KL.buying)return;
+ const v=await klForm('솔방울 보내기',[['to','누구에게','multi',to0?[to0]:[],klFr()],['n','솔방울','num',''],['m','한마디','text','',20]],{yes:'보내기',one:1,sub:'가진 솔방울 '+klN(S.acorn)+'개',chk:v=>!v.to.length?'친구를 골라요':!(v.n>=1)?'몇 개인지 적어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!v)return;
  const n=Math.floor(v.n),to=v.to[0];if(n>S.acorn)return;KL.buying=true;S.acorn-=n;renderWallet();
  try{await klDm(to,{t:'솔방울 '+klN(n)+'개를 보냈어요'+(v.m?' · '+v.m:''),g:n});klLog('send',-n,klNick(to));SFX.coin();toast(klNick(to)+'에게 '+klN(n)+'개를 보냈어요');}
  catch(e){S.acorn+=n;renderWallet();SFX.fail();toast('보내지 못했어요');}finally{KL.buying=false;}klSave();klRender();}
@@ -7059,35 +7080,36 @@ function klStkOpen(x){if(!x||!(+x.p>0))return '값 없음';if(srvNowSafe()-(+x.p
 function klPx(x){return (+x.p||0).toLocaleString(undefined,{maximumFractionDigits:2});}
 function klChg(x){const a=+x.pp||0,b=+x.p||0;if(!a||!b||a===b)return '';const r=(b-a)/a*100;return '<em class="'+(r>0?'up':'dn')+'">'+(r>0?'▲':'▼')+Math.abs(r).toFixed(1)+'%</em>';}
 function klVStk(){const T=klT(),K=klSt(),L=klL('stk').filter(x=>T||x.on||(K.st[x.id]||[])[0]>0);
- return (T?'<div class="kl-bar r"><button type="button" class="btn primary" data-k="stNew">+ 새 종목</button></div>':'')+(L.length?L.map(x=>{const h=K.st[x.id]||[0,0],v=Math.floor(h[0]*(+x.p||0)),cl=klStkOpen(x);
-  return '<div class="kl-j'+(T&&!x.on?' off':'')+'"><div class="kl-jt"><b>'+esc(x.n)+'</b><span><i>'+esc(x.mk||'학급')+'</i>'+(x.pt?'<i class="e">'+klHM(x.pt)+'</i>':'')+'</span>'+(!T&&h[0]>0?'<small>내 증권 '+klN(v)+' <u class="'+(v>=h[1]?'up':'dn')+'">'+(v>=h[1]?'+':'')+klN(v-h[1])+'</u></small>':'')+'</div><div class="kl-jr"><b>'+(+x.p>0?klPx(x):'-')+'</b>'+klChg(x)+
-   (T?'<button type="button" class="btn" data-k="stEd" data-id="'+x.id+'">'+(x.mk==='학급'?'값 넣기':'고치기')+'</button>':cl?'<small>'+cl+'</small>':'<div class="kl-2">'+(x.on?'<button type="button" class="btn gold" data-k="sb" data-id="'+x.id+'">사기</button>':'')+(h[0]>0?'<button type="button" class="btn" data-k="ss" data-id="'+x.id+'">팔기</button>':'')+'</div>')+'</div></div>';}).join(''):'<p class="empty">열린 종목이 없어요</p>');}
+ return L.length?'<div class="kl-ml">'+L.map(x=>{const h=K.st[x.id]||[0,0],v=Math.floor(h[0]*(+x.p||0)),cl=klStkOpen(x);
+  return '<div class="'+(T&&!x.on?'off':'')+'"><span><b>'+esc(x.n)+'</b><small>'+esc(x.mk||'학급')+(x.pt?' · '+klHM(x.pt):'')+'</small>'+(!T&&h[0]>0?'<small>내 증권 '+klN(v)+' <u class="'+(v>=h[1]?'up':'dn')+'">'+(v>=h[1]?'+':'')+klN(v-h[1])+'</u></small>':'')+'</span><span class="r"><b>'+(+x.p>0?klPx(x):'-')+'</b>'+klChg(x)+'</span>'+
+   (T?'<button type="button" class="btn" data-k="stEd" data-id="'+x.id+'">'+(x.mk==='학급'?'값 넣기':'수정')+'</button>':cl?'<em>'+cl+'</em>':(x.on?'<button type="button" class="btn dk" data-k="sb" data-id="'+x.id+'">구매</button>':'')+(h[0]>0?'<button type="button" class="btn" data-k="ss" data-id="'+x.id+'">판매</button>':''))+'</div>';}).join('')+'</div>':'<p class="empty">열린 종목이 없어요</p>';}
 function klTrOk(){const K=klSt(),d=klDay();if(K.td.d!==d)K.td={d,n:0};if(K.td.n>=klSet().tr){SFX.fail();toast('오늘은 '+klSet().tr+'번 다 했어요');return false;}return true;}
 async function klSb(id){let x=klOf('stk',id);if(!x||!x.on||klStkOpen(x)||!klTrOk())return;
- const v=await klForm(x.n+' 사기',[['n','솔방울','num','']],{yes:'사기',sub:'지금 값 '+klPx(x)+' · 가진 솔방울 '+klN(S.acorn)+'개',chk:v=>!(v.n>=10)?'10개부터 살 수 있어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!v)return;
+ const v=await klForm(x.n+' 구매',[['n','솔방울','num','']],{yes:'구매',sub:'지금 값 '+klPx(x)+' · 가진 솔방울 '+klN(S.acorn)+'개',chk:v=>!(v.n>=10)?'10개부터 살 수 있어요':Math.floor(v.n)>S.acorn?'솔방울이 모자라요':''});if(!v)return;
  x=klOf('stk',id);const n=Math.floor(v.n),K=klSt();if(n>S.acorn||klStkOpen(x))return;const h=K.st[id]||[0,0];K.st[id]=[+(h[0]+n/x.p).toFixed(6),Math.round(h[1]+n)];S.acorn-=n;K.td.n++;klLog('sb',-n,x.n);SFX.buy();renderWallet();klSave();klRender();}
 async function klSs(id){let x=klOf('stk',id);const K=klSt(),h=K.st[id];if(!x||!h||!(h[0]>0)||klStkOpen(x)||!klTrOk())return;const v0=Math.floor(h[0]*x.p);
- const v=await klForm(x.n+' 팔기',[['w','얼마나','sel','1',[['1','모두 ('+klN(v0)+')'],['.5','절반 ('+klN(Math.floor(v0/2))+')'],['.25','4분의 1 ('+klN(Math.floor(v0/4))+')']]]],{yes:'팔기',sub:'지금 값 '+klPx(x)});if(!v)return;
+ const v=await klForm(x.n+' 판매',[['w','얼마나','sel','1',[['1','모두 ('+klN(v0)+')'],['.5','절반 ('+klN(Math.floor(v0/2))+')'],['.25','4분의 1 ('+klN(Math.floor(v0/4))+')']]]],{yes:'판매',sub:'지금 값 '+klPx(x)});if(!v)return;
  x=klOf('stk',id);const w=+v.w,q=w===1?h[0]:+(h[0]*w).toFixed(6),g=Math.floor(q*x.p);if(klStkOpen(x)||K.st[id]!==h)return;if(w===1)delete K.st[id];else K.st[id]=[+(h[0]-q).toFixed(6),Math.round(h[1]*(1-w))];S.acorn+=g;K.td.n++;klLog('ss',g,x.n);SFX.coin();renderWallet();klSave();klRender();}
 
 /* 글쓰기 */
 function klWtOn(x){const d=klDay();return !!x.on&&!(x.s&&d<x.s)&&!(x.e&&d>x.e);}
-function klVWr(){if(klT())return klVWrT();const K=klSt(),L=klL('wt').filter(x=>klWtOn(x)||K.wr[x.id]);
- return L.length?L.map(x=>{const w=K.wr[x.id],on=klWtOn(x);return '<div class="kl-q'+(w?' dn':'')+'"><div class="kl-qt"><b>'+esc(x.n)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+(x.e?'<small>'+(+x.e.slice(5,7))+'/'+(+x.e.slice(8))+'까지</small>':'')+(w?'<small>'+[...String(w.x)].length+'자 · '+klHM(w.t)+'</small>':'')+'</div><div class="kl-qb">'+(on?'<button type="button" class="btn '+(w?'':'gold')+'" data-k="wr" data-id="'+x.id+'">'+(w?'고치기':'쓰기')+'</button>':'<button type="button" class="btn" data-k="wrv" data-id="'+x.id+'">보기</button>')+'</div></div>';}).join(''):'<p class="empty">지금 쓸 글이 없어요</p>';}
+function klVWr(){if(klT())return klVWrT();const K=klSt(),sg=klSg('wr','go'),L=klL('wt').filter(x=>sg==='go'?klWtOn(x):K.wr[x.id]);
+ return '<div class="kl-bar">'+klSeg('wr',[['go','글쓰기 홈'],['my','내 글']],'go')+'</div>'+(L.length?'<div class="kl-tbx">'+L.map(x=>{const w=K.wr[x.id],on=klWtOn(x);return '<div class="kl-r q"><em class="kl-bg '+(w?'d':on?'':'e')+'">'+(w?'제출함':on?'진행중':'종료')+'</em><div class="kl-rn"><b>'+esc(x.n)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+(x.e&&on?'<small>'+(+x.e.slice(5,7))+'/'+(+x.e.slice(8))+'까지</small>':'')+(w?'<small>'+[...String(w.x)].length+'자 · '+klHM(w.t)+'</small>':'')+'</div>'+(on?'<button type="button" class="btn '+(w?'':'dk')+'" data-k="wr" data-id="'+x.id+'">'+(w?'고치기':'글쓰기')+'</button>':'<button type="button" class="btn" data-k="wrv" data-id="'+x.id+'">보기</button>')+'</div>';}).join('')+'</div>':'<p class="empty">'+(sg==='go'?'지금 쓸 글이 없어요':'아직 낸 글이 없어요')+'</p>');}
 async function klWrite(id){const x=klOf('wt',id),K=klSt();if(!x||!klWtOn(x))return;const w=K.wr[id];
  const v=await klForm(x.n,[['x',x.d||'글','area',w?w.x:'',{max:2000,rows:12}]],{yes:w?'다시 내기':'내기',chk:v=>[...v.x].length<10?'10자 넘게 써요':''});if(!v)return;K.wr[id]={x:v.x,t:Math.round(srvNowSafe())};SFX.plant();toast('글을 냈어요');klSave();klRender();}
 function klWrView(id){const x=klOf('wt',id)||{},w=klSt().wr[id];if(!w)return;SFX.click();openModal('<h3>'+esc(x.n||'글')+'</h3><div class="kl-rd">'+esc(w.x)+'</div><div class="m-btns"><button class="btn" onclick="closeModal()">닫기</button></div>');$('#mwin').classList.add('kl-win');}
 
 /* 기록 */
 function klLogHtml(L){return L.length?'<ul class="kl-l">'+L.map(([t,k,n,m])=>'<li><span>'+(KL_LOG[k]||k)+(m?' · '+esc(m):'')+'</span><b class="'+(n>0?'up':n<0?'dn':'')+'">'+(n?(n>0?'+':'')+klN(n):'')+'</b><small>'+klHM(t)+'</small></li>').join('')+'</ul>':'<p class="empty">아직 기록이 없어요</p>';}
-function klVLog(){return klLogHtml(klSt().lg);}
+function klVLog(){return klT()?klVLogT():'<div class="kl-bar"><span class="kl-ttl">활동 기록</span></div>'+klLogHtml(klSt().lg);}
 
 function klInit(){const v=$('#v-cls');if(!v)return;
- v.addEventListener('click',e=>{const t=e.target.closest('[data-kt]');if(t){SFX.click();klGo(t.dataset.kt);return;}const c=e.target.closest('[data-kc]');if(c){SFX.click();KL.cat=c.dataset.kc;klRender();return;}
-  const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const id=b.dataset.id,f={send:klSend,buy:()=>klBuy(id),gp:()=>klGp(id),use:()=>klUse(id),isend:()=>klISend(id),req:()=>klReq(id,true),unreq:()=>klReq(id,false),bd:()=>{SFX.click();klBoard(id);},dep:klDep,wd:()=>klWd(+id),tax:klTaxSend,sb:()=>klSb(id),ss:()=>klSs(id),wr:()=>klWrite(id),wrv:()=>klWrView(id)}[b.dataset.k];
-  if(f){if(!['req','unreq','bd','wrv'].includes(b.dataset.k))SFX.click();f();return;}if(klT()&&typeof klTAct==='function')klTAct(b.dataset.k,id,b);});
+ v.addEventListener('click',e=>{const t=e.target.closest('[data-kt]');if(t){SFX.click();klGo(t.dataset.kt);return;}const c=e.target.closest('[data-ks]');if(c){SFX.click();KL.sg[c.dataset.ks]=c.dataset.kv;klRender();return;}
+  const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const id=b.dataset.id,f={mb:()=>klMem(id),send:()=>klSend(),buy:()=>klBuy(id),gp:()=>klGp(id),use:()=>klUse(id),isend:()=>klISend(id),req:()=>klReq(id,true),unreq:()=>klReq(id,false),bd:()=>{SFX.click();klBoard(id);},dep:klDep,wd:()=>klWd(+id),tax:klTaxSend,sb:()=>klSb(id),ss:()=>klSs(id),wr:()=>klWrite(id),wrv:()=>klWrView(id)}[b.dataset.k];
+  if(f){if(!['req','unreq','bd','wrv','mb'].includes(b.dataset.k))SFX.click();f();return;}if(klT()&&typeof klTAct==='function')klTAct(b.dataset.k,id,b);});
+ v.addEventListener('change',e=>{if(e.target.id==='klLw'){KL.lw=e.target.value;klRender();}});
  setInterval(()=>{if(NET.on&&!NET.teacher)klClaim();},60000);}
-/* ══════════ 🏫 우리 반 · 선생님 쪽(12/22): 확인, 가게·퀘스트·직업·증권·글 고치기, 급여, 자산, 관찰, 뽑기, 통계, 백업 ══════════ */
+/* ══════════ 🏫 클래스벗 탭 · 선생님 쪽(12/22): 확인, 가게·퀘스트·직업·증권·글 고치기, 급여, 자산, 관찰, 뽑기, 통계, 백업 ══════════ */
 const KL_CATS=['공동구매','권리','도구','개인'];
 const KL_IT_IC=[...Array(25).keys()],KL_JB_IC=[29,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,32,33,31];
 async function klW(p,v){try{await withTimeout(dref('gal/cb/'+p).set(v),9000);return true;}catch(e){console.warn('우리 반',e);SFX.fail();toast('저장하지 못했어요');return false;}}
@@ -7100,15 +7122,15 @@ function klK(n){const k=(KL.A[n]||{}).k||{};return {it:k.it||{},bk:Array.isArray
 
 /* 확인할 것 */
 function klVTodo(){const Q=klRec('cb-q-').filter(r=>!klDone('cb-d-'+r.k.slice(5))),U=klRec('cb-u-');
- const qr=r=>{const [, ,mid,,no]=r.k.split('-'),M=klOf('ms',mid);return '<li><span><b>'+esc(klWho(no))+'</b> '+esc(M?M.n:'퀘스트')+'</span><span class="kl-2"><button type="button" class="btn primary" data-k="qOk" data-id="'+esc(r.k)+'">확인</button><button type="button" class="btn" data-k="qNo" data-id="'+esc(r.k)+'">아니요</button></span></li>';};
- return '<div class="sec-h kl-h"><b>퀘스트</b>'+(Q.length>1?'<button type="button" class="btn primary kl-hr" data-k="qAll">모두 확인 '+Q.length+'</button>':'')+'</div>'+(Q.length?'<ul class="kl-l a">'+Q.map(qr).join('')+'</ul>':'<p class="empty">없어요</p>')+
- '<div class="sec-h kl-h"><b>물건을 쓴 학생</b></div>'+(U.length?'<ul class="kl-l a">'+U.map(r=>'<li><span><b>'+esc(klWho(r.host))+'</b> '+esc(klItN(r.i))+' <small>'+klHM(r.t)+'</small></span><span class="kl-2"><button type="button" class="btn primary" data-k="uOk" data-id="'+esc(r.k)+'">확인</button><button type="button" class="btn" data-k="uNo" data-id="'+esc(r.k)+'">돌려주기</button></span></li>').join('')+'</ul>':'<p class="empty">없어요</p>');}
+ const qr=r=>{const [, ,mid,,no]=r.k.split('-'),M=klOf('ms',mid);return '<li><span><b>'+esc(klNN(no))+'</b> '+esc(M?M.n:'퀘스트')+'</span><span class="kl-2"><button type="button" class="btn" data-k="qNo" data-id="'+esc(r.k)+'">반려</button><button type="button" class="btn dk" data-k="qOk" data-id="'+esc(r.k)+'">완료 처리</button></span></li>';};
+ return '<div class="kl-bar"><span class="kl-ttl">퀘스트 완료 요청</span>'+(Q.length>1?'<button type="button" class="btn primary" data-k="qAll">모두 완료 처리 '+Q.length+'</button>':'')+'</div>'+(Q.length?'<ul class="kl-l a">'+Q.map(qr).join('')+'</ul>':'<p class="empty">없어요</p>')+
+ '<div class="kl-ttl m">사용한 아이템</div>'+(U.length?'<ul class="kl-l a">'+U.map(r=>'<li><span><b>'+esc(klNN(r.host))+'</b> '+esc(klItN(r.i))+' <small>'+klHM(r.t)+'</small></span><span class="kl-2"><button type="button" class="btn" data-k="uNo" data-id="'+esc(r.k)+'">돌려주기</button><button type="button" class="btn dk" data-k="uOk" data-id="'+esc(r.k)+'">확인</button></span></li>').join('')+'</ul>':'<p class="empty">없어요</p>');}
 async function klQOk(k){const p=k.split('-'),M=klOf('ms',p[2]);await klGRef('cb-d-'+k.slice(5)).set({host:klNo(),t:Math.round(srvNowSafe()),n:M?+M.r||0:0});await klGRef(k).remove().catch(()=>{});}
 
 /* 가게 고치기 */
-async function klItEd(id){const x=id?klOf('shop',id):{on:1,ic:24,c:KL.cat!=='전체'?KL.cat:'도구'},lf=id?klLeft(x):null;
+async function klItEd(id){const x=id?klOf('shop',id):{on:1,ic:24,c:'도구'},lf=id?klLeft(x):null;
  const C=[...new Set([...klCats(),...KL_CATS])].map(c=>[c,c]);
- const v=await klForm(id?'물건 고치기':'새 물건',[['n','이름','text',x.n||'',24],['c','분류','sel',x.c||'도구',C],['p','값','num',x.p],['st','남은 개수','num',lf==null?'':lf,'비우면 제한 없음'],['goal','함께 모을 솔방울','num',x.goal||'','공동구매만'],['ge','공동구매 마감','date',x.ge||''],['on','가게에 보이기','tog',x.on],['ic','그림','ic',x.ic,KL_IT_IC]],{del:id?'지우기':'',chk:v=>!v.n?'이름을 적어요':!(v.p>0)&&!(v.goal>0)?'값을 적어요':''});
+ const v=await klForm(id?'아이템 수정':'아이템 만들기',[['n','이름','text',x.n||'',24],['c','분류','sel',x.c||'도구',C],['p','가격','num',x.p],['st','재고량','num',lf==null?'':lf,'비우면 제한 없음'],['goal','공동구매 목표','num',x.goal||'','공동구매만'],['ge','공동구매 마감','date',x.ge||''],['on','가게에 보이기','tog',x.on],['ic','그림','ic',x.ic,KL_IT_IC]],{del:id?'지우기':'',chk:v=>!v.n?'이름을 적어요':!(v.p>0)&&!(v.goal>0)?'가격을 적어요':''});
  if(!v)return;if(v==='del'){if(!await askBox(x.n+'을(를) 지울까요?','지우기'))return;if(await klW('shop/'+id+'/del',1))SFX.pop();return;}
  const nid=id||'i'+klId(),goal=v.c==='공동구매'&&v.goal>0?Math.floor(v.goal):null,st=goal||v.st==null?null:Math.floor(v.st);
  /* 재고를 다시 셈: 산 칸을 비우고 지금 남은 개수로 */
@@ -7120,11 +7142,11 @@ async function klGpEnd(id,ask){const x=klOf('shop',id);if(!x||!x.goal)return;con
 
 /* 퀘스트 · 직업 고치기 */
 async function klMsEd(id){const x=id?klOf('ms',id):{on:1,r:1000,rep:'o',wd:'12345'},I=[['','없음'],...klL('shop').filter(i=>!i.goal).map(i=>[i.id,i.n])];
- const v=await klForm(id?'퀘스트 고치기':'새 퀘스트',[['n','이름','text',x.n||'',40],['d','설명','text',x.d||'',80],['r','솔방울','num',x.r],['ri','물건도 주기','sel',x.ri||'',I],['rep','반복','sel',x.rep||'o',[['o','한 번'],['day','날마다']]],['wd','요일','multi',String(x.wd||'12345').split(''),[['1','월'],['2','화'],['3','수'],['4','목'],['5','금'],['6','토'],['0','일']]],['s','시작','date',x.s||''],['e','끝','date',x.e||''],['on','학생에게 보이기','tog',x.on]],{del:id?'지우기':'',chk:v=>!v.n?'이름을 적어요':v.rep==='day'&&!v.wd.length?'요일을 골라요':''});
+ const v=await klForm(id?'퀘스트 수정':'퀘스트 만들기',[['n','이름','text',x.n||'',40],['d','설명','text',x.d||'',80],['r','보상','num',x.r],['ri','아이템 보상','sel',x.ri||'',I],['rep','반복','sel',x.rep||'o',[['o','한 번'],['day','날마다']]],['wd','요일','multi',String(x.wd||'12345').split(''),[['1','월'],['2','화'],['3','수'],['4','목'],['5','금'],['6','토'],['0','일']]],['s','시작','date',x.s||''],['e','끝','date',x.e||''],['on','학생에게 보이기','tog',x.on]],{del:id?'지우기':'',chk:v=>!v.n?'이름을 적어요':v.rep==='day'&&!v.wd.length?'요일을 골라요':''});
  if(!v)return;if(v==='del'){if(!await askBox('이 퀘스트를 지울까요?','지우기'))return;if(await klW('ms/'+id+'/del',1))SFX.pop();return;}
  if(await klW('ms/'+(id||'m'+klId()),{n:v.n,d:v.d||null,r:Math.min(99999,Math.floor(v.r||0)),ri:v.ri||null,rep:v.rep,wd:v.wd.join('')||'12345',s:v.s||null,e:v.e||null,on:v.on,o:x.o||(id?1:-Math.floor(Date.now()/1000))})){SFX.plant();toast('저장했어요');}}
 async function klJobEd(id){const x=id?klOf('job',id):{w:10000,ic:29,m:{}};
- const v=await klForm(id?'직업 고치기':'새 직업',[['n','이름','text',x.n||'',30],['d','하는 일','text',x.d||'',60],['w','급여','num',x.w],['m','맡은 학생','multi',Object.keys(x.m||{}),klNos().map(n=>[n,String(n)])],['cp','맡길 일','multi',String(x.cp||'').split(','),KL_CAPS],['ic','그림','ic',x.ic,KL_JB_IC]],{del:id?'지우기':'',chk:v=>!v.n?'이름을 적어요':''});
+ const v=await klForm(id?'직업 수정':'직업 만들기',[['n','이름','text',x.n||'',30],['d','하는 일','text',x.d||'',60],['w','급여','num',x.w],['m','구성원','multi',Object.keys(x.m||{}),klNos().map(n=>[n,String(n)])],['cp','권한','multi',String(x.cp||'').split(','),KL_CAPS],['ic','그림','ic',x.ic,KL_JB_IC]],{del:id?'지우기':'',chk:v=>!v.n?'이름을 적어요':''});
  if(!v)return;if(v==='del'){if(!await askBox('이 직업을 지울까요?','지우기'))return;if(await klW('job/'+id+'/del',1))SFX.pop();return;}
  const m={};v.m.forEach(n=>m[n]=1);if(await klW('job/'+(id||'j'+klId()),{n:v.n,d:v.d||null,w:Math.min(99999,Math.floor(v.w||0)),m:v.m.length?m:null,cp:v.cp.join(',')||null,ic:v.ic,o:x.o||klO('job')})){SFX.plant();toast('저장했어요');}}
 /* 급여: 소득세를 떼고 학생에게, 뗀 만큼 국세청으로 */
@@ -7135,17 +7157,29 @@ async function klPay(){const J=klL('job').filter(j=>Object.keys(j.m||{}).length&
  if(tax)await klW('tx/inc',(+(((KL.c||{}).tx||{}).inc)||0)+tax);await klW('pay/'+klId(),{t:Math.round(srvNowSafe()),n:ok,tot:sum});SFX.coin();toast(ok+'명 몫의 급여를 보냈어요');}
 
 /* 은행 규칙 · 증권 */
-async function klSetEd(){const s=klSet(),v=await klForm('은행 · 규칙',[['vat','부가세 %','num',s.vat],['inc','소득세 %','num',s.inc],['term','예금 기간(일)','num',s.term],['rS','S 이자 %','num',s.rS],['rA','A 이자 %','num',s.rA],['rB','B 이자 %','num',s.rB],['rC','C 이자 %','num',s.rC],['tr','증권 하루 거래','num',s.tr],['xfer','솔방울 보내기','tog',s.xfer],['ixfer','물건 선물','tog',s.ixfer]],{chk:v=>v.vat>90||v.inc>90?'세금은 90%까지예요':!(v.term>=1)?'기간은 1일부터예요':''});if(!v)return;
+async function klSetEd(){const s=klSet(),v=await klForm('경제 설정',[['vat','부가세 %','num',s.vat],['inc','소득세 %','num',s.inc],['term','예금 기간(일)','num',s.term],['rS','S 이자 %','num',s.rS],['rA','A 이자 %','num',s.rA],['rB','B 이자 %','num',s.rB],['rC','C 이자 %','num',s.rC],['tr','증권 하루 거래','num',s.tr],['xfer','솔방울 보내기','tog',s.xfer],['ixfer','아이템 선물','tog',s.ixfer]],{chk:v=>v.vat>90||v.inc>90?'세금은 90%까지예요':!(v.term>=1)?'기간은 1일부터예요':''});if(!v)return;
  if(await klW('set',Object.assign({},(KL.c||{}).set||{},v))){SFX.plant();toast('저장했어요');}}
 async function klStEd(id){const x=id?klOf('stk',id):{mk:'학급',on:1};
  const v=await klForm(id?x.n:'새 종목',[['n','이름','text',x.n||'',24],['mk','시장','sel',x.mk||'학급',[['학급','학급'],['국내','국내'],['미국','미국']]],['sy','종목 번호','text',x.sy||'',12],['p','값','num',x.p],['on','학생에게 보이기','tog',x.on]],{del:id?'지우기':'',chk:v=>!v.n?'이름을 적어요':''});
  if(!v)return;if(v==='del'){if(!await askBox(x.n+'을(를) 지울까요?','지우기'))return;if(await klW('stk/'+id+'/del',1))SFX.pop();return;}
  const ch=+v.p!==+x.p||x.mk==='학급';if(await klW('stk/'+(id||'s'+klId()),{n:v.n,mk:v.mk,sy:v.sy||null,p:v.p||0,pp:+v.p!==+x.p?(+x.p||null):(x.pp||null),pt:ch?Math.round(srvNowSafe()):(x.pt||null),on:v.on,o:x.o||klO('stk')})){SFX.plant();toast('저장했어요');}}
 
-/* 글쓰기 */
-function klVWrT(){const L=klL('wt'),S0=evNos().filter(n=>!TEST_NOS.includes(n));
- return '<div class="kl-bar r">'+klAt()+'<button type="button" class="btn primary" data-k="wtNew">+ 새 주제</button></div>'+(L.length?L.map(x=>{const D=S0.filter(n=>klK(n).wr[x.id]);return '<div class="kl-q'+(klWtOn(x)?'':' off')+'"><div class="kl-qt"><b>'+esc(x.n)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'<small>'+(x.e?(+x.e.slice(5,7))+'/'+(+x.e.slice(8))+'까지 · ':'')+'낸 학생 '+(KL.at?D.length+' / '+S0.length:'-')+'</small></div><div class="kl-qb"><button type="button" class="btn primary" data-k="wtO" data-id="'+x.id+'">글 보기</button><button type="button" class="btn" data-k="wtEd" data-id="'+x.id+'">고치기</button></div></div>';}).join(''):'<p class="empty">주제가 없어요</p>');}
-async function klWtEd(id){const x=id?klOf('wt',id):{on:1},v=await klForm(id?'주제 고치기':'새 주제',[['n','주제','text',x.n||'',40],['d','안내','text',x.d||'',80],['s','시작','date',x.s||''],['e','끝','date',x.e||''],['on','학생에게 보이기','tog',x.on]],{del:id?'지우기':'',chk:v=>v.n?'':'주제를 적어요'});
+/* 재테크 관리: 은행 · 증권 거래소 */
+function klVFinT(){const s=klSet(),D=[];evNos().forEach(n=>klK(n).bk.forEach(b=>D.push([n,b])));D.sort((a,b)=>a[1].due-b[1].due);const sum=D.reduce((a,x)=>a+(+x[1].n||0),0);
+ return '<div class="kl-2c"><div class="kl-cd"><div class="kl-ch">은행<button type="button" class="btn" data-k="setEd">관리</button></div><div class="kl-kv"><div><span>예금 기간</span><b>'+s.term+'일</b></div><div><span>이자</span><b>S '+s.rS+' · A '+s.rA+' · B '+s.rB+' · C '+s.rC+'%</b></div><div><span>맡긴 솔방울</span><b>'+(KL.at?klN(sum):'-')+'</b></div></div>'+(D.length?'<div class="kl-ml">'+D.slice(0,30).map(([n,b])=>'<div><span><b>'+esc(klNN(n))+'</b><small>'+klMD(b.due)+' 만기</small></span><span class="r"><b>'+klN(b.n)+'</b></span></div>').join('')+'</div>':'')+
+ '<div class="kl-ttl m">신용 등급</div><div class="kl-cr">'+klNos().filter(n=>!TEST_NOS.includes(n)).map(n=>'<button type="button" data-k="cr" data-id="'+n+'"><i>'+n+'</i><b class="g'+klGrade(n)+'">'+klGrade(n)+'</b></button>').join('')+'</div></div>'+
+ '<div class="kl-cd"><div class="kl-ch">증권 거래소<button type="button" class="btn" data-k="stNew">+ 종목</button></div>'+klVStk()+'</div></div>';}
+/* 활동 기록(모든 학생) */
+function klVLogT(){const k=klSg('log','all'),who=KL.lw||'',A=[],G={all:null,item:['buy','gp','use','give','isnd'],ms:['ms'],mon:['send','recv','gift'],fin:['dep','wd','int','sb','ss']}[k];
+ evNos().forEach(n=>{if(who&&String(n)!==who)return;klK(n).lg.forEach(x=>{if(!G||G.includes(x[1]))A.push([n,...x]);});});A.sort((a,b)=>b[1]-a[1]);
+ return '<div class="kl-bar">'+klSeg('log',[['all','전체'],['item','아이템'],['ms','퀘스트'],['mon','솔방울'],['fin','재테크']],'all')+'<select id="klLw" class="kl-sel" aria-label="학생"><option value="">모든 학생</option>'+evNos().map(n=>'<option value="'+n+'"'+(who===String(n)?' selected':'')+'>'+esc(klNN(n))+'</option>').join('')+'</select>'+klAt()+'</div>'+
+ (!KL.at?'<p class="empty">불러오는 중…</p>':A.length?'<ul class="kl-l">'+A.slice(0,200).map(([n,t,c,v,m])=>'<li><span><b>'+esc(klNN(n))+'</b> '+(KL_LOG[c]||c)+(m?' · '+esc(m):'')+'</span><b class="'+(v>0?'up':v<0?'dn':'')+'">'+(v?(v>0?'+':'')+klN(v):'')+'</b><small>'+klHM(t)+'</small></li>').join('')+'</ul>':'<p class="empty">아직 기록이 없어요</p>');}
+/* 주제 글쓰기 */
+function klVWrT(){const sg=klSg('wr','t'),L=klL('wt'),S0=evNos().filter(n=>!TEST_NOS.includes(n)),hd='<div class="kl-bar">'+klSeg('wr',[['t','주제'],['s','학생별 모아보기']],'t')+klAt()+'<button type="button" class="btn primary" data-k="wtNew">+ 주제 만들기</button></div>';
+ if(sg==='s'){const W=S0.map(n=>[n,Object.keys(klK(n).wr)]).filter(x=>x[1].length);return hd+(W.length?'<div class="kl-tbx">'+W.map(([n,I])=>'<div class="kl-r q"><div class="kl-rn"><b>'+esc(klNN(n))+'</b><small>'+I.map(i=>esc((klOf('wt',i)||{n:'글'}).n)).join(' · ')+'</small></div><em class="kl-st n">'+I.length+'</em><button type="button" class="btn" data-k="wrS" data-id="'+n+'">보기</button></div>').join('')+'</div>':'<p class="empty">아직 낸 글이 없어요</p>');}
+ return hd+(L.length?'<div class="kl-tbx">'+L.map(x=>{const d=S0.filter(n=>klK(n).wr[x.id]).length,on=klWtOn(x);return '<div class="kl-r q"><em class="kl-bg '+(on?'':'e')+'">'+(on?'진행중':x.on?'종료':'숨김')+'</em><div class="kl-rn"><b>'+esc(x.n)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+(x.e?'<small>'+(+x.e.slice(5,7))+'/'+(+x.e.slice(8))+'까지</small>':'')+'</div><button type="button" class="kl-dn" data-k="wtO" data-id="'+x.id+'"><span><i style="width:'+Math.round(d/Math.max(1,S0.length)*100)+'%"></i></span>'+(KL.at?d+'/'+S0.length:'-')+'</button><button type="button" class="btn" data-k="wtEd" data-id="'+x.id+'">수정</button></div>';}).join('')+'</div>':'<p class="empty">주제가 없어요</p>');}
+function klWrStu(n){const w=klK(n).wr;SFX.click();openModal('<h3>'+esc(klNN(n))+'</h3><div class="kl-wl">'+Object.keys(w).sort((a,b)=>w[b].t-w[a].t).map(i=>'<div class="kl-wi"><div class="kl-wh"><b>'+esc((klOf('wt',i)||{n:'글'}).n)+'</b><small>'+[...String(w[i].x)].length+'자 · '+klHM(w[i].t)+'</small></div><div class="kl-rd">'+esc(w[i].x)+'</div></div>').join('')+'</div><div class="m-btns"><button class="btn" onclick="closeModal()">닫기</button></div>');$('#mwin').classList.add('kl-win','big');}
+async function klWtEd(id){const x=id?klOf('wt',id):{on:1},v=await klForm(id?'주제 수정':'주제 만들기',[['n','주제','text',x.n||'',40],['d','안내','text',x.d||'',80],['s','시작','date',x.s||''],['e','끝','date',x.e||''],['on','학생에게 보이기','tog',x.on]],{del:id?'지우기':'',chk:v=>v.n?'':'주제를 적어요'});
  if(!v)return;if(v==='del'){if(!await askBox('이 주제를 지울까요?','지우기'))return;if(await klW('wt/'+id+'/del',1))SFX.pop();return;}if(await klW('wt/'+(id||'w'+klId()),{n:v.n,d:v.d||null,s:v.s||null,e:v.e||null,on:v.on,o:x.o||-Math.floor(Date.now()/1000)})){SFX.plant();toast('저장했어요');}}
 function klWtOpen(id){const x=klOf('wt',id);if(!x)return;const D=evNos().filter(n=>klK(n).wr[id]);
  openModal('<h3>'+esc(x.n)+'</h3>'+(D.length?'<div class="kl-wl">'+D.map(n=>{const w=klK(n).wr[id];return '<div class="kl-wi"><div class="kl-wh"><b>'+esc(klWho(n))+'</b><small>'+[...String(w.x)].length+'자 · '+klHM(w.t)+'</small></div><div class="kl-rd">'+esc(w.x)+'</div><form data-wn="'+n+'"><input maxlength="150" placeholder="댓글"><input type="number" min="0" max="99999" inputmode="numeric" placeholder="솔방울"><button class="btn primary">보내기</button></form></div>';}).join('')+'</div>':'<p class="empty">아직 낸 글이 없어요</p>')+'<div class="m-btns"><button class="btn" onclick="closeModal()">닫기</button></div>');
@@ -7153,20 +7187,28 @@ function klWtOpen(id){const x=klOf('wt',id);if(!x)return;const D=evNos().filter(
   try{if(t)await klDm(n,{t:('「'+x.n+'」 '+t).slice(0,200)});if(g)await netGuest(n,giftText(g,x.n));a.value='';b.value='';SFX.coin();toast(klNick(n)+'에게 보냈어요');}catch(err){SFX.fail();toast('보내지 못했어요');}c.disabled=false;});}
 
 /* 자산 */
-function klVAsset(){const N=evNos();if(!KL.at)return '<div class="kl-bar r">'+klAt()+'</div>';let s=[0,0,0];
- const R=N.map(n=>{const a=KL.A[n];if(!a)return '';const k=klK(n),d=k.bk.reduce((x,b)=>x+(+b.n||0),0),t=klStkSum(k),c=Object.values(k.it).reduce((x,y)=>x+(+y||0),0);if(!TEST_NOS.includes(n)){s[0]+=a.ac;s[1]+=d;s[2]+=t;}
-  return '<tr data-k="as" data-id="'+n+'"><td>'+n+'</td><td class="nk">'+esc(klNick(n))+'</td><td>'+klN(a.ac)+'</td><td>'+klN(d)+'</td><td>'+klN(t)+'</td><td>'+(c||'-')+'</td><td><b>'+klN(a.ac+d+t)+'</b></td></tr>';}).join('');
- return '<div class="kl-bar r">'+klAt()+'<button type="button" class="btn primary" data-k="gvI">물건 주기</button></div><div class="ev-tw"><table class="ev-t kl-tb"><thead><tr><th>번</th><th class="nk">별명</th><th>솔방울</th><th>예금</th><th>증권</th><th>물건</th><th>모두</th></tr></thead><tbody>'+R+'<tr class="sum"><td></td><td class="nk">모두</td><td>'+klN(s[0])+'</td><td>'+klN(s[1])+'</td><td>'+klN(s[2])+'</td><td></td><td><b>'+klN(s[0]+s[1]+s[2])+'</b></td></tr></tbody></table></div>';}
-function klAsOpen(n){const k=klK(n),I=Object.keys(k.it).filter(i=>+k.it[i]>0);SFX.click();
- openModal('<h3>'+esc(klWho(n))+'</h3>'+(I.length?'<div class="kl-ii">'+I.map(i=>{const x=klOf('shop',i)||{n:'물건',ic:24};return '<div>'+klI(x.ic)+'<span>'+esc(x.n)+'</span><b>'+k.it[i]+'</b><button type="button" class="btn" data-mi="'+esc(i)+'">하나 빼기</button></div>';}).join('')+'</div>':'')+'<div class="kl-lgx">'+klLogHtml(k.lg.slice(0,60))+'</div><div class="m-btns"><button class="btn" onclick="closeModal()">닫기</button></div>');
- const w=$('#mwin');w.classList.add('kl-win');w.querySelectorAll('[data-mi]').forEach(b=>b.onclick=async()=>{b.disabled=true;if(await klGive(n,{i:b.dataset.mi,n:-1})){SFX.pop();b.textContent='뺐어요';}else b.disabled=false;});}
-async function klGvI(){const I=klL('shop').filter(x=>!x.goal);if(!I.length){toast('물건이 없어요');return;}const v=await klForm('물건 주기',[['to','누구에게','multi',[],klNos().map(n=>[n,klNN(n)])],['i','물건','sel',I[0].id,I.map(x=>[x.id,x.n])],['n','개수','num',1]],{yes:'주기',chk:v=>!v.to.length?'학생을 골라요':!(v.n>=1)?'개수를 적어요':''});if(!v)return;let ok=0;for(const n of v.to)if(await klGive(n,{i:v.i,n:Math.floor(v.n)}))ok++;if(ok){SFX.coin();toast(ok+'명에게 줬어요');}}
+function klVAsset(){const N=evNos(),sg=klSg('as','acc'),hd='<div class="kl-bar">'+klSeg('as',[['acc','계좌'],['item','아이템']],'acc')+klAt()+'<button type="button" class="btn primary" data-k="gvI">아이템 주기</button></div>';if(!KL.at)return hd;let s=[0,0,0];
+ if(sg==='item'){const R=[];N.forEach(n=>{const it=klK(n).it;Object.keys(it).filter(i=>+it[i]>0).forEach(i=>{const x=klOf('shop',i)||{n:'아이템',ic:24};R.push('<div class="kl-r bg" data-k="as" data-id="'+n+'">'+klI(x.ic,'s')+'<div class="kl-rn"><b>'+esc(x.n)+'</b><small>'+esc(klNN(n))+'</small></div><em class="kl-st n">'+it[i]+'</em></div>');});});return hd+(R.length?'<div class="kl-tbx">'+R.join('')+'</div>':'<p class="empty">가진 아이템이 없어요</p>');}
+ const R=N.map(n=>{const a=KL.A[n];if(!a)return '';const k=klK(n),d=k.bk.reduce((x,b)=>x+(+b.n||0),0),t=klStkSum(k);if(!TEST_NOS.includes(n)){s[0]+=a.ac;s[1]+=d;s[2]+=t;}
+  return '<tr data-k="as" data-id="'+n+'"><td>'+n+'</td><td class="nk">'+esc(klNick(n))+'</td><td><b>'+klN(a.ac+d+t)+'</b></td><td>'+klN(a.ac)+'</td><td>'+klN(d)+'</td><td>'+klN(t)+'</td></tr>';}).join('');
+ return hd+'<div class="ev-tw kl-tbx"><table class="ev-t kl-tb"><thead><tr><th>번호</th><th class="nk">별명</th><th>계좌</th><th>쓸 수 있는</th><th>예금</th><th>증권</th></tr></thead><tbody>'+R+'<tr class="sum"><td></td><td class="nk">모두</td><td><b>'+klN(s[0]+s[1]+s[2])+'</b></td><td>'+klN(s[0])+'</td><td>'+klN(s[1])+'</td><td>'+klN(s[2])+'</td></tr></tbody></table></div>';}
+async function klAsOpen(n){SFX.click();if(!KL.A[n]&&NET.profs[n]){try{const v=(await withTimeout(dref('save/'+n).get(),9000)).val(),o=v?JSON.parse(v):{};KL.A[n]={ac:+o.acorn||0,k:o.kl||{}};}catch(e){}}
+ const k=klK(n),I=Object.keys(k.it).filter(i=>+k.it[i]>0),a=KL.A[n],d=k.bk.reduce((x,b)=>x+(+b.n||0),0),t=klStkSum(k),J=klL('job').filter(j=>j.m&&j.m[n]);
+ openModal('<div class="kl-ph"><span class="kl-pa">'+dmAv(n,1.5)+'</span><div><b>'+esc(klNN(n))+'</b>'+(J.length?'<small>'+J.map(j=>esc(j.n)).join(' · ')+'</small>':'')+'<span>'+(a?klM(a.ac+d+t):'아직 들어오지 않았어요')+'</span>'+(a?'<small>쓸 수 있는 '+klN(a.ac)+' · 예금 '+klN(d)+' · 증권 '+klN(t)+'</small>':'')+'</div></div>'+
+  '<div class="m-btns kl-pb2"><button class="btn primary" id="kaS">보내기 · 받기</button><button class="btn" id="kaO">관찰 기록</button>'+(FRIENDS[nid(n)]?'<button class="btn" id="kaV">놀러가기</button>':'')+'</div>'+
+  (I.length?'<div class="kl-ttl m">아이템</div><div class="kl-ii">'+I.map(i=>{const x=klOf('shop',i)||{n:'아이템',ic:24};return '<div>'+klI(x.ic)+'<span>'+esc(x.n)+'</span><b>'+k.it[i]+'</b><button type="button" class="btn" data-mi="'+esc(i)+'">하나 빼기</button></div>';}).join('')+'</div>':'')+'<div class="kl-ttl m">활동 기록</div><div class="kl-lgx">'+klLogHtml(k.lg.slice(0,60))+'</div><div class="m-btns"><button class="btn" onclick="closeModal()">닫기</button></div>');
+ const w=$('#mwin');w.classList.add('kl-win');$('#kaS').onclick=()=>{closeModal();klGvM([n]);};$('#kaO').onclick=()=>{closeModal();KO.n=String(n);klObNew();};const vb=$('#kaV');if(vb)vb.onclick=()=>{closeModal();visit(nid(n));};
+ w.querySelectorAll('[data-mi]').forEach(b=>b.onclick=async()=>{b.disabled=true;if(await klGive(n,{i:b.dataset.mi,n:-1})){SFX.pop();b.textContent='뺐어요';}else b.disabled=false;});}
+/* 보내기 · 받기(빼기) */
+async function klGvM(to){const v=await klForm('보내기 · 받기',[['w','','sel','1',[['1','보내기'],['-1','받기(빼기)']]],['to','학생','multi',to||[],klNos().map(n=>[n,klNN(n)])],['n','한 명에게 솔방울','num',''],['m','까닭','text','',16]],{yes:'확인',chk:v=>!v.to.length?'학생을 골라요':!(v.n>=1)||v.n>99999?'1~99,999개로 적어요':''});if(!v)return;
+ const n=Math.floor(v.n)*(+v.w);let ok=0;for(const x of v.to){try{await netGuest(x,giftText(n,v.m));ok++;}catch(e){console.warn(e);}}if(ok){SFX.coin();toast(ok+'명 · '+(n>0?'+':'')+klN(n));}else{SFX.fail();toast('보내지 못했어요');}}
+async function klGvI(){const I=klL('shop').filter(x=>!x.goal);if(!I.length){toast('아이템이 없어요');return;}const v=await klForm('아이템 주기',[['to','누구에게','multi',[],klNos().map(n=>[n,klNN(n)])],['i','아이템','sel',I[0].id,I.map(x=>[x.id,x.n])],['n','개수','num',1]],{yes:'주기',chk:v=>!v.to.length?'학생을 골라요':!(v.n>=1)?'개수를 적어요':''});if(!v)return;let ok=0;for(const n of v.to)if(await klGive(n,{i:v.i,n:Math.floor(v.n)}))ok++;if(ok){SFX.coin();toast(ok+'명에게 줬어요');}}
 
 /* 관찰 기록: 선생님만 읽는 칸 dw/c52/obs/번호 */
 const KO={d:null,n:'',ld:false};
 async function klObsLoad(){if(KO.ld)return;KO.ld=true;try{KO.d=(await withTimeout(dref('obs').get(),9000)).val()||{};}catch(e){KO.d=KO.d||{};toast('불러오지 못했어요');}finally{KO.ld=false;if(TAB==='cls'&&KL.t==='obs')klRender();}}
 function klVObs(){if(!KO.d){klObsLoad();return '<p class="empty">불러오는 중…</p>';}const N=klNos().filter(n=>!TEST_NOS.includes(n)),L=[];for(const n in KO.d){if(KO.n&&String(n)!==KO.n)continue;for(const id in KO.d[n]||{})L.push(Object.assign({id,no:n},KO.d[n][id]));}L.sort((a,b)=>b.t-a.t);
- return '<div class="kl-cr o"><button type="button" class="'+(KO.n?'':'on')+'" data-k="obN" data-id=""><b>모두</b></button>'+N.map(n=>'<button type="button" class="'+(KO.n===String(n)?'on':'')+'" data-k="obN" data-id="'+n+'"><b>'+n+'</b>'+(Object.keys(KO.d[n]||{}).length?'<i>'+Object.keys(KO.d[n]).length+'</i>':'')+'</button>').join('')+'</div><div class="kl-bar r"><small class="kl-sm">선생님만 볼 수 있어요</small><button type="button" class="btn primary" data-k="obNew">+ 기록하기</button></div>'+
+ return '<div class="kl-bar"><span class="kl-ttl">관찰 기록</span><small class="kl-sm">선생님만 볼 수 있어요</small><button type="button" class="btn primary" data-k="obNew">+ 기록하기</button></div><div class="kl-cr o"><button type="button" class="'+(KO.n?'':'on')+'" data-k="obN" data-id=""><b>모두</b></button>'+N.map(n=>'<button type="button" class="'+(KO.n===String(n)?'on':'')+'" data-k="obN" data-id="'+n+'"><b>'+n+'</b>'+(Object.keys(KO.d[n]||{}).length?'<i>'+Object.keys(KO.d[n]).length+'</i>':'')+'</button>').join('')+'</div>'+
  (L.length?'<ul class="kl-l o">'+L.slice(0,200).map(r=>'<li><span><b>'+esc(klWho(r.no))+'</b><p>'+esc(r.c)+'</p><small>'+klHM(r.t)+'</small></span><button type="button" class="btn" data-k="obDel" data-id="'+esc(r.no+'/'+r.id)+'">지우기</button></li>').join('')+'</ul>':'<p class="empty">기록이 없어요</p>');}
 async function klObNew(){const v=await klForm('관찰 기록',[['to','학생','multi',KO.n?[KO.n]:[],klNos().filter(n=>!TEST_NOS.includes(n)).map(n=>[n,klNN(n)])],['c','내용','area','',{max:500,rows:5}]],{chk:v=>!v.to.length?'학생을 골라요':!v.c?'내용을 적어요':''});if(!v)return;
  try{for(const n of v.to){const id=klId(),r={c:v.c,t:Math.round(srvNowSafe())};await withTimeout(dref('obs/'+n+'/'+id).set(r),8000);(KO.d[n]=KO.d[n]||{})[id]=r;}SFX.plant();}catch(e){SFX.fail();toast('저장하지 못했어요');}klRender();}
@@ -7188,12 +7230,19 @@ function klPick(mode){if(KP.run)return;klPkL();let A=klPkAll();if(mode===2)A=A.f
  let i=0;const N=16;const tick=()=>{if(!box.isConnected){KP.run=0;return;}const R=[];for(let j=0;j<P.length;j++)R.push(A[Math.floor(Math.random()*A.length)]);box.innerHTML=klPkRes(i<N?R:P);if(i%2===0)SFX.click();if(i++<N)setTimeout(tick,60+i*i*1.1);else setTimeout(fin,150);};tick();}
 
 /* 통계 */
-function klVStat(){if(!KL.at)return '<div class="kl-bar r">'+klAt()+'</div>';const N=evNos().filter(n=>!TEST_NOS.includes(n)&&KL.A[n]),sm=f=>N.reduce((a,n)=>a+f(n),0),ag=(n,k)=>Math.abs(+klK(n).ag[k]||0);
- const ac=sm(n=>KL.A[n].ac),dp=sm(n=>klK(n).bk.reduce((x,b)=>x+(+b.n||0),0)),st=sm(n=>klStkSum(klK(n))),B={};N.forEach(n=>klK(n).lg.forEach(([,k,v,m])=>{if(k==='buy'&&m){const o=B[m]||(B[m]=[0,0]);o[0]++;o[1]+=-v;}}));
- const T=Object.entries(B).sort((a,b)=>b[1][0]-a[1][0]).slice(0,10),mx=T.length?T[0][1][0]:1,IN=['ms','gift','recv','int','ss'],OUT=['buy','gp','send','sb'];
- return '<div class="kl-bar r">'+klAt()+'</div><div class="kl-3 f"><span>가진 솔방울<b>'+klN(ac)+'</b></span><span>예금<b>'+klN(dp)+'</b></span><span>증권<b>'+klN(st)+'</b></span><span>국세청<b>'+klN(klTax())+'</b></span></div>'+
- '<div class="sec-h kl-h"><b>많이 산 물건</b></div>'+(T.length?'<div class="inc-bars">'+T.map(([n,o])=>'<div class="inc-r"><span class="inc-n">'+esc(n)+'</span><span class="inc-b"><i style="width:'+Math.max(4,o[0]/mx*100)+'%"></i></span><b>'+o[0]+'개</b><span class="inc-p">'+klN(o[1])+'</span></div>').join('')+'</div>':'<p class="empty">아직 산 기록이 없어요</p>')+
- '<div class="sec-h kl-h"><b>학생별</b><small class="kl-sm">우리 반 안에서 오간 솔방울</small></div><div class="ev-tw"><table class="ev-t kl-tb"><thead><tr><th>번</th><th class="nk">별명</th><th>퀘스트</th><th>받음</th><th>번 것</th><th>물건</th><th>보냄</th><th>쓴 것</th></tr></thead><tbody>'+N.map(n=>'<tr data-k="as" data-id="'+n+'"><td>'+n+'</td><td class="nk">'+esc(klNick(n))+'</td><td>'+klN(ag(n,'ms'))+'</td><td>'+klN(ag(n,'gift')+ag(n,'recv'))+'</td><td><b>'+klN(IN.reduce((a,k)=>a+ag(n,k),0))+'</b></td><td>'+klN(ag(n,'buy')+ag(n,'gp'))+'</td><td>'+klN(ag(n,'send'))+'</td><td><b>'+klN(OUT.reduce((a,k)=>a+ag(n,k),0))+'</b></td></tr>').join('')+'</tbody></table></div>';}
+function klChart(D,f,c){/* D=[[날짜,값]] 선 그림 */const W=560,H=150,L=46,B=20,v=D.map(x=>x[1]),mx=Math.max(1,...v),mn=Math.min(...v,mx*.9),y=q=>8+(H-B-8)*(1-(q-mn)/Math.max(1,mx-mn)),x=i=>L+(W-L-8)*(D.length>1?i/(D.length-1):.5),P=D.map((d,i)=>x(i).toFixed(1)+','+y(d[1]).toFixed(1));
+ return '<svg class="kl-sv" viewBox="0 0 '+W+' '+H+'">'+[mn,(mn+mx)/2,mx].map(q=>'<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y(q)+'" y2="'+y(q)+'"/><text x="'+(L-6)+'" y="'+(y(q)+4)+'" text-anchor="end">'+(q>=10000?(q/10000).toFixed(1)+'만':Math.round(q))+'</text>').join('')+'<polygon points="'+x(0)+','+(H-B)+' '+P.join(' ')+' '+x(D.length-1)+','+(H-B)+'" fill="'+c+'" opacity=".12"/><polyline points="'+P.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round"/>'+D.map((d,i)=>D.length<3||i%Math.ceil(D.length/6)===0||i===D.length-1?'<text x="'+x(i)+'" y="'+(H-4)+'" text-anchor="middle">'+d[0]+'</text>':'').join('')+'</svg>';}
+function klBars(D){const mx=Math.max(1,...D.map(d=>Math.max(d[1],d[2])));return '<div class="kl-br">'+D.map(d=>'<div><span><i style="height:'+(d[1]/mx*100)+'%"></i><i class="o" style="height:'+(d[2]/mx*100)+'%"></i></span><small>'+d[0]+'</small></div>').join('')+'</div>';}
+function klVStat(){const sg=klSg('stat','mon'),hd='<div class="kl-bar">'+klSeg('stat',[['mon','화폐'],['shop','상점'],['stu','학생별']],'mon')+klAt()+'</div>';if(!KL.at)return hd+'<p class="empty">불러오는 중…</p>';
+ const N=evNos().filter(n=>!TEST_NOS.includes(n)&&KL.A[n]),sm=f=>N.reduce((a,n)=>a+f(n),0),ag=(n,k)=>Math.abs(+klK(n).ag[k]||0),IN=['ms','gift','int'],OUT=['buy','gp'];
+ if(sg==='mon'){const ac=sm(n=>KL.A[n].ac),dp=sm(n=>klK(n).bk.reduce((x,b)=>x+(+b.n||0),0)),st=sm(n=>klStkSum(klK(n))),all=ac+dp+st+klTax(),days=[...Array(14).keys()].map(i=>klDay(srvNowSafe()-(13-i)*864e5)),F={};days.forEach(d=>F[d]=[0,0]);
+  N.forEach(n=>klK(n).lg.forEach(([t,k,v])=>{const o=F[klDay(t)];if(!o)return;if(IN.includes(k)&&v>0)o[0]+=v;else if(OUT.includes(k))o[1]+=-v;}));const a=days.reduce((x,d)=>x+F[d][0],0),b=days.reduce((x,d)=>x+F[d][1],0);
+  if(KL.hs==null){KL.hs={};dref('cbs').limitToLast(60).get().then(s=>{KL.hs=s.val()||{};if(TAB==='cls'&&KL.t==='stat')klRender();}).catch(()=>{});}const td=klDay();if(KL.hd!==td+all){KL.hd=td+all;KL.hs[td]=all;dref('cbs/'+td).set(all).catch(()=>{});}
+  const H=Object.keys(KL.hs).sort().slice(-30).map(d=>[(+d.slice(5,7))+'/'+(+d.slice(8)),+KL.hs[d]||0]);
+  return hd+'<div class="kl-3 f"><span>화폐 발행<b>'+klN(a)+'</b></span><span>화폐 소각<b class="up">'+klN(b)+'</b></span><span>순발행<b class="'+(a<b?'up':'')+'">'+klN(a-b)+'</b></span><span>현재 유통 화폐<b>'+klN(all)+'</b></span></div><div class="kl-cd"><div class="kl-ch">유통 화폐 변화</div>'+klChart(H,0,'#1f2430')+'</div><div class="kl-cd"><div class="kl-ch">화폐 발행과 소각<small><i class="k"></i>발행 <i class="k o"></i>소각 · 최근 14일</small></div>'+klBars(days.map(d=>[+d.slice(8),F[d][0],F[d][1]]))+'</div><div class="kl-3 f"><span>쓸 수 있는<b>'+klN(ac)+'</b></span><span>예금<b>'+klN(dp)+'</b></span><span>증권<b>'+klN(st)+'</b></span><span>국세청<b>'+klN(klTax())+'</b></span></div>';}
+ if(sg==='shop'){const B={};N.forEach(n=>klK(n).lg.forEach(([,k,v,m])=>{if(k==='buy'&&m){const o=B[m]||(B[m]=[0,0]);o[0]++;o[1]+=-v;}}));const T=Object.entries(B).sort((a,b)=>b[1][0]-a[1][0]).slice(0,15),mx=T.length?T[0][1][0]:1;
+  return hd+'<div class="kl-cd"><div class="kl-ch">많이 산 아이템</div>'+(T.length?'<div class="inc-bars">'+T.map(([n,o])=>'<div class="inc-r"><span class="inc-n">'+esc(n)+'</span><span class="inc-b"><i style="width:'+Math.max(4,o[0]/mx*100)+'%"></i></span><b>'+o[0]+'개</b><span class="inc-p">'+klN(o[1])+'</span></div>').join('')+'</div>':'<p class="empty">아직 산 기록이 없어요</p>')+'</div>';}
+ return hd+'<div class="ev-tw kl-tbx"><table class="ev-t kl-tb"><thead><tr><th>번호</th><th class="nk">별명</th><th>퀘스트</th><th>받음</th><th>이자·증권</th><th>아이템</th><th>보냄</th></tr></thead><tbody>'+N.map(n=>'<tr data-k="as" data-id="'+n+'"><td>'+n+'</td><td class="nk">'+esc(klNick(n))+'</td><td>'+klN(ag(n,'ms'))+'</td><td>'+klN(ag(n,'gift')+ag(n,'recv'))+'</td><td>'+klN(ag(n,'int')+ag(n,'ss')-ag(n,'sb'))+'</td><td>'+klN(ag(n,'buy')+ag(n,'gp'))+'</td><td>'+klN(ag(n,'send'))+'</td></tr>').join('')+'</tbody></table></div>';}
 
 /* 백업: 클래스벗에서 읽어 둔 자료를 서버(선생님만 읽는 칸 dw/c52/cbk)에 넣고, 가게·직업·퀘스트로 옮김 */
 const KB={at:null,D:null,ld:false,src:''};
@@ -7201,10 +7250,11 @@ function klIdb(){return new Promise(r=>{try{const q=indexedDB.open('cbk',1);q.on
 async function klUnz(b){const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());}
 async function klBkLoad(){if(KB.ld)return;KB.ld=true;try{const t=(await withTimeout(dref('cbk/t').get(),9000)).val();KB.at=t||0;KB.loc=t?false:!!(await klIdb());}catch(e){KB.at=KB.at||0;}finally{KB.ld=false;if(TAB==='cls'&&KL.t==='bk')klRender();}}
 async function klBkData(){if(KB.D)return KB.D;let b=null;if(KB.at)b=(await withTimeout(dref('cbk/gz').get(),30000)).val();if(!b)b=await klIdb();if(!b)return null;return KB.D=await klUnz(b);}
-function klVBk(){if(KB.at==null){klBkLoad();return '<p class="empty">불러오는 중…</p>';}
- return '<div class="kl-bk">'+klI(33)+'<div><b>클래스벗 백업</b><small>'+(KB.at?klHM(KB.at)+'에 서버에 넣음 · 선생님만 볼 수 있어요':KB.loc?'이 컴퓨터에 읽어 둔 자료가 있어요':'이 기기에는 자료가 없어요')+'</small></div></div>'+
- (KB.at||KB.loc?'<div class="kl-bb"><button type="button" class="btn primary" data-k="imp">'+(klOn()?'다시 넣기':'우리 반에 넣기')+'</button><button type="button" class="btn" data-k="impM">조천 페이 → 솔방울</button><button type="button" class="btn" data-k="dl">파일로 받기</button></div>':'')+
- '<div class="sec-h kl-h"><b>MATE 우리 반 자료</b></div><div class="kl-bb"><button type="button" class="btn" data-k="dl2">파일로 받기</button></div>';}
+function klVBk(){const s=klSet();if(KB.at==null)klBkLoad();
+ return '<div class="kl-bar"><span class="kl-ttl">경제 설정</span><button type="button" class="btn primary" data-k="setEd">수정</button></div><div class="kl-cd"><div class="kl-kv">'+[['부가가치세(아이템 값에 들어 있음)',s.vat+'%'],['소득세(급여에서 뗌)',s.inc+'%'],['예금 기간',s.term+'일'],['이자율','S '+s.rS+' · A '+s.rA+' · B '+s.rB+' · C '+s.rC+'%'],['학생끼리 솔방울 보내기',s.xfer?'켜짐':'꺼짐'],['학생끼리 아이템 선물',s.ixfer?'켜짐':'꺼짐'],['증권 하루 거래',s.tr+'번']].map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('')+'</div></div>'+
+ '<div class="kl-ttl m">클래스벗 백업</div><div class="kl-cd"><p class="kl-bkp">'+(KB.at==null?'불러오는 중…':KB.at?klHM(KB.at)+'에 서버에 넣음 · 선생님만 볼 수 있어요':KB.loc?'이 컴퓨터에 읽어 둔 자료가 있어요':'이 기기에는 자료가 없어요')+'</p>'+
+ (KB.at||KB.loc?'<div class="kl-bb"><button type="button" class="btn'+(klOn()?'':' primary')+'" data-k="imp">'+(klOn()?'다시 넣기':'자료 넣기')+'</button><button type="button" class="btn" data-k="impM">조천 페이 → 솔방울</button><button type="button" class="btn" data-k="dl">파일로 받기</button></div>':'')+'</div>'+
+ '<div class="kl-ttl m">지금 자료</div><div class="kl-cd"><div class="kl-bb"><button type="button" class="btn" data-k="dl2">파일로 받기</button></div></div>';}
 const KL_ICN=[[/간식|파티/,0],[/가가볼|피구|체육/,1],[/영화/,2],[/원하는 자리/,3],[/의자/,4],[/1인|역할|선점/,5],[/자리 바꾸/,6],[/샤프심.*0\.5/,7],[/샤프심/,8],[/연필캡/,10],[/연필/,9],[/지우개/,11],[/풀/,12],[/수정/,13],[/샤프/,14],[/포스트|메모/,15],[/펜/,16],[/컵/,17],[/마이쮸|사탕|캔디/,18],[/하리보|젤리/,19],[/샌드|쿠키/,20],[/프링글스|감자/,21],[/홈런볼|초코/,22],[/다이제|비스킷|과자/,23]];
 const KL_ICJ=[[/국세청/,34],[/잔반|급식/,35],[/책상/,36],[/정리|청소/,37],[/CU|상점|가게/i,38],[/쓰레기|공기/,42],[/문/,39],[/소환/,40],[/인사/,41],[/날짜|칠판/,43],[/채점/,44],[/분리/,45],[/우유/,46]];
 function klIcn(T,n,d){const x=T.find(([r])=>r.test(n));return x?x[1]:d;}
@@ -7230,7 +7280,7 @@ function klConv(D){const no={},c={shop:{},job:{},ms:{},stk:{},wt:{},give:{},set:
  return {c,W,O,no};}
 async function klImp(){let D;toast('자료를 읽는 중…');try{D=await klBkData();}catch(e){console.warn(e);}if(!D){SFX.fail();toast('자료를 읽지 못했어요');return;}
  const X=klConv(D),n=k=>Object.keys(X.c[k]).length;
- if(!await askBox((klOn()?'지금 우리 반 설정을 지우고 다시 넣어요. ':'')+'물건 '+n('shop')+' · 직업 '+n('job')+' · 퀘스트 '+n('ms')+' · 종목 '+n('stk')+'개를 넣을까요?','넣기'))return;
+ if(!await askBox((klOn()?'지금 설정을 지우고 다시 넣어요. ':'')+'아이템 '+n('shop')+' · 직업 '+n('job')+' · 퀘스트 '+n('ms')+' · 종목 '+n('stk')+'개를 넣을까요?','넣기'))return;
  openModal('<h3>넣는 중</h3><div class="kl-0" id="klIm">'+klI(33,'b')+'</div>');
  try{
   if(!KB.at){const b=await klIdb();if(b){await withTimeout(dref('cbk/gz').set(b),60000);await dref('cbk/t').set(Math.round(srvNowSafe()));KB.at=Math.round(srvNowSafe());}}
@@ -7238,7 +7288,7 @@ async function klImp(){let D;toast('자료를 읽는 중…');try{D=await klBkDa
   const O0=KL.c||{},old=O0.give||{};for(const no in old){X.c.give[no]=Object.assign({},old[no],X.c.give[no]||{});}if(O0.tx)X.c.tx=O0.tx;if(O0.pay)X.c.pay=O0.pay;if(O0.set&&O0.set.mv)X.c.set.mv=O0.set.mv;
   for(const k in KL.g)if(k.startsWith('cb-s-'))await klGRef(k).remove().catch(()=>{});
   const has=Object.assign({},KL.g);await withTimeout(dref('gal/cb').set(X.c),20000);for(const k in X.W)if(!has[k])await klGRef(k).set(X.W[k]);for(const n in X.O)await dref('obs/'+n).update(X.O[n]);KO.d=null;
-  closeModal();SFX.fanfare();toast('우리 반에 넣었어요');klGo('shop');
+  closeModal();SFX.fanfare();toast('자료를 넣었어요');klGo('shop');
  }catch(e){console.warn(e);closeModal();SFX.fail();toast('넣지 못했어요');}}
 /* 조천 페이 → 솔방울: 비율을 골라 한 번만 (같은 이름으로 다시 넣으면 학생 쪽에서 두 번 받지 않음) */
 async function klImpM(){if(((KL.c||{}).set||{}).mv){toast('이미 바꿨어요');return;}let D;try{D=await klBkData();}catch(e){}if(!D){toast('자료를 읽지 못했어요');return;}
@@ -7247,15 +7297,15 @@ async function klImpM(){if(((KL.c||{}).set||{}).mv){toast('이미 바꿨어요')
  if(!await askBox('바꾸면 되돌릴 수 없어요. 보낼까요?','보내기'))return;const r=+v.r;let ok=0;for(const [n,p] of A)if(await klGive(n,{id:'bk_money',g:Math.floor(p/r),m:'조천 페이'}))ok++;if(v.tx)await klW('tx/base',Math.floor(tx/r));await klW('set/mv',r);SFX.coin();toast(ok+'명에게 보냈어요');}
 function klSaveFile(name,o){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);}
 
-function klTAct(k,id,el){const g=async f=>{try{await f();}catch(e){console.warn(e);SFX.fail();toast('저장하지 못했어요');}};if(k!=='as')SFX.click();
- const f={load:()=>klLoad(),itNew:()=>klItEd(),itEd:()=>klItEd(id),msNew:()=>klMsEd(),msEd:()=>klMsEd(id),jobNew:()=>klJobEd(),jobEd:()=>klJobEd(id),pay:klPay,setEd:klSetEd,stNew:()=>klStEd(),stEd:()=>klStEd(id),wtNew:()=>klWtEd(),wtEd:()=>klWtEd(id),wtO:()=>klWtOpen(id),as:()=>klAsOpen(+id),gvI:klGvI,
+function klTAct(k,id,el){const g=async f=>{try{await f();}catch(e){console.warn(e);SFX.fail();toast('저장하지 못했어요');}};if(k!=='as'&&k!=='wrS')SFX.click();
+ const f={gvM:()=>klGvM(),wrS:()=>klWrStu(+id),load:()=>klLoad(),itNew:()=>klItEd(),itEd:()=>klItEd(id),msNew:()=>klMsEd(),msEd:()=>klMsEd(id),jobNew:()=>klJobEd(),jobEd:()=>klJobEd(id),pay:klPay,setEd:klSetEd,stNew:()=>klStEd(),stEd:()=>klStEd(id),wtNew:()=>klWtEd(),wtEd:()=>klWtEd(id),wtO:()=>klWtOpen(id),as:()=>klAsOpen(+id),gvI:klGvI,
   cr:()=>{const L=['S','A','B','C'],n=L[(L.indexOf(klGrade(id))+1)%4];return klW('set/cr/'+id,n);},
   qOk:()=>g(()=>klQOk(id)),qNo:()=>g(()=>klGRef(id).remove()),qAll:()=>g(async()=>{const L=klRec('cb-q-').filter(r=>!klDone('cb-d-'+r.k.slice(5)));if(!await askBox(L.length+'개를 모두 확인할까요?','확인'))return;for(const r of L)await klQOk(r.k);SFX.coin();}),
   uOk:()=>g(()=>klGRef(id).remove()),uNo:()=>g(async()=>{const r=KL.g[id];if(r&&await klGive(r.host,{i:r.i,n:1,m:'돌려받음'}))await klGRef(id).remove();}),
   obN:()=>{KO.n=id;klRender();},obNew:klObNew,obDel:()=>g(async()=>{if(!await askBox('이 기록을 지울까요?','지우기'))return;await dref('obs/'+id).remove();const [n,i]=id.split('/');if(KO.d[n])delete KO.d[n][i];klRender();}),
   pkM:()=>{KP.n=Math.max(1,KP.n-1);klRender();},pkP:()=>{KP.n=Math.min(6,KP.n+1);klRender();},pk1:()=>klPick(1),pk2:()=>klPick(2),pk3:()=>klPick(3),pkR:()=>{KP.used=[];KP.last=[];try{localStorage.removeItem('mate.pick');}catch(e){}klRender();},
   new0:()=>klW('set',{vat:15,inc:10,term:14,rS:2,rA:1.5,rB:1,rC:.5,xfer:1,ixfer:0,tr:10}).then(()=>klItEd()),
-  imp:klImp,impM:klImpM,dl:()=>g(async()=>{const D=await klBkData();if(D)klSaveFile('클래스벗_백업_20261222.json',D);}),dl2:()=>g(async()=>{const [a,b,c]=await Promise.all([dref('gal/cb').get(),dref('game').get(),dref('obs').get()]);await klLoad();const S1={};for(const n in KL.A)S1[n]={솔방울:KL.A[n].ac,우리반:KL.A[n].k};klSaveFile('MATE_우리반_'+klDay().replace(/-/g,'')+'.json',{설정:a.val(),기록:b.val(),관찰:c.val(),학생:S1});})}[k];
+  imp:klImp,impM:klImpM,dl:()=>g(async()=>{const D=await klBkData();if(D)klSaveFile('클래스벗_백업_20261222.json',D);}),dl2:()=>g(async()=>{const [a,b,c]=await Promise.all([dref('gal/cb').get(),dref('game').get(),dref('obs').get()]);await klLoad();const S1={};for(const n in KL.A)S1[n]={솔방울:KL.A[n].ac,클래스벗:KL.A[n].k};klSaveFile('MATE_클래스벗_'+klDay().replace(/-/g,'')+'.json',{설정:a.val(),기록:b.val(),관찰:c.val(),학생:S1});})}[k];
  if(f)f();}
 /* ══════════ 도토리 선물가게 ══════════ */
 function renderWallet(){['#wallet','#wallet2','#hWal'].forEach(s=>{const w=$(s);if(w)w.innerHTML='<i class="pc"></i>'+(NET.teacher&&NET.no!=null?'∞':S.acorn.toLocaleString());});}
@@ -7540,7 +7590,7 @@ function initApp(){
   if(md>110&&!(typeof modalLock!=='undefined'&&modalLock)){mw.style.transform='translateY(100%)';hap(10);setTimeout(()=>{closeModal();mw.style.transform='';},180);}else mw.style.transform='';},{passive:true});
 }
 /* ══ 12/17 휴대폰 새 화면: 고른 배경·스킨 색 틀, 둥근 프로필 줄, 떠 있는 아래 메뉴(M · 소식 · 지금 화면 · 놀이터 · 글쓰기) ══ */
-const PH_TABS=[['home','홈'],['news','소식'],['story','스토리'],['gal','사진관'],['th','극장'],['game','배움터'],['cls','우리 반'],['shop','상점'],['avshop','코디'],['admin','관리']];
+const PH_TABS=[['home','홈'],['news','소식'],['story','스토리'],['gal','사진관'],['th','극장'],['game','배움터'],['cls','클래스벗'],['shop','상점'],['avshop','코디'],['admin','관리']];
 /* 12/18 글쓰기 단추를 M 단추와 같은 모양(흰 동그라미 + 스킨색 둥근 네모)으로, 연필도 M처럼 굵게 */
 const PH_PEN='<svg viewBox="0 0 24 24" fill="currentColor"><g transform="rotate(45 12 12)"><rect x="8.6" y="0.8" width="6.8" height="3.6" rx="1.4"/><rect x="8.6" y="5.6" width="6.8" height="11.2" rx=".6"/><path d="M8.6 18h6.8L12 23.2z"/></g></svg>';
 const PH_DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>';
@@ -7640,7 +7690,7 @@ function phInit(){
  const pf=$('.prof');if(pf&&!$('#phPill')){
   const bg=document.createElement('button');bg.type='button';bg.id='phBgm';bg.setAttribute('aria-label','음악');bg.textContent='♪';bg.onclick=()=>{$('#bgmPlay').click();setTimeout(phBgmSync,50);};pf.appendChild(bg);
   const pl=document.createElement('div');pl.id='phPill';pf.appendChild(pl);
-  const q=document.createElement('div');q.id='phQuick';q.innerHTML=[['cls','우리 반'],['story','스토리'],['gal','사진관'],['news','소식'],['avshop','코디'],['shop','상점']].map(([t,n])=>'<button type="button" data-qt="'+t+'"><i data-pt="'+t+'">'+(t==='news'?'<b class="dt ph-nd hide"></b>':'')+'</i><span>'+n+'</span></button>').join('');
+  const q=document.createElement('div');q.id='phQuick';q.innerHTML=[['cls','클래스벗'],['story','스토리'],['gal','사진관'],['news','소식'],['avshop','코디'],['shop','상점']].map(([t,n])=>'<button type="button" data-qt="'+t+'"><i data-pt="'+t+'">'+(t==='news'?'<b class="dt ph-nd hide"></b>':'')+'</i><span>'+n+'</span></button>').join('');
   q.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-qt]');if(b)phBo(b);});q.addEventListener('animationend',e=>{const b=e.target.closest('[data-qt]');if(b)b.classList.remove('bo');});q.onclick=e=>{const b=e.target.closest('[data-qt]');if(!b)return;if(!e.detail)phBo(b);SFX.click();setTab(b.dataset.qt);scrollTo(0,0);};pf.appendChild(q);if(typeof klShow==='function')klShow();}
  /* 아래 메뉴 */
  if(!$('#pnav')){const n=document.createElement('nav');n.id='pnav';
@@ -7700,7 +7750,7 @@ function ntAsk(force){if(!ntOk()||NET.peek)return;if(Notification.permission!=='
  openModal('<div class="nt-ask"><div class="nt-bell">🔔</div><h3>알림을 켤까요?</h3><p>쪽지나 댓글이 오면 알려 줘요</p><div class="m-btns"><button type="button" class="btn" id="ntNo">나중에</button><button type="button" class="btn primary" id="ntYes">켜기</button></div></div>');
  $('#ntNo').onclick=()=>{SFX.click();closeModal();};
  $('#ntYes').onclick=async()=>{SFX.click();closeModal();let r='default';try{r=await Notification.requestPermission();}catch(e){}
-  if(r==='granted'){toast('🔔 알림을 켰어요');ntShow('MATE','알림이 이렇게 와요',null,'mate-hello');}
+  if(r==='granted'){puInit();toast('🔔 알림을 켰어요');ntShow('MATE','알림이 이렇게 와요',null,'mate-hello');}
   else if(r==='denied')toast('폰 설정 → 앱 → 알림에서 허용할 수 있어요');};}
 async function ntShow(title,body,sid,tag,dm){if(!ntOk()||Notification.permission!=='granted')return false;
  const o={body,tag:tag||('cm-'+(sid||'')),renotify:true,icon:'icon-192.png?v=o2',badge:'icon-192.png?v=o2',data:{sid:sid||'',dm:dm?1:0},vibrate:[60,40,60]};
@@ -7708,7 +7758,7 @@ async function ntShow(title,body,sid,tag,dm){if(!ntOk()||Notification.permission
  try{const n=new Notification(title,o);n.onclick=()=>{window.focus();if(dm)ntOpenDm();else if(sid)ntOpen(sid);n.close();};return true;}catch(e){}return false;}
 function ntOpen(sid){try{if(typeof closeModal==='function')closeModal();setTab('story');setTimeout(()=>{const c=$('#feed .card[data-id="'+sid+'"]');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600);}},300);}catch(e){}}
 /* 12/22 쪽지 알림: 화면을 안 보고 있을 때만(보고 있으면 화면 안에 쪽지가 뜸). 잠금 화면에 보일 수 있어 내용은 안 적음 */
-function ntDm(m){if(!NET.on||NET.no==null||NET.peek!=null||document.visibilityState==='visible'||!ntOk()||Notification.permission!=='granted')return;
+function ntDm(m){if(PU.on||!NET.on||NET.no==null||NET.peek!=null||document.visibilityState==='visible'||!ntOk()||Notification.permission!=='granted')return;
  const k='mate.dmNt.'+NET.no,t=+m.time||0;let last=0;try{last=+localStorage.getItem(k)||0;}catch(e){}if(t<=last)return;try{localStorage.setItem(k,t);}catch(e){}
  const p=(NET.profs||{})[m.a],nm=String(m.a)===String(TEACHER_NO)?((p&&p.nick)||'선생님'):(p&&p.nick)||m.a+'번';let n=1;try{n=Math.max(1,dmUnread());}catch(e){}
  ntShow('💌 '+nm+'님에게서 쪽지가 왔어요',n>1?'안 읽은 쪽지 '+n+'개':'',null,'dm',1);}
@@ -7725,6 +7775,23 @@ function ntCheck(){if(!NT.ready){if(NET.on&&NET.no!=null&&!NET.teacher)ntInit();
 
 /* 선생님은 댓글 알림 없이 쪽지 알림만: 허용만 물어봄 */
 setTimeout(function ntWaitT(){if(typeof NET!=='undefined'&&NET.on&&NET.teacher&&NET.no!=null&&NET.peek==null){if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='openDm')ntOpenDm();});setTimeout(ntAsk,2500);}else if(!NT.ready)setTimeout(ntWaitT,2000);},2000);
+/* ══ 12/22 앱을 닫아도 오는 쪽지 알림 ══
+   · 이 기기의 알림 주소(FCM)를 자기 저장 칸 S.ft{기기:[주소,때]} 에 넣음(본인·선생님만 읽음, 3대까지)
+   · 쪽지를 보낸 뒤 puSend → 선생님 구글 계정의 앱스 스크립트(dw/gas)가 쪽지가 진짜 있는지 보고 '○○님에게서 쪽지'만 보냄(내용은 안 보냄)
+   · 아이폰은 16.4 부터, 홈 화면에 설치한 MATE 에서만 됨 */
+const PUSH_URL='',PUSH_KEY='BJ7edDCYMV4z6CQiriBP9XrqjA4BHuSWrtEagzDRuNY24oxr0TkDLWKjYNJagtYd0L70v368Iej1yBM-yzE0lW8';
+const PU={on:false,busy:false};
+const PU_DEV=(()=>{try{let d=localStorage.getItem('mate.pdev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('mate.pdev',d);}return d;}catch(e){return 'x';}})();
+/* 같이 쓰는 크롬북: 지금 들어와 있는 번호를 서비스워커가 알 수 있게 적어 둠(다른 학생 쪽지 알림은 안 띄움) */
+function puMe(v){try{if('caches' in window)caches.open('mate-me').then(c=>c.put('mate-me',new Response(String(v==null?'':v)))).catch(()=>{});}catch(e){}}
+async function puInit(){if(!PUSH_URL||PU.on||PU.busy||!NET.on||NET.no==null||NET.peek!=null||!ntOk()||Notification.permission!=='granted'||!('serviceWorker' in navigator)||!('PushManager' in window))return;PU.busy=true;
+ try{const reg=await navigator.serviceWorker.ready;if(!firebase.messaging)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+  const t=await firebase.messaging().getToken({vapidKey:PUSH_KEY,serviceWorkerRegistration:reg});if(!t)return;puMe(NET.no);
+  const F=S.ft&&typeof S.ft==='object'?S.ft:(S.ft={}),old=F[PU_DEV],n=Date.now();if(!old||old[0]!==t||n-(+old[1]||0)>7*864e5){for(const x in F)if(F[x]&&F[x][0]===t)delete F[x];F[PU_DEV]=[t,n];const k=Object.keys(F).sort((a,b)=>(F[b][1]||0)-(F[a][1]||0));k.slice(3).forEach(x=>delete F[x]);save();netPushNow();}PU.on=true;}
+ catch(e){console.warn('알림 주소',e);}finally{PU.busy=false;}}
+function puSend(to,id){if(!PUSH_URL||!NET.on)return;try{fetch(PUSH_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({to:String(to),id:String(id)})}).catch(()=>{});}catch(e){}}
+setInterval(()=>{if(!PU.on)puInit();},15000);
+function puOut(){puMe('');if(S.ft&&S.ft[PU_DEV]){delete S.ft[PU_DEV];return true;}return false;}
 /* 로그인되면 한 번 준비 */
 setTimeout(function ntWait(){if(typeof NET!=='undefined'&&NET.on&&NET.no!=null&&!NET.teacher&&!NET.peek)ntInit();else if(!NT.ready)setTimeout(ntWait,1500);},1500);
 /* ══ 12/17 BGM 자동 재생: 들어오면 바로 켬 ══
@@ -7865,7 +7932,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1797946180';let VERN=0;
+const BUILD_VER='1797947711';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;

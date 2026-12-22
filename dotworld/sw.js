@@ -33,6 +33,11 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(u.href,{cache:'no-cache',credentials:'same-origin'}).then(r=>r.redirected?Response.redirect(r.url,302):r).catch(()=>fetch(e.request)).catch(()=>new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATE</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif;background:#fff0e2;color:#14466a;font-size:18px">인터넷 연결이 필요해요</body>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));
 });
 
+/* 12/22 앱을 닫아도 오는 쪽지 알림: 앱을 보고 있으면 띄우지 않음(화면 안에 쪽지가 뜸) */
+self.addEventListener('push',e=>{let d={};try{const j=e.data.json();d=j.data||j;}catch(x){}
+  e.waitUntil(Promise.all([self.clients.matchAll({type:'window',includeUncontrolled:true}),caches.open('mate-me').then(c=>c.match('mate-me')).then(r=>r?r.text():null).catch(()=>null)]).then(([cs,me])=>{if(me!=null&&d.to&&me!==String(d.to))return;if(cs.some(c=>c.visibilityState==='visible'&&c.url.startsWith(self.registration.scope)))return;
+    return self.registration.showNotification('\u{1F48C} '+(d.n||'친구')+'님에게서 쪽지가 왔어요',{tag:'dm',renotify:true,icon:'icon-192.png?v=o2',badge:'icon-192.png?v=o2',data:{dm:1},vibrate:[60,40,60]});}));});
+
 /* 12/17 알림을 누르면 MATE 를 앞으로 가져오고 그 글로 감 */
 self.addEventListener('notificationclick',e=>{e.notification.close();const sid=(e.notification.data||{}).sid||'',dm=(e.notification.data||{}).dm;
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>x.url.startsWith(self.registration.scope))||cs[0];
