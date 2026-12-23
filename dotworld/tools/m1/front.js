@@ -18,6 +18,14 @@ if(typeof qzLoad==='function'&&typeof QZ_U==='object'&&QZ_U.math&&!QZ_U.math.som
  if(typeof dqRow==='function'){const R0=dqRow;dqRow=function(s,key){const R=R0(s,key);if(R){const [k,i]=String(key).split(':'),r=qzRows(s,k)[+i];if(r&&r.w0!=null)R.w0=r.w0;}return R;};}
  if(typeof dqTip==='function'){const T0=dqTip;dqTip=function(s,R){return T0(s,R&&R.w0!=null?Object.assign({},R,{why:R.w0}):R);};}
  if(typeof dqKeys==='function'){const K0=dqKeys;let on=null;dqKeys=function(s){const L=K0(s);if(s!=='math')return L;const o=dayKey()>=FROM;if(on!==null&&on!==o)DQ.ord={};on=o;return o?L:L.filter(k=>+String(k).split(':')[0]<11);};}
+ /* 사회 쉽게: 이름·연도만 묻는 문제 빼고 핵심 문제 더함, 직접 쓰기는 핵심 낱말만. 문제 풀기·평가 뽑기는 바로, 일일 퀘스트는 12/24부터 */
+ const qn=()=>dayKey()>=FROM,HD=q=>!!(window.__MP&&window.__MP.hard&&window.__MP.hard.has(q));let inQz=false;
+ if(typeof dqKeys==='function'){const K0=dqKeys;let on=null;dqKeys=function(s){const L=K0(s);if(s!=='soc')return L;const o=qn();if(on!==null&&on!==o)DQ.ord={};on=o;return L.filter(k=>{const [a,b]=String(k).split(':'),r=qzRows(s,a)[+b];return !!r&&(o?!r.hd:!r.ez);});};}
+ if(typeof dqPick==='function'){const P0=dqPick;dqPick=function(D,s){if(s==='soc'&&qn()&&D.w&&Array.isArray(D.w.soc))D.w.soc=D.w.soc.filter(k=>{const [a,b]=String(k).split(':'),r=qzRows(s,a)[+b];return !!r&&!r.hd;});return P0.apply(this,arguments);};}
+ if(typeof dqTy==='function'){const T0=dqTy;dqTy=function(s,x){const T=T0(s,x);return T&&s==='soc'&&(inQz||qn())&&window.__MP&&window.__MP.core&&!(T.t==='w'&&window.__MP.core.has(T.v))?null:T;};}
+ if(typeof qzNext==='function'){const N0=qzNext;qzNext=function(s,k){if(s==='soc'){const key=qzKey(s,k);if(!QZ.deck[key]||!QZ.deck[key].length)QZ.deck[key]=shuf(qzRows(s,k).map((r,i)=>r.hd?-1:i).filter(i=>i>=0));}return N0(s,k);};}
+ if(typeof qzMake==='function'){const M0=qzMake;qzMake=function(){inQz=true;try{return M0.apply(this,arguments);}finally{inQz=false;}};}
+ if(typeof evPool==='function'){const E0=evPool;evPool=function(s){const L=E0.apply(this,arguments);return s==='soc'?L.filter(x=>!HD(x[0])):L;};}
  /* 단원 이름 */
  const nm=t=>typeof t==='string'?t.replace(/(^|[^\d])1([1-6])~1([1-6])단원/g,'$11학기 $2~$3단원').replace(/(^|[^\d])1([1-6])단원/g,'$11학기 $2단원'):t,two=t=>nm(t).replace(/^([1-6])단원/,'2학기 $1단원');
  ['evShort','dqUN'].forEach(k=>{const f=window[k];if(typeof f==='function')window[k]=function(){return nm(f.apply(this,arguments));};});
