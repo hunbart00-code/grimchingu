@@ -113,3 +113,28 @@ avAddA([["hair_rooster", "hair", "닭볏 머리", 120, "m", 0], ["hair_shaggy", 
 furnAdd('6b78ad10-7ab5-4d20-a8f6-f8273ca2dada.png',{
  gimbap:{x:0,y:0,w:124,h:34,pet:1,sp:22,n:'다리 달린 김밥',price:450},
  coolchick:{x:125,y:0,w:124,h:30,pet:1,sp:20,n:'선글라스 낀 병아리',price:450}});
+
+/* 2026-12-23 일일 퀘스트 되짚기(12/24부터) — index.html 을 새로 만들어도 지워지지 않게 여기에 둠. 평가(시험)는 그대로
+   · 다시 풀기: 다른 문제로 바뀐 칸은 처음 문제·내 답·정답·풀이를 먼저 보여 주고, 같은 문제를 다시 쓰는 칸은 내 답을 보여 줌
+   · 다 끝난 뒤: 다시 풀어 맞힌 문제(△)에도 내 답·정답·풀이 */
+if(typeof evRender==='function'&&typeof dqEval==='function'&&typeof dqView==='function')(()=>{
+ const R0=evRender,FROM='2026-12-24',LK='mate.dqt';
+ const st=document.createElement('style');st.textContent='.dqw{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#f6f4ee;border:1.5px solid #e2dccb;font-size:15px;line-height:1.6;color:#4a4a55;word-break:keep-all}.dqw .q{color:#2b2b33;margin-bottom:6px}.dqw .r,.dqm{display:flex;gap:10px;align-items:baseline}.dqw .r+.r{margin-top:2px}.dqw b,.dqm b{flex:none;min-width:34px;font-weight:700;color:#8a8a96}.dqw .r>span,.dqm>span{min-width:0;overflow-wrap:anywhere}.dqw .me>span,.dqm>span{color:#9a9aa6;text-decoration:line-through;text-decoration-color:#e14b4b}.dqw .an>span{color:#e14b4b;font-weight:700}.dqw img.qimg{width:56px;height:56px;display:inline-block;vertical-align:middle}.dqm{margin:10px 0 2px;font-size:16px}.dqm+.dq-in{margin-top:8px}';document.head.appendChild(st);
+ const why=e=>i=>e.why&&e.why[i]?whyH(e.why[i]):'';
+ function keep(H){const d=H.d;d.t=d.t||{};try{if(Object.keys(d.t).length)localStorage.setItem(LK,JSON.stringify({id:H.e.id,no:String(NET.no),t:d.t}));else{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o&&o.id===H.e.id&&o.no===String(NET.no))d.t=o.t||{};}}catch(x){}}
+ function mine(H,i){const e=H.e,T=e.tp&&e.tp[i],p=H.d.p[i];if(!T)return p>0&&e.q[i][1+p]!=null?e.q[i][1+p]:'';
+  const v=(H.d.t||{})[i];if(v==null)return '';if(T.t!=='f')return String(v).trim()?esc(String(v).trim())+(T.u?' '+esc(T.u):''):'';
+  const w=v.map(x=>esc(String(x||'').trim())),s=w[0]+(w[1]?'<span class="frac"><span>'+w[1]+'</span><span>'+w[2]+'</span></span>':'');return s?s+(T.u?' '+esc(T.u):''):'';}
+ const row=(c,k,h)=>h?'<div class="r '+c+'"><b>'+k+'</b><span>'+h+'</span></div>':'';
+ function fix(H){const e=H.e,L=document.getElementById('qzL');if(!L||H.ph==='a')return;const W=why(e);
+  L.querySelectorAll('.qz-it[data-i]').forEach(li=>{const i=+li.dataset.i,p=H.d.p[i];if(p===0||li.dataset.fx)return;li.dataset.fx=1;const me=mine(H,i),T=e.tp&&e.tp[i];
+   if(H.ph==='r'){const V=dqView(H,i);
+    if(V.tw)li.insertAdjacentHTML('afterbegin','<div class="dqw"><div class="q">'+dqQt({x:e.q[i],T})+'</div>'+row('me','내 답',me)+row('an','정답',e.q[i][1])+row('wy','풀이',W(i))+'</div>');
+    else if(V.T&&me){const b=li.querySelector('.dq-in');if(b)b.insertAdjacentHTML('beforebegin','<div class="dqm"><b>내 답</b><span>'+me+'</span></div>');}
+    return;}
+   const my=li.querySelector('.dq-my');if(my&&me)my.outerHTML='<div class="dqm"><b>내 답</b><span>'+me+'</span></div>';
+   if(!T)li.querySelectorAll('.qz-o').forEach(b=>{if(+b.dataset.o===p)b.classList.add('x');if(+b.dataset.o===0)b.classList.add('ans');});
+   if(!li.querySelector('.qz-exp')){const n=T?'':QZ_NUM[H.d.m[i].indexOf(0)]+' ';li.insertAdjacentHTML('beforeend','<div class="qz-exp"><b>풀이</b>정답은 '+n+e.q[i][1]+(W(i)?' · '+W(i):'')+'</div>');}});}
+ evRender=function(){const H=EV.sh,on=H&&H.dq&&H.e&&String(H.e.day)>=FROM;if(on)try{if(H.ph!=='a')keep(H);}catch(x){}
+  R0.apply(this,arguments);if(on)try{fix(H);}catch(x){console.warn('되짚기',x);}};
+})();
