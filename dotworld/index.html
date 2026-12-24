@@ -1872,14 +1872,14 @@ function chk(){var n=performance.now();if(innerWidth!==w||innerHeight!==h){w=inn
    <main class="page right" id="rightPage">
 
     <section class="view" id="v-home">
-     <div class="sec"><div class="sec-h"><b>게시판</b><span class="cnt" id="boardN"></span></div><ul class="news" id="news"></ul><button class="btn more hide" id="newsMore">더 보기</button></div>
-     <div class="sec"><div class="sec-h"><b>사진첩</b><span class="cnt" id="albumN"></span></div><div class="album" id="album"></div><button class="btn more hide" id="albumMore">더 보기</button></div>
      <div class="sec">
       <div class="sec-h"><b>내 방</b><div class="sec-tools" id="roomTools"></div></div>
       <div class="roomwrap"><canvas class="px" id="roomCv" width="580" height="344"></canvas></div>
       <div class="edit-bar hide" id="editBar"><span class="sel" id="selName"></span><button class="btn" id="flipBtn">좌우 반전</button><button class="btn" id="outBtn">방에서 빼기</button></div>
       <div class="inv hide" id="inv"></div>
      </div>
+     <div class="sec"><div class="sec-h"><b>게시판</b><span class="cnt" id="boardN"></span></div><ul class="news" id="news"></ul><button class="btn more hide" id="newsMore">더 보기</button></div>
+     <div class="sec"><div class="sec-h"><b>사진첩</b><span class="cnt" id="albumN"></span></div><div class="album" id="album"></div><button class="btn more hide" id="albumMore">더 보기</button></div>
      <div class="sec">
       <div class="sec-h"><b>우체통</b></div>
       <form class="gb-form" id="gbForm"><input id="gbIn" maxlength="40" placeholder="편지 한 줄" autocomplete="off"><button class="btn primary">확인</button></form>
@@ -8337,7 +8337,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1798016897';let VERN=0;
+const BUILD_VER='1798093174';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
