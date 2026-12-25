@@ -7280,10 +7280,12 @@ function mzDrop(e,W,k){if(e.s!=='math'||!mzNumOn(e.day))return false;const [u,i]
 const DQ_BDG=[[1,'새싹'],[2,'네잎클로버'],[3,'꽃'],[5,'사과'],[7,'별'],[9,'달'],[12,'왕관']];
 const DQ_HOL=['2026-12-25','2027-1-1','2027-2-8','2027-2-9','2027-3-1'];
 function dqHoli(k){const [y,m,d]=String(k).split('-').map(Number),w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return w===0||w===6||DQ_HOL.includes(k);}
+/* 휴일 도장은 한 장이라도 끝내면 찍힘 */
+function dqHoN(h,b){h=h||{};return [...new Set(Object.keys(h).concat(Object.keys(b||{})))].filter(k=>dqHoli(k)&&(dqCnt(h,k)>0||dqDayOk(h,b,k))).length;}
 function dqDaysOf(h,b){h=h||{};b=b||{};return [...new Set(Object.keys(h).concat(Object.keys(b)))].filter(k=>dqDayOk(h,b,k));}
 function dqDayN(k){const [y,m,d]=String(k).split('-').map(Number);return Date.UTC(y,m-1,d);}
 /* 기록 → [이어서, 마지막으로 친 날, 모은 날, 쉬는 날, 다 끝낸 날, 오늘 날짜, 오늘 끝낸 문제지(0~8)] */
-function dqKOf(h,b,m){const L=dqDaysOf(h,b).sort((a,c)=>dqDayN(a)-dqDayN(c)),t=dayKeyOf(srvNowSafe());return [dqStreakOf(h,b),L.length?L[L.length-1]:'',L.length,L.filter(dqHoli).length,L.filter(k=>dqAll8(h,b,k)).length,t,dqAll8(h,b,t)?8:dqCnt(h,t)||(Object.keys(m||{}).some(id=>id.startsWith('dq'+t+'|'))?.5:0)];}/* .5 = 한 장을 내고 다시 푸는 중 */
+function dqKOf(h,b,m){const L=dqDaysOf(h,b).sort((a,c)=>dqDayN(a)-dqDayN(c)),t=dayKeyOf(srvNowSafe());return [dqStreakOf(h,b),L.length?L[L.length-1]:'',L.length,dqHoN(h,b),L.filter(k=>dqAll8(h,b,k)).length,t,dqAll8(h,b,t)?8:dqCnt(h,t)||(Object.keys(m||{}).some(id=>id.startsWith('dq'+t+'|'))?.5:0)];}/* .5 = 한 장을 내고 다시 푸는 중 */
 function dqKgMine(){const D=dqSt();return dqKOf(D.h,D.b,D.m);}
 /* 친구 기록은 두 곳: 아이가 올린 것(prof.gp.dq.k)과 선생님 화면이 서버 저장에서 모아 올린 것(gal/dqk) 가운데 더 새것 */
 function dqKBest(a,b){const ok=x=>x&&typeof x==='object';if(!ok(a))return ok(b)?b:null;if(!ok(b))return a;const v=x=>[x[1]?dqDayN(x[1]):0,+x[2]||0,x[5]?dqDayN(x[5]):0,+x[6]||0],A=v(a),B=v(b);for(let i=0;i<4;i++)if(A[i]!==B[i])return A[i]>B[i]?a:b;return a;}
@@ -7291,7 +7293,7 @@ function dqKBest(a,b){const ok=x=>x&&typeof x==='object';if(!ok(a))return ok(b)?
 function dqKgOf(no){const a=!NET.teacher&&String(no)===myNo()?dqKgMine():dqKBest(((((NET.profs||{})[no]||{}).gp||{}).dq||{}).k,(NET.dqk||{})[no]);
  if(!a)return {c:0,td:false,p:0,n:0,h:0,f:0};const t=srvNowSafe(),T=dayKeyOf(t),ok=a[1]===T||a[1]===dayKeyOf(t-864e5),p=a[5]===T?+a[6]||0:a[5]==null&&a[1]===T?8:0;return {c:ok?+a[0]||0:0,td:p>=8,p,n:+a[2]||0,h:+a[3]||0,f:+a[4]||0};}
 /* 선생님 화면: 아이가 다시 안 들어와도 서버에 저장된 기록으로 랭킹을 채움. 들어올 때와 10분마다 */
-function dqPubPut(){if(!NET.teacher||NET.peek||!NET.on||!DQA.at)return;const o=Object.assign({},NET.dqk||{});evNos().forEach(n=>{if(TEST_NOS.includes(n)||!DQA.h[n])return;const k=dqKOf(DQA.h[n],DQA.b[n],DQA.m[n]);if(k[2]||k[6])o[n]=k;else delete o[n];});
+function dqPubPut(){if(!NET.teacher||NET.peek||!NET.on||!DQA.at)return;const o=Object.assign({},NET.dqk||{});evNos().forEach(n=>{if(TEST_NOS.includes(n)||!DQA.h[n])return;const k=dqKOf(DQA.h[n],DQA.b[n],DQA.m[n]);if(k[2]||k[3]||k[6])o[n]=k;else delete o[n];});
  const sig=JSON.stringify(o);if(sig===NET.dqkSig)return;NET.dqkSig=sig;try{dref('gal/dqk').set({d:o,t:firebase.database.ServerValue.TIMESTAMP}).catch(e=>{NET.dqkSig='';console.warn('랭킹 올리기',e);});}catch(e){NET.dqkSig='';}}
 function dqKgSub(){if(NET.dqkOn)return;NET.dqkOn=1;try{dref('gal/dqk').on('value',s=>{const v=s.val();NET.dqk=v&&v.d||{};if(TAB==='game'&&!QZ.sh&&!EV.sh&&$('#dqKg'))renderQzHub();},()=>{NET.dqkOn=0;});}catch(e){NET.dqkOn=0;}
  if(NET.teacher&&!NET.peek){setTimeout(()=>dqaLoad(),3500);setInterval(()=>{if(NET.on&&NET.teacher&&document.visibilityState==='visible'&&Date.now()-DQA.at>590000)dqaLoad();},30000);}}
@@ -7301,8 +7303,8 @@ function dqIc(i,cls){return '<i class="qbd'+(cls?' '+cls:'')+'" style="--b:'+i+'
 function dqBd(no){if(no==null||+no===TEACHER_NO||!NET.on)return '';try{const i=dqBdI(dqKgOf(no).n);return i<0?'':dqIc(i);}catch(e){return '';}}
 function dqBdA(a){return a==='me'?(NET.teacher&&!NET.peek?'':dqBd(NET.no)):FRIENDS[a]?dqBd(FRIENDS[a].no):'';}
 function dqKgList(){const L=Object.keys(NET.profs||{}).filter(rkStu);const me=myNo();if(!NET.teacher&&rkStu(me)&&!L.includes(me))L.push(me);
- /* 이어서 한 날 → 다 끝낸 날이 많은 순 → 오늘 많이 한 순. 오늘 한 장이라도 끝낸 아이는 모두 나옴 */
- const A=L.map(no=>Object.assign({no:+no},dqKgOf(no))).filter(x=>x.c>0||x.p>0),q=(a,b)=>b.c-a.c||b.f-a.f||(a.c||b.c?0:b.p-a.p);A.sort((a,b)=>q(a,b)||b.p-a.p||b.n-a.n||a.no-b.no);A.forEach(x=>{x.r=1+A.filter(y=>q(y,x)<0).length;});return A;}
+ /* 오늘 한 아이가 늘 먼저 → 이어서 한 날 → 오늘 많이 한 순 → 다 끝낸 날. 오늘 한 장이라도 낸 아이는 모두 나옴 */
+ const A=L.map(no=>Object.assign({no:+no},dqKgOf(no))).filter(x=>x.c>0||x.p>0),q=(a,b)=>(b.p>0)-(a.p>0)||b.c-a.c||b.p-a.p||b.f-a.f;A.sort((a,b)=>q(a,b)||b.p-a.p||b.n-a.n||a.no-b.no);A.forEach(x=>{x.r=1+A.filter(y=>q(y,x)<0).length;});return A;}
 function dqKgCard(x){const me=!NET.teacher&&String(x.no)===myNo();return '<button type="button" class="kg-c'+(x.r===1?' r1':'')+(me?' me':'')+'" data-kg="'+x.no+'"><span class="kg-v">'+(x.r<=3?'<i class="rk-m m'+(x.r-1)+'">'+x.r+'</i>':'<i class="rk-m">'+x.r+'</i>')+dmAv(x.no,1)+(x.h?'<span class="kg-h">'+dqIc(7)+(x.h>1?'<em>'+x.h+'</em>':'')+'</span>':'')+'</span><b class="kg-n">'+dqBd(x.no)+esc(rkNick(x.no))+'</b><span class="kg-d'+(x.td?' td':x.p?' tp':'')+'">'+(x.c?'🔥 '+x.c+'일':x.p<1?'오늘 시작':'오늘 '+x.p+'/8')+'</span></button>';}
 /* 내 배지 줄: 받은 것은 색, 아직은 흐리게 */
 function dqKgStrip(n,nw){const nx=DQ_BDG.findIndex(([d])=>d>n);return '<div class="kg-s">'+DQ_BDG.map(([d],i)=>'<span class="'+(n>=d?'on':'')+(i===nx?' nx':'')+(i===nw?' nw':'')+'">'+dqIc(i)+'<small>'+(i===nx?n+'/'+d:d)+'일</small></span>').join('')+'</div>';}
@@ -8443,7 +8445,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1798202505';let VERN=0;
+const BUILD_VER='1798202969';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
