@@ -4444,7 +4444,7 @@ function initLoginEvents(){
   S.gk=null;try{saveNow();}catch(e){}
   try{if(typeof dmOff==='function')dmOff();}catch(e){}
   try{if(NET.saveRef)NET.saveRef.off();}catch(e){}NET.saveRef=null;
-  try{if(NET.no!=null&&!NET.teacher){const r=dref('prof/'+NET.no+'/on');r.onDisconnect().cancel();await r.remove();}}catch(e){}
+  try{if(NET.no!=null&&!NET.teacher){NET.presOn=false;clearTimeout(NET.onT);const r=dref('prof/'+NET.no+'/on');r.onDisconnect().cancel();await r.remove();const q=dref('pub/'+NET.no+'/dv/'+LV.id);q.onDisconnect().cancel();await q.remove();}}catch(e){}
   try{if(NET.no!=null)await gref('own/'+NET.no+'/'+NET.uid).remove();}catch(e){}
   try{if(NET.teacher)await gref('tch/'+NET.uid).remove();}catch(e){}
   try{localStorage.removeItem(SESS_KEY);localStorage.removeItem('mate.tmode');sessionStorage.removeItem('mate.tok');}catch(e){}
@@ -4525,7 +4525,9 @@ function visitMark(id){const f=FRIENDS[id];if(!f||f.no==null)return;const d=dayK
 function presInit(){if(NET.no==null||NET.presInit||NET.peek)return;NET.presInit=1;const myNo=String(NET.no);
  const up=()=>{if(!NET.on||NET.peek)return;const r=dref('prof/'+myNo+'/on'),vis=document.visibilityState==='visible';NET.presOn=vis;
   try{if(vis){r.onDisconnect().remove();r.set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{});}else r.remove().catch(()=>{});}catch(e){}};
- try{NET.db.ref('.info/connected').on('value',s=>{if(s.val())up();});}catch(e){}
+ try{NET.db.ref('.info/connected').on('value',s=>{if(s.val()){up();if(typeof lvDisc==='function')lvDisc();}});}catch(e){}
+ /* 폰을 닫으면 크롬북의 접속 표시까지 지워지던 것: 내 화면이 켜져 있는데 지워지면 다시 올림 */
+ try{dref('prof/'+myNo+'/on').on('value',s=>{if(s.val()!=null||!NET.presOn)return;clearTimeout(NET.onT);NET.onT=setTimeout(()=>{if(NET.presOn&&NET.on&&!NET.peek&&String(NET.no)===myNo&&document.visibilityState==='visible')up();},700);});}catch(e){}
  document.addEventListener('visibilitychange',up);}
 function presList(){const P=NET.profs||{};return STUDENT_NOS.filter(n=>{const p=P[n];return p&&p.on&&!NET.hide[n];});}
 function presRender(){const b=$('#admOn');if(!b)return;const L=presList(),sig=L.join(',');
@@ -4623,7 +4625,7 @@ function netSchedule(){if(!NET.on||NET.no==null)return;clearTimeout(NET.pushT);N
 async function netPushNow(){
  if(!NET.on||NET.no==null)return;
  try{const core=JSON.stringify(netSaveCore());if(core!==NET.lastCore){NET.rev=(NET.rev||0)+1;const b=netSaveBody();await dref('save/'+NET.no).set(b);NET.lastCore=core;NET.lastSave=b;}
-  const p=netProf(),ps=JSON.stringify(Object.assign({},p,{t:0,mp:0}));if(ps!==NET.lastProf){await dref('prof/'+NET.no).set(p);NET.lastProf=ps;
+  const p=netProf(),ps=JSON.stringify(Object.assign({},p,{t:0,mp:0}));if(ps!==NET.lastProf){if(NET.presOn&&!NET.peek)p.on=firebase.database.ServerValue.TIMESTAMP;await dref('prof/'+NET.no).set(p);NET.lastProf=ps;
    if(NET.presOn&&!NET.peek)dref('prof/'+NET.no+'/on').set(firebase.database.ServerValue.TIMESTAMP).catch(()=>{});}}
  catch(e){console.warn('저장 안 됨',e);if(denied(e)){toast('다시 로그인해요');NET.on=false;showLogin();}}
 }
@@ -6446,66 +6448,85 @@ async function evSubmitRe(){const H=EV.sh;if(!H||H.ph!=='r'||H.busy)return;const
  H.busy=0;H.ph='done';SFX.fanfare();evRender();e.dq?dqPay(e):evPay();const P=$('#qzL .qz-paper');if(P)P.scrollTop=0;try{renderQzHub();}catch(x){}}
 function evInit(){const box=$('#evBotL');if(box)box.addEventListener('click',e=>{const c=e.target.closest('[data-ev]');if(c&&!c.disabled){SFX.click();evOpen(c.dataset.ev);}});initEvAdmin();if(typeof dqInit==='function'){dqInit();initDqAdmin();}}
 /* 12/17 실시간 현황: 학생이 지금 하는 일을 pub/번호 에 짧게 올리고(학생 기기는 이 경로를 안 들음), 선생님 관리 탭 맨 위에서 바로 봄 */
-const LV={k:'',s:0,last:0,lastK:0,tm:0,inp:Date.now(),sig:'',pub:{},sub:0,tick:0};
-const LV_IDLE=120000,LV_GAP=3000,LV_GAP_D=12000;
+const LV={k:'',s:0,last:0,lastK:0,tm:0,inp:Date.now(),sig:'',pub:{},sub:0,tick:0,id:Math.random().toString(36).slice(2,8),ipT:0,fd:new WeakSet(),fx:0,nodv:0};
+const LV_IDLE_Q=300000,LV_BEAT=60000,LV_TCH=8000,LV_DEAD=150000,LV_IDLE=120000,LV_GAP=3000,LV_GAP_D=12000;
 /* 12/17 솔방울 수급: 받을 때마다 어디서 얼마 받았는지 오늘 기록(S.inc) → pub에 함께 올림 */
 const LV_SRC={quiz:['✏️','문제 풀기'],ev:['📝','평가'],dq:['📅','일일 퀘스트'],unit:['🏘','단원 마을'],raid:['⚔️','반 레이드'],vs:['🥊','대결'],farm:['🌾','고속 수확'],post:['📖','글 보상'],cm:['💬','댓글 보상'],gift:['🎁','선생님'],cert:['🏅','자격증'],ms:['📜','퀘스트'],bk:['🏦','예금 이자']};
 function lvInc(){const d=dayKey();let I=S.inc;if(!I||typeof I!=='object'||I.d!==d)I=S.inc={d,by:{},L:[]};if(!I.by||typeof I.by!=='object')I.by={};if(!Array.isArray(I.L))I.L=[];return I;}
 function lvGain(n,k){n=Math.round(+n||0);if(n<=0||!LV_SRC[k]||(typeof NET!=='undefined'&&NET.teacher))return;const I=lvInc();I.by[k]=(+I.by[k]||0)+n;I.L.unshift([Math.round(srvNow()),k,n]);if(I.L.length>6)I.L.length=6;try{save();}catch(e){}setTimeout(()=>{try{lvPush(true);}catch(e){}},80);}
 function lvSrcName(k){const v=LV_SRC[k];return v?v[0]+' '+v[1]:k;}
 function lvTabName(t){const b=document.querySelector('.tab[data-tab="'+t+'"]');return b?b.childNodes[0].textContent.trim():t;}
+/* 12/25 지금 하는 일은 '화면 맨 위에 진짜 보이는 것'으로만 정함(예전에 하던 것이 변수에 남아 있어도 안 속게) */
+function lvSee(q){const e=$(q);return !!e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';}
 function lvAct(){
  try{
-  if(typeof EV!=='undefined'&&EV.sh&&EV.sh.dq){const H=EV.sh,e=H.e,un=dqName(e.s);
-   if(H.ph==='done')return ['📅','일일 퀘스트 끝',un];
-   if(H.ph==='r'){const W=evWrong(H);return ['📅','일일 퀘스트 다시 풀기',un+' · '+W.filter(i=>H.d.r[i]>=0).length+'/'+W.length];}
-   return ['📅','일일 퀘스트',un+' · '+H.d.p.filter(x=>x>=0).length+'/'+e.n];}
-  if(typeof EV!=='undefined'&&EV.sh){const H=EV.sh,e=H.e,un=(QZ_SUBJ.find(x=>x[0]===e.s)||[0,''])[1]+' '+evShort(e.s,e.k);
-   if(H.ph==='done')return ['📝','평가 제출',un];
-   if(H.ph==='r'){const W=evWrong(H);return ['📝','평가 다시 풀기',un+' · '+W.filter(i=>H.d.r[i]>=0).length+'/'+W.length];}
-   return ['📝','평가 푸는 중',un+' · '+H.d.p.filter(x=>x>=0).length+'/'+e.n];}
-  if(typeof EL!=='undefined'&&EL.sh){const H=EL.sh,nm={w:'낱말',x:'표현',t:'따라 쓰기',f:'혼자 쓰기',end:'끝'}[H.st]||'';return ['📘','영어 학습',(H.k-10)+'과 · '+nm];}
-  if(typeof QZ!=='undefined'&&QZ.sh){const H=QZ.sh,I=H.I;return ['✏️',H.done?'문제 채점':'문제 풀기',I.sn+' '+I.un+(H.done?'':' · '+H.pick.filter(x=>x>=0).length+'/'+QZ_N)];}
   if(typeof ARC!=='undefined'&&ARC.on){const g=GAMES.find(x=>x[0]===ARC.on);return ['🕹','미니 학습게임',g?g[1]:''];}
-  if(typeof VS!=='undefined'&&VS.my){const g=VS_G[VS.my.g]||{};return ['⚔️',VS.st?'대결 중':'대결 기다림',g.n||''];}
-  if(typeof G!=='undefined'&&G.view==='unit'&&typeof U!=='undefined'&&U.u)return ['🏘',U.ended?'단원 마을 끝':'단원 마을',U.u.n+'단원 '+U.u.name+(U.mode==='room'?' · 함께':U.mode==='raid'?' · 레이드':'')];
-  const ws=$('#wStory');if(ws&&!ws.classList.contains('hide'))return ['✍️','스토리 쓰는 중',''];
+  if(typeof TH!=='undefined'&&TH.cur){const x=(TH.list||[]).find(y=>y.id===TH.cur);return ['🎬','극장 보는 중',x?String(x.n||''):''];}
+  if(typeof GV!=='undefined'&&GV.on||typeof GS!=='undefined'&&GS.on)return ['🖼','사진 크게 보는 중',''];
+  if(lvSee('#qzL')){
+   const w5=document.querySelectorAll('#qzL .w5:not(.fin)').length,wr=w5?' · 낱말 쓰기':'';
+   if(typeof EV!=='undefined'&&EV.sh&&EV.sh.dq){const H=EV.sh,e=H.e,un=dqName(e.s)+(e.pt?' '+e.pt+'회':'');
+    if(H.ph==='done')return ['📅','퀘스트 채점 보는 중',un+' · '+evSc(e,dqMine(e.id)).f+'/'+e.n];
+    if(H.ph==='r'){const W=evWrong(H);return ['📅','퀘스트 다시 풀기',un+' · '+W.filter(i=>H.d.r[i]>=0).length+'/'+W.length+wr];}
+    return ['📅','일일 퀘스트',un+' · '+H.d.p.filter(x=>x>=0).length+'/'+e.n+wr];}
+   if(typeof EV!=='undefined'&&EV.sh){const H=EV.sh,e=H.e,un=(QZ_SUBJ.find(x=>x[0]===e.s)||[0,''])[1]+' '+evShort(e.s,e.k);
+    if(H.ph==='done')return ['📝','평가 제출',un];
+    if(H.ph==='r'){const W=evWrong(H);return ['📝','평가 다시 풀기',un+' · '+W.filter(i=>H.d.r[i]>=0).length+'/'+W.length];}
+    return ['📝','평가 푸는 중',un+' · '+H.d.p.filter(x=>x>=0).length+'/'+e.n];}
+   if(typeof QZ!=='undefined'&&QZ.sh){const H=QZ.sh,I=H.I;return ['✏️',H.done?'문제 채점':'문제 풀기',I.sn+' '+I.un+(H.done?'':' · '+H.pick.filter(x=>x>=0).length+'/'+QZ_N)+wr];}}
+  if(typeof EL!=='undefined'&&EL.sh){const H=EL.sh,nm={w:'낱말',x:'표현',t:'따라 쓰기',f:'혼자 쓰기',end:'끝'}[H.st]||'';return ['📘','영어 학습',(H.k-10)+'과 · '+nm];}
+  if($('#phWrite.on')||TAB==='story'&&lvSee('#compose'))return ['✍️','스토리 쓰는 중',''];
   if(typeof DM!=='undefined'&&DM.open&&$('#dmL'))return ['💌',DM.view==='list'||DM.view==='read'?'쪽지함':'쪽지 쓰는 중',''];
-  if(VIEW!=='me'&&FRIENDS[VIEW]){const f=FRIENDS[VIEW];return ['🏠','친구 홈 구경',(f.no!=null?f.no+'번 ':'')+String(f.nick||'')];}
- }catch(x){}
+  if(TAB==='game'&&typeof G!=='undefined'){if(G.view==='unit'&&typeof U!=='undefined'&&U.u)return ['🏘',U.ended?'단원 마을 끝':'단원 마을',U.u.n+'단원 '+U.u.name+(U.mode==='room'?' · 함께':U.mode==='raid'?' · 레이드':'')];if(G.view==='fast')return ['🌾','고속 수확',''];}
+  if(TAB==='home'&&VIEW!=='me'&&FRIENDS[VIEW]){const f=FRIENDS[VIEW];return ['🏠','친구 집 구경',(f.no!=null?f.no+'번 ':'')+String(f.nick||'')];}
+  if(TAB==='home'&&RV.edit)return ['🛋','내 방 꾸미는 중',''];
+  if(TAB==='cls'&&typeof KL!=='undefined'){const k=KL_NAV.find(x=>x[0]===KL.t);return ['🏫','클래스벗',k?k[1]:''];}
+ }catch(x){console.warn('실시간',x);}
  const ic={home:'🏠',news:'📰',story:'📖',gal:'🖼',th:'🎬',game:'📖',cls:'🏫',shop:'🛍',avshop:'👕'}[TAB]||'·';
- return [ic,TAB==='home'?'내 홈':lvTabName(TAB),''];}
-function lvPush(force){
+ return [ic,TAB==='home'?'내 홈':lvTabName(TAB)+(TAB==='game'?' 둘러보기':''),''];}
+/* 문제지를 펴 놓았을 때는 종이에 푸는 시간이 있으니 5분, 그 밖에는 2분 안 만지면 가만히. 영상 보는 중은 가만히가 아님 */
+function lvIdle(now){if(typeof TH!=='undefined'&&TH.cur){const v=$('#thVid');if(v&&!v.paused&&!v.ended)return false;}
+ if(LV.fx&&typeof ARC!=='undefined'&&ARC.on&&document.activeElement===$('#arcF'))return false;
+ return now-LV.inp>(lvSee('#qzL')?LV_IDLE_Q:LV_IDLE);}
+/* 게임은 창 속의 창이라 누르는 것이 밖에서 안 보임 → 게임 안에도 귀를 붙임(같은 주소라 됨) */
+function lvFrame(){if(typeof ARC==='undefined'||!ARC.on){LV.fx=0;return;}
+ const go=(f,d)=>{try{const D=f&&f.contentDocument;if(!D){LV.fx=1;return;}if(!LV.fd.has(D)){LV.fd.add(D);LV_EV.forEach(ev=>D.addEventListener(ev,lvHit,{capture:true,passive:true}));}if(d<2)D.querySelectorAll('iframe').forEach(x=>go(x,d+1));}catch(e){LV.fx=1;}};go($('#arcF'),0);}
+const LV_EV=['pointerdown','pointermove','keydown','wheel','touchstart','touchmove'];
+function lvHit(){const n=Date.now(),was=lvIdle(n);LV.inp=n;if(was||n-LV.ipT>LV_TCH)lvPush(true,1);}
+/* 폰과 크롬북을 같이 켠 학생: 기기(창)마다 따로 올리고(dv), 선생님 화면은 마지막으로 만진 쪽을 보여 줌 */
+function lvDisc(){if(!NET.on||NET.teacher||NET.no==null||NET.peek)return;try{dref('pub/'+NET.no+'/dv/'+LV.id).onDisconnect().remove();}catch(e){}LV.sig='';setTimeout(()=>lvPush(true,1),300);}
+function lvPush(force,beat){
  if(!NET.on||NET.teacher||NET.no==null||NET.peek||typeof firebase==='undefined')return;
  const now=Date.now(),vis=document.visibilityState==='visible',a=lvAct(),k=a[0]+a[1];
  if(k!==LV.k){LV.k=k;LV.s=Math.round(srvNow());}
- const idle=vis&&now-LV.inp>LV_IDLE?Math.round(srvNow()-(now-LV.inp)):0;
- const o={w:a[0]+' '+a[1],d:String(a[2]||'').slice(0,40),s:LV.s,i:idle,h:vis?0:1};
+ const idle=vis&&lvIdle(now)?Math.round(srvNow()-(now-LV.inp)):0;
+ const o={w:a[0]+' '+a[1],d:String(a[2]||'').slice(0,40),s:LV.s,i:idle,h:vis?0:1},one=Object.assign({ip:Math.round(srvNow()-(now-LV.inp))},o);
  const I=S.inc&&S.inc.d===dayKey()&&S.inc.by?S.inc:null;
  if(I){o.gd=I.d;o.g=Object.keys(I.by).reduce((a,k)=>a+(+I.by[k]||0),0);o.gb=Object.keys(I.by).filter(k=>LV_SRC[k]).map(k=>k+':'+(+I.by[k]||0)).join(',');o.gr=(I.L||[]).slice(0,5).map(x=>x.join(':')).join(',');}
- const kk=[o.w,!!o.i,o.h,String(o.gr||'').split(',')[0]].join('|'),sig=kk+'|'+o.d+'|'+(o.g||0);if(sig===LV.sig)return;
+ const kk=[o.w,!!o.i,o.h,String(o.gr||'').split(',')[0]].join('|'),sig=kk+'|'+o.d+'|'+(o.g||0);if(!beat&&vis&&now-LV.last>LV_BEAT)beat=1;if(sig===LV.sig&&!beat)return;
  const gap=kk!==LV.lastK?LV_GAP:LV_GAP_D;
  if(!force&&now-LV.last<gap){if(!LV.tm)LV.tm=setTimeout(()=>{LV.tm=0;lvPush(true);},gap-(now-LV.last));return;}
- clearTimeout(LV.tm);LV.tm=0;LV.sig=sig;LV.lastK=kk;LV.last=now;o.t=firebase.database.ServerValue.TIMESTAMP;
- try{dref('pub/'+NET.no).set(o).catch(()=>{LV.sig='';});}catch(e){LV.sig='';}}
+ clearTimeout(LV.tm);LV.tm=0;LV.sig=sig;LV.lastK=kk;LV.last=LV.ipT=now;const T=firebase.database.ServerValue.TIMESTAMP;o.t=T;one.t=T;
+ try{const r=dref('pub/'+NET.no);(LV.nodv?r.set(o):r.update(Object.assign({v:2,['dv/'+LV.id]:one},o))).catch(e=>{LV.sig='';if(!LV.nodv){LV.nodv=1;console.warn('실시간 기기별',e);}});}catch(e){LV.sig='';}}
 function lvInit(){
  admTabsInit();
- const hit=()=>{const was=Date.now()-LV.inp>LV_IDLE;LV.inp=Date.now();if(was)lvPush(true);};
- ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,hit,{capture:true,passive:true}));
- document.addEventListener('visibilitychange',()=>lvPush(true));
- setInterval(()=>lvPush(false),2500);
+ LV_EV.forEach(ev=>document.addEventListener(ev,lvHit,{capture:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')LV.inp=Date.now();lvPush(true);});
+ setInterval(()=>{lvFrame();const n=Date.now(),t=LV.inp>LV.ipT&&n-LV.ipT>LV_TCH;lvPush(t,t);},2500);
  setInterval(()=>{if(NET.teacher&&TAB==='admin'&&!document.hidden)lvRender();},15000);}
 /* ── 선생님 ── */
-function lvSub(){if(LV.sub||!NET.teacher||!NET.on)return;LV.sub=1;try{dref('pub').on('value',s=>{LV.pub=s.val()||{};lvRender();},()=>{LV.sub=0;});}catch(e){LV.sub=0;}}
+function lvSub(){if(LV.sub||!NET.teacher||!NET.on)return;LV.sub=1;try{dref('pub').on('value',s=>{LV.pub=s.val()||{};clearTimeout(LV.rt);LV.rt=setTimeout(lvRender,250);},()=>{LV.sub=0;});}catch(e){LV.sub=0;}}
 function lvFor(t){const m=Math.floor(Math.max(0,srvNow()-t)/60000);return m<1?'방금':m<60?m+'분':Math.floor(m/60)+'시간 '+(m%60)+'분';}
 function lvParseInc(a){if(!a||typeof a!=='object'||a.gd!==dayKey())return null;const by={};
  String(a.gb||'').split(',').forEach(x=>{const q=x.split(':');if(LV_SRC[q[0]])by[q[0]]=+q[1]||0;});
  const L=String(a.gr||'').split(',').filter(Boolean).map(x=>{const q=x.split(':');return {t:+q[0],k:q[1],n:+q[2]||0};}).filter(x=>LV_SRC[x.k]);
  return {g:+a.g||0,by,L};}
 function lvAgo(t){const s=Math.max(0,Math.round((srvNow()-t)/1000));return s<60?'방금':s<3600?Math.floor(s/60)+'분 전':Math.floor(s/3600)+'시간 전';}
+/* 기기 가운데 지금 만지는 것. null 이면 예전 판(기기별 기록이 없음) */
+function lvBest(a){if(!a||+a.v!==2)return null;const L=Object.values(a.dv||{}).filter(x=>x&&x.w&&!x.h&&srvNow()-(+x.t||0)<LV_DEAD).sort((x,y)=>(+y.ip||0)-(+x.ip||0));return L[0]||{out:1};}
 function lvRender(){const b=$('#admOn');if(!b||!NET.teacher)return;lvSub();
  const P=NET.profs||{},A=LV.pub||{},nos=STUDENT_NOS.filter(n=>P[n]&&!(NET.hide&&NET.hide[n])&&(!TEST_NOS.includes(n)||P[n].on)),grp={},tot={};let on=0,gsum=0,earning=0;
- const cards=nos.map(n=>{const p=P[n]||{},a=A[n]&&typeof A[n]==='object'?A[n]:null,live=!!p.on,nick=esc(String(p.nick||n+'번'));
+ const cards=nos.map(n=>{const p=P[n]||{},a0=A[n]&&typeof A[n]==='object'?A[n]:null,B=lvBest(a0),live=B?!B.out:!!p.on,a=B&&!B.out?Object.assign({},a0,{w:B.w,d:B.d,s:B.s,i:B.i,t:B.t}):a0,nick=esc(String(p.nick||n+'번'));
   let cls,w,d='',t;
   if(live){on++;
    if(a&&a.w){w=esc(String(a.w));d=esc(String(a.d||''));
@@ -6520,7 +6541,7 @@ function lvRender(){const b=$('#admOn');if(!b||!NET.teacher)return;lvSub();
   return '<div class="lv-c '+cls+(ac?' has-ac':'')+'" data-lvn="'+n+'"><div class="lv-h"><b>'+n+'</b><span class="lv-nk">'+nick+'</span></div><div class="lv-w">'+w+'</div><div class="lv-d">'+(d||'&nbsp;')+'</div><div class="lv-t">'+(t||'&nbsp;')+'</div>'+ac+'</div>';}).join('');
  const sum=Object.keys(grp).sort((x,y)=>grp[y]-grp[x]).map(k=>'<span class="lv-g">'+esc(k)+' <b>'+grp[k]+'</b></span>').join('');
  const N=$('#admOnN');if(N)N.textContent=on+'명 접속';const tb=$('#admTabs [data-at="live"] em');if(tb)tb.textContent=on?on:'';
- b.innerHTML=(sum?'<div class="lv-sum">'+sum+'</div>':'')+'<div class="lv-grid">'+(cards||'<span class="on-none">학생이 없어요</span>')+'</div>';
+ const H=(sum?'<div class="lv-sum">'+sum+'</div>':'')+'<div class="lv-grid">'+(cards||'<span class="on-none">학생이 없어요</span>')+'</div>';if(LV.html!==H||!b.firstChild){LV.html=H;b.innerHTML=H;}
  /* 반 전체 수급 */
  const ib=$('#admInc');if(ib){const ks=Object.keys(tot).sort((x,y)=>tot[y]-tot[x]),mx=ks.length?tot[ks[0]]:1;
   const IN=$('#admIncN');if(IN)IN.textContent=gsum?'오늘 '+gsum.toLocaleString()+(earning?' · 지금 버는 중 '+earning+'명':''):'';
@@ -8408,7 +8429,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{const b=$('#shopBubs');if
  setInterval(()=>{if(TAB==='home')renderNews();},60000);
 }
 /* ── 새 버전이 올라오면 저절로 새로고침(게임·창·글쓰기 중이면 끝난 뒤에) ── */
-const BUILD_VER='1798200724';let VERN=0;
+const BUILD_VER='1798202046';let VERN=0;
 function verBusy(){try{if($('#modal').classList.contains('on'))return true;
  if(typeof U!=='undefined'&&G.view==='unit'&&U.u&&!U.ended&&(U.ready||U.mode==='room'))return true;
  if(!$('#wStory').classList.contains('hide'))return true;
