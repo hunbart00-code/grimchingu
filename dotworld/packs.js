@@ -186,3 +186,47 @@ if(typeof qzLoad==='function'&&typeof QZ_U==='object'&&QZ_U.math&&!QZ_U.math.som
  if(typeof qzSheetInfo==='function'){const f=qzSheetInfo;qzSheetInfo=function(k){const I=f(k);if(I&&I.s==='math')I.un=two(I.un);return I;};}
  if(typeof qzPick==='function'){const f=qzPick;qzPick=function(s){const r=f.apply(this,arguments);if(s==='math')document.querySelectorAll('#qzPk [data-qz^="math"] b').forEach(b=>{const m=two(b.textContent).match(/^(.*?)([12]학기 [1-6]단원) (.+)$/);if(m){b.textContent=m[1]+m[3];if(!b.parentElement.querySelector('.qz-ct'))b.insertAdjacentHTML('beforebegin','<small class="qz-ct">'+m[2]+'</small>');}});return r;};}
 })();
+
+/* ══ 12/29 사진 크게 보기 고침: 어느 사진을 눌러도 첫 장만 나오던 것 · 폰에서 옆으로 안 넘어가던 것 · 뒤로가기 두 번 눌러야 하던 것 ══
+   · 반 사진첩 칸을 누르면 #galCls 와 #v-gal 이 둘 다 받아 창이 두 번 열리고 두 번째가 첫 장으로 덮음 → 이미 열려 있으면 다시 열지 않음
+   · 폰은 옆으로 미는 손짓을 브라우저가 가져가 pointerup 이 안 옴 → touch-action 을 막고 손가락을 따라 움직이게
+   · 반 사진첩 사진에 찍은 때(d)가 있으면 그 순서·날짜로 보임. 앨범에도 d(찍은 날)를 둠. t 는 올린 때(새 사진 점에 쓰므로 그대로) */
+(function(){
+ if(typeof gvOpen!=='function'||typeof GV==='undefined'||window.__gvFix)return;window.__gvFix=1;
+ const css=document.createElement('style');css.textContent=
+ '.gv{overscroll-behavior:contain}.gv-stage{touch-action:pinch-zoom;overflow:hidden}.gv.zoom .gv-stage{touch-action:auto}'+
+ '.gv-img{will-change:transform}.gv-stage.back .gv-img{transition:transform .18s ease-out}'+
+ '.gv .gv-arr{display:flex;align-items:center;justify-content:center;padding:0 0 4px;top:calc(50% - 60px);z-index:4}.gv .gv-arr.hide{display:none}'+
+ '@media (hover:none){.gv .gv-arr{width:40px;height:60px;font-size:28px;background:rgba(0,0,0,.35)}.gv .gv-arr.l{left:6px}.gv .gv-arr.r{right:6px}}'+
+ '.gv-bk{position:absolute;left:8px;top:calc(6px + env(safe-area-inset-top));height:46px;padding:0 16px 0 12px;border:0;border-radius:23px;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;z-index:5}'+
+ '.gv .gv-n{left:50%;transform:translateX(-50%);z-index:5}.gv .gv-x{width:46px;height:46px;right:8px;top:calc(6px + env(safe-area-inset-top));z-index:5}'+
+ '.cal-bk{flex:none;height:34px;padding:0 14px 0 10px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:#4a5563;cursor:pointer}'+
+ '@media (min-width:641px){.cal-tabs{flex-wrap:wrap;overflow:visible}}';
+ document.head.appendChild(css);
+ const open0=gvOpen;gvOpen=function(list,i){if(GV.on)return;return open0.call(this,list,i);};
+ const D=x=>+((x&&x.d)||(x&&x.t))||0;
+ /* 찍은 날 순서 */
+ if(typeof calList==='function')calList=function(){const C=GAL.cal||{};return Object.keys(C).sort((a,b)=>D(C[b])-D(C[a]));};
+ if(typeof calItems==='function'){const f=calItems;calItems=function(aid){const it=(((GAL.cal||{})[aid]||{}).items)||{};return f(aid).map(x=>{const d=+((it[x.mid]||{}).d)||0;return d?Object.assign(x,{t:d}):x;}).sort((a,b)=>a.t-b.t);};}
+ if(typeof renderCal==='function'){const f=renderCal;renderCal=function(){const r=f.apply(this,arguments);const box=document.querySelector('#galCls');if(!box)return r;
+  box.querySelectorAll('.cal-c').forEach(c=>{const al=(GAL.cal||{})[c.dataset.cal];const s=c.querySelector('span');if(al&&al.d&&s)s.textContent=Object.keys(al.items||{}).length+'장 · '+galDate(al.d);});
+  const h=box.querySelector('.cal-head');if(h&&!h.querySelector('#calBack')){const b=document.createElement('button');b.type='button';b.id='calBack';b.className='cal-bk';b.textContent='‹ 뒤로';h.insertBefore(b,h.firstChild);}
+  const tb=box.querySelector('.cal-tabs'),on=tb&&tb.querySelector('.on');if(on)tb.scrollLeft=Math.max(0,on.offsetLeft-tb.offsetLeft-(tb.clientWidth-on.offsetWidth)/2);
+  return r;};}
+ const setup=()=>{const gv=document.querySelector('#gv'),st=document.querySelector('#gvStage');if(!gv||!st){setTimeout(setup,200);return;}
+  if(!document.querySelector('#gvBk')){const b=document.createElement('button');b.type='button';b.id='gvBk';b.className='gv-bk';b.textContent='‹ 뒤로';b.onclick=()=>gvClose();gv.appendChild(b);}
+  if(window.visualViewport)visualViewport.addEventListener('resize',()=>gv.classList.toggle('zoom',visualViewport.scale>1.05));
+  let p=null;const img=()=>st.querySelector('.gv-img');
+  const back=()=>{const m=img();if(!m)return;st.classList.add('back');m.style.transform='';setTimeout(()=>st.classList.remove('back'),200);};
+  st.addEventListener('pointerdown',e=>{e.stopPropagation();if(p&&e.pointerId!==p.id){p=null;back();return;}if(e.button>0||gv.classList.contains('zoom'))return;
+   if(e.target.tagName==='VIDEO'){const r=e.target.getBoundingClientRect();if(r.bottom-e.clientY<70)return;}
+   p={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),d:0};try{if(e.target.tagName!=='VIDEO')st.setPointerCapture(e.pointerId);}catch(x){}});
+  st.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;p.d=e.clientX-p.x;const m=img();if(!m||Math.abs(p.d)<6)return;const end=(p.d>0&&GV.i<=0)||(p.d<0&&GV.i>=GV.list.length-1);m.style.transform='translateX('+(end?p.d*.25:p.d)+'px)';});
+  const up=e=>{e.stopPropagation();if(!p||e.pointerId!==p.id)return;const q=p;p=null;const dx=e.clientX-q.x,dy=e.clientY-q.y,fast=Date.now()-q.t<350,n=GV.i+(dx<0?1:-1);
+   if(Math.abs(dx)>(fast?30:Math.min(90,st.clientWidth*.18))&&Math.abs(dx)>Math.abs(dy)&&n>=0&&n<GV.list.length)gvGo(dx<0?1:-1);else back();};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',e=>{e.stopPropagation();if(p&&e.pointerId===p.id){p=null;back();}});
+  if(typeof GAL!=='undefined'&&typeof CAL!=='undefined'&&CAL.seg==='cls'&&document.querySelector('#galCls'))try{renderCal();}catch(x){}
+  /* 다음 장 미리 받기 */
+  if(typeof gvShow==='function'&&typeof mediaGet==='function'){const s0=gvShow;gvShow=async function(){const r=await s0.apply(this,arguments);const x=GV.list[GV.i+1];if(GV.on&&x&&x.type!=='vid')mediaGet(x.mid).catch(()=>{});return r;};}
+ };setup();
+})();
